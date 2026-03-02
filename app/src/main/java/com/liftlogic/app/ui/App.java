@@ -1,0 +1,37 @@
+package com.liftlogic.app.ui;
+
+import android.app.Application;
+import android.content.pm.ApplicationInfo;
+import android.content.res.Configuration;
+import android.os.StrictMode;
+
+import androidx.annotation.NonNull;
+
+/**
+ * Runs once when the app process starts, before any screen.
+ */
+public class App extends Application {
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            reportSlowWork();
+        }
+    }
+
+    /** The language was changed in the settings of the phone. */
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+    }
+
+    /** Only while developing: the log names every place that makes the screen wait for the disk or the network. */
+    private static void reportSlowWork() {
+        StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder()
+                .detectDiskReads().detectDiskWrites().detectNetwork().detectCustomSlowCalls().penaltyLog().build());
+        StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
+                .detectActivityLeaks().detectLeakedClosableObjects().detectLeakedRegistrationObjects()
+                .penaltyLog().build());
+    }
+}
