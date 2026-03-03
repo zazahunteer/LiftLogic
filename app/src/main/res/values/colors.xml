@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Graphite palette. Black, gray and off-white carry the hierarchy;
+         color is used only for small category icons and real status. -->
+
+    <!-- Surfaces, from the darkest (page) to the lightest (raised parts) -->
+    <color name="bg">#111214</color>
+    <color name="surface">#1C1E22</color>
+    <!-- Active controls, fixed bars, sheets and dialogs -->
+    <color name="surface_high">#24272B</color>
+    <color name="surface_higher">#2E3136</color>
+    <!-- Quiet decorative separators -->
+    <color name="outline">#303338</color>
+    <!-- A boundary that identifies a control: 5.6:1 on the canvas -->
+    <color name="outline_strong">#8A8F97</color>
+
+    <!-- The selected tab: a higher charcoal pill, never a hue -->
+    <color name="tab_selected">#383B41</color>
+
+    <!-- Text -->
+    <color name="text">#F2F0EB</color>
+    <color name="text_secondary">#B9BCC2</color>
+    <color name="text_muted">#969BA3</color>
+
+    <!-- Primary action: an off-white surface with dark text and icon -->
+    <color name="primary_action">#EEECE7</color>
+    <color name="on_primary_action">#16181B</color>
+    <color name="primary_action_pressed">#D6D4CF</color>
+    <color name="primary_action_disabled">#3A3D42</color>
+    <!-- Selection: a higher charcoal surface with a light edge -->
+    <color name="selected_surface">#33363C</color>
+    <color name="selected_border">#8A8F97</color>
+
+    <!-- Compatibility names. The old lime accent ("volt") now points at the neutral
+         roles above, so every older layout, view and style turns graphite at once. -->
+    <color name="volt">@color/primary_action</color>
+    <color name="on_volt">@color/on_primary_action</color>
+    <color name="volt_container">@color/selected_surface</color>
+    <color name="on_volt_container">@color/text</color>
+
+    <!-- Second neutral role kept for the Material slots that need one -->
+    <color name="blue">#91B9DA</color>
+    <color name="on_blue">#0D1B27</color>
+    <color name="blue_container">#1E2A35</color>
+    <color name="on_blue_container">#D9E7F2</color>
+
+
+    <!-- Status: icons and short marks only, the meaning is in the words -->
+    <color name="danger">#F0958A</color>
+    <color name="on_danger">#3B0E0A</color>
+    <color name="danger_container">#4A1B17</color>
+    <color name="on_danger_container">#FFDAD5</color>
+
+
+    <color name="ripple">#1AFFFFFF</color>
+    <color name="transparent">#00000000</color>
+</resources>

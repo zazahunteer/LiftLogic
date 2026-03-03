@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- One dark theme for the whole app, built on Material 3.
+         Colors, type, shapes and the default look of every component live here,
+         so a screen only says what it shows, not how it looks. -->
+    <style name="Theme.LiftLogic" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="actionMenuTextAppearance">@style/Text.MenuAction</item>
+        <item name="actionMenuTextColor">@color/text</item>
+        <!-- Color roles -->
+        <item name="colorPrimary">@color/volt</item>
+        <item name="colorOnPrimary">@color/on_volt</item>
+        <item name="colorPrimaryContainer">@color/volt_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_volt_container</item>
+        <item name="colorSecondary">@color/blue</item>
+        <item name="colorOnSecondary">@color/on_blue</item>
+        <item name="colorSecondaryContainer">@color/surface_high</item>
+        <item name="colorOnSecondaryContainer">@color/text</item>
+        <item name="colorTertiary">@color/blue</item>
+        <item name="colorOnTertiary">@color/on_blue</item>
+        <item name="colorTertiaryContainer">@color/blue_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_blue_container</item>
+        <item name="colorError">@color/danger</item>
+        <item name="colorOnError">@color/on_danger</item>
+        <item name="colorErrorContainer">@color/danger_container</item>
+        <item name="colorOnErrorContainer">@color/on_danger_container</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="colorOnBackground">@color/text</item>
+        <item name="colorSurface">@color/bg</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorSurfaceVariant">@color/surface_high</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/bg</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_higher</item>
+        <item name="colorOutline">@color/outline_strong</item>
+        <item name="colorOutlineVariant">@color/outline</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="colorControlHighlight">@color/ripple</item>
+        <item name="colorControlActivated">@color/volt</item>
+
+        <!-- Type -->
+        <!-- The font is NOT set here with android:fontFamily: a theme attribute wins
+             over android:textAppearance, and every title would be drawn in Regular.
+             The font comes from the text styles instead. -->
+        <item name="android:textViewStyle">@style/TextViewDefault</item>
+        <item name="textAppearanceBodyLarge">@style/Text.Body</item>
+        <item name="textAppearanceBodyMedium">@style/Text.Body</item>
+        <item name="textAppearanceBodySmall">@style/Text.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/Text.Button</item>
+        <item name="textAppearanceTitleMedium">@style/Text.Title</item>
+        <item name="textAppearanceTitleLarge">@style/Text.Section</item>
+        <item name="textAppearanceHeadlineSmall">@style/Text.CardTitle</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorTertiary">@color/text_muted</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="android:textAppearance">@style/Text.Body</item>
+
+        <!-- In Hebrew a line that starts with an English name still reads from right to left. -->
+        <item name="android:textDirection">@integer/text_direction</item>
+
+        <!-- Shapes -->
+        <item name="shapeAppearanceCornerSmall">@style/Shape.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/Shape.Button</item>
+        <item name="shapeAppearanceCornerLarge">@style/Shape.Large</item>
+
+        <!-- System bars: the app draws behind them (edge to edge) -->
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/bg</item>
+
+        <!-- Default style of every component -->
+        <item name="materialButtonStyle">@style/Button.Primary</item>
+        <item name="borderlessButtonStyle">@style/Button.Ghost</item>
+        <item name="materialButtonOutlinedStyle">@style/Button.Outlined</item>
+        <item name="materialIconButtonStyle">@style/Button.Icon</item>
+        <item name="textInputStyle">@style/Input</item>
+        <item name="editTextStyle">@style/EditText</item>
+        <item name="chipStyle">@style/Chip</item>
+        <item name="chipGroupStyle">@style/ChipGroup</item>
+        <item name="materialSwitchStyle">@style/Switch</item>
+        <item name="sliderStyle">@style/Slider</item>
+        <item name="bottomNavigationStyle">@style/BottomNav</item>
+        <item name="toolbarStyle">@style/Toolbar</item>
+        <item name="materialCardViewStyle">@style/Card</item>
+        <item name="materialAlertDialogTheme">@style/Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/SheetTheme</item>
+        <item name="snackbarStyle">@style/Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/SnackbarText</item>
+        <item name="snackbarButtonStyle">@style/SnackbarButton</item>
+        <item name="circularProgressIndicatorStyle">@style/Progress.Circular</item>
+        <item name="linearProgressIndicatorStyle">@style/Progress.Linear</item>
+        <item name="popupMenuStyle">@style/PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/PopupMenu</item>
+    </style>
+</resources>

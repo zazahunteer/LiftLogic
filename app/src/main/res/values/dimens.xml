@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- One spacing scale for the whole app (multiples of 4dp) -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">12dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+
+    <!-- Every main screen keeps the same side margin -->
+    <dimen name="card_padding">16dp</dimen>
+
+    <!-- Corners: soft on cards, tighter on filters and selected controls -->
+    <dimen name="radius_l">20dp</dimen>
+    <dimen name="radius_m">16dp</dimen>
+    <dimen name="radius_s">10dp</dimen>
+
+    <!-- Touch sizes -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_height_small">48dp</dimen>
+    <dimen name="icon_button">48dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="icon_size">22dp</dimen>
+    <dimen name="icon_size_small">18dp</dimen>
+
+    <!-- The account avatar in the header of the main tabs -->
+    <dimen name="header_height">64dp</dimen>
+
+    <!-- A workout or feature title; long names wrap -->
+    <dimen name="text_section">19sp</dimen>
+    <dimen name="text_card_title">17sp</dimen>
+    <dimen name="text_title">16sp</dimen>
+    <dimen name="text_body">15sp</dimen>
+    <dimen name="text_secondary">14sp</dimen>
+    <dimen name="text_caption">13sp</dimen>
+    <dimen name="text_nav">12sp</dimen>
+
+    <!-- android:textDirection: 0 is "inherit", so every text finds its own direction. Hebrew has 5, "locale". -->
+    <integer name="text_direction">0</integer>
+</resources>
