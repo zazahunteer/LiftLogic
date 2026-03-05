@@ -15,4 +15,9 @@ public class BodyweightExercise extends Exercise {
     public boolean isWeighted() {
         return false;
     }
+
+    @Override
+    public double weightStep(Gym gym) {
+        return 0;
+    }
 }

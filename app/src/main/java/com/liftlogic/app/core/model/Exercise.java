@@ -37,6 +37,22 @@ public abstract class Exercise {
     /** True when the exercise is done with an outside weight that can go up. */
     public abstract boolean isWeighted();
 
+    /** The smallest weight change that is possible for this exercise in this gym. */
+    public abstract double weightStep(Gym gym);
+
+    /**
+     * The closest weight that can really be set up in this gym
+     * and is not heavier than the wanted weight.
+     */
+    public double roundDown(double weight, Gym gym) {
+        double step = weightStep(gym);
+        if (step <= 0) {
+            return Math.max(0, weight);
+        }
+        // The small number protects from results like 17.999999 instead of 18.
+        return Math.max(0, Math.floor(weight / step + 1e-9) * step);
+    }
+
     /**
      * How much one set of this exercise counts for a muscle:
      * 1 for the main muscle, 0.5 for a helping muscle, 0 for the rest.

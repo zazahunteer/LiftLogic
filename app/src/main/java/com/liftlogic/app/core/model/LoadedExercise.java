@@ -17,4 +17,13 @@ public class LoadedExercise extends Exercise {
     public boolean isWeighted() {
         return true;
     }
+
+    @Override
+    public double weightStep(Gym gym) {
+        if (gym == null) {
+            return DEFAULT_STEP;
+        }
+        double step = getEquipment() == Equipment.DUMBBELLS ? gym.getDumbbellStep() : gym.getMachineStep();
+        return step > 0 ? step : DEFAULT_STEP;
+    }
 }

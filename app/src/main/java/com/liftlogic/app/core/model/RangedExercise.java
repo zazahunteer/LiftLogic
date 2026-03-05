@@ -20,6 +20,16 @@ public class RangedExercise extends Exercise {
         return base.isWeighted();
     }
 
+    @Override
+    public double weightStep(Gym gym) {
+        return base.weightStep(gym);
+    }
+
+    @Override
+    public double roundDown(double weight, Gym gym) {
+        return base.roundDown(weight, gym);
+    }
+
     /** The exercise from the library, for checks like "is it a barbell lift". */
     public Exercise getBase() {
         return base;
