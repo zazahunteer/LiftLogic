@@ -1,0 +1,103 @@
+package com.liftlogic.app.core.model;
+
+import java.util.UUID;
+
+/**
+ * One logged set: which exercise, how heavy, how many reps
+ * and how many reps were left in reserve (RIR).
+ * Saved in Firestore inside a the workout.
+ * <p>
+ */
+public class SetEntry {
+
+    private String versionId;
+    private boolean syncConflict;
+
+    public String getVersionId() {
+        return versionId;
+    }
+
+    public void setVersionId(String value) {
+        versionId = value;
+    }
+
+    public boolean isSyncConflict() {
+        return syncConflict;
+    }
+
+    private String exerciseId;
+    private double weight;
+    private int reps;
+    /** Reps in reserve. Only means something when {@link #effortKnown()}; otherwise 0 is stored. */
+    private int rir;
+    /** A unique id, so the same set is never saved twice. Old sets have none. */
+    private String id;
+    /** One of the TYPE_ names below. Empty in old sets, which were all working sets. */
+    private String type;
+    private Boolean effortRecorded;
+
+    public static final String TYPE_WORK = "WORK";
+    public static final String TYPE_WARMUP = "WARMUP";
+    /** Lighter reps right after a working set. Real work, but not one of the planned sets. */
+    public static final String TYPE_DROP = "DROP";
+
+    /** Empty constructor, Firestore needs it to build the object. */
+    public SetEntry() {
+    }
+
+    public SetEntry(String exerciseId, double weight, int reps, int rir, long timeMillis) {
+        this.exerciseId = exerciseId;
+        this.weight = weight;
+        this.reps = reps;
+        this.rir = rir;
+        this.id = UUID.randomUUID().toString();
+        this.type = TYPE_WORK;
+    }
+
+    /**
+     * True when the user said how hard the set was. In sets saved before the flag
+     * existed (null) the number was always entered, so it still counts.
+     */
+    public boolean effortKnown() {
+        return !Boolean.FALSE.equals(effortRecorded);
+    }
+
+    /** The reps in reserve that may be used in formulas: 0 when the user did not answer. */
+    public int repsInReserve() {
+        return effortKnown() ? rir : 0;
+    }
+
+    /** False for a warm-up set. Warm-ups are shown, but never counted as training volume. */
+    public boolean countsAsWork() {
+        return !TYPE_WARMUP.equals(type);
+    }
+
+    /** True for a set the plan asks for: a working set that is not a drop set. */
+    public boolean fillsPlan() {
+        return countsAsWork() && !TYPE_DROP.equals(type);
+    }
+
+    public String getExerciseId() {
+        return exerciseId;
+    }
+
+    public void setExerciseId(String exerciseId) {
+        this.exerciseId = exerciseId;
+    }
+
+    public double getWeight() {
+        return weight;
+    }
+
+    public int getReps() {
+        return reps;
+    }
+
+    public int getRir() {
+        return rir;
+    }
+
+    public String getId() {
+        return id;
+    }
+}
