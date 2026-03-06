@@ -5,7 +5,7 @@ import java.util.UUID;
 /**
  * One logged set: which exercise, how heavy, how many reps
  * and how many reps were left in reserve (RIR).
- * Saved in Firestore inside a the workout.
+ * Saved in Firestore inside a {@link Workout}.
  * <p>
  */
 public class SetEntry {
