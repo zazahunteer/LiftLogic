@@ -15,6 +15,14 @@ public class RangedExercise extends Exercise {
         this.base = base;
     }
 
+    /** Gives the exercise with the range of the plan line, or the exercise itself when the line has none. */
+    public static Exercise of(Exercise exercise, PlannedExercise planned) {
+        if (planned == null || !planned.ownRange()) {
+            return exercise;
+        }
+        return new RangedExercise(exercise, planned.getRepsMin(), planned.getRepsMax());
+    }
+
     @Override
     public boolean isWeighted() {
         return base.isWeighted();

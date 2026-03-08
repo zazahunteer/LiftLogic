@@ -34,6 +34,12 @@ public class Workout {
     /** Exercise id to the reason of its target, for example "DELOAD". */
     private Map<String, String> reasons = new HashMap<>();
 
+    private Map<String, PlannedExercise> prescriptions = new HashMap<>();
+
+    public Map<String, PlannedExercise> getPrescriptions() {
+        return prescriptions;
+    }
+
     /** Empty constructor, Firestore needs it to build the object. */
     public Workout() {
     }
