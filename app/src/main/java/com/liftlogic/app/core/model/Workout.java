@@ -1,0 +1,193 @@
+package com.liftlogic.app.core.model;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * One training session with all its sets.
+ * Saved in Firestore at users/{uid}/workouts/{id}.
+ * <p>
+ */
+public class Workout {
+    private List<String> deletedSetIds = new ArrayList<>();
+
+    public List<String> getDeletedSetIds() {
+        return deletedSetIds;
+    }
+
+    private String id;
+    private long dateMillis;
+    private long epochDay;
+    private String gymName;
+    private int planIndex = -1;
+    private boolean finished;
+    private int readinessScore = -1;
+    /** The name of the plan day at the moment of the workout, kept even if the plan changes later. */
+    private String planTitle;
+    /** The revision of the plan this workout was started from, 0 when unknown. */
+    private int planRevision;
+    private List<SetEntry> sets = new ArrayList<>();
+    /** Ids of the exercises of this session in screen order, also the ones with no sets yet. */
+    private List<String> exerciseOrder = new ArrayList<>();
+    /** Exercise id to the reason of its target, for example "DELOAD". */
+    private Map<String, String> reasons = new HashMap<>();
+
+    private Map<String, PlannedExercise> prescriptions = new HashMap<>();
+
+    public Map<String, PlannedExercise> getPrescriptions() {
+        return prescriptions;
+    }
+
+    /** Empty constructor, Firestore needs it to build the object. */
+    public Workout() {
+    }
+
+    /** All sets of the workout without the warm-ups. Counting and statistics use these. */
+    public List<SetEntry> workSets() {
+        List<SetEntry> result = new ArrayList<>();
+        for (SetEntry set : sets) {
+            if (set.countsAsWork()) {
+                result.add(set);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * The sets the next workout is planned from: no warm-ups, no drop sets, and no sets with two
+     * different versions, because nobody knows yet which one is true.
+     */
+    public List<SetEntry> progressSets(String exerciseId) {
+        List<SetEntry> result = new ArrayList<>();
+        for (SetEntry set : setsOf(exerciseId)) {
+            if (set.fillsPlan() && !set.isSyncConflict() && set.getReps() > 0) {
+                result.add(set);
+            }
+        }
+        return result;
+    }
+
+    /** The heaviest weight of {@link #progressSets}, or 0. */
+    public double progressWeight(String exerciseId) {
+        double top = 0;
+        for (SetEntry set : progressSets(exerciseId)) {
+            top = Math.max(top, set.getWeight());
+        }
+        return top;
+    }
+
+    /** How many of the planned sets of an exercise are done. A drop set belongs to the set before it. */
+    public int plannedSetsDone(String exerciseId) {
+        int done = 0;
+        for (SetEntry set : setsOf(exerciseId)) {
+            if (set.fillsPlan()) {
+                done++;
+            }
+        }
+        return done;
+    }
+
+    /** The working sets of one exercise (no warm-ups), in the order they were logged. */
+    public List<SetEntry> setsOf(String exerciseId) {
+        List<SetEntry> result = new ArrayList<>();
+        for (SetEntry set : sets) {
+            if (set.countsAsWork() && exerciseId.equals(set.getExerciseId())) {
+                result.add(set);
+            }
+        }
+        return result;
+    }
+
+    /** The best set score of one exercise, or 0 when it was not done. */
+    public double bestScore(String exerciseId) {
+        double best = 0;
+        return best;
+    }
+
+    /** The reason of the target this exercise had in this workout, or null. */
+    public String reasonOf(String exerciseId) {
+        return reasons == null ? null : reasons.get(exerciseId);
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public long getDateMillis() {
+        return dateMillis;
+    }
+
+    public void setDateMillis(long dateMillis) {
+        this.dateMillis = dateMillis;
+    }
+
+    public long getEpochDay() {
+        return epochDay;
+    }
+
+    public void setEpochDay(long epochDay) {
+        this.epochDay = epochDay;
+    }
+
+    public String getGymName() {
+        return gymName;
+    }
+
+    public int getPlanIndex() {
+        return planIndex;
+    }
+
+    public void setPlanIndex(int planIndex) {
+        this.planIndex = planIndex;
+    }
+
+    public boolean isFinished() {
+        return finished;
+    }
+
+    public void setFinished(boolean finished) {
+        this.finished = finished;
+    }
+
+    public int getReadinessScore() {
+        return readinessScore;
+    }
+
+    public List<SetEntry> getSets() {
+        return sets;
+    }
+
+    public List<String> getExerciseOrder() {
+        return exerciseOrder;
+    }
+
+    public void setExerciseOrder(List<String> exerciseOrder) {
+        this.exerciseOrder = exerciseOrder == null ? new ArrayList<String>() : exerciseOrder;
+    }
+
+    public Map<String, String> getReasons() {
+        return reasons;
+    }
+
+    public void setReasons(Map<String, String> reasons) {
+        this.reasons = reasons == null ? new HashMap<String, String>() : reasons;
+    }
+
+    public String getPlanTitle() {
+        return planTitle;
+    }
+
+    public void setPlanTitle(String planTitle) {
+        this.planTitle = planTitle;
+    }
+
+    public int getPlanRevision() {
+        return planRevision;
+    }
+}

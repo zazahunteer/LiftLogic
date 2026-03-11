@@ -1,0 +1,44 @@
+package com.liftlogic.app.core.model;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * Everything the library, technique sheet, body map and replacement screen know about one
+ * catalog exercise, beyond what the training engine needs ({@link Exercise}).
+ *
+ * The same object is shown in Plan, the library, replacement previews and the workout, so an
+ * exercise reads the same everywhere. Only the actions around it change with the context.
+ */
+public final class ExerciseInfo {
+    public final String id;
+    public final MovementPattern pattern;
+    public final LoadConvention load;
+    public final boolean unilateral;
+    final List<MuscleRegion> primary = new ArrayList<>();
+    final List<MuscleRegion> secondary = new ArrayList<>();
+    final List<String> aliases = new ArrayList<>();
+
+    ExerciseInfo(String id, MovementPattern pattern, LoadConvention load, boolean unilateral) {
+        this.id = id;
+        this.pattern = pattern;
+        this.load = load;
+        this.unilateral = unilateral;
+    }
+
+    ExerciseInfo primary(MuscleRegion... regions) {
+        primary.addAll(Arrays.asList(regions));
+        return this;
+    }
+
+    ExerciseInfo secondary(MuscleRegion... regions) {
+        secondary.addAll(Arrays.asList(regions));
+        return this;
+    }
+
+    ExerciseInfo aka(String... names) {
+        aliases.addAll(Arrays.asList(names));
+        return this;
+    }
+}
