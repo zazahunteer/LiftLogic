@@ -60,6 +60,15 @@ public class DoubleProgression implements ProgressionStrategy {
             return new Prescription(id, top, exercise.getMaxReps(), plannedSets, Prescription.Reason.HOLD);
         }
 
+        if (lowestReps < exercise.getMinReps() - 1) {
+            double lighter = ProgressionEngine.lighter(exercise, top, TOO_HEAVY_MULTIPLIER, gym);
+            if (lighter >= top) {
+                lighter = Math.max(0, top - exercise.weightStep(gym));
+            }
+            return new Prescription(id, lighter, exercise.getMinReps(), plannedSets,
+                    Prescription.Reason.TOO_HEAVY);
+        }
+
         return new Prescription(id, top, lowestReps + 1, plannedSets, Prescription.Reason.ADD_REPS);
     }
 }
