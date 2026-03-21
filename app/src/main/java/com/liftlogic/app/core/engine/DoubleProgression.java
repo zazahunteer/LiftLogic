@@ -51,7 +51,8 @@ public class DoubleProgression implements ProgressionStrategy {
 
         if (lowestReps >= exercise.getMaxReps()) {
             double step = exercise.weightStep(gym);
-            double heavier = exercise.roundDown(top + step, gym);
+            // With a bar lighter than the usual one the next weight is still only one step away.
+            double heavier = Math.min(top + step, exercise.roundDown(top + step, gym));
             if (hadReserve && heavier > top) {
                 return new Prescription(id, heavier, exercise.getMinReps(), plannedSets,
                         Prescription.Reason.INCREASE_WEIGHT);
