@@ -47,7 +47,8 @@ public class DoubleProgression implements ProgressionStrategy {
                 }
             }
         }
-        boolean hadReserve = ratedSets > 0 && (double) rirSum / ratedSets >= MIN_RIR_TO_INCREASE;
+        // No answer is not "nothing left": without any answer the reps alone decide.
+        boolean hadReserve = ratedSets == 0 || (double) rirSum / ratedSets >= MIN_RIR_TO_INCREASE;
 
         if (lowestReps >= exercise.getMaxReps()) {
             double step = exercise.weightStep(gym);
