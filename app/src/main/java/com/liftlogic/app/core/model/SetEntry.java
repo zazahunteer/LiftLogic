@@ -77,6 +77,24 @@ public class SetEntry {
         return countsAsWork() && !TYPE_DROP.equals(type);
     }
 
+    /**
+     * Estimated one-rep max of this set. The reps in reserve are added,
+     * as if the set was taken to failure, so easy and hard sets can be compared.
+     */
+    public double estimatedMax() {
+        return OneRepMax.epley(weight, reps + repsInReserve());
+    }
+
+    /** The number used to compare sets: estimated max, or reps when there is no weight. */
+    public double score() {
+        return weight > 0 ? estimatedMax() : reps;
+    }
+
+    /** The same number without the reps in reserve: only what was really lifted. */
+    public double scoreByReps() {
+        return weight > 0 ? OneRepMax.epley(weight, reps) : reps;
+    }
+
     public String getExerciseId() {
         return exerciseId;
     }

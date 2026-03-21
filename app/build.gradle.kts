@@ -29,4 +29,7 @@ android {
 dependencies {
     // Screens and design
     implementation("androidx.appcompat:appcompat:1.7.1")
+
+    // Tests of the algorithms, they run on the computer
+    testImplementation("junit:junit:4.13.2")
 }

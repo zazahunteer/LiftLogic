@@ -103,6 +103,11 @@ public class Workout {
     /** The best set score of one exercise, or 0 when it was not done. */
     public double bestScore(String exerciseId) {
         double best = 0;
+        for (SetEntry set : setsOf(exerciseId)) {
+            if (!set.isSyncConflict()) {
+                best = Math.max(best, set.score());
+            }
+        }
         return best;
     }
 
