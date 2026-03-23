@@ -1,6 +1,8 @@
 package com.liftlogic.app.core.engine;
 
 import com.liftlogic.app.core.model.DayPlan.Kind;
+import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.MovementPattern;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.UserProfile;
@@ -61,6 +63,12 @@ public final class TrainingSplit {
         }
         boolean upper = false;
         boolean lower = false;
+        for (Exercise exercise : ExerciseCatalog.all()) {
+            if (ProfileRules.strengthLift(profile, exercise.getId())) {
+                upper |= muscles(Kind.UPPER).contains(exercise.getPrimary());
+                lower |= muscles(Kind.LOWER).contains(exercise.getPrimary());
+            }
+        }
         return upper ? Arrays.asList(Kind.UPPER, Kind.LOWER, Kind.UPPER)
                 : lower ? Arrays.asList(Kind.LOWER, Kind.UPPER, Kind.LOWER) : usual;
     }
