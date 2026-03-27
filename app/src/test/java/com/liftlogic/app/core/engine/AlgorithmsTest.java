@@ -4,18 +4,21 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import com.liftlogic.app.core.TestData;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.core.model.Workout;
 
 import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Tests of the algorithms: plates, plateau, substitution graph, plan, volume, voice.
@@ -85,5 +88,38 @@ public class AlgorithmsTest {
             }
         }
         return sets;
+    }
+
+    @Test
+    public void setsCountFullForTheMainMuscleAndHalfForHelpers() {
+        List<Workout> workouts = Arrays.asList(
+                TestData.workout(100, "bench_press", 80, 8, 2, 3),
+                TestData.workout(101, "triceps_pushdown", 30, 12, 2, 2),
+                TestData.workout(90, "bench_press", 80, 8, 2, 3));
+
+        Map<MuscleGroup, Double> sets = VolumeCalculator.setsPerMuscle(workouts, 95, 101);
+
+        assertEquals(3.0, sets.get(MuscleGroup.CHEST), 0.0001);
+        assertEquals(3.5, sets.get(MuscleGroup.TRICEPS), 0.0001);
+        assertEquals(1.5, sets.get(MuscleGroup.SHOULDERS), 0.0001);
+        assertEquals(0.0, sets.get(MuscleGroup.QUADS), 0.0001);
+    }
+
+    @Test
+    public void targetsAndStatus() {
+        UserProfile profile = profile(3, 5, MuscleGroup.QUADS);
+        profile.getExtraSets().put(MuscleGroup.CHEST.name(), 2);
+
+        VolumeCalculator.Target chest = VolumeCalculator.targetFor(MuscleGroup.CHEST, profile);
+        VolumeCalculator.Target quads = VolumeCalculator.targetFor(MuscleGroup.QUADS, profile);
+        VolumeCalculator.Target calves = VolumeCalculator.targetFor(MuscleGroup.CALVES, profile);
+
+        assertEquals(10, chest.min);
+        assertEquals(20, chest.max);
+        assertEquals(12, quads.min);
+        assertEquals(4, calves.min);
+        assertEquals(VolumeCalculator.Status.BELOW, VolumeCalculator.status(3, calves));
+        assertEquals(VolumeCalculator.Status.IN_RANGE, VolumeCalculator.status(12, calves));
+        assertEquals(VolumeCalculator.Status.ABOVE, VolumeCalculator.status(12.5, calves));
     }
 }
