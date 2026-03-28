@@ -6,6 +6,7 @@ import com.liftlogic.app.core.model.ExerciseLibrary;
 import com.liftlogic.app.core.model.MovementPattern;
 import com.liftlogic.app.core.model.PlannedExercise;
 
+/** One exercise of a day while {@link PlanGenerator} builds the week. */
 final class PlanLine {
     final Exercise exercise;
     final MovementPattern pattern;

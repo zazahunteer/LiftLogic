@@ -1,13 +1,16 @@
 package com.liftlogic.app.core.engine;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import com.liftlogic.app.core.TestData;
 import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.Equipment;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
+import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
@@ -17,8 +20,10 @@ import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Tests of the algorithms: plates, plateau, substitution graph, plan, volume, voice.
@@ -88,6 +93,63 @@ public class AlgorithmsTest {
             }
         }
         return sets;
+    }
+
+    @Test
+    public void planFillsEveryDayWithoutRepeatsInsideADay() {
+        List<DayPlan> plan = new PlanGenerator().generate(profile(4, 5), TestData.fullGym());
+
+        assertEquals(4, plan.size());
+        for (DayPlan day : plan) {
+            assertEquals(5, day.getExercises().size());
+            assertFalse(day.getTitle().isEmpty());
+            Set<String> ids = new HashSet<>();
+            for (PlannedExercise planned : day.getExercises()) {
+                assertTrue(ids.add(planned.getExerciseId()));
+            }
+        }
+        for (MuscleGroup muscle : MuscleGroup.values()) {
+            assertTrue(muscle.name(), plannedSets(plan, muscle) > 0);
+        }
+    }
+
+    @Test
+    public void planUsesOnlyWhatTheGymHasAndSkipsExcludedExercises() {
+        Gym home = TestData.gym(Equipment.DUMBBELLS, Equipment.PULLUP_BAR);
+        UserProfile profile = profile(3, 6);
+        profile.setExcludedExercises(Arrays.asList("goblet_squat", "push_up"));
+
+        List<DayPlan> plan = new PlanGenerator().generate(profile, home);
+
+        assertEquals(3, plan.size());
+        for (DayPlan day : plan) {
+            for (PlannedExercise planned : day.getExercises()) {
+                Exercise exercise = ExerciseCatalog.byId(planned.getExerciseId());
+                assertTrue(exercise.getName(), home.has(exercise.getEquipment()));
+                assertFalse(profile.isExcluded(exercise.getId()));
+            }
+        }
+    }
+
+    @Test
+    public void priorityMusclesGetMoreSets() {
+        List<DayPlan> normal = new PlanGenerator().generate(profile(4, 5), TestData.fullGym());
+        List<DayPlan> withPriority = new PlanGenerator().generate(
+                profile(4, 5, MuscleGroup.CALVES), TestData.fullGym());
+
+        assertTrue(plannedSets(withPriority, MuscleGroup.CALVES) > plannedSets(normal, MuscleGroup.CALVES));
+    }
+
+    @Test
+    public void planWithNoPossibleExerciseIsEmpty() {
+        UserProfile profile = profile(3, 5);
+        List<String> everything = new ArrayList<>();
+        for (Exercise exercise : ExerciseCatalog.all()) {
+            everything.add(exercise.getId());
+        }
+        profile.setExcludedExercises(everything);
+
+        assertTrue(new PlanGenerator().generate(profile, TestData.fullGym()).isEmpty());
     }
 
     @Test

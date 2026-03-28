@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 
+/** One day of the week while {@link PlanGenerator} builds it. */
 final class PlanDay {
     /** More sets for one muscle in one day bring almost nothing, so the rest goes to another day. */
     static final int MOST_SETS_A_MUSCLE = 10;
