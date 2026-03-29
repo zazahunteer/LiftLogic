@@ -226,6 +226,12 @@ public class PlanGeneratorTest {
     }
 
     @Test
+    public void threeDaysWithFiveExercisesCoverEveryMuscleOfABeginner() {
+        UserProfile profile = profile(UserProfile.Goal.HYPERTROPHY, UserProfile.Experience.BEGINNER);
+        assertEquals(new ArrayList<MuscleGroup>(), PlanCoverage.of(plan(profile), profile).missing());
+    }
+
+    @Test
     public void theWeeklyNormGrowsWithExperienceAndIsHighestForMuscle() {
         int before = 0;
         for (UserProfile.Experience experience : UserProfile.Experience.values()) {
@@ -244,6 +250,21 @@ public class PlanGeneratorTest {
                 times += "deadlift".equals(line.getExerciseId()) ? 1 : 0;
             }
             assertTrue(experience + " " + times, times <= 1);
+        }
+    }
+
+    @Test
+    public void noMuscleGetsMoreThanItsRange() {
+        for (List<Integer> week : everyWeek()) {
+            for (UserProfile.Experience experience : UserProfile.Experience.values()) {
+                UserProfile profile = profile(week, UserProfile.Goal.HYPERTROPHY, experience, 6, 90);
+                PlanCoverage coverage = PlanCoverage.of(plan(profile), profile);
+                for (MuscleGroup muscle : MuscleGroup.values()) {
+                    double max = VolumeCalculator.targetFor(muscle, profile).max;
+                    assertTrue(week + " " + experience + " " + muscle + " " + coverage.sets(muscle),
+                            coverage.sets(muscle) <= max + 2);
+                }
+            }
         }
     }
 
