@@ -30,6 +30,8 @@ dependencies {
     // Screens and design
     implementation("androidx.appcompat:appcompat:1.7.1")
 
+    implementation("com.google.code.gson:gson:2.13.2") // durable local session journal
+
     // Tests of the algorithms, they run on the computer
     testImplementation("junit:junit:4.13.2")
 }
