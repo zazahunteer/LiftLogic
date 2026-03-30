@@ -35,7 +35,7 @@ public class PlateCalculator {
      * @return the plates per side for the target, or for the closest lighter weight
      */
     public PlateResult solve(double targetTotal, double barWeight, List<PlateStack> stacks) {
-        int target = (int) ((targetTotal - barWeight) / 2 * PARTS);
+        int target = (int) Math.round((targetTotal - barWeight) / 2 * PARTS);
         if (target <= 0) {
             boolean barIsEnough = Math.abs(targetTotal - barWeight) < 0.001;
             return new PlateResult(new ArrayList<Double>(), barWeight, barIsEnough);
