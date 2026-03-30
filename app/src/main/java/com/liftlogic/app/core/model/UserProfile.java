@@ -44,6 +44,12 @@ public class UserProfile {
     private String lengthUnits;
 
     private Integer defaultRestSeconds;
+    /** Training in blocks with a planned easy week, null when it is off. */
+    private BlockPlan block;
+
+    public BlockPlan getBlock() {
+        return block;
+    }
 
     public Integer getDefaultRestSeconds() {
         return defaultRestSeconds;
