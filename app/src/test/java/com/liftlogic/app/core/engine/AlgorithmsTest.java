@@ -13,6 +13,7 @@ import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.core.model.PlateStack;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
@@ -29,6 +30,46 @@ import java.util.Set;
  * Tests of the algorithms: plates, plateau, substitution graph, plan, volume, voice.
  */
 public class AlgorithmsTest {
+    @Test
+    public void platesWhereTakingTheBiggestFirstFails() {
+        List<PlateStack> stacks = Arrays.asList(new PlateStack(25, 1), new PlateStack(10, 3));
+        PlateResult result = new PlateCalculator().solve(80, 20, stacks);
+
+        assertTrue(result.isExact());
+        assertEquals(Arrays.asList(10.0, 10.0, 10.0), result.getPlatesPerSide());
+        assertEquals(80, result.getTotalWeight(), 0.0001);
+    }
+
+    @Test
+    public void platesUseAsFewPiecesAsPossible() {
+        PlateResult result = new PlateCalculator().solve(82.5, 20, TestData.fullGym().getPlates());
+
+        assertTrue(result.isExact());
+        assertEquals(Arrays.asList(20.0, 10.0, 1.25), result.getPlatesPerSide());
+    }
+
+    @Test
+    public void impossibleWeightGivesTheClosestLighterOne() {
+        List<PlateStack> stacks = Arrays.asList(new PlateStack(10, 1), new PlateStack(5, 1));
+        PlateResult result = new PlateCalculator().solve(63, 20, stacks);
+
+        assertFalse(result.isExact());
+        assertEquals(50, result.getTotalWeight(), 0.0001);
+        assertEquals(Arrays.asList(10.0, 5.0), result.getPlatesPerSide());
+    }
+
+    @Test
+    public void barAloneAndNoPlates() {
+        PlateCalculator calculator = new PlateCalculator();
+        assertTrue(calculator.solve(20, 20, TestData.fullGym().getPlates()).isExact());
+        assertTrue(calculator.solve(20, 20, TestData.fullGym().getPlates()).getPlatesPerSide().isEmpty());
+        assertFalse(calculator.solve(10, 20, TestData.fullGym().getPlates()).isExact());
+
+        PlateResult noPlates = calculator.solve(60, 20, new ArrayList<PlateStack>());
+        assertFalse(noPlates.isExact());
+        assertEquals(20, noPlates.getTotalWeight(), 0.0001);
+    }
+
     @Test
     public void slopeOfAStraightLine() {
         assertEquals(1, PlateauDetector.slope(Arrays.asList(1.0, 2.0, 3.0, 4.0)), 0.0001);
