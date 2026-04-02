@@ -7,6 +7,8 @@ import android.os.StrictMode;
 
 import androidx.annotation.NonNull;
 
+import com.liftlogic.app.data.Backend;
+
 /**
  * Runs once when the app process starts, before any screen.
  */
@@ -18,6 +20,7 @@ public class App extends Application {
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             reportSlowWork();
         }
+        Backend.init(this);
     }
 
     /** The language was changed in the settings of the phone. */
