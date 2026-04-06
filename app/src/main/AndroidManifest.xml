@@ -4,6 +4,8 @@
 
     <!-- Internet for Firebase (login, cloud database). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets the app notice when the internet goes away and comes back. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:name=".ui.App"
