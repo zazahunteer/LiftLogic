@@ -16,6 +16,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.LiftLogic"
         tools:targetApi="33">
+
+        <activity
+            android:name=".ui.LoginActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:exported="false"
+            android:label="@string/sign_in"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -5,11 +5,24 @@
     <string name="app_name">LiftLogic</string>
 
     <!-- Sign in and register -->
+    <string name="login_subtitle">Sign in to continue</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="create_account">Create account</string>
+    <string name="error_email">Enter a correct email</string>
+    <string name="error_password_empty">Enter the password</string>
+    <string name="error_email_for_reset">Enter your email first</string>
     <string name="error_network">No internet connection</string>
     <string name="error_too_many">Too many tries. Wait a little and try again.</string>
     <string name="error_weak_password">This password is too weak</string>
     <string name="error_email_taken">This email already has an account</string>
     <string name="error_wrong_login">Wrong email or password</string>
     <string name="error_generic">Something went wrong. Try again.</string>
+
+    <!-- ===== Redesign: more ===== -->
+    <string name="login_title">Welcome back</string>
 
 </resources>
