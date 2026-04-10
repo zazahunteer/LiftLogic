@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -45,6 +46,8 @@ public class LoginActivity extends BaseActivity {
         });
         login.setOnClickListener(view -> signIn());
         findViewById(R.id.forgot).setOnClickListener(view -> resetPassword());
+        findViewById(R.id.register).setOnClickListener(view ->
+                startActivity(new Intent(this, RegisterActivity.class)));
     }
 
     private void signIn() {

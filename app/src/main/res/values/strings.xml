@@ -12,9 +12,17 @@
     <string name="signing_in">Signing in…</string>
     <string name="forgot_password">Forgot password?</string>
     <string name="create_account">Create account</string>
+    <string name="creating_account">Creating account…</string>
+    <string name="register_title">Create account</string>
+    <string name="hint_name">Name</string>
+    <string name="register_subtitle">Your plan and workouts are saved to your account.</string>
+    <string name="password_helper">6 characters or more</string>
+    <string name="have_account">I already have an account</string>
     <string name="error_email">Enter a correct email</string>
     <string name="error_password_empty">Enter the password</string>
     <string name="error_email_for_reset">Enter your email first</string>
+    <string name="error_name">Enter your name</string>
+    <string name="error_password_short">The password needs 6 characters or more</string>
     <string name="error_network">No internet connection</string>
     <string name="error_too_many">Too many tries. Wait a little and try again.</string>
     <string name="error_weak_password">This password is too weak</string>
