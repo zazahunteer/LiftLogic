@@ -1,0 +1,115 @@
+package com.liftlogic.app.ui;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Patterns;
+import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.widget.Button;
+import android.widget.EditText;
+
+import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.auth.FirebaseAuth;
+import com.liftlogic.app.R;
+import com.liftlogic.app.data.Backend;
+
+/**
+ * Sign in with email and password.
+ */
+public class LoginActivity extends BaseActivity {
+
+    private TextInputLayout emailLayout;
+    private TextInputLayout passwordLayout;
+    private EditText email;
+    private EditText password;
+    private Button login;
+
+    private boolean authBusy;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+        SystemBars.padScreen(findViewById(R.id.scroll));
+        emailLayout = FieldErrors.clearing(findViewById(R.id.emailLayout));
+        passwordLayout = FieldErrors.clearing(findViewById(R.id.passwordLayout));
+        email = findViewById(R.id.email);
+        password = findViewById(R.id.password);
+        login = findViewById(R.id.login);
+
+        password.setOnEditorActionListener((v, action, event) -> {
+            if (action == EditorInfo.IME_ACTION_DONE) {
+                signIn();
+                return true;
+            }
+            return false;
+        });
+        login.setOnClickListener(view -> signIn());
+        findViewById(R.id.forgot).setOnClickListener(view -> resetPassword());
+        findViewById(R.id.register).setOnClickListener(view ->
+                startActivity(new Intent(this, RegisterActivity.class)));
+    }
+
+    private void signIn() {
+        if (authBusy) {
+            return;
+        }
+        String emailText = email.getText().toString().trim();
+        String passwordText = password.getText().toString();
+
+        boolean emailOk = Patterns.EMAIL_ADDRESS.matcher(emailText).matches();
+        emailLayout.setError(emailOk ? null : getString(R.string.error_email));
+        passwordLayout.setError(passwordText.isEmpty() ? getString(R.string.error_password_empty) : null);
+        if (!emailOk || passwordText.isEmpty() || !canSignIn()) {
+            return;
+        }
+
+        setBusy(true);
+    }
+
+    private void resetPassword() {
+        String emailText = email.getText().toString().trim();
+        if (!Patterns.EMAIL_ADDRESS.matcher(emailText).matches()) {
+            emailLayout.setError(getString(R.string.error_email_for_reset));
+            return;
+        }
+        emailLayout.setError(null);
+        if (!canSignIn()) {
+            return;
+        }
+    }
+
+    /** While the request runs the button is off, so two taps do not send two requests. */
+    private final FirebaseAuth.AuthStateListener sessionListener = auth -> {
+        if (auth.getCurrentUser() != null && !authBusy && !isFinishing() && !isDestroyed()) {
+            startActivity(new Intent(this, SplashActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        }
+    };
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Backend.auth().addAuthStateListener(sessionListener);
+    }
+
+    @Override
+    protected void onStop() {
+        Backend.auth().removeAuthStateListener(sessionListener);
+        super.onStop();
+    }
+
+    private void setBusy(boolean busy) {
+        if (isDestroyed()) {
+            return;
+        }
+        findViewById(R.id.register).setEnabled(!busy);
+        findViewById(R.id.forgot).setEnabled(!busy);
+        findViewById(R.id.authProgress).setVisibility(busy ? View.VISIBLE : View.INVISIBLE);
+        authBusy = busy;
+        findViewById(R.id.google).setEnabled(!busy);
+
+        login.setEnabled(!busy);
+        login.setText(busy ? R.string.signing_in : R.string.sign_in);
+    }
+}

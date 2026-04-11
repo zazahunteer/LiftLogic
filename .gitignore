@@ -8,3 +8,8 @@
 /captures
 .externalNativeBuild
 .cxx
+# Firebase config of your own project. Do not publish it.
+/app/google-services.json
+
+# Firebase emulator logs
+*-debug.log
