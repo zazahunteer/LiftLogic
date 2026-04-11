@@ -10,12 +10,25 @@
     <application
         android:name=".ui.App"
         android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.LiftLogic"
         tools:targetApi="33">
+
+        <!-- No screen is built again when the phone turns: an open set keeps the numbers that were typed. -->
+        <!-- First screen: decides where to go (login, setup or main). -->
+        <activity
+            android:name=".ui.SplashActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".ui.LoginActivity"

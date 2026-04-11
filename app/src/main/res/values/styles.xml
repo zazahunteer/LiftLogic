@@ -17,6 +17,14 @@
         <item name="android:textAppearance">@style/Text.Body</item>
     </style>
 
+    <!-- The brand word on the start screens -->
+    <style name="Text.Display">
+        <item name="android:fontFamily">@font/geist_bold</item>
+        <item name="fontFamily">@font/geist_bold</item>
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+
     <!-- The name of the screen in the header -->
     <style name="Text.ScreenTitle">
         <item name="android:fontFamily">@font/geist_bold</item>
@@ -189,6 +197,32 @@
         <item name="android:stateListAnimator">@null</item>
     </style>
 
+    <style name="Button.Secondary" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_xl</item>
+        <item name="android:paddingEnd">@dimen/space_xl</item>
+        <item name="android:textAppearance">@style/Text.Button</item>
+        <item name="android:textColor">@color/button_secondary_text</item>
+        <item name="backgroundTint">@color/button_secondary_bg</item>
+        <item name="iconTint">@color/button_secondary_text</item>
+        <item name="iconSize">@dimen/icon_size</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">@dimen/space_s</item>
+        <item name="rippleColor">@color/ripple</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Button</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- A lower secondary button, for actions inside cards -->
+    <style name="Button.Secondary.Small">
+        <item name="android:minHeight">@dimen/button_height_small</item>
+        <item name="android:paddingStart">@dimen/space_l</item>
+        <item name="android:paddingEnd">@dimen/space_l</item>
+        <item name="android:textSize">@dimen/text_secondary</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Small</item>
+    </style>
 
     <style name="Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minHeight">@dimen/button_height</item>

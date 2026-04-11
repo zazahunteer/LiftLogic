@@ -3,6 +3,10 @@
 
     <!-- General -->
     <string name="app_name">LiftLogic</string>
+    <string name="tagline">Train smarter. Every set counts.</string>
+    <string name="retry">Try again</string>
+    <!-- Read by TalkBack on the buttons beside a number -->
+    <string name="setup_needed">Firebase is not connected yet.\n\nPut the file google-services.json into the app folder and build the project again. The steps are in README.md.</string>
 
     <!-- Sign in and register -->
     <string name="login_subtitle">Sign in to continue</string>
@@ -29,6 +33,9 @@
     <string name="error_email_taken">This email already has an account</string>
     <string name="error_wrong_login">Wrong email or password</string>
     <string name="error_generic">Something went wrong. Try again.</string>
+
+    <!-- ===== Redesign: shared ===== -->
+    <string name="loading_timeout">This is taking longer than usual. Check the internet and try again.</string>
 
     <!-- ===== Redesign: more ===== -->
     <string name="login_title">Welcome back</string>

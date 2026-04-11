@@ -81,6 +81,10 @@ public class LoginActivity extends BaseActivity {
 
     /** While the request runs the button is off, so two taps do not send two requests. */
     private final FirebaseAuth.AuthStateListener sessionListener = auth -> {
+        if (auth.getCurrentUser() != null && !authBusy && !isFinishing() && !isDestroyed()) {
+            startActivity(new Intent(this, SplashActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        }
     };
 
     @Override

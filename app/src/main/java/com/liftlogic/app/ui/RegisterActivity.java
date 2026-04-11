@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -96,6 +97,10 @@ public class RegisterActivity extends BaseActivity {
     }
 
     private final FirebaseAuth.AuthStateListener sessionListener = auth -> {
+        if (auth.getCurrentUser() != null && !authBusy && !isFinishing() && !isDestroyed()) {
+            startActivity(new Intent(this, SplashActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        }
     };
 
     @Override
