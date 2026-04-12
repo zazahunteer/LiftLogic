@@ -1,0 +1,139 @@
+rules_version = '2';
+
+// Security rules for Cloud Firestore.
+// How to publish them and in which order: docs/FIRESTORE_RULES.md. Tests: tools/rules-tests.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Documents of older versions may miss a field or hold null in it. Both are fine.
+    function textOrNone(data, field, longest) {
+      return data.get(field, null) == null || (data[field] is string && data[field].size() <= longest);
+    }
+
+    function listOrNone(data, field, longest) {
+      return data.get(field, null) == null || (data[field] is list && data[field].size() <= longest);
+    }
+
+    // ---------- The account: only its owner reads and writes it ----------
+
+    match /users/{uid} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid)
+          && request.resource.data.get('uid', null) in [uid, null]
+          && textOrNone(request.resource.data, 'name', 200)
+          && textOrNone(request.resource.data, 'groupId', 200)
+          && listOrNone(request.resource.data, 'plan', 60);
+
+      match /workouts/{id} {
+        allow read, delete: if isUser(uid);
+        allow create, update: if isUser(uid)
+            && request.resource.data.dateMillis is number
+            && listOrNone(request.resource.data, 'sets', 1000);
+      }
+
+      // The name of the document is the number of the day.
+      match /days/{day} {
+        allow read, delete: if isUser(uid);
+        allow create, update: if isUser(uid)
+            && request.resource.data.epochDay is int
+            && string(request.resource.data.epochDay) == day;
+      }
+
+      match /gyms/{id} { allow read, write: if isUser(uid); }
+      match /plans/{revision} { allow read, write: if isUser(uid); }
+      match /measurements/{id} { allow read, write: if isUser(uid); }
+      match /strengthRecords/{id} { allow read, write: if isUser(uid); }
+    }
+
+    // Settings of the app itself, for example the name of the AI model. Changed only in the console.
+    match /config/{name} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // ---------- Groups: only members see a group, and only with the code one becomes a member ----------
+
+    function groupAfter(groupId) {
+      return getAfter(/databases/$(database)/documents/groups/$(groupId)).data;
+    }
+
+    function isMember(groupId) {
+      return exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
+    }
+
+    function isGroupOwner(groupId) {
+      return get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid;
+    }
+
+    // The code leads to the group. One exact code can be looked up, the codes can not be listed.
+    match /groupCodes/{code} {
+      allow get: if signedIn();
+      // With a new group, or by a member of a group that was made before the codes had documents.
+      allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['groupId'])
+          && groupAfter(request.resource.data.groupId).code == code
+          && (groupAfter(request.resource.data.groupId).ownerId == request.auth.uid
+              || isMember(request.resource.data.groupId));
+      // Groups of older versions may have no code document, so deleting nothing is fine.
+      allow delete: if signedIn() && (resource == null || isGroupOwner(resource.data.groupId));
+    }
+
+    match /groups/{groupId} {
+      // "resource == null" lets a member learn that the group was deleted.
+      allow get: if signedIn()
+          && (resource == null || resource.data.ownerId == request.auth.uid || isMember(groupId));
+      // Only the own groups, for the deletion of the account.
+      allow list: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['id', 'name', 'code', 'ownerId', 'createdAt'])
+          && request.resource.data.id == groupId
+          && request.resource.data.ownerId == request.auth.uid
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 60
+          && request.resource.data.code is string
+          && request.resource.data.code.matches('^[A-Z2-9]{6}$')
+          && request.resource.data.createdAt is number;
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+
+      // The table of results. A member writes only the own row.
+      match /members/{uid} {
+        function validRow(row) {
+          return row.keys().hasOnly(['uid', 'name', 'weekStart', 'weeklySets', 'weeklyVolume', 'updatedAt', 'joinCode',
+                  'plannedWorkouts', 'doneWorkouts', 'planPercent'])
+              && row.uid == uid
+              && textOrNone(row, 'name', 200)
+              && row.weekStart is int
+              && row.weeklySets is int && row.weeklySets >= 0 && row.weeklySets <= 5000
+              && row.weeklyVolume is number && row.weeklyVolume >= 0 && row.weeklyVolume <= 10000000
+              && row.updatedAt is int
+              && countOrNone(row, 'plannedWorkouts', 60)
+              && countOrNone(row, 'doneWorkouts', 60)
+              && countOrNone(row, 'planPercent', 100);
+        }
+
+        // Older versions of the app do not send the numbers of the plan.
+        function countOrNone(row, field, most) {
+          return row.get(field, null) == null || (row[field] is int && row[field] >= 0 && row[field] <= most);
+        }
+
+        allow read: if signedIn() && (isMember(groupId) || isGroupOwner(groupId));
+        // The first row is the entry into the group, so it needs the code. The owner knows it anyway.
+        allow create: if isUser(uid) && validRow(request.resource.data)
+            && (groupAfter(groupId).ownerId == uid
+                || groupAfter(groupId).code == request.resource.data.get('joinCode', null));
+        allow update: if isUser(uid) && validRow(request.resource.data);
+        allow delete: if isUser(uid) || (signedIn() && isGroupOwner(groupId));
+      }
+    }
+  }
+}
