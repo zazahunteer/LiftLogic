@@ -5,6 +5,7 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.liftlogic.app.background.NetworkMonitor;
+import com.liftlogic.app.data.AppData;
 
 /**
  * Parent of all screens. It holds what every screen needs:
@@ -46,6 +47,9 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
     /** A system event: the internet connection appeared or disappeared. */
     @Override
     public void onNetworkChanged(boolean online) {
+        if (online) {
+            AppData.get().refreshAgain();
+        }
     }
 
     /** Says at once that signing in needs the internet, instead of a request that cannot arrive. */

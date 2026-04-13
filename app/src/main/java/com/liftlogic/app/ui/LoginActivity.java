@@ -8,10 +8,15 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 
+import androidx.lifecycle.Lifecycle;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.liftlogic.app.R;
+import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.Backend;
+import com.liftlogic.app.data.DataCallback;
 
 /**
  * Sign in with email and password.
@@ -65,6 +70,29 @@ public class LoginActivity extends BaseActivity {
         }
 
         setBusy(true);
+        AppData.get().auth().login(emailText, passwordText, new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void result) {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                setBusy(false);
+                if (!getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
+                    return;
+                }
+                // The start screen loads the data and picks the next screen.
+                startActivity(new Intent(LoginActivity.this, SplashActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+            }
+
+            @Override
+            public void onError(Exception error) {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                setBusy(false);
+            }
+        });
     }
 
     private void resetPassword() {
@@ -77,6 +105,27 @@ public class LoginActivity extends BaseActivity {
         if (!canSignIn()) {
             return;
         }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.reset_title)
+                .setMessage(getString(R.string.reset_message, emailText))
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.send, (dialog, which) ->
+                        AppData.get().auth().sendPasswordReset(emailText, new DataCallback<Void>() {
+                            @Override
+                            public void onSuccess(Void result) {
+                                if (isDestroyed() || isFinishing()) {
+                                    return;
+                                }
+                            }
+
+                            @Override
+                            public void onError(Exception error) {
+                                if (isDestroyed() || isFinishing()) {
+                                    return;
+                                }
+                            }
+                        }))
+                .show();
     }
 
     /** While the request runs the button is off, so two taps do not send two requests. */

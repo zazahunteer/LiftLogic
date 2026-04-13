@@ -10,10 +10,14 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 
+import androidx.lifecycle.Lifecycle;
+
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.liftlogic.app.R;
+import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.Backend;
+import com.liftlogic.app.data.DataCallback;
 
 /**
  * Creates a new account and its first profile.
@@ -80,14 +84,56 @@ public class RegisterActivity extends BaseActivity {
         }
 
         setBusy(true);
+        AppData data = AppData.get();
+        data.auth().register(emailText, passwordText, new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void result) {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                loadAndCreateProfile(nameText, emailText);
+            }
+
+            @Override
+            public void onError(Exception error) {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                setBusy(false);
+            }
+        });
     }
 
     /** A new account has no data yet. Loading sets up the storage, then the profile is saved. */
     private void loadAndCreateProfile(String nameText, String emailText) {
+        AppData data = AppData.get();
         // When the cloud is very slow the button comes back, so the user is not stuck.
         handler.postDelayed(() -> {
             setBusy(false);
         }, SLOW_LOAD_MILLIS);
+        data.load(new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void result) {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                handler.removeCallbacksAndMessages(null);
+                data.createProfile(nameText, emailText);
+                setBusy(false);
+                if (!getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
+                    return;
+                }
+            }
+
+            @Override
+            public void onError(Exception error) {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                handler.removeCallbacksAndMessages(null);
+                setBusy(false);
+            }
+        });
     }
 
     @Override
