@@ -124,6 +124,12 @@ public class SplashActivity extends AppCompatActivity {
         }
         if (profile.getTrainingDays().isEmpty()) {
             finish();
+        } else {
+            // No equipment inventory is asked for. An account that used to stop here at the gym
+            // editor gets the plan that editor would have generated, then goes on to the app.
+            if (data.gyms().all().isEmpty() && !profile.hasPlan()) {
+                data.plans().regenerate();
+            }
         }
     }
 

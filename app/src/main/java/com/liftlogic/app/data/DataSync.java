@@ -139,6 +139,7 @@ final class DataSync {
                 return;
             }
             data.setProfile(profile);
+            takeGyms(gyms);
             data.getWorkouts().clear();
             loaded = true;
             whole = workouts.size() < FIRST_WORKOUTS;
@@ -159,6 +160,11 @@ final class DataSync {
                 callback.onError(error);
             }
         }
+    }
+
+    private void takeGyms(List<Gym> result) {
+        data.gyms().all().clear();
+        data.gyms().all().addAll(result);
     }
 
     /**
