@@ -98,8 +98,10 @@ public class SplashActivity extends AppCompatActivity {
         data.load(new DataCallback<Void>() {
             @Override
             public void onSuccess(Void result) {
-                handler.removeCallbacksAndMessages(null);
-                route();
+                if (thisAttempt == attempt && !isFinishing()) {
+                    handler.removeCallbacksAndMessages(null);
+                    route();
+                }
             }
 
             @Override
