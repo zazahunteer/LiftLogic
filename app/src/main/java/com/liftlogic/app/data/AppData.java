@@ -121,6 +121,12 @@ public final class AppData {
         return result;
     }
 
+    public void syncPendingWorkouts() {
+        if (sync.isLoaded() && stores != null) {
+            stores.workouts.replayPending();
+        }
+    }
+
     int indexOfWorkout(String workoutId) {
         for (int i = 0; i < workouts.size(); i++) {
             if (workouts.get(i).getId().equals(workoutId)) {

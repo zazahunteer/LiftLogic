@@ -48,6 +48,7 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
     @Override
     public void onNetworkChanged(boolean online) {
         if (online) {
+            AppData.get().syncPendingWorkouts();
             AppData.get().refreshAgain();
         }
     }

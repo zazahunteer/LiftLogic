@@ -8,6 +8,7 @@ import com.google.firebase.firestore.Source;
 import com.liftlogic.app.core.model.Workout;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +45,20 @@ public class WorkoutRepository {
             }
         }
         return result;
+    }
+
+    public void replayPending() {
+        for (Workout pending : LocalWorkoutJournal.merge(Collections.emptyList())) {
+            save(pending);
+        }
+        for (String id : LocalWorkoutJournal.deletedIds()) {
+            workouts.document(id).delete()
+                    .addOnSuccessListener(done -> LocalWorkoutJournal.acknowledge(uid, id, "deleted"));
+        }
+    }
+
+    public void save(Workout workout) {
+        queue(workout, LocalWorkoutJournal.save(workout));
     }
 
     public void queue(Workout workout, String version) {

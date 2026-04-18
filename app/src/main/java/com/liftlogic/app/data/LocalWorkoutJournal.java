@@ -1,0 +1,77 @@
+package com.liftlogic.app.data;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import com.google.gson.Gson;
+import com.liftlogic.app.core.model.Workout;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Synchronous local acknowledgement before UI success; whole-session writes retain stable IDs.
+ * <p>
+ * ApplySharedPref: every write waits for the disk on purpose, a set must survive a killed process.
+ * StaticFieldLeak: the context is the one of the application, it lives as long as the process.
+ */
+@SuppressLint({"ApplySharedPref", "StaticFieldLeak"})
+public final class LocalWorkoutJournal {
+    private static Context context;
+    private static final Gson JSON = new Gson();
+
+    public static void init(Context c) {
+        context = c.getApplicationContext();
+    }
+
+    private static SharedPreferences prefs() {
+        return context.getSharedPreferences("workout_journal_" + Backend.localScope() + AppData.get().auth().uid(),
+                Context.MODE_PRIVATE);
+    }
+
+    public static String save(Workout w) {
+        String json = JSON.toJson(w);
+        if (!prefs().edit().putString(w.getId(), json).commit()) {
+            throw new IllegalStateException("Local storage is full");
+        }
+        return json;
+    }
+
+    public static void acknowledge(String uid, String id, String version) {
+        SharedPreferences store =
+                context.getSharedPreferences("workout_journal_" + Backend.localScope() + uid, Context.MODE_PRIVATE);
+        if (version.equals(store.getString(id, null))) {
+            store.edit().remove(id).commit();
+        }
+    }
+
+    public static List<String> deletedIds() {
+        List<String> ids = new ArrayList<>();
+        for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
+            if ("deleted".equals(entry.getValue())) {
+                ids.add(entry.getKey());
+            }
+        }
+        return ids;
+    }
+
+    public static List<Workout> merge(List<Workout> cloud) {
+        Map<String, Workout> all = new LinkedHashMap<>();
+        for (Workout w : cloud) {
+            all.put(w.getId(), w);
+        }
+        for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
+            String raw = (String) entry.getValue();
+            if ("deleted".equals(raw)) {
+                all.remove(entry.getKey());
+                continue;
+            }
+        }
+        List<Workout> result = new ArrayList<>(all.values());
+        result.sort((a, b) -> Long.compare(b.getDateMillis(), a.getDateMillis()));
+        return result;
+    }
+}

@@ -141,6 +141,8 @@ final class DataSync {
             data.setProfile(profile);
             takeGyms(gyms);
             data.getWorkouts().clear();
+            data.getWorkouts().addAll(LocalWorkoutJournal.merge(workouts));
+            stores.workouts.replayPending();
             loaded = true;
             whole = workouts.size() < FIRST_WORKOUTS;
             if (onPhone || !whole) {
