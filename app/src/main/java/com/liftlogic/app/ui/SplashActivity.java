@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -12,6 +13,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.FirebaseApp;
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.DataCallback;
+import com.liftlogic.app.data.Prefs;
 
 /**
  * The first screen. It decides where the user goes: to sign in,
@@ -66,6 +71,18 @@ public class SplashActivity extends AppCompatActivity {
             showMessage(R.string.setup_needed, false);
             return;
         }
+        AppData data = AppData.get();
+        if (!data.auth().isLoggedIn()) {
+            open(LoginActivity.class);
+            if (!new Prefs(this).hadAccount()) {
+                startActivity(new Intent(this, RegisterActivity.class));
+            }
+            return;
+        }
+        if (ACTION_OPEN_TAB.equals(getIntent().getAction()) && data.isLoaded()) {
+            route();
+            return;
+        }
         final int thisAttempt = ++attempt;
         progress.setVisibility(View.VISIBLE);
         message.setVisibility(View.GONE);
@@ -77,6 +94,45 @@ public class SplashActivity extends AppCompatActivity {
                 showMessage(R.string.loading_timeout, true);
             }
         }, SLOW_LOAD_MILLIS);
+
+        data.load(new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void result) {
+                if (thisAttempt == attempt && !isFinishing()) {
+                    handler.removeCallbacksAndMessages(null);
+                    route();
+                }
+            }
+
+            @Override
+            public void onError(Exception error) {
+                if (thisAttempt == attempt && !isFinishing()) {
+                    handler.removeCallbacksAndMessages(null);
+                    showMessage(R.string.error_loading, true);
+                }
+            }
+        });
+    }
+
+    private void route() {
+        AppData data = AppData.get();
+        UserProfile profile = data.getProfile();
+        if (profile == null) {
+            // The account exists but the profile was never saved: create it now.
+            String email = data.auth().email();
+            String name = email.contains("@") ? email.substring(0, email.indexOf('@')) : email;
+            data.createProfile(name, email);
+            profile = data.getProfile();
+        }
+        if (profile.getTrainingDays().isEmpty()) {
+            finish();
+        } else {
+            // No equipment inventory is asked for. An account that used to stop here at the gym
+            // editor gets the plan that editor would have generated, then goes on to the app.
+            if (data.gyms().all().isEmpty() && !profile.hasPlan()) {
+                data.plans().regenerate();
+            }
+        }
     }
 
     private void open(Class<?> screen) {

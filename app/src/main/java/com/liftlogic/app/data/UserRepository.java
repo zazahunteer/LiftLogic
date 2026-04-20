@@ -6,7 +6,9 @@ import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
 import com.google.firebase.firestore.Source;
+import com.liftlogic.app.core.engine.FieldChanges;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.UserProfile;
 
@@ -32,6 +34,7 @@ public class UserRepository {
             "plan", "planRevision", "planSource", "planStartEpochDay", "planMode");
 
     private final DocumentReference userDocument;
+    private final FieldChanges changes = new FieldChanges();
 
     public UserRepository(String uid) {
         this(Backend.db(), uid);
@@ -53,12 +56,51 @@ public class UserRepository {
                 .addOnFailureListener(callback::onError);
     }
 
+    /** Sends the fields that changed since the profile was read or saved. The others may be newer in the cloud. */
+    public void saveProfile(UserProfile profile) {
+        List<String> fields = changes.since(PROFILE, profile, new UserProfile());
+        if (fields.contains("plan") || fields.contains("planRevision")) {
+            for (String field : PLAN_FIELDS) {
+                if (!fields.contains(field)) {
+                    fields.add(field);
+                }
+            }
+        }
+        if (fields.contains("planRevision") && !fields.contains("nextPlanIndex")) {
+            fields.add("nextPlanIndex");
+        }
+        if (fields.isEmpty()) {
+            return;
+        }
+        changes.remember(PROFILE, profile);
+        userDocument.set(profile, SetOptions.mergeFields(fields))
+                .addOnFailureListener(error -> {
+                    Log.w(TAG, "Profile was not saved", error);
+                    changes.notSaved(PROFILE, fields);
+                });
+    }
+
     /** The first profile of an account. Every field is written, so a later default can not change it. */
     void createProfile(UserProfile profile) {
+        changes.remember(PROFILE, profile);
         userDocument.set(profile)
                 .addOnFailureListener(error -> {
                     Log.w(TAG, "Profile was not created", error);
+                    changes.clear();
                 });
+    }
+
+    /**
+     * This gym came from the cloud and is the one the app uses now. Not called for an answer that was
+     * dropped: the older copy on the screen would then look like an edit and overwrite the newer one.
+     */
+    void rememberGym(Gym gym) {
+        changes.remember(gym.getId(), gym);
+    }
+
+    /** This profile came from the cloud, so only later changes are new. */
+    void rememberProfile(UserProfile profile) {
+        changes.remember(PROFILE, profile);
     }
 
     public void loadGyms(Source source, DataCallback<List<Gym>> callback) {

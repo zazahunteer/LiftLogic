@@ -4,9 +4,12 @@
     <!-- General -->
     <string name="app_name">LiftLogic</string>
     <string name="tagline">Train smarter. Every set counts.</string>
+    <string name="cancel">Cancel</string>
     <string name="retry">Try again</string>
+    <string name="send">Send</string>
     <!-- Read by TalkBack on the buttons beside a number -->
     <string name="setup_needed">Firebase is not connected yet.\n\nPut the file google-services.json into the app folder and build the project again. The steps are in README.md.</string>
+    <string name="error_loading">Could not load your data. Check the internet and try again.</string>
 
     <!-- Sign in and register -->
     <string name="login_subtitle">Sign in to continue</string>
@@ -25,6 +28,8 @@
     <string name="error_email">Enter a correct email</string>
     <string name="error_password_empty">Enter the password</string>
     <string name="error_email_for_reset">Enter your email first</string>
+    <string name="reset_title">Reset password</string>
+    <string name="reset_message">Send a password reset link to %1$s?</string>
     <string name="error_name">Enter your name</string>
     <string name="error_password_short">The password needs 6 characters or more</string>
     <string name="error_network">No internet connection</string>
