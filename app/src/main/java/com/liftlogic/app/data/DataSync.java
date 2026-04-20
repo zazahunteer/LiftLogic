@@ -167,6 +167,9 @@ final class DataSync {
     private void takeGyms(List<Gym> result) {
         data.gyms().all().clear();
         data.gyms().all().addAll(result);
+        for (Gym gym : result) {
+            stores.users.rememberGym(gym);
+        }
     }
 
     /**

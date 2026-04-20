@@ -87,6 +87,9 @@ public final class AppData {
     /** Every place that receives a profile goes through here, so the user's own exercises are always known. */
     void setProfile(UserProfile newProfile) {
         profile = newProfile;
+        if (newProfile != null) {
+            stores.users.rememberProfile(newProfile);
+        }
     }
 
     public UserProfile getProfile() {
@@ -103,6 +106,7 @@ public final class AppData {
 
     public void saveProfile() {
         sync.changed();
+        stores.users.saveProfile(profile);
     }
 
     /** All workouts, newest first, with the one in progress. */
