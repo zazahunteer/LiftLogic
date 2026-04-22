@@ -2,8 +2,11 @@ package com.liftlogic.app.ui;
 
 import android.os.Bundle;
 
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
+import com.liftlogic.app.R;
 import com.liftlogic.app.background.NetworkMonitor;
 import com.liftlogic.app.data.AppData;
 
@@ -60,6 +63,36 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
 
     protected boolean isOnline() {
         return network != null && network.isOnline();
+    }
+
+    /**
+     * Android can close the app in the background and later reopen a screen
+     * with empty memory. In that case the screen sends the user through the
+     * start screen, which loads the data again.
+     *
+     * @return false when the screen must stop its setup
+     */
+    protected boolean requireData() {
+        if (AppData.get().isLoaded()) {
+            return true;
+        }
+        finish();
+        return false;
+    }
+
+    /** The toolbar of a screen that is not a tab. It sits under the status bar. */
+    protected void setUpToolbar(int titleResource, boolean showBack) {
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        SystemBars.padTop(toolbar);
+        setSupportActionBar(toolbar);
+        ActionBar bar = getSupportActionBar();
+        if (bar != null) {
+            bar.setTitle(titleResource);
+            // TalkBack says this name when the screen opens.
+            setTitle(titleResource);
+            bar.setDisplayHomeAsUpEnabled(showBack);
+            bar.setHomeAsUpIndicator(R.drawable.ic_arrow_back);
+        }
     }
 
     @Override
