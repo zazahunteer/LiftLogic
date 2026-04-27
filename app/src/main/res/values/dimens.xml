@@ -22,6 +22,7 @@
     <dimen name="button_height_small">48dp</dimen>
     <dimen name="icon_button">48dp</dimen>
     <dimen name="touch_target">48dp</dimen>
+    <dimen name="step_button">48dp</dimen>
     <dimen name="icon_size">22dp</dimen>
     <dimen name="icon_size_small">18dp</dimen>
 

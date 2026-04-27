@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A name and a value between minus and plus. The code puts the buttons under the name for large text. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/space_xs"
+    android:paddingBottom="@dimen/space_xs">
+
+    <LinearLayout
+        android:id="@+id/stepText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/space_m"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/stepTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/Text.Title" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/stepButtons"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_stepper"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="2dp">
+
+        <Button
+            android:id="@+id/stepMinus"
+            style="@style/Button.Step"
+            app:backgroundTint="@color/transparent"
+            app:icon="@drawable/ic_remove" />
+
+        <TextView
+            android:id="@+id/stepValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minWidth="84dp"
+            android:minHeight="@dimen/touch_target"
+            android:textAppearance="@style/Text.CardTitle"
+            android:fontFeatureSettings="tnum" />
+
+        <Button
+            android:id="@+id/stepPlus"
+            style="@style/Button.Step"
+            app:backgroundTint="@color/transparent"
+            app:icon="@drawable/ic_add" />
+    </LinearLayout>
+</LinearLayout>

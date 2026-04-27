@@ -50,6 +50,7 @@ public final class PageUi {
     public static MaterialButton action(Context c, CharSequence title, boolean primary, Runnable run) {
         MaterialButton b = new MaterialButton(
                 new ContextThemeWrapper(c, primary ? R.style.Button_Primary : R.style.Button_Secondary));
+        ButtonStyles.setPrimary(b, primary);
         b.setCornerRadius(dp(c, 12));
         b.setInsetTop(0);
         b.setInsetBottom(0);

@@ -280,6 +280,25 @@
     </style>
 
 
+    <!-- The minus and plus of a stepper -->
+    <style name="Button.Step" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">@dimen/step_button</item>
+        <item name="android:layout_height">@dimen/step_button</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/text</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="backgroundTint">@color/surface_higher</item>
+        <item name="rippleColor">@color/ripple</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Small</item>
+    </style>
 
     <!-- The value between the minus and the plus -->
 

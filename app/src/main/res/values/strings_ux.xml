@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the simpler screens (branch ux). -->
+<resources>
+    <string name="ux_step_less">%1$s: less</string>
+    <string name="ux_step_more">%1$s: more</string>
+</resources>
