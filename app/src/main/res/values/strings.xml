@@ -42,8 +42,19 @@
     <string name="error_wrong_login">Wrong email or password</string>
     <string name="error_generic">Something went wrong. Try again.</string>
 
+    <!-- Plan tab -->
+    <string name="plan_day">Day %1$d</string>
+
+    <!-- Workout screen -->
+    <string name="title_workout">Workout</string>
+
     <!-- ===== Redesign: shared ===== -->
     <string name="loading_timeout">This is taking longer than usual. Check the internet and try again.</string>
+
+    <!-- ===== Redesign: Profile ===== -->
+    <string name="rest_value_min_sec">%1$d min %2$02d s</string>
+    <string name="rest_value_min">%1$d min</string>
+    <string name="rest_value_sec">%1$d s</string>
 
     <!-- ===== Redesign: more ===== -->
     <string name="login_title">Welcome back</string>
