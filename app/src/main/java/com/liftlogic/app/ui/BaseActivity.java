@@ -1,6 +1,7 @@
 package com.liftlogic.app.ui;
 
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +18,8 @@ import com.liftlogic.app.data.AppData;
 public abstract class BaseActivity extends AppCompatActivity implements NetworkMonitor.Listener {
 
     private NetworkMonitor network;
+    /** One message for a lost connection, not one on every screen. */
+    private static boolean toldOffline;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,10 +37,14 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
     @Override
     protected void onResume() {
         super.onResume();
+        // A sheet or editor that closed after saving hands its one confirmation over.
+        Feedback.showPending(this, snackbarAnchor());
     }
 
     @Override
     protected void onPause() {
+        // The latest message belongs to this screen; it must not linger after navigation.
+        Feedback.clear();
         super.onPause();
     }
 
@@ -54,10 +61,21 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
             AppData.get().syncPendingWorkouts();
             AppData.get().refreshAgain();
         }
+        if (!online && !toldOffline) {
+            if (AppData.get().auth().isLoggedIn()) {
+                showFeedback(Feedback.Kind.LOCAL, getString(R.string.offline_message), 0, null);
+            } else {
+                showMessage(R.string.offline_signed_out);
+            }
+        }
+        toldOffline = !online;
     }
 
     /** Says at once that signing in needs the internet, instead of a request that cannot arrive. */
     protected final boolean canSignIn() {
+        if (!isOnline()) {
+            showMessage(R.string.offline_signed_out);
+        }
         return isOnline();
     }
 
@@ -99,5 +117,23 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
     public boolean onSupportNavigateUp() {
         getOnBackPressedDispatcher().onBackPressed();
         return true;
+    }
+
+    /** A bar at the bottom of the screen that messages must not cover (for example a text field), or null. */
+    protected View snackbarAnchor() {
+        return null;
+    }
+
+    protected void showMessage(int textResource) {
+        showMessage(getString(textResource));
+    }
+
+    protected void showMessage(String text) {
+        Feedback.show(this, snackbarAnchor(), Feedback.Kind.INFO, text, 0, null);
+    }
+
+    /** A committed result: one icon, the words and an optional truthful action. */
+    protected void showFeedback(Feedback.Kind kind, String text, int action, Runnable onAction) {
+        Feedback.show(this, snackbarAnchor(), kind, text, action, onAction);
     }
 }

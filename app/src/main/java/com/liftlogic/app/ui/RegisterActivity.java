@@ -100,6 +100,7 @@ public class RegisterActivity extends BaseActivity {
                     return;
                 }
                 setBusy(false);
+                showMessage(ErrorMessages.forAuth(error));
             }
         });
     }
@@ -110,6 +111,7 @@ public class RegisterActivity extends BaseActivity {
         // When the cloud is very slow the button comes back, so the user is not stuck.
         handler.postDelayed(() -> {
             setBusy(false);
+            showMessage(R.string.loading_timeout);
         }, SLOW_LOAD_MILLIS);
         data.load(new DataCallback<Void>() {
             @Override
@@ -132,6 +134,7 @@ public class RegisterActivity extends BaseActivity {
                 }
                 handler.removeCallbacksAndMessages(null);
                 setBusy(false);
+                showMessage(R.string.error_loading);
             }
         });
     }

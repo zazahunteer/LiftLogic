@@ -91,6 +91,7 @@ public class LoginActivity extends BaseActivity {
                     return;
                 }
                 setBusy(false);
+                showMessage(ErrorMessages.forAuth(error));
             }
         });
     }
@@ -116,6 +117,7 @@ public class LoginActivity extends BaseActivity {
                                 if (isDestroyed() || isFinishing()) {
                                     return;
                                 }
+                                showMessage(R.string.reset_sent);
                             }
 
                             @Override
@@ -123,6 +125,7 @@ public class LoginActivity extends BaseActivity {
                                 if (isDestroyed() || isFinishing()) {
                                     return;
                                 }
+                                showMessage(ErrorMessages.forAuth(error));
                             }
                         }))
                 .show();

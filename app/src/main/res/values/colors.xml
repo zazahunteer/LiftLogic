@@ -49,6 +49,7 @@
 
 
     <!-- Status: icons and short marks only, the meaning is in the words -->
+    <color name="info">#91B9DA</color>
     <color name="danger">#F0958A</color>
     <color name="on_danger">#3B0E0A</color>
     <color name="danger_container">#4A1B17</color>
