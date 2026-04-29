@@ -55,6 +55,11 @@ public final class SystemBars {
         apply(view, true, false, false);
     }
 
+    /** Adds the navigation bar height to the bottom padding of the view. */
+    public static void padBottom(View view) {
+        apply(view, false, true, false);
+    }
+
     /** Like padBottom, and when the keyboard is open the keyboard height is used instead. */
     public static void padBottomWithKeyboard(View view) {
         apply(view, false, true, true);
