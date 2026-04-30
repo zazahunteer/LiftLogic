@@ -232,6 +232,25 @@ public class PlanGeneratorTest {
     }
 
     @Test
+    public void aShortPlanSaysWhatIsMissingAndWhatHelps() {
+        UserProfile profile = profile(Arrays.asList(1, 4), UserProfile.Goal.HYPERTROPHY,
+                UserProfile.Experience.INTERMEDIATE, 4, 30);
+        PlanCoverage now = PlanCoverage.of(plan(profile), profile);
+        assertFalse(now.missing().isEmpty());
+        List<PlanCoverage.Option> options = PlanCoverage.options(profile, gym, now);
+        assertFalse(options.isEmpty());
+        for (PlanCoverage.Option option : options) {
+            UserProfile changed = option.applyTo(profile);
+            assertEquals(option.missing, PlanCoverage.of(plan(changed), changed).missing().size());
+            assertTrue(option.missing < now.missing().size());
+        }
+        // Only a preview: the answers of the user stay as they were.
+        assertEquals(Arrays.asList(1, 4), profile.getTrainingDays());
+        assertEquals(30, profile.getSessionMinutes());
+        assertEquals(4, profile.getExercisesPerSession());
+    }
+
+    @Test
     public void theWeeklyNormGrowsWithExperienceAndIsHighestForMuscle() {
         int before = 0;
         for (UserProfile.Experience experience : UserProfile.Experience.values()) {
