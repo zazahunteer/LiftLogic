@@ -125,6 +125,8 @@ public class RegisterActivity extends BaseActivity {
                 if (!getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
                     return;
                 }
+                startActivity(FirstPlanActivity.intent(RegisterActivity.this, true)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
             }
 
             @Override

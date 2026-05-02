@@ -114,6 +114,14 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
         }
     }
 
+    /** Keeps a bar at the bottom of the screen above the navigation bar of the phone. */
+    protected void padBottom(int viewId) {
+        View view = findViewById(viewId);
+        if (view != null) {
+            SystemBars.padBottom(view);
+        }
+    }
+
     @Override
     public boolean onSupportNavigateUp() {
         getOnBackPressedDispatcher().onBackPressed();

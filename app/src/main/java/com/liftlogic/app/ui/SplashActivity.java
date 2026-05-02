@@ -125,6 +125,7 @@ public class SplashActivity extends AppCompatActivity {
             profile = data.getProfile();
         }
         if (profile.getTrainingDays().isEmpty()) {
+            startActivity(FirstPlanActivity.intent(this, true));
             finish();
         } else {
             // No equipment inventory is asked for. An account that used to stop here at the gym

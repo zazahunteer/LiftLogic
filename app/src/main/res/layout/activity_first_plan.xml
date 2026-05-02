@@ -8,6 +8,14 @@
 
     <include layout="@layout/view_toolbar" />
 
+    <com.liftlogic.app.ui.views.WorkoutBar
+        android:id="@+id/stepBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:layout_marginBottom="@dimen/space_l" />
+
     <androidx.core.widget.NestedScrollView
         android:id="@+id/stepScroll"
         android:layout_width="match_parent"

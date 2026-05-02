@@ -16,6 +16,12 @@ import com.liftlogic.app.R;
  * <p>
  */
 public final class PageUi {
+    public static String goal(Context c, String goal) {
+        int id = "STRENGTH".equals(goal) ? R.string.ux_goal_strength : "GENERAL".equals(goal) ? R.string.ux_goal_general
+                : "MUSCULAR_ENDURANCE".equals(goal) ? R.string.ux_goal_endurance : R.string.ux_goal_muscle;
+        return c.getString(id);
+    }
+
     /**
      * Gives a large title its own line height (1.25 x the text size). Without it a wrapped
      * title keeps Body's 22 sp spacing from the default TextView style and its lines overlap.
