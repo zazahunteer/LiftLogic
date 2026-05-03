@@ -100,6 +100,7 @@ public class RegisterActivity extends BaseActivity {
                     return;
                 }
                 setBusy(false);
+                showMessage(ErrorMessages.forAuth(error));
             }
         });
     }
@@ -110,6 +111,7 @@ public class RegisterActivity extends BaseActivity {
         // When the cloud is very slow the button comes back, so the user is not stuck.
         handler.postDelayed(() -> {
             setBusy(false);
+            showMessage(R.string.loading_timeout);
         }, SLOW_LOAD_MILLIS);
         data.load(new DataCallback<Void>() {
             @Override
@@ -123,6 +125,8 @@ public class RegisterActivity extends BaseActivity {
                 if (!getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
                     return;
                 }
+                startActivity(FirstPlanActivity.intent(RegisterActivity.this, true)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
             }
 
             @Override
@@ -132,6 +136,7 @@ public class RegisterActivity extends BaseActivity {
                 }
                 handler.removeCallbacksAndMessages(null);
                 setBusy(false);
+                showMessage(R.string.error_loading);
             }
         });
     }

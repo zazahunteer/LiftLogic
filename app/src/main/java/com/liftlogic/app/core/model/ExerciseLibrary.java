@@ -52,16 +52,21 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Anatomy and loading facts of the built-in exercises, keyed by the stable catalog id of {@link
- * ExerciseCatalog}. One source of truth for the library, the quick technique sheet, exercise
- * details, the body map and the replacement ranking. Content status: written for LiftLogic from
- * common, widely taught coaching instruction and basic functional anatomy. No cue, region or
- * emphasis note has been reviewed by a qualified coach or anatomist yet (every entry is
- * Review.PENDING), and no entry claims an activation percentage, a hypertrophy ranking or a study
- * result. Regions show approximate involvement for teaching only. Growing the library means adding
- * the exercise to ExerciseCatalog, one entry here and its texts; ExerciseLibraryTest checks that
- * both stay complete and consistent. Workout history only stores catalog ids, so it never changes
- * when entries are added.
+ * Anatomy and loading facts of the built-in exercises, keyed by the stable
+ * catalog id of {@link ExerciseCatalog}. One source of truth for the library, the quick
+ * technique sheet, exercise details, the body map and the replacement ranking.
+ *
+ * The technique texts are resources, one file for each language: {@link ExerciseTexts}.
+ *
+ * Content status: written for LiftLogic from common, widely taught coaching
+ * instruction and basic functional anatomy. No cue, region or emphasis note has been
+ * reviewed by a qualified coach or anatomist yet (every entry is Review.PENDING), and no
+ * entry claims an activation percentage, a hypertrophy ranking or a study result.
+ * Regions show approximate involvement for teaching only.
+ *
+ * Growing the library means adding the exercise to ExerciseCatalog, one entry here and its texts;
+ * ExerciseLibraryTest checks that both stay complete and consistent. Workout history only
+ * stores catalog ids, so it never changes when entries are added.
  */
 public final class ExerciseLibrary {
     private static final Map<String, ExerciseInfo> INFO = new LinkedHashMap<>();

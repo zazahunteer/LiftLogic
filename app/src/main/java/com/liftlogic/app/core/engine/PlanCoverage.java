@@ -32,6 +32,18 @@ public final class PlanCoverage {
             this.extraDay = extraDay;
             this.missing = missing;
         }
+
+        /** A copy of the answers with this change. The given profile stays as it is. */
+        public UserProfile applyTo(UserProfile profile) {
+            UserProfile changed = PlanAnswers.copyOf(profile);
+            changed.setExercisesPerSession(profile.getExercisesPerSession() + extraExercises);
+            changed.setSessionMinutes(profile.getSessionMinutes() + extraMinutes);
+            if (extraDay > 0) {
+                changed.getTrainingDays().add(extraDay);
+                Collections.sort(changed.getTrainingDays());
+            }
+            return changed;
+        }
     }
 
     private static final int MAX_MINUTES = 120;
@@ -86,6 +98,16 @@ public final class PlanCoverage {
                     && profile.getSessionMinutes() + change[1] <= MAX_MINUTES;
             if (!possible) {
                 continue;
+            }
+            UserProfile changed = new Option(change[0], change[1], change[2], 0).applyTo(profile);
+            int missing = of(new PlanGenerator().generate(changed, gym), changed).missing.size();
+            boolean better = missing < now.missing.size();
+            for (Option option : options) {
+                // A bigger change must bring more than a smaller one that is already in the list.
+                better &= change[2] > 0 || missing < option.missing;
+            }
+            if (better) {
+                options.add(new Option(change[0], change[1], change[2], missing));
             }
         }
         Collections.sort(options, (first, second) -> Integer.compare(first.missing, second.missing));

@@ -50,6 +50,21 @@ public final class SystemBars {
         }
     }
 
+    /** Adds the status bar height to the top padding of the view. */
+    public static void padTop(View view) {
+        apply(view, true, false, false);
+    }
+
+    /** Adds the navigation bar height to the bottom padding of the view. */
+    public static void padBottom(View view) {
+        apply(view, false, true, false);
+    }
+
+    /** Like padBottom, and when the keyboard is open the keyboard height is used instead. */
+    public static void padBottomWithKeyboard(View view) {
+        apply(view, false, true, true);
+    }
+
     /**
      * For a scrolling screen with text fields: status bar on top, navigation bar or keyboard below.
      * The keyboard makes the view shorter and does not pad it: a scroll view brings the focused

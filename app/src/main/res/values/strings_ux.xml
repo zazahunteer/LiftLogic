@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the simpler screens (branch ux). -->
+<resources>
+    <string name="ux_step_less">%1$s: less</string>
+    <string name="ux_step_more">%1$s: more</string>
+    <string name="first_step">Step %1$d of %2$d</string>
+    <string name="first_goal">What is your goal?</string>
+    <string name="first_goal_note">It sets the reps, the rest and the exercises.</string>
+    <string name="goal_muscle_note">More sets, medium weights</string>
+    <string name="goal_strength_note">Heavy weights, few reps, long rest</string>
+    <string name="goal_general_note">A bit of everything, short rest</string>
+    <string name="goal_endurance_note">Light weights, many reps</string>
+    <string name="first_days">Which days can you train?</string>
+    <string name="first_days_note">Three days a week are a good start.</string>
+    <string name="first_time">How long is your workout?</string>
+    <string name="first_time_note">At most, with the rest between sets.</string>
+    <string name="first_next">Next</string>
+    <string name="first_answer_given">Your answer</string>
+    <string name="first_plan">Your plan is ready</string>
+    <string name="first_plan_note">You can change everything later in Plan.</string>
+    <string name="first_start">Start first workout</string>
+    <string name="first_look_around">Look around first</string>
+</resources>

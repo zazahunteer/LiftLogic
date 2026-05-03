@@ -1,0 +1,61 @@
+package com.liftlogic.app.ui;
+
+import android.content.Context;
+
+import com.liftlogic.app.R;
+import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.MuscleGroup;
+
+/**
+ * The names of muscles, movements and equipment in the language of the app. The labels inside {@code core}
+ * are English: they go to the AI coach and into saved plans. The arrays follow the order of the constants,
+ * and LanguageTest compares them.
+ */
+public final class Labels {
+
+    private Labels() {
+    }
+
+    private static String at(Context context, int array, Enum<?> item) {
+        return context.getResources().getStringArray(array)[item.ordinal()];
+    }
+
+    public static String of(Context context, MuscleGroup muscle) {
+        return at(context, R.array.label_muscles, muscle);
+    }
+
+    /**
+     * The title of a plan day. The plan keeps the English one it was made with ("Upper body A", or the list
+     * of muscles in older plans); a title typed by the user is shown as it is.
+     */
+    static String dayTitle(Context context, String title) {
+        if (title == null || title.isEmpty()) {
+            return title;
+        }
+        String[] kinds = context.getResources().getStringArray(R.array.label_days);
+        for (DayPlan.Kind kind : DayPlan.Kind.values()) {
+            String rest = title.startsWith(kind.getLabel()) ? title.substring(kind.getLabel().length()) : null;
+            if (rest != null && (rest.isEmpty() || rest.matches(" [A-Z]"))) {
+                return kinds[kind.ordinal()] + rest;
+            }
+        }
+        StringBuilder muscles = new StringBuilder();
+        for (String part : title.split(", ")) {
+            MuscleGroup muscle = muscle(part);
+            if (muscle == null) {
+                return title;
+            }
+            muscles.append(muscles.length() == 0 ? "" : ", ").append(of(context, muscle));
+        }
+        return muscles.toString();
+    }
+
+    private static MuscleGroup muscle(String label) {
+        for (MuscleGroup muscle : MuscleGroup.values()) {
+            if (muscle.getLabel().equals(label)) {
+                return muscle;
+            }
+        }
+        return null;
+    }
+}

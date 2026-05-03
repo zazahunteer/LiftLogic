@@ -1,9 +1,13 @@
 package com.liftlogic.app.ui;
 
 import android.os.Bundle;
+import android.view.View;
 
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
+import com.liftlogic.app.R;
 import com.liftlogic.app.background.NetworkMonitor;
 import com.liftlogic.app.data.AppData;
 
@@ -14,10 +18,13 @@ import com.liftlogic.app.data.AppData;
 public abstract class BaseActivity extends AppCompatActivity implements NetworkMonitor.Listener {
 
     private NetworkMonitor network;
+    /** One message for a lost connection, not one on every screen. */
+    private static boolean toldOffline;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AppLanguage.use(this);
         SystemBars.enable(this);
     }
 
@@ -31,10 +38,14 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
     @Override
     protected void onResume() {
         super.onResume();
+        // A sheet or editor that closed after saving hands its one confirmation over.
+        Feedback.showPending(this, snackbarAnchor());
     }
 
     @Override
     protected void onPause() {
+        // The latest message belongs to this screen; it must not linger after navigation.
+        Feedback.clear();
         super.onPause();
     }
 
@@ -51,10 +62,21 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
             AppData.get().syncPendingWorkouts();
             AppData.get().refreshAgain();
         }
+        if (!online && !toldOffline) {
+            if (AppData.get().auth().isLoggedIn()) {
+                showFeedback(Feedback.Kind.LOCAL, getString(R.string.offline_message), 0, null);
+            } else {
+                showMessage(R.string.offline_signed_out);
+            }
+        }
+        toldOffline = !online;
     }
 
     /** Says at once that signing in needs the internet, instead of a request that cannot arrive. */
     protected final boolean canSignIn() {
+        if (!isOnline()) {
+            showMessage(R.string.offline_signed_out);
+        }
         return isOnline();
     }
 
@@ -62,9 +84,65 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
         return network != null && network.isOnline();
     }
 
+    /**
+     * Android can close the app in the background and later reopen a screen
+     * with empty memory. In that case the screen sends the user through the
+     * start screen, which loads the data again.
+     *
+     * @return false when the screen must stop its setup
+     */
+    protected boolean requireData() {
+        if (AppData.get().isLoaded()) {
+            return true;
+        }
+        finish();
+        return false;
+    }
+
+    /** The toolbar of a screen that is not a tab. It sits under the status bar. */
+    protected void setUpToolbar(int titleResource, boolean showBack) {
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        SystemBars.padTop(toolbar);
+        setSupportActionBar(toolbar);
+        ActionBar bar = getSupportActionBar();
+        if (bar != null) {
+            bar.setTitle(titleResource);
+            // TalkBack says this name when the screen opens.
+            setTitle(titleResource);
+            bar.setDisplayHomeAsUpEnabled(showBack);
+            bar.setHomeAsUpIndicator(R.drawable.ic_arrow_back);
+        }
+    }
+
+    /** Keeps a bar at the bottom of the screen above the navigation bar of the phone. */
+    protected void padBottom(int viewId) {
+        View view = findViewById(viewId);
+        if (view != null) {
+            SystemBars.padBottom(view);
+        }
+    }
+
     @Override
     public boolean onSupportNavigateUp() {
         getOnBackPressedDispatcher().onBackPressed();
         return true;
+    }
+
+    /** A bar at the bottom of the screen that messages must not cover (for example a text field), or null. */
+    protected View snackbarAnchor() {
+        return null;
+    }
+
+    protected void showMessage(int textResource) {
+        showMessage(getString(textResource));
+    }
+
+    protected void showMessage(String text) {
+        Feedback.show(this, snackbarAnchor(), Feedback.Kind.INFO, text, 0, null);
+    }
+
+    /** A committed result: one icon, the words and an optional truthful action. */
+    protected void showFeedback(Feedback.Kind kind, String text, int action, Runnable onAction) {
+        Feedback.show(this, snackbarAnchor(), kind, text, action, onAction);
     }
 }

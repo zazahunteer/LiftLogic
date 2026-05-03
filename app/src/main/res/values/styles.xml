@@ -34,6 +34,14 @@
         <item name="android:letterSpacing">-0.015</item>
     </style>
 
+    <!-- A workout or feature title. Long exercise and day names wrap. -->
+    <style name="Text.Feature">
+        <item name="android:fontFamily">@font/geist_semibold</item>
+        <item name="fontFamily">@font/geist_semibold</item>
+        <item name="android:textSize">@dimen/text_feature</item>
+        <item name="lineHeight">30sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
 
 
 
@@ -127,6 +135,15 @@
         <item name="android:fontFamily">@font/geist_medium</item>
         <item name="fontFamily">@font/geist_medium</item>
         <item name="android:textSize">@dimen/text_section</item>
+    </style>
+
+    <!-- The value next to a row title -->
+    <style name="Text.Value">
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:fontFamily">@font/geist_medium</item>
+        <item name="fontFamily">@font/geist_medium</item>
+        <item name="android:textSize">@dimen/text_secondary</item>
+        <item name="android:textColor">@color/text_secondary</item>
     </style>
 
     <!-- Kept for older layouts -->
@@ -280,6 +297,25 @@
     </style>
 
 
+    <!-- The minus and plus of a stepper -->
+    <style name="Button.Step" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">@dimen/step_button</item>
+        <item name="android:layout_height">@dimen/step_button</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/text</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="backgroundTint">@color/surface_higher</item>
+        <item name="rippleColor">@color/ripple</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Small</item>
+    </style>
 
     <!-- The value between the minus and the plus -->
 

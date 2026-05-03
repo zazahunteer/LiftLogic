@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The labels of the enums in core, in the order of their constants. LanguageTest compares them. -->
+<resources>
+    <string-array name="label_muscles">
+        <item>Chest</item>
+        <item>Back</item>
+        <item>Shoulders</item>
+        <item>Biceps</item>
+        <item>Triceps</item>
+        <item>Forearms</item>
+        <item>Quads</item>
+        <item>Hamstrings</item>
+        <item>Glutes</item>
+        <item>Calves</item>
+        <item>Abs</item>
+    </string-array>
+    <string-array name="label_days">
+        <item>Full body</item>
+        <item>Upper body</item>
+        <item>Lower body</item>
+        <item>Push</item>
+        <item>Pull</item>
+        <item>Legs</item>
+        <item>Arms and abs</item>
+    </string-array>
+    <!-- The language of this folder. Dates and numbers follow it. -->
+    <string name="language_tag">en-US</string>
+    <!-- Every language is written in itself, so it can be found from any other one. -->
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_in">in</string>
+</resources>
