@@ -28,13 +28,17 @@
     <dimen name="icon_size_small">18dp</dimen>
 
     <!-- The floating navigation layer -->
+    <dimen name="tab_bar_height">64dp</dimen>
     <dimen name="tab_bar_radius">22dp</dimen>
+    <dimen name="tab_bar_margin">10dp</dimen>
     <dimen name="tab_pill_inset">5dp</dimen>
     <dimen name="tab_pill_radius">17dp</dimen>
     <dimen name="tab_blur_radius">24dp</dimen>
 
     <!-- The account avatar in the header of the main tabs -->
     <dimen name="header_height">64dp</dimen>
+    <!-- The title line is about 38dp tall, so this puts its centre on the centre of the 48dp Coach target -->
+    <dimen name="header_title_offset">5dp</dimen>
 
     <!-- Type scale -->
     <dimen name="text_display">36sp</dimen>

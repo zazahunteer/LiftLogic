@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The header of the five main tabs: a meaningful heading, one line under it, and the account avatar. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/transparent"
+    android:gravity="top"
+    android:minHeight="@dimen/header_height"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/screen_margin"
+    android:paddingTop="@dimen/space_s"
+    android:paddingEnd="@dimen/space_s"
+    android:paddingBottom="@dimen/space_m">
+
+    <!-- Plain text: on Today the date is context, not a control. -->
+    <LinearLayout
+        android:id="@+id/headerText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:minHeight="@dimen/touch_target"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/headerTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/header_title_offset"
+            android:accessibilityHeading="true"
+            android:textAppearance="@style/Text.ScreenTitle"
+            app:lineHeight="36sp" />
+
+        <TextView
+            android:id="@+id/headerSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/Text.Secondary.Num"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- The account avatar: a 34dp picture inside a 48dp touch target. -->
+    <FrameLayout
+        android:id="@+id/headerAvatar"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
+        android:layout_marginStart="@dimen/space_s"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:contentDescription="@string/open_account"
+        android:focusable="true">
+    </FrameLayout>
+</LinearLayout>

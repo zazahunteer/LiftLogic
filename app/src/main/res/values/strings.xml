@@ -47,6 +47,11 @@
     <string name="setup_minutes_value">%1$d min</string>
     <string name="error_no_days">Choose one day or more</string>
 
+    <!-- Main screen -->
+    <string name="tab_today">Today</string>
+    <string name="tab_plan">Plan</string>
+    <string name="tab_progress">Progress</string>
+
     <!-- Today tab -->
     <string name="start_workout">Start workout</string>
 

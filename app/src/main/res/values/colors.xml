@@ -3,6 +3,11 @@
     <!-- Graphite palette. Black, gray and off-white carry the hierarchy;
          color is used only for small category icons and real status. -->
 
+    <!-- Canvas: the top of a dashboard, the middle step and the lower lift.
+         bg_canvas.xml draws them as one quiet gradient. -->
+    <color name="canvas_top">#111214</color>
+    <color name="canvas_mid">#17191C</color>
+    <color name="canvas_low">#222428</color>
     <!-- Flat fallback for workout logging, long lists, forms and dense charts -->
     <color name="canvas_flat">#151619</color>
 
