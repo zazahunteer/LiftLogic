@@ -17,6 +17,11 @@
     <!-- A boundary that identifies a control: 5.6:1 on the canvas -->
     <color name="outline_strong">#8A8F97</color>
 
+    <!-- The translucent control layer. The opaque one has the same look and contrast
+         for devices and settings that limit visual effects. -->
+    <color name="glass">#E61C1E22</color>
+    <color name="glass_opaque">#1F2125</color>
+    <color name="glass_stroke">#1FFFFFFF</color>
     <!-- The selected tab: a higher charcoal pill, never a hue -->
     <color name="tab_selected">#383B41</color>
 

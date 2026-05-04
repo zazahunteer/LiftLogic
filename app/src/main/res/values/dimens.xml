@@ -27,6 +27,12 @@
     <dimen name="icon_size">22dp</dimen>
     <dimen name="icon_size_small">18dp</dimen>
 
+    <!-- The floating navigation layer -->
+    <dimen name="tab_bar_radius">22dp</dimen>
+    <dimen name="tab_pill_inset">5dp</dimen>
+    <dimen name="tab_pill_radius">17dp</dimen>
+    <dimen name="tab_blur_radius">24dp</dimen>
+
     <!-- The account avatar in the header of the main tabs -->
     <dimen name="header_height">64dp</dimen>
 
