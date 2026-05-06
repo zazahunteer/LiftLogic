@@ -1,0 +1,78 @@
+package com.liftlogic.app.ui;
+
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.liftlogic.app.R;
+
+/**
+ * The first tab. It answers one question first: what is the next step and how
+ * do I take it. Under that: this week, and one row each for food, for how you
+ * feel and, if the user wants it, for the body weight. Past workouts live in
+ * Progress > History.
+ */
+public class TodayFragment extends Fragment {
+    private static final long REST_TICK_MILLIS = 500;
+
+    private final Handler restHandler = new Handler(Looper.getMainLooper());
+    private final Runnable restTick = new Runnable() {
+        @Override
+        public void run() {
+            restHandler.postDelayed(this, REST_TICK_MILLIS);
+        }
+    };
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_today, container, false);
+        return view;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (!isHidden()) {
+            refresh();
+            restHandler.post(restTick);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        restHandler.removeCallbacks(restTick);
+        super.onPause();
+    }
+
+    /** The tab was switched to or away from. Hidden tabs stay alive, so this is the "resume". */
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        restHandler.removeCallbacks(restTick);
+        if (isResumed()) {
+            refresh();
+            restHandler.post(restTick);
+        }
+    }
+
+    private void refresh() {
+        ((HeaderHost) requireActivity()).setHeader(getString(R.string.tab_today), Formats.today());
+        render();
+    }
+
+    /** Draws everything from the data in memory. */
+    void render() {
+        if (getView() == null) {
+            return;
+        }
+    }
+}

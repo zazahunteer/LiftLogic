@@ -6,6 +6,7 @@ import androidx.core.content.ContextCompat;
 
 import com.liftlogic.app.R;
 
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -21,6 +22,7 @@ public final class AppLanguage {
 
     private final Locale locale;
     private final Map<String, String> units = new ConcurrentHashMap<>();
+    private final Map<String, DateTimeFormatter> dates = new ConcurrentHashMap<>();
 
     private AppLanguage(Locale locale, String kilograms, String pounds, String centimetres, String inches) {
         this.locale = locale;
@@ -45,9 +47,24 @@ public final class AppLanguage {
         now = new AppLanguage(locale, kilograms, pounds, centimetres, inches);
     }
 
+    public static Locale locale() {
+        return now.locale;
+    }
+
     /** "kg" of core in the language of the screen. A sign like "%" is the same everywhere. */
     static String unit(String english) {
         String unit = now.units.get(english);
         return unit == null ? english : unit;
+    }
+
+    static DateTimeFormatter date(String pattern) {
+        // "12 בנובמבר": in Hebrew a day and its month are joined by a letter.
+        String local = rightToLeft() ? pattern.replace("d MMM", "d בMMM") : pattern;
+        return now.dates.computeIfAbsent(local, text -> DateTimeFormatter.ofPattern(text, now.locale));
+    }
+
+    private static boolean rightToLeft() {
+        String language = now.locale.getLanguage();
+        return "iw".equals(language) || "he".equals(language);
     }
 }

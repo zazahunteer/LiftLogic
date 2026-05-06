@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -95,6 +96,9 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
         if (AppData.get().isLoaded()) {
             return true;
         }
+        startActivity(new Intent(this, SplashActivity.class)
+                .putExtra(MainActivity.EXTRA_TAB, getIntent().getIntExtra(MainActivity.EXTRA_TAB, R.id.nav_today))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         finish();
         return false;
     }

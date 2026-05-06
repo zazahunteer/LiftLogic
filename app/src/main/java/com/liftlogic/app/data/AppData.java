@@ -4,7 +4,9 @@ import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * The data of the signed-in user, kept in memory while the app runs.
@@ -22,6 +24,7 @@ public final class AppData {
     private UserProfile profile;
     /** Newest first. */
     private final List<Workout> workouts = new ArrayList<>();
+    private final Set<Runnable> observers = new HashSet<>();
 
     private final DataSync sync = new DataSync(this);
     private final PlanStore plans = new PlanStore(this);
@@ -34,6 +37,14 @@ public final class AppData {
 
     public static AppData get() {
         return INSTANCE;
+    }
+
+    public void observe(Runnable observer) {
+        observers.add(observer);
+    }
+
+    public void unobserve(Runnable observer) {
+        observers.remove(observer);
     }
 
     public AuthRepository auth() {
@@ -123,6 +134,16 @@ public final class AppData {
             }
         }
         return result;
+    }
+
+    /** The workout that was started and not finished yet, or null. */
+    public Workout activeWorkout() {
+        for (Workout workout : workouts) {
+            if (!workout.isFinished()) {
+                return workout;
+            }
+        }
+        return null;
     }
 
     public void syncPendingWorkouts() {

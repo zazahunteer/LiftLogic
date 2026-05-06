@@ -133,10 +133,14 @@ public class SplashActivity extends AppCompatActivity {
             if (data.gyms().all().isEmpty() && !profile.hasPlan()) {
                 data.plans().regenerate();
             }
+            open(MainActivity.class);
         }
     }
 
     private void open(Class<?> screen) {
+        startActivity(new Intent(this, screen).putExtra(MainActivity.EXTRA_TAB,
+                getIntent().getIntExtra(MainActivity.EXTRA_TAB, R.id.nav_today))
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
         finish();
     }
 
