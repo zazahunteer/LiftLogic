@@ -194,6 +194,12 @@
         <item name="rippleColor">@color/ripple</item>
     </style>
 
+    <style name="Card.Hero">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">@dimen/radius_l</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="strokeColor">@color/outline</item>
+    </style>
 
 
 

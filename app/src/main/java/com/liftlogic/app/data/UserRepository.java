@@ -14,6 +14,7 @@ import com.liftlogic.app.core.model.UserProfile;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -101,6 +102,14 @@ public class UserRepository {
     /** This profile came from the cloud, so only later changes are new. */
     void rememberProfile(UserProfile profile) {
         changes.remember(PROFILE, profile);
+    }
+
+    /** Write just the selected preference. Firestore queues it locally when offline. */
+    void saveProgramChoice(UserProfile profile, String field, String value, Runnable rejected) {
+        if (changes.since(PROFILE, profile, new UserProfile()).equals(Collections.singletonList(field))) {
+            changes.remember(PROFILE, profile);
+        }
+        userDocument.update(field, value).addOnFailureListener(error -> rejected.run());
     }
 
     public void loadGyms(Source source, DataCallback<List<Gym>> callback) {

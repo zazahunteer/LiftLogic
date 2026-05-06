@@ -48,6 +48,8 @@
          roles above, so every older layout, view and style turns graphite at once. -->
     <color name="volt">@color/primary_action</color>
     <color name="on_volt">@color/on_primary_action</color>
+    <color name="volt_soft">#1FEEECE7</color>
+    <color name="volt_border">#5CEEECE7</color>
     <color name="volt_container">@color/selected_surface</color>
     <color name="on_volt_container">@color/text</color>
 
