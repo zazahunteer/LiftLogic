@@ -46,6 +46,12 @@ public class UserProfile {
     private Integer defaultRestSeconds;
     /** Training in blocks with a planned easy week, null when it is off. */
     private BlockPlan block;
+    /** Days without training the user planned. Old ones stay: a past week needs them. */
+    private List<TrainingPause> pauses = new ArrayList<>();
+
+    public List<TrainingPause> getPauses() {
+        return pauses;
+    }
 
     public BlockPlan getBlock() {
         return block;
