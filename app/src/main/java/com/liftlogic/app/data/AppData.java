@@ -90,6 +90,10 @@ public final class AppData {
         return sync.isLoaded();
     }
 
+    public SyncState syncState() {
+        return sync.state();
+    }
+
     /** Asks the server again when the last try did not succeed, for example after the internet is back. */
     public void refreshAgain() {
         sync.refreshAgain();

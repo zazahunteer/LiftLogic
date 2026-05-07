@@ -42,6 +42,10 @@ final class DataSync {
         return loaded;
     }
 
+    AppData.SyncState state() {
+        return state;
+    }
+
     void changed() {
         writes++;
     }

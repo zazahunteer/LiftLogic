@@ -74,6 +74,9 @@
     <!-- ===== Redesign: Today ===== -->
     <string name="in_progress_label">In progress</string>
 
+    <!-- ===== Redesign: Progress ===== -->
+    <string name="go_to_today">Go to Today</string>
+
     <!-- ===== Redesign: Profile ===== -->
     <string name="rest_value_min_sec">%1$d min %2$02d s</string>
     <string name="rest_value_min">%1$d min</string>

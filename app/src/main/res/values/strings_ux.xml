@@ -21,4 +21,5 @@
     <string name="first_plan_note">You can change everything later in Plan.</string>
     <string name="first_start">Start first workout</string>
     <string name="first_look_around">Look around first</string>
+    <string name="week_by_muscle">This week by muscle</string>
 </resources>

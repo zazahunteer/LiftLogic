@@ -10,6 +10,7 @@
 
     <!-- Every main screen keeps the same side margin -->
     <dimen name="screen_margin">16dp</dimen>
+    <dimen name="section_gap">28dp</dimen>
     <dimen name="card_padding">16dp</dimen>
 
     <!-- Corners: soft on cards, tighter on filters and selected controls -->

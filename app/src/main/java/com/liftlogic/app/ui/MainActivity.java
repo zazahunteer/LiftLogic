@@ -327,6 +327,8 @@ public class MainActivity extends BaseActivity implements HeaderHost {
     private static Fragment createFragment(int itemId) {
         if (itemId == R.id.nav_plan) {
             return new PlanFragment();
+        } else if (itemId == R.id.nav_progress) {
+            return new ProgressFragment();
         }
         return new TodayFragment();
     }
