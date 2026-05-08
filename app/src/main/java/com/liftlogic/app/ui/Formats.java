@@ -11,6 +11,9 @@ import java.time.LocalDate;
  * Turns numbers and dates into the short texts the screens show.
  */
 public final class Formats {
+
+    private static final String DATE = "EEE, d MMM";
+    private static final String DATE_YEAR = "EEE, d MMM yyyy";
     private static final String LONG_DATE = "EEEE, d MMMM";
 
     private Formats() {
@@ -37,6 +40,12 @@ public final class Formats {
     /** The name a session was started with, so it reads the same everywhere even after the plan changed. */
     public static String sessionName(Context context, Workout workout) {
         return dayName(context, workout.getPlanIndex(), workout.getPlanTitle());
+    }
+
+    /** A day number becomes a text like "Mon, 3 Nov". */
+    public static String day(long epochDay) {
+        LocalDate date = LocalDate.ofEpochDay(epochDay);
+        return AppLanguage.date(date.getYear() == LocalDate.now().getYear() ? DATE : DATE_YEAR).format(date);
     }
 
     /** The current day as a text like "Thursday, 12 November". */

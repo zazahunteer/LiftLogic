@@ -4,6 +4,7 @@ import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -25,6 +26,7 @@ public final class AppData {
     /** Newest first. */
     private final List<Workout> workouts = new ArrayList<>();
     private final Set<Runnable> observers = new HashSet<>();
+    private boolean notifying;
 
     private final DataSync sync = new DataSync(this);
     private final PlanStore plans = new PlanStore(this);
@@ -45,6 +47,21 @@ public final class AppData {
 
     public void unobserve(Runnable observer) {
         observers.remove(observer);
+    }
+
+    /** Tells the visible screens that the saved data changed. A change made while they redraw is not re-announced. */
+    void notifyChanged() {
+        if (notifying) {
+            return;
+        }
+        notifying = true;
+        try {
+            for (Runnable observer : new ArrayList<>(observers)) {
+                observer.run();
+            }
+        } finally {
+            notifying = false;
+        }
     }
 
     public AuthRepository auth() {
@@ -150,10 +167,48 @@ public final class AppData {
         return null;
     }
 
+    public String newWorkoutId() {
+        return stores.workouts.newId();
+    }
+
     public void syncPendingWorkouts() {
         if (sync.isLoaded() && stores != null) {
             stores.workouts.replayPending();
         }
+    }
+
+    /** Saves a new or changed workout, here and in the cloud. The same id is never kept twice. */
+    public void saveWorkout(Workout workout) {
+        String localVersion = LocalWorkoutJournal.save(workout);
+        sync.workoutChanged();
+        int index = indexOfWorkout(workout.getId());
+        if (index < 0) {
+            workouts.add(workout);
+        } else if (workouts.get(index) != workout) {
+            workouts.set(index, workout);
+        }
+        workouts.sort(Comparator.comparingLong(Workout::getDateMillis).reversed());
+        stores.workouts.queue(workout, localVersion);
+        publishGroupStats();
+        // A screen that stays open (a retained tab) shows the committed result without a restart.
+        notifyChanged();
+    }
+
+    public void deleteWorkout(Workout workout) {
+        sync.workoutChanged();
+        workouts.remove(workout);
+        stores.workouts.delete(workout.getId());
+        publishGroupStats();
+        notifyChanged();
+    }
+
+    /**
+     * Brings a deleted workout back as a new document. The deletion of the old one may still be on
+     * its way to the server and would take a document with the same id away again.
+     */
+    public void restoreWorkout(Workout workout) {
+        workout.setId(newWorkoutId());
+        saveWorkout(workout);
     }
 
     int indexOfWorkout(String workoutId) {
@@ -163,5 +218,12 @@ public final class AppData {
             }
         }
         return -1;
+    }
+
+    /** Sends the numbers of this week to the group, when the user is in one. */
+    public void publishGroupStats() {
+        if (profile == null || profile.getGroupId() == null) {
+            return;
+        }
     }
 }

@@ -5,6 +5,11 @@
     <string name="rd_resume">Resume</string>
 
     <!-- Today -->
+    <string name="rd_set_up_plan">Set up your plan</string>
+    <string name="rd_sets_of_total">%1$d of %2$d sets logged</string>
+    <string name="rd_started_on">started %1$s</string>
+    <string name="rd_scheduled_rest">Scheduled rest</string>
+    <string name="rd_rest_day">Rest day</string>
     <string name="rd_this_week">This week</string>
 
 

@@ -53,6 +53,7 @@
     <string name="tab_progress">Progress</string>
 
     <!-- Today tab -->
+    <string name="today_in_progress">Workout in progress</string>
     <string name="create_plan">Create plan</string>
     <string name="start_workout">Start workout</string>
 
@@ -68,11 +69,15 @@
     <!-- Workout screen -->
     <string name="title_workout">Workout</string>
 
+    <!-- History -->
+    <string name="workout_deleted">Workout deleted</string>
+
     <!-- ===== Redesign: shared ===== -->
     <string name="loading_timeout">This is taking longer than usual. Check the internet and try again.</string>
 
     <!-- ===== Redesign: Today ===== -->
     <string name="in_progress_label">In progress</string>
+    <string name="get_started">Get started</string>
 
     <!-- ===== Redesign: Progress ===== -->
     <string name="go_to_today">Go to Today</string>
@@ -87,4 +92,9 @@
     <string name="plan_empty_text">Set your training days and focus. The plan is built from them; no equipment list is needed.</string>
     <string name="login_title">Welcome back</string>
 
+    <!-- ===== Version 2: Today ===== -->
+    <string name="discard_workout">Discard</string>
+
+    <!-- Reported pain -->
+    <string name="widget_name">Next workout</string>
 </resources>

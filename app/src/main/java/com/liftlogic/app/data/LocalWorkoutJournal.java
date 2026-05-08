@@ -58,6 +58,10 @@ public final class LocalWorkoutJournal {
         return ids;
     }
 
+    public static void delete(String id) {
+        prefs().edit().putString(id, "deleted").commit();
+    }
+
     public static List<Workout> merge(List<Workout> cloud) {
         Map<String, Workout> all = new LinkedHashMap<>();
         for (Workout w : cloud) {

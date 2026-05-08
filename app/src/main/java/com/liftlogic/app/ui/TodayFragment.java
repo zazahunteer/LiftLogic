@@ -30,11 +30,14 @@ public class TodayFragment extends Fragment {
         }
     };
 
+    private TodayHero hero;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_today, container, false);
+        hero = new TodayHero(this, view);
         return view;
     }
 
@@ -74,5 +77,6 @@ public class TodayFragment extends Fragment {
         if (getView() == null) {
             return;
         }
+        hero.render();
     }
 }

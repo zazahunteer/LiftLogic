@@ -4,6 +4,7 @@
 <resources>
     <!-- Shared feedback -->
     <string name="gx_couldnt_save">Couldn’t save. Try again.</string>
+    <string name="gx_undo">Undo</string>
 
 
 

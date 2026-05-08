@@ -37,6 +37,8 @@ public final class Feedback {
 
     /** What happened. Each kind has one icon and one small tint; the words carry the meaning. */
     public enum Kind {
+        /** Committed, for example "Set logged". */
+        SAVED(R.drawable.ic_fb_saved, R.color.success),
         /** Committed on this device only; the cloud copy follows later. */
         LOCAL(R.drawable.ic_fb_device, R.color.info),
         /** Neutral information. */
@@ -82,6 +84,17 @@ public final class Feedback {
             return;
         }
         show(activity.findViewById(android.R.id.content), anchor, kind, text, action, onAction);
+    }
+
+    /** Something was changed or removed at once, and one tap takes it back. */
+    static void undo(Activity activity, CharSequence text, Runnable takeBack) {
+        show(activity, anchorOf(activity), Kind.SAVED, text, R.string.gx_undo, takeBack);
+    }
+
+    /** The bar at the bottom of the screen that a message must not cover, or null. */
+    @Nullable
+    private static View anchorOf(Activity activity) {
+        return activity instanceof BaseActivity ? ((BaseActivity) activity).snackbarAnchor() : null;
     }
 
     /** The same, inside a given view: a sheet passes its own root so the message stays in front. */

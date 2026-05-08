@@ -4,6 +4,7 @@
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
     <string name="plan_next">Next</string>
+    <string name="no_plan_meta">Three short questions, then your plan is ready</string>
     <string name="first_step">Step %1$d of %2$d</string>
     <string name="first_goal">What is your goal?</string>
     <string name="first_goal_note">It sets the reps, the rest and the exercises.</string>
