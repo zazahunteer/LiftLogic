@@ -6,6 +6,8 @@ import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.MuscleGroup;
 
+import java.time.DayOfWeek;
+
 /**
  * The names of muscles, movements and equipment in the language of the app. The labels inside {@code core}
  * are English: they go to the AI coach and into saved plans. The arrays follow the order of the constants,
@@ -48,6 +50,11 @@ public final class Labels {
             muscles.append(muscles.length() == 0 ? "" : ", ").append(of(context, muscle));
         }
         return muscles.toString();
+    }
+
+    /** The name of a day above a narrow column: "M", "Пн". */
+    static String shortest(Context context, DayOfWeek day) {
+        return context.getResources().getStringArray(R.array.day_letters)[day.getValue() - 1];
     }
 
     private static MuscleGroup muscle(String label) {

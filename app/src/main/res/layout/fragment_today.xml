@@ -133,7 +133,23 @@
                     android:accessibilityHeading="true"
                     android:text="@string/rd_this_week"
                     android:textAppearance="@style/Text.CardTitle" />
+
+                <TextView
+                    android:id="@+id/weekSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_s"
+                    android:textAppearance="@style/Text.Secondary.Num" />
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/weekStrip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_xs"
+                android:paddingEnd="@dimen/space_xs" />
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

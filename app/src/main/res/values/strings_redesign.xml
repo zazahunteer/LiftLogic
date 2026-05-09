@@ -11,7 +11,7 @@
     <string name="rd_scheduled_rest">Scheduled rest</string>
     <string name="rd_rest_day">Rest day</string>
     <string name="rd_this_week">This week</string>
-
+    <string name="rd_week_none">No workouts yet</string>
 
     <!-- Plan -->
     <string name="rd_day_title">Day %1$d · %2$s</string>

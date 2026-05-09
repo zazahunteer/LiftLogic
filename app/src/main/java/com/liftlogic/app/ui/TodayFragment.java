@@ -31,6 +31,7 @@ public class TodayFragment extends Fragment {
     };
 
     private TodayHero hero;
+    private TodayWeek week;
 
     @Nullable
     @Override
@@ -38,6 +39,8 @@ public class TodayFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_today, container, false);
         hero = new TodayHero(this, view);
+        week = new TodayWeek((BaseActivity) requireActivity(), view.findViewById(R.id.weekSummary),
+                view.findViewById(R.id.weekStrip), this::openHistory);
         return view;
     }
 
@@ -78,5 +81,11 @@ public class TodayFragment extends Fragment {
             return;
         }
         hero.render();
+        week.render();
+    }
+
+    /** Progress > History at one day. */
+    private void openHistory(long day) {
+        ((HeaderHost) requireActivity()).selectTab(R.id.nav_progress);
     }
 }
