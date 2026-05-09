@@ -25,6 +25,8 @@ import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.ui.views.WorkoutBar;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -154,6 +156,21 @@ public final class FirstPlanActivity extends BaseActivity {
         ask(R.string.first_days, R.string.first_days_note);
         ChipGroup days = new ChipGroup(this);
         content.addView(days);
+        String[] names = getResources().getStringArray(R.array.day_names);
+        for (int i = 0; i < names.length; i++) {
+            // The same first day as in the calendar.
+            int day = AppLanguage.firstDay().plus(i).getValue();
+            Chips.add(days, names[day - 1], day, answers.getTrainingDays().contains(day))
+                    .setOnCheckedChangeListener((chip, checked) -> {
+                        List<Integer> chosen = new ArrayList<>();
+                        for (Object tag : Chips.checkedTags(days)) {
+                            chosen.add((Integer) tag);
+                        }
+                        // Saved from Monday on, whatever day the row of chips starts with.
+                        Collections.sort(chosen);
+                        answers.setTrainingDays(chosen);
+                    });
+        }
         next.setText(R.string.first_next);
         next.setOnClickListener(tapped -> {
             if (answers.getTrainingDays().isEmpty()) {

@@ -64,6 +64,7 @@ public final class NextWorkout {
             next.workoutTitle = shown.getPlanTitle();
             next.setsDone = shown.workSets().size();
             next.setsPlanned = plannedSets(shown);
+            next.finishedDay = next.active ? -1 : ProgressData.day(shown, zone);
         }
         return next;
     }

@@ -4,16 +4,20 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.NextWorkout;
+import com.liftlogic.app.core.engine.ProgressData;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 /**
@@ -58,6 +62,8 @@ final class TodayHero {
 
         if (active != null) {
             renderActive(active);
+        } else if (workoutOfToday() != null) {
+            renderFinished(workoutOfToday());
         } else if (day == null) {
             renderNoPlan();
         } else if (isRestDay(profile)) {
@@ -151,6 +157,18 @@ final class TodayHero {
         }
         return active.getPlanTitle() == null && index < 0 ? text(R.string.today_in_progress)
                 : Formats.sessionName(today.requireContext(), active);
+    }
+
+    /** The newest workout that was finished today, or null. */
+    @Nullable
+    private static Workout workoutOfToday() {
+        long epochDay = LocalDate.now().toEpochDay();
+        for (Workout workout : AppData.get().getWorkouts()) {
+            if (workout.isFinished() && ProgressData.day(workout, ZoneId.systemDefault()) == epochDay) {
+                return workout;
+            }
+        }
+        return null;
     }
 
     /** Takes a workout away that was not meant. One with sets can be brought back. */

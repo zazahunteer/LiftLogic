@@ -56,6 +56,19 @@ public class NextWorkoutTest {
         assertEquals(2, next.nextExercises);
     }
 
+    /** The widget is drawn at midnight from the same saved numbers, without the app. */
+    @Test
+    public void theSameNumbersAreRightOnTheNextDays() {
+        workout(MONDAY, true);
+        NextWorkout next = next();
+        assertEquals(NextWorkout.Kind.DONE, next.on(MONDAY));
+        assertEquals(MONDAY.plusDays(3), next.dateAfter(MONDAY));
+        assertEquals(NextWorkout.Kind.REST_DAY, next.on(MONDAY.plusDays(1)));
+        assertEquals(MONDAY.plusDays(3), next.dateAfter(MONDAY.plusDays(1)));
+        assertEquals(NextWorkout.Kind.READY, next.on(MONDAY.plusDays(3)));
+        assertEquals("the next week too", MONDAY.plusDays(7), next.dateAfter(MONDAY.plusDays(3)));
+    }
+
     @Test
     public void aRunningWorkoutComesFirstAlsoOnTheNextDay() {
         workout(MONDAY.plusDays(1), true);
