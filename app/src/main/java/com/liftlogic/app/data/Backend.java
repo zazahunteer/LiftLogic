@@ -35,6 +35,10 @@ public final class Backend {
         return qa == null ? "" : "qa_";
     }
 
+    public static boolean emulated() {
+        return qa != null;
+    }
+
     public static FirebaseAuth auth() {
         return qa == null ? FirebaseAuth.getInstance() : FirebaseAuth.getInstance(qa);
     }

@@ -3,6 +3,11 @@
     <!-- Graphite palette. Black, gray and off-white carry the hierarchy;
          color is used only for small category icons and real status. -->
 
+    <!-- Canvas: the top of a dashboard, the middle step and the lower lift.
+         bg_canvas.xml draws them as one quiet gradient. -->
+    <color name="canvas_top">#111214</color>
+    <color name="canvas_mid">#17191C</color>
+    <color name="canvas_low">#222428</color>
     <!-- Flat fallback for workout logging, long lists, forms and dense charts -->
     <color name="canvas_flat">#151619</color>
 
@@ -17,6 +22,11 @@
     <!-- A boundary that identifies a control: 5.6:1 on the canvas -->
     <color name="outline_strong">#8A8F97</color>
 
+    <!-- The translucent control layer. The opaque one has the same look and contrast
+         for devices and settings that limit visual effects. -->
+    <color name="glass">#E61C1E22</color>
+    <color name="glass_opaque">#1F2125</color>
+    <color name="glass_stroke">#1FFFFFFF</color>
     <!-- The selected tab: a higher charcoal pill, never a hue -->
     <color name="tab_selected">#383B41</color>
 
@@ -38,6 +48,8 @@
          roles above, so every older layout, view and style turns graphite at once. -->
     <color name="volt">@color/primary_action</color>
     <color name="on_volt">@color/on_primary_action</color>
+    <color name="volt_soft">#1FEEECE7</color>
+    <color name="volt_border">#5CEEECE7</color>
     <color name="volt_container">@color/selected_surface</color>
     <color name="on_volt_container">@color/text</color>
 
@@ -49,6 +61,7 @@
 
 
     <!-- Status: icons and short marks only, the meaning is in the words -->
+    <color name="success">#7CC4B0</color>
     <color name="info">#91B9DA</color>
     <color name="danger">#F0958A</color>
     <color name="on_danger">#3B0E0A</color>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The five tabs. MainActivity names them, notifications and other screens open them. -->
+    <item name="nav_today" type="id" />
+    <item name="nav_plan" type="id" />
+    <item name="nav_progress" type="id" />
+    <item name="nav_group" type="id" />
+    <item name="nav_coach" type="id" />
+</resources>

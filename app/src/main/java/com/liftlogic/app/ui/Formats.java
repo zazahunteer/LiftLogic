@@ -3,11 +3,19 @@ package com.liftlogic.app.ui;
 import android.content.Context;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.model.Workout;
+
+import java.time.LocalDate;
 
 /**
  * Turns numbers and dates into the short texts the screens show.
  */
 public final class Formats {
+
+    private static final String DATE = "EEE, d MMM";
+    private static final String DATE_YEAR = "EEE, d MMM yyyy";
+    private static final String LONG_DATE = "EEEE, d MMMM";
+
     private Formats() {
     }
 
@@ -27,6 +35,27 @@ public final class Formats {
         }
         return title == null || title.isEmpty() ? context.getString(R.string.plan_day, planIndex + 1)
                 : context.getString(R.string.rd_day_title, planIndex + 1, title);
+    }
+
+    /** The name a session was started with, so it reads the same everywhere even after the plan changed. */
+    public static String sessionName(Context context, Workout workout) {
+        return dayName(context, workout.getPlanIndex(), workout.getPlanTitle());
+    }
+
+    /** A day number becomes a text like "Mon, 3 Nov". */
+    public static String day(long epochDay) {
+        LocalDate date = LocalDate.ofEpochDay(epochDay);
+        return AppLanguage.date(date.getYear() == LocalDate.now().getYear() ? DATE : DATE_YEAR).format(date);
+    }
+
+    /** The current day as a text like "Thursday, 12 November". */
+    public static String today() {
+        return heading(AppLanguage.date(LONG_DATE).format(LocalDate.now()));
+    }
+
+    /** Russian writes the names of days and months small, but a title still starts with a capital letter. */
+    static String heading(String text) {
+        return text.isEmpty() ? text : text.substring(0, 1).toUpperCase(AppLanguage.locale()) + text.substring(1);
     }
 
     /** 105 seconds become "1 min 45 s", 120 become "2 min", 45 become "45 s". */

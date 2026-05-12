@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_coach">Coach</string>
+    <string name="open_account">Open account</string>
+
+
+
+    <string name="progress_empty_strength">Finish a workout to see your strength over time.</string>
+</resources>

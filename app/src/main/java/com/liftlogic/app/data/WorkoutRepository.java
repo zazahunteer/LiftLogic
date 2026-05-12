@@ -1,5 +1,7 @@
 package com.liftlogic.app.data;
 
+import android.util.Log;
+
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.Query;
@@ -10,8 +12,10 @@ import com.liftlogic.app.core.model.Workout;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Reads and writes workouts in Cloud Firestore at users/{uid}/workouts/{id}.
@@ -19,14 +23,23 @@ import java.util.Map;
  * <p>
  */
 public class WorkoutRepository {
+
+    private static final String TAG = "WorkoutRepository";
+
     private final CollectionReference workouts;
     private final String uid;
     private final Map<String, String> inFlight = new HashMap<>();
+    private final Set<String> pendingDeletes = new HashSet<>();
 
     public WorkoutRepository(String uid) {
         this.uid = uid;
         workouts = Backend.db()
                 .collection("users").document(uid).collection("workouts");
+    }
+
+    /** A fresh id for a new workout. No network is needed for this. */
+    public String newId() {
+        return workouts.document().getId();
     }
 
     /** The newest workouts first, from the phone or from the server. */
@@ -67,5 +80,16 @@ public class WorkoutRepository {
             return;
         }
         inFlight.put(id, version);
+    }
+
+    public void delete(String workoutId) {
+        LocalWorkoutJournal.delete(workoutId);
+        if (inFlight.containsKey(workoutId)) {
+            pendingDeletes.add(workoutId);
+            return;
+        }
+        workouts.document(workoutId).delete()
+                .addOnSuccessListener(done -> LocalWorkoutJournal.acknowledge(uid, workoutId, "deleted"))
+                .addOnFailureListener(error -> Log.w(TAG, "Workout was not deleted", error));
     }
 }

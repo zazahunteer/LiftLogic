@@ -1,0 +1,89 @@
+package com.liftlogic.app.core.engine;
+
+import com.liftlogic.app.core.model.TrainingPause;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * The days on which nobody expects a workout. Every place that counts training days asks here, so a pause can
+ * not be forgotten in one of them. A pause changes what is expected and never what was done.
+ */
+public final class PauseCalendar {
+    private final List<TrainingPause> pauses;
+
+    private PauseCalendar(List<TrainingPause> pauses) {
+        this.pauses = pauses;
+    }
+
+    /** @param saved the pauses of the profile. Null and broken ones are left out: old profiles have none. */
+    public static PauseCalendar of(Collection<TrainingPause> saved) {
+        List<TrainingPause> clean = new ArrayList<>();
+        if (saved != null) {
+            for (TrainingPause pause : saved) {
+                if (pause != null && pause.getToEpochDay() >= pause.getFromEpochDay() && pause.getFromEpochDay() > 0) {
+                    clean.add(pause);
+                }
+            }
+        }
+        clean.sort(Comparator.comparingLong(TrainingPause::getFromEpochDay));
+        return new PauseCalendar(clean);
+    }
+
+    /** The pause of this day, or null. */
+    public TrainingPause on(long day) {
+        for (TrainingPause pause : pauses) {
+            if (day >= pause.getFromEpochDay() && day <= pause.getToEpochDay()) {
+                return pause;
+            }
+        }
+        return null;
+    }
+
+    public boolean isPaused(long day) {
+        return on(day) != null;
+    }
+
+    /** This day, or the first day after the pause it is in. */
+    public long nextFree(long day) {
+        long free = day;
+        for (TrainingPause pause = on(free); pause != null; pause = on(free)) {
+            free = pause.getToEpochDay() + 1;
+        }
+        return free;
+    }
+
+    /** Paused days between two days, both included. */
+    public int pausedDays(long from, long to) {
+        int count = 0;
+        for (long day = from; day <= to; day++) {
+            count += isPaused(day) ? 1 : 0;
+        }
+        return count;
+    }
+
+    /** The first training day on or after this day that is not paused, or -1 without training days. */
+    public long nextTraining(Collection<Integer> trainingDays, long day) {
+        if (trainingDays.isEmpty()) {
+            return -1;
+        }
+        long next = nextFree(day);
+        while (!trainingDays.contains(LocalDate.ofEpochDay(next).getDayOfWeek().getValue())) {
+            next = nextFree(next + 1);
+        }
+        return next;
+    }
+
+    /** How many training days are expected between two days, both included. */
+    public int expected(Collection<Integer> trainingDays, long from, long to) {
+        int count = 0;
+        for (long day = from; day <= to; day++) {
+            boolean trains = trainingDays.contains(LocalDate.ofEpochDay(day).getDayOfWeek().getValue());
+            count += trains && !isPaused(day) ? 1 : 0;
+        }
+        return count;
+    }
+}

@@ -31,6 +31,8 @@ final class DataSync {
     private boolean whole;
     /** Grows with every write. A server answer that was asked for before a write is not applied, but asked for again. */
     private int writes;
+    /** The part of {@link #writes} that touched workouts. */
+    private int workoutWrites;
     /** When the server answered the last time, by the clock that does not jump. */
     private long refreshedAt;
 
@@ -42,8 +44,17 @@ final class DataSync {
         return loaded;
     }
 
+    AppData.SyncState state() {
+        return state;
+    }
+
     void changed() {
         writes++;
+    }
+
+    void workoutChanged() {
+        writes++;
+        workoutWrites++;
     }
 
     /** Loads the profile, the gyms, the workouts and the days: from the phone when possible, else from the cloud. */

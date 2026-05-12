@@ -1,0 +1,102 @@
+package com.liftlogic.app.ui;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.liftlogic.app.R;
+import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.data.AppData;
+
+import java.util.List;
+
+/** The third tab: everything about results, in three places. Strength, History and Body. */
+public class ProgressFragment extends Fragment {
+    private View root;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, @Nullable Bundle state) {
+        root = LowScreen.unpin(inflater.inflate(R.layout.fragment_progress, parent, false), R.id.selectors, R.id.progressScroll);
+        return root;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (!isHidden()) {
+            render();
+        }
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && root != null && isResumed()) {
+            render();
+        }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+    }
+
+    private void render() {
+        if (root == null || !isAdded()) {
+            return;
+        }
+        ((HeaderHost) requireActivity()).setHeader(getString(R.string.tab_progress), null);
+        show(R.id.strengthSection, false);
+        show(R.id.emptyCard, false);
+        show(R.id.syncNote, false);
+        {
+            renderSyncNote();
+            if (!showNothingLogged(AppData.get().finishedWorkouts())) {
+                show(R.id.strengthSection, true);
+            }
+        }
+    }
+
+    private void show(int id, boolean visible) {
+        root.findViewById(id).setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
+    private void renderSyncNote() {
+        AppData.SyncState state = AppData.get().syncState();
+        show(R.id.syncNote, state != AppData.SyncState.SYNCED);
+        ((TextView) root.findViewById(R.id.syncNote)).setText(state == AppData.SyncState.REFRESHING
+                ? R.string.rd_sync_updating : R.string.rd_sync_saved);
+    }
+
+    /** @return true when there is no working set at all, and the card says why */
+    private boolean showNothingLogged(List<Workout> all) {
+        if (all.isEmpty()) {
+            boolean checking = AppData.get().syncState() == AppData.SyncState.REFRESHING;
+            showEmpty(checking ? R.string.rd_checking_workouts : R.string.rd_no_workouts,
+                    checking ? 0 : R.string.progress_empty_strength);
+            return true;
+        }
+        return false;
+    }
+
+    /** @param text one line about what will appear here, or 0 while the history is still loading */
+    private void showEmpty(int title, int text) {
+        show(R.id.emptyCard, true);
+        ((TextView) root.findViewById(R.id.emptyTitle)).setText(title);
+        show(R.id.emptyText, text != 0);
+        if (text != 0) {
+            ((TextView) root.findViewById(R.id.emptyText)).setText(text);
+        }
+        // With a workout in progress the Resume bar is already the next step; "Go to Today" would repeat it.
+        show(R.id.emptyAction, AppData.get().activeWorkout() == null);
+        root.findViewById(R.id.emptyAction).setOnClickListener(
+                view -> ((HeaderHost) requireActivity()).selectTab(R.id.nav_today));
+    }
+}

@@ -1,5 +1,6 @@
 package com.liftlogic.app.data;
 
+import com.google.firebase.firestore.Source;
 import com.liftlogic.app.core.engine.PlanGenerator;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.UserProfile;
@@ -12,6 +13,46 @@ public final class PlanStore {
 
     PlanStore(AppData data) {
         this.data = data;
+    }
+
+    public enum Choice {GOAL, MODE}
+
+    /** On rejection restore Firestore's local projection, including any later queued edit. */
+    public void saveChoice(Choice choice, String value, Runnable rejected) {
+        UserProfile edited = data.getProfile();
+        UserRepository repository = data.users();
+        boolean goal = choice == Choice.GOAL;
+        String previous = goal ? edited.getGoal() : edited.getPlanMode();
+        if (goal) {
+            edited.setGoal(value);
+        } else {
+            edited.setPlanMode(value);
+        }
+        data.changed();
+        repository.saveProgramChoice(edited, goal ? "goal" : "planMode", value, () ->
+                repository.loadProfile(Source.CACHE, new DataCallback<UserProfile>() {
+                    private void restore(UserProfile cached) {
+                        if (data.getProfile() != edited || data.users() != repository) {
+                            return;
+                        }
+                        if (goal && value.equals(edited.getGoal())) {
+                            edited.setGoal(cached == null ? previous : cached.getGoal());
+                        } else if (!goal && value.equals(edited.getPlanMode())) {
+                            edited.setPlanMode(cached == null ? previous : cached.getPlanMode());
+                        }
+                        rejected.run();
+                    }
+
+                    @Override
+                    public void onSuccess(UserProfile cached) {
+                        restore(cached);
+                    }
+
+                    @Override
+                    public void onError(Exception error) {
+                        restore(null);
+                    }
+                }));
     }
 
     /**

@@ -1,0 +1,185 @@
+package com.liftlogic.app.ui;
+
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.Nullable;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
+import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.NextWorkout;
+import com.liftlogic.app.core.engine.ProgressData;
+import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.data.AppData;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.List;
+
+/**
+ * The main card: what is the next step and how do I take it. It has six faces: the next workout, a workout that
+ * goes on, one that was forgotten, one finished today, a rest day and no plan. Each has one main button and at
+ * most two quiet ones.
+ */
+final class TodayHero {
+    private final TodayFragment today;
+    private final TextView label;
+    private final TextView title;
+    private final TextView meta;
+    private final LinearLayout pictures;
+    private final LinearProgressIndicator progress;
+    private final MaterialButton rest;
+    private final MaterialButton main;
+    private final MaterialButton quiet;
+    private final MaterialButton quietToo;
+
+    TodayHero(TodayFragment today, View root) {
+        this.today = today;
+        label = root.findViewById(R.id.heroLabel);
+        title = root.findViewById(R.id.workoutTitle);
+        meta = root.findViewById(R.id.workoutMeta);
+        pictures = root.findViewById(R.id.heroPictures);
+        progress = root.findViewById(R.id.heroProgress);
+        rest = root.findViewById(R.id.heroRest);
+        main = root.findViewById(R.id.startWorkout);
+        quiet = root.findViewById(R.id.heroSecondary);
+        quietToo = root.findViewById(R.id.heroTertiary);
+    }
+
+    void render() {
+        AppData data = AppData.get();
+        UserProfile profile = data.getProfile();
+        Workout active = data.activeWorkout();
+        DayPlan day = profile.nextDay();
+
+        progress.setVisibility(View.GONE);
+        quiet.setVisibility(View.GONE);
+        quietToo.setVisibility(View.GONE);
+
+        if (active != null) {
+            renderActive(active);
+        } else if (workoutOfToday() != null) {
+            renderFinished(workoutOfToday());
+        } else if (day == null) {
+            renderNoPlan();
+        } else if (isRestDay(profile)) {
+            renderRestDay(profile, day);
+        } else {
+            renderNext(data, profile, day);
+        }
+    }
+
+    private String text(int name, Object... parts) {
+        return today.getString(name, parts);
+    }
+
+    private String count(int plural, int number) {
+        return Formats.count(today.requireContext(), plural, number);
+    }
+
+    /** @param filled false when nothing has to be done today: the button is there, but it does not call */
+    private void mainAction(int text, boolean filled, Runnable run) {
+        main.setText(text);
+        ButtonStyles.setPrimary(main, filled);
+        main.setOnClickListener(view -> run.run());
+    }
+
+    private static void quietAction(MaterialButton button, CharSequence text, Runnable run) {
+        button.setVisibility(View.VISIBLE);
+        button.setText(text);
+        button.setOnClickListener(view -> run.run());
+    }
+
+    private void renderNext(AppData data, UserProfile profile, DayPlan day) {
+        int place = Math.floorMod(profile.getNextPlanIndex(), profile.getPlan().size());
+        label.setText(R.string.widget_name);
+        title.setText(Formats.dayName(today.requireContext(), place, day.getTitle()));
+    }
+
+    /** No equipment setup is needed: the only missing piece is a program. */
+    private void renderNoPlan() {
+        label.setText(R.string.get_started);
+        title.setText(R.string.rd_set_up_plan);
+        meta.setText(R.string.no_plan_meta);
+        mainAction(R.string.create_plan, true, () -> today.startActivity(
+                FirstPlanActivity.intent(today.requireContext(), false)));
+    }
+
+    private void renderActive(Workout active) {
+        int done = active.workSets().size();
+        int planned = NextWorkout.plannedSets(active);
+        boolean counts = planned > 0 && planned >= done;
+        label.setText(R.string.in_progress_label);
+        title.setText(titleOf(active));
+        String line = counts ? text(R.string.rd_sets_of_total, done, planned) : count(R.plurals.logged_sets, done);
+        meta.setText(active.getEpochDay() == LocalDate.now().toEpochDay() ? line
+                : line + " · " + text(R.string.rd_started_on, Formats.day(active.getEpochDay())));
+        if (counts) {
+            progress.setMax(planned);
+            progress.setProgress(done);
+            progress.setVisibility(View.VISIBLE);
+        }
+        if (active.getSets().isEmpty()) {
+            quietAction(quietToo, text(R.string.discard_workout), () -> discard(active));
+        }
+    }
+
+    private void renderFinished(Workout done) {
+        label.setText(R.string.ux_completed_today);
+        title.setText(Formats.sessionName(today.requireContext(), done));
+        String gym = done.getGymName();
+        String line = count(R.plurals.logged_sets, done.workSets().size())
+                + (gym == null || gym.isEmpty() ? "" : " · " + gym);
+        meta.setText(line);
+    }
+
+    /** A rest day only when the user's schedule says so. No schedule means no claim. */
+    private static boolean isRestDay(UserProfile profile) {
+        return !profile.getTrainingDays().isEmpty()
+                && !profile.getTrainingDays().contains(LocalDate.now().getDayOfWeek().getValue());
+    }
+
+    private void renderRestDay(UserProfile profile, DayPlan day) {
+        label.setText(R.string.rd_scheduled_rest);
+        title.setText(R.string.rd_rest_day);
+    }
+
+    /** The name of the workout in progress: the name it was started with, also if the plan changed since. */
+    private String titleOf(Workout active) {
+        List<DayPlan> plan = AppData.get().getProfile().getPlan();
+        int index = active.getPlanIndex();
+        if (active.getPlanTitle() == null && index >= 0 && index < plan.size()) {
+            return Formats.dayName(today.requireContext(), index, plan.get(index).getTitle());
+        }
+        return active.getPlanTitle() == null && index < 0 ? text(R.string.today_in_progress)
+                : Formats.sessionName(today.requireContext(), active);
+    }
+
+    /** The newest workout that was finished today, or null. */
+    @Nullable
+    private static Workout workoutOfToday() {
+        long epochDay = LocalDate.now().toEpochDay();
+        for (Workout workout : AppData.get().getWorkouts()) {
+            if (workout.isFinished() && ProgressData.day(workout, ZoneId.systemDefault()) == epochDay) {
+                return workout;
+            }
+        }
+        return null;
+    }
+
+    /** Takes a workout away that was not meant. One with sets can be brought back. */
+    private void discard(Workout active) {
+        AppData.get().deleteWorkout(active);
+        today.render();
+        if (!active.getSets().isEmpty()) {
+            Feedback.undo((BaseActivity) today.requireActivity(), text(R.string.workout_deleted), () -> {
+                AppData.get().restoreWorkout(active);
+                today.render();
+            });
+        }
+    }
+}

@@ -30,4 +30,8 @@
     <string name="unit_lb">lb</string>
     <string name="unit_cm">cm</string>
     <string name="unit_in">in</string>
+    <plurals name="workouts">
+        <item quantity="one">%d workout</item>
+        <item quantity="other">%d workouts</item>
+    </plurals>
 </resources>
