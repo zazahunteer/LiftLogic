@@ -179,6 +179,9 @@
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
 
+    <!-- Cuts an image to a circle -->
+    <style name="Circle" parent="Shape.Pill" />
+
     <!-- ============ CARDS ============
          Three kinds: Hero for the one thing that matters on a screen,
          Card for grouped content, Card.Flat for a list of rows. -->

@@ -24,6 +24,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.ProfilePhotoStore;
 import com.liftlogic.app.ui.views.GlassTabBar;
 
 import java.util.ArrayDeque;
@@ -128,6 +129,7 @@ public class MainActivity extends BaseActivity implements HeaderHost {
         headerTitle = findViewById(R.id.headerTitle);
         headerSubtitle = findViewById(R.id.headerSubtitle);
         headerAvatar = findViewById(R.id.headerAvatar);
+        bindAvatar();
 
         currentTab = validTab(savedInstanceState == null ? getIntent().getIntExtra(EXTRA_TAB, R.id.nav_today)
                 : savedInstanceState.getInt(KEY_TAB, R.id.nav_today));
@@ -202,6 +204,8 @@ public class MainActivity extends BaseActivity implements HeaderHost {
         if (headerAvatar == null) {
             return;
         }
+        // A new photo or name from the account appears at once on every tab.
+        bindAvatar();
     }
 
     @Override
@@ -222,6 +226,12 @@ public class MainActivity extends BaseActivity implements HeaderHost {
         if (navigation != null) {
             projectionChanged.run();
         }
+    }
+
+    private void bindAvatar() {
+        String name = AppData.get().getProfile().getName();
+        Avatars.bind(this, findViewById(R.id.headerAvatarPhoto), findViewById(R.id.headerAvatarInitials),
+                name, ProfilePhotoStore.load(this));
     }
 
     /** Shows the fragment of the tab. It is created the first time and kept after that. */
