@@ -2,6 +2,7 @@ package com.liftlogic.app.core.engine;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.time.temporal.WeekFields;
 import java.util.Locale;
 
@@ -22,7 +23,7 @@ public final class Week {
     }
 
     public static LocalDate start(LocalDate day, DayOfWeek first) {
-        return day.with(first);
+        return day.with(TemporalAdjusters.previousOrSame(first));
     }
 
     /** The first day of the week of every group, as days since 1970-01-01. */
