@@ -55,13 +55,13 @@ android {
 dependencies {
     // Screens and design
     implementation("androidx.appcompat:appcompat:1.7.1")
-    implementation("com.google.android.material:material:1.13.0")
+    implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.core:core:1.18.0")
     implementation("androidx.activity:activity:1.13.0")
     implementation("androidx.fragment:fragment:1.8.9")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
 
-    implementation("com.google.code.gson:gson:2.13.2") // durable local session journal
+    implementation("com.google.code.gson:gson:2.14.0") // durable local session journal
 
     // Firebase: login and cloud database
     implementation(platform("com.google.firebase:firebase-bom:34.13.0"))
