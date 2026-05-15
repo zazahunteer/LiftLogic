@@ -40,8 +40,31 @@ public class Workout {
         return prescriptions;
     }
 
+    /**
+     * Replacements made during this session: new exercise id -> the id it replaced
+     * (older workouts have an empty map). Sets already logged keep their original
+     * exercise id, so history always shows the variant that was really done. An original
+     * that has logged sets stays in the session, closed at the sets it already has.
+     */
+    private Map<String, String> substitutions = new HashMap<>();
+
+    public Map<String, String> getSubstitutions() {
+        return substitutions;
+    }
+
     /** Empty constructor, Firestore needs it to build the object. */
     public Workout() {
+    }
+
+    /** Every set of one exercise with the warm-ups, in the order they were logged. For showing. */
+    public List<SetEntry> allSetsOf(String exerciseId) {
+        List<SetEntry> result = new ArrayList<>();
+        for (SetEntry set : sets) {
+            if (exerciseId.equals(set.getExerciseId())) {
+                result.add(set);
+            }
+        }
+        return result;
     }
 
     /** All sets of the workout without the warm-ups. Counting and statistics use these. */
