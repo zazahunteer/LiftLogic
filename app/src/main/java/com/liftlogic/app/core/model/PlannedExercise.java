@@ -1,5 +1,7 @@
 package com.liftlogic.app.core.model;
 
+import java.util.List;
+
 /**
  * One line of the weekly plan: an exercise and how many sets to do.
  */
@@ -35,6 +37,39 @@ public class PlannedExercise {
         ACCESSORY,
         /** The third day: a few light sets with good technique. */
         LIGHT_PRACTICE
+    }
+
+    /** null inherits; zero explicitly means no rest. Old restSeconds remains backward compatible. */
+    private Integer restOverrideSeconds;
+
+    /** One target for every set, only in the copy inside a workout and only when the sets differ. Else null. */
+    private List<SetGoal> setGoals;
+
+    public List<SetGoal> getSetGoals() {
+        return setGoals;
+    }
+
+    public void setSetGoals(List<SetGoal> setGoals) {
+        this.setGoals = setGoals;
+    }
+
+    /** Neighbours with the same number are one superset or circuit. 0 stands alone. */
+    private int supersetGroup;
+
+    public int getSupersetGroup() {
+        return supersetGroup;
+    }
+
+    public void setSupersetGroup(int supersetGroup) {
+        this.supersetGroup = supersetGroup;
+    }
+
+    public Integer getRestOverrideSeconds() {
+        return restOverrideSeconds;
+    }
+
+    public void setRestOverrideSeconds(Integer value) {
+        restOverrideSeconds = value;
     }
 
     /** Empty constructor, Firestore needs it to build the object. */
@@ -78,12 +113,24 @@ public class PlannedExercise {
         return rangeMin;
     }
 
+    public void setRangeMin(int rangeMin) {
+        this.rangeMin = rangeMin;
+    }
+
     public int getRangeMax() {
         return rangeMax;
     }
 
+    public void setRangeMax(int rangeMax) {
+        this.rangeMax = rangeMax;
+    }
+
     public int getRir() {
         return rir;
+    }
+
+    public void setRir(int rir) {
+        this.rir = rir;
     }
 
     public int getRestSeconds() {
