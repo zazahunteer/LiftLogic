@@ -6,7 +6,11 @@
     <string name="gx_couldnt_save">Couldn’t save. Try again.</string>
     <string name="gx_undo">Undo</string>
 
-
+    <!-- Gym retirement -->
+    <plurals name="gx_excluded_replaced">
+        <item quantity="one">1 excluded exercise was replaced for this workout</item>
+        <item quantity="other">%d excluded exercises were replaced for this workout</item>
+    </plurals>
 
 
 

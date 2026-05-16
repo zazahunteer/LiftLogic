@@ -20,6 +20,7 @@ public class Workout {
     private String id;
     private long dateMillis;
     private long epochDay;
+    private String gymId;
     private String gymName;
     private int planIndex = -1;
     private boolean finished;
@@ -34,7 +35,16 @@ public class Workout {
     /** Exercise id to the reason of its target, for example "DELOAD". */
     private Map<String, String> reasons = new HashMap<>();
 
+    private Gym gymSnapshot;
     private Map<String, PlannedExercise> prescriptions = new HashMap<>();
+
+    public Gym getGymSnapshot() {
+        return gymSnapshot;
+    }
+
+    public void setGymSnapshot(Gym value) {
+        gymSnapshot = value;
+    }
 
     public Map<String, PlannedExercise> getPrescriptions() {
         return prescriptions;
@@ -163,8 +173,20 @@ public class Workout {
         this.epochDay = epochDay;
     }
 
+    public String getGymId() {
+        return gymId;
+    }
+
+    public void setGymId(String gymId) {
+        this.gymId = gymId;
+    }
+
     public String getGymName() {
         return gymName;
+    }
+
+    public void setGymName(String gymName) {
+        this.gymName = gymName;
     }
 
     public int getPlanIndex() {
@@ -217,5 +239,9 @@ public class Workout {
 
     public int getPlanRevision() {
         return planRevision;
+    }
+
+    public void setPlanRevision(int planRevision) {
+        this.planRevision = planRevision;
     }
 }
