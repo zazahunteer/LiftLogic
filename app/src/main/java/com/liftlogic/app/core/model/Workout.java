@@ -37,6 +37,7 @@ public class Workout {
 
     private Gym gymSnapshot;
     private Map<String, PlannedExercise> prescriptions = new HashMap<>();
+    private Map<String, Integer> restOverrides = new HashMap<>();
 
     public Gym getGymSnapshot() {
         return gymSnapshot;
@@ -60,6 +61,10 @@ public class Workout {
 
     public Map<String, String> getSubstitutions() {
         return substitutions;
+    }
+
+    public Map<String, Integer> getRestOverrides() {
+        return restOverrides;
     }
 
     /** Empty constructor, Firestore needs it to build the object. */

@@ -56,6 +56,17 @@ public class PlannedExercise {
     /** Neighbours with the same number are one superset or circuit. 0 stands alone. */
     private int supersetGroup;
 
+    /** Grows with every change of the supersets inside a running workout, so an older copy never undoes it. */
+    private int supersetVersion;
+
+    public int getSupersetVersion() {
+        return supersetVersion;
+    }
+
+    public void setSupersetVersion(int supersetVersion) {
+        this.supersetVersion = supersetVersion;
+    }
+
     public int getSupersetGroup() {
         return supersetGroup;
     }
