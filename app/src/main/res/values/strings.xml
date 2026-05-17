@@ -77,9 +77,14 @@
     <string name="plan_unlock_text">Your days and exercises stay yours. LiftLogic only sets the weight and reps of the next workout from your results, and makes a day lighter when you agree to it.</string>
     <string name="plan_unlock">Turn on progression</string>
     <string name="plan_unlock_keep">Keep it that way</string>
+    <string name="plan_minutes">about %1$d min</string>
 
     <!-- Workout screen -->
     <string name="title_workout">Workout</string>
+    <string name="workout_empty">No exercises yet. Tap Add exercise.</string>
+    <string name="add_exercise">Add exercise</string>
+    <string name="set_reps_label">Reps</string>
+    <string name="finish">Finish</string>
 
     <!-- History -->
     <string name="workout_deleted">Workout deleted</string>
@@ -105,6 +110,7 @@
     <string name="login_title">Welcome back</string>
 
     <!-- ===== Version 2: Today ===== -->
+    <string name="resume_workout">Resume workout</string>
     <string name="discard_workout">Discard</string>
     <string name="target_range">%1$d–%2$d reps</string>
     <string name="target_rest">rest %1$s</string>
@@ -132,5 +138,7 @@
     <string name="reason_as_written">As written in your plan.</string>
 
     <!-- Reported pain -->
+    <string name="skip_exercise">Skip today</string>
+    <string name="exercise_skipped">Exercise skipped</string>
     <string name="widget_name">Next workout</string>
 </resources>

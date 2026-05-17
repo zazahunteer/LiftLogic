@@ -23,6 +23,7 @@
     <dimen name="button_height_small">48dp</dimen>
     <dimen name="icon_button">48dp</dimen>
     <dimen name="touch_target">48dp</dimen>
+    <dimen name="set_tick">56dp</dimen>
     <dimen name="row_height">56dp</dimen>
     <dimen name="row_height_large">60dp</dimen>
     <dimen name="step_button">48dp</dimen>
@@ -41,6 +42,7 @@
     <dimen name="avatar">60dp</dimen>
     <!-- The account avatar in the header of the main tabs -->
     <dimen name="header_avatar">34dp</dimen>
+    <dimen name="empty_icon">64dp</dimen>
     <dimen name="header_height">64dp</dimen>
     <!-- The title line is about 38dp tall, so this puts its centre on the centre of the 48dp Coach target -->
     <dimen name="header_title_offset">5dp</dimen>

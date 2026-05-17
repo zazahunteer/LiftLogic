@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The open exercise of the workout: the picture, the last result, and its sets as a table -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/exerciseCard"
+    style="@style/Card"
+    android:layout_marginBottom="@dimen/space_s"
+    app:contentPadding="0dp"
+    app:strokeColor="@color/selected_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/card_padding"
+        android:paddingTop="@dimen/space_m"
+        android:paddingEnd="@dimen/space_m"
+        android:paddingBottom="@dimen/space_xs">
+
+
+        <!-- Shown when the exercise loads a place where the user reported pain -->
+        <LinearLayout
+            android:id="@+id/painMark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/painText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/space_s"
+                android:gravity="center_vertical"
+                android:textAppearance="@style/Text.Secondary"
+                android:textColor="@color/warning"
+                app:drawableStartCompat="@drawable/ic_fb_info"
+                app:drawableTint="@color/warning" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/painSkip"
+                    style="@style/Button.Ghost.Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/skip_exercise" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/setsHead"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_xs"
+            android:orientation="horizontal">
+
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_s"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/set_reps_label"
+                android:textAppearance="@style/Text.Caption" />
+
+            <Space
+                android:layout_width="@dimen/set_tick"
+                android:layout_height="1dp" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,4 +1,5 @@
 <resources>
+    <string name="ux_log_exercise">Log set · %1$s</string>
     <plurals name="ux_exercises"><item quantity="one">%d exercise</item><item quantity="other">%d exercises</item></plurals>
     <string name="ux_completed_today">Completed today</string>
     <string name="ux_goal_muscle">Muscle gain</string>
