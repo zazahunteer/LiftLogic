@@ -8,6 +8,8 @@ import androidx.core.content.ContextCompat;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.Week;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.time.DayOfWeek;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -27,6 +29,7 @@ public final class AppLanguage {
     private final Locale locale;
     private final Map<String, String> units = new ConcurrentHashMap<>();
     private final Map<String, DateTimeFormatter> dates = new ConcurrentHashMap<>();
+    private final Map<String, DecimalFormat> numbers = new ConcurrentHashMap<>();
 
     private AppLanguage(Locale locale, String kilograms, String pounds, String centimetres, String inches) {
         this.locale = locale;
@@ -72,6 +75,11 @@ public final class AppLanguage {
         // "12 בנובמבר": in Hebrew a day and its month are joined by a letter.
         String local = rightToLeft() ? pattern.replace("d MMM", "d בMMM") : pattern;
         return now.dates.computeIfAbsent(local, text -> DateTimeFormatter.ofPattern(text, now.locale));
+    }
+
+    static String number(String pattern, double value) {
+        return now.numbers.computeIfAbsent(pattern,
+                text -> new DecimalFormat(text, DecimalFormatSymbols.getInstance(now.locale))).format(value);
     }
 
     private static boolean rightToLeft() {

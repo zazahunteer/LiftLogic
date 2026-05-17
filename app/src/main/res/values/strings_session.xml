@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Before, during and after a workout: warm-up, supersets, the summary. -->
+<resources>
+    <string name="why_similar_start">First time: a careful weight, change it if it feels wrong</string>
+    <string name="reason_similar_start">You have not done this exercise yet. The weight is a careful guess from the exercise it replaces and is lower on purpose. If the first set is too easy, add weight in the next one.</string>
+</resources>

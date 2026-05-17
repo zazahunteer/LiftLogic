@@ -3,6 +3,7 @@
 <resources>
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
+    <string name="why_short">%1$s: you did %2$s</string>
     <string name="plan_next">Next</string>
     <string name="no_plan_meta">Three short questions, then your plan is ready</string>
     <plurals name="week_done_of">

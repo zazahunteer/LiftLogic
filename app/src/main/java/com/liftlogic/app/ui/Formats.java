@@ -6,6 +6,7 @@ import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.Workout;
 
 import java.time.LocalDate;
+import java.util.Locale;
 
 /**
  * Turns numbers and dates into the short texts the screens show.
@@ -24,6 +25,11 @@ public final class Formats {
         return context.getResources().getQuantityString(plural, number, number);
     }
 
+    /** 80.0 becomes "80", 82.5 stays "82.5". */
+    public static String weight(double kilograms) {
+        return AppLanguage.number("0.##", kilograms);
+    }
+
     /**
      * The one name of a plan day, used by Plan, Today, the Resume row and the workout:
      * "Day 3 · Quads, Glutes, Chest". The number is the day's place in the cycle.
@@ -40,6 +46,11 @@ public final class Formats {
     /** The name a session was started with, so it reads the same everywhere even after the plan changed. */
     public static String sessionName(Context context, Workout workout) {
         return dayName(context, workout.getPlanIndex(), workout.getPlanTitle());
+    }
+
+    /** 65 seconds become "1:05". */
+    public static String clock(int seconds) {
+        return String.format(Locale.US, "%d:%02d", seconds / 60, seconds % 60);
     }
 
     /** A day number becomes a text like "Mon, 3 Nov". */

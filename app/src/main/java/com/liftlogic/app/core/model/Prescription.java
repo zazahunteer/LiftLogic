@@ -14,6 +14,8 @@ public class Prescription {
         FIRST_TIME,
         /** No history in this rep range: a careful guess from another range. */
         ESTIMATED_START,
+        /** A replacement the user never did: a careful guess from the exercise it stands in for. */
+        SIMILAR_START,
         ADD_REPS,
         INCREASE_WEIGHT,
         TOO_HEAVY,
@@ -40,6 +42,8 @@ public class Prescription {
     private int rangeMax;
     /** Target reps in reserve, -1 when the plan does not say. */
     private int rir = -1;
+    /** Rest after a set in seconds, 0 to use the general setting. */
+    private int restSeconds;
     /** One target for every set, or empty when all sets are the same. */
     private List<SetGoal> goals = Collections.emptyList();
     /** A name of a {@link PlannedExercise.Role} value, or null. */
@@ -78,6 +82,7 @@ public class Prescription {
     public Prescription withPlan(int repsMax, int rir, int restSeconds) {
         this.repsMax = repsMax;
         this.rir = rir;
+        this.restSeconds = restSeconds;
         return this;
     }
 
@@ -121,5 +126,9 @@ public class Prescription {
 
     public int getRir() {
         return rir;
+    }
+
+    public int getRestSeconds() {
+        return restSeconds;
     }
 }
