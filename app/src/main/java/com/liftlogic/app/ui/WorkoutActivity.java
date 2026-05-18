@@ -15,6 +15,7 @@ import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.OpenSetStore;
 import com.liftlogic.app.ui.views.WorkoutBar;
 
 import java.util.ArrayList;
@@ -42,6 +43,7 @@ public class WorkoutActivity extends BaseActivity {
     private final List<WorkoutRow> rows = new ArrayList<>();
     private Workout workout;
     private Gym gym;
+    private OpenSetStore openSets;
     private WorkoutList adapter;
     /** The exercise that opens when the reps left of the last set are answered, or null. */
     private String afterAnswer;
@@ -62,6 +64,10 @@ public class WorkoutActivity extends BaseActivity {
 
     List<WorkoutRow> rows() {
         return rows;
+    }
+
+    OpenSetStore openSets() {
+        return openSets;
     }
 
     /** Draws the list and the bar again after any change of the sets. */
@@ -145,6 +151,7 @@ public class WorkoutActivity extends BaseActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle(Formats.sessionName(this, workout));
         }
+        openSets = new OpenSetStore(this, workout.getId());
         buildRows();
         showList(savedInstanceState);
         AppData.get().saveWorkout(workout);
