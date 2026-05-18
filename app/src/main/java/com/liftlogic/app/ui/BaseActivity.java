@@ -126,6 +126,14 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
         }
     }
 
+    /** The same, but the keyboard pushes the bar up when it opens. */
+    protected void padBottomWithKeyboard(int viewId) {
+        View view = findViewById(viewId);
+        if (view != null) {
+            SystemBars.padBottomWithKeyboard(view);
+        }
+    }
+
     @Override
     public boolean onSupportNavigateUp() {
         getOnBackPressedDispatcher().onBackPressed();

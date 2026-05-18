@@ -1,6 +1,7 @@
 package com.liftlogic.app.ui;
 
 import android.content.res.ColorStateList;
+import android.graphics.Color;
 
 import androidx.core.content.ContextCompat;
 
@@ -27,6 +28,14 @@ public final class ButtonStyles {
         ColorStateList content = ContextCompat.getColorStateList(button.getContext(),
                 primary ? R.color.button_primary_text : R.color.button_secondary_text);
         button.setBackgroundTintList(background);
+        button.setTextColor(content);
+        button.setIconTint(content);
+    }
+
+    /** The look of Button.Ghost: only words, for a button that was the main one in another state of the screen. */
+    static void setGhost(MaterialButton button) {
+        ColorStateList content = ColorStateList.valueOf(button.getContext().getColor(R.color.text));
+        button.setBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
         button.setTextColor(content);
         button.setIconTint(content);
     }

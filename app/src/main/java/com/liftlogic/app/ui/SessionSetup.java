@@ -8,8 +8,12 @@ import com.liftlogic.app.core.engine.PlanGenerator;
 import com.liftlogic.app.core.engine.ProgressionEngine;
 import com.liftlogic.app.core.engine.SessionBuilder;
 import com.liftlogic.app.core.engine.SessionTargets;
+import com.liftlogic.app.core.engine.SlotReplacement;
+import com.liftlogic.app.core.engine.TargetBasis;
+import com.liftlogic.app.core.model.BodyArea;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.Prescription;
@@ -20,6 +24,7 @@ import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.Prefs;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Starts a workout from a day of the plan and gives every exercise in it a target. */
@@ -74,6 +79,7 @@ final class SessionSetup {
      */
     Workout create(Intent start, Gym gym) {
         AppData data = AppData.get();
+        int planIndex = start.getIntExtra(WorkoutActivity.EXTRA_PLAN_INDEX, -1);
         Workout created = new Workout();
         created.setId(data.newWorkoutId());
         created.setDateMillis(System.currentTimeMillis());
@@ -82,6 +88,10 @@ final class SessionSetup {
         created.setGymId(Gym.CONVENTION_ID.equals(gym.getId()) ? null : gym.getId());
         created.setGymName(gym.getName());
         created.setGymSnapshot(copyOf(gym));
+        List<DayPlan> plan = data.getProfile().getPlan();
+        if (planIndex >= 0 && planIndex < plan.size()) {
+            fillFromPlan(created, planIndex, gym, start.getIntExtra(EXTRA_TIME, 0));
+        }
         data.saveWorkout(created);
         return created;
     }
@@ -106,6 +116,33 @@ final class SessionSetup {
             screen.showMessage(screen.getResources()
                     .getQuantityString(R.plurals.gx_excluded_replaced, replaced, replaced));
         }
+    }
+
+    /** One row for every exercise of the workout, in its order. */
+    List<WorkoutRow> rows(Workout workout, Gym gym, List<BodyArea> painful) {
+        List<WorkoutRow> rows = new ArrayList<>();
+        List<Workout> history = AppData.get().finishedWorkouts();
+        for (String id : workout.getExerciseOrder()) {
+            Exercise exercise = ExerciseCatalog.byId(id);
+            if (exercise == null) {
+                continue;
+            }
+            Prescription target = target(workout, exercise, gym, history);
+            String note = null;
+            if (SlotReplacement.isClosed(workout, id)) {
+                int logged = workout.setsOf(id).size();
+                target = target.withSets(Math.max(1, logged));
+                note = screen.getString(R.string.gx_closed_original,
+                        screen.getResources().getQuantityString(R.plurals.planned_sets, logged, logged));
+            } else if (workout.getSubstitutions().containsKey(id)) {
+                Exercise replaced = ExerciseCatalog.byId(workout.getSubstitutions().get(id));
+                note = screen.getString(R.string.gx_replaced_from,
+                        replaced == null ? workout.getSubstitutions().get(id) : ExerciseWords.name(screen, replaced));
+            }
+            rows.add(new WorkoutRow(exercise, target, TargetBasis.of(exercise, target, history), note, null));
+            SessionTargets.remember(workout, target);
+        }
+        return rows;
     }
 
     /** The target the workout started with, or a new one from the progression engine. */

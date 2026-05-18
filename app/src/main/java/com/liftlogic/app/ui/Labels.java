@@ -7,6 +7,7 @@ import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.MuscleGroup;
 
 import java.time.DayOfWeek;
+import java.util.Collection;
 
 /**
  * The names of muscles, movements and equipment in the language of the app. The labels inside {@code core}
@@ -24,6 +25,15 @@ public final class Labels {
 
     public static String of(Context context, MuscleGroup muscle) {
         return at(context, R.array.label_muscles, muscle);
+    }
+
+    /** "Quads, Glutes, Chest" */
+    public static String names(Context context, Collection<MuscleGroup> muscles) {
+        StringBuilder text = new StringBuilder();
+        for (MuscleGroup muscle : muscles) {
+            text.append(text.length() == 0 ? "" : ", ").append(of(context, muscle));
+        }
+        return text.toString();
     }
 
     /**

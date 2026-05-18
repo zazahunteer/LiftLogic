@@ -1,0 +1,118 @@
+package com.liftlogic.app.ui;
+
+import android.content.Intent;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.view.ViewCompat;
+
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+
+import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.Supersets;
+import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.core.model.Workout;
+
+import java.util.List;
+
+/** What the buttons of the open exercise do, and the changes of the list of exercises. */
+final class ExerciseCards {
+    private final WorkoutActivity screen;
+    private final ActivityResultLauncher<Intent> replacer;
+
+    /** Created with the activity: it has to register for results before it starts. */
+    ExerciseCards(WorkoutActivity screen) {
+        this.screen = screen;
+        replacer = screen.registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(), result -> {
+                    if (WorkoutActivity.hasData(result)) {
+                        onReplaced(result.getData());
+                    }
+                });
+    }
+
+    /** The three dots: the choices of the next set, then those of the exercise. */
+    void showMore(WorkoutRow row, View opener) {
+        LinearLayout content = PageUi.column(screen);
+        int margin = screen.getResources().getDimensionPixelSize(R.dimen.screen_margin);
+        content.setPadding(margin, 0, margin, margin);
+        TextView title = PageUi.text(screen, ExerciseWords.name(screen, row.exercise), R.style.Text_CardTitle);
+        ViewCompat.setAccessibilityHeading(title, true);
+        content.addView(title);
+        BottomSheetDialog[] sheet = new BottomSheetDialog[1];
+        Runnable close = () -> sheet[0].dismiss();
+        addActions(Rows.group(content), row, close);
+        sheet[0] = Sheets.show(screen, content, opener);
+    }
+
+    private void addActions(LinearLayout group, WorkoutRow row, Runnable close) {
+        String id = row.exercise.getId();
+        List<PlannedExercise> lines = Supersets.linesOf(screen.workout());
+        int line = Supersets.indexOf(lines, id);
+        if (Supersets.canLink(lines, line)) {
+            add(group, R.drawable.ic_link, R.string.superset_link, close, () -> {
+                Supersets.link(screen.workout(), id);
+                screen.rebuild();
+            });
+        }
+        if (line >= 0 && lines.get(line).getSupersetGroup() > 0) {
+            add(group, R.drawable.ic_link, R.string.superset_unlink, close, () -> {
+                Supersets.unlink(screen.workout(), id);
+                screen.rebuild();
+            });
+        }
+        add(group, R.drawable.ic_remove, R.string.gx_remove_from_workout, close, () -> {
+            if (!screen.workout().allSetsOf(id).isEmpty()) {
+                screen.showMessage(R.string.gx_cant_remove_logged);
+            } else {
+                removeWithUndo(row, R.string.gx_exercise_removed);
+            }
+        });
+    }
+
+    private void add(LinearLayout group, int icon, int label, Runnable close, Runnable run) {
+        Rows.add(group, icon, screen.getString(label), null, null, () -> {
+            close.run();
+            run.run();
+        });
+    }
+
+    /** The replacement screen changed the session; show it and offer a truthful Undo. */
+    private void onReplaced(Intent data) {
+        screen.takeFreshCopy();
+        screen.rebuild();
+    }
+
+    /** Leaves out an exercise that loads a painful place. */
+    void skip(WorkoutRow row) {
+        removeWithUndo(row, R.string.exercise_skipped);
+    }
+
+    /** Takes an exercise without sets out of the workout. Undo puts it back where it was. */
+    private void removeWithUndo(WorkoutRow row, int message) {
+        String id = row.exercise.getId();
+        int index = screen.workout().getExerciseOrder().indexOf(id);
+        if (index < 0 || !screen.workout().allSetsOf(id).isEmpty()) {
+            return;
+        }
+        remove(row);
+        screen.showFeedback(Feedback.Kind.SAVED, screen.getString(message), R.string.gx_undo, () -> {
+            Workout workout = screen.workout();
+            if (!workout.getExerciseOrder().contains(id)) {
+                workout.getExerciseOrder().add(Math.min(index, workout.getExerciseOrder().size()), id);
+                workout.getReasons().put(id, row.target.getReason().name());
+                screen.rebuild();
+                screen.open(screen.rowOf(id));
+            }
+        });
+    }
+
+    private void remove(WorkoutRow row) {
+        screen.workout().getExerciseOrder().remove(row.exercise.getId());
+        screen.workout().getReasons().remove(row.exercise.getId());
+        screen.rebuild();
+    }
+}

@@ -1,0 +1,262 @@
+package com.liftlogic.app.ui;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.view.WindowManager;
+
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResult;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.Supersets;
+import com.liftlogic.app.core.model.Gym;
+import com.liftlogic.app.core.model.SetEntry;
+import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.ui.views.WorkoutBar;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The workout in progress. One exercise is open with its sets as a table, and one tap on a tick
+ * logs a set and starts the rest.
+ * <p>
+ * Every set is saved the moment it is logged. If the app is closed in the
+ * middle, the workout is still there and can be continued.
+ * <p>
+ * This class has the life of the screen. The parts are SessionSetup (the targets), WorkoutList and
+ * OpenExercise (the list), SetTable and SetSaver (the sets), ExerciseCards (the choices of an
+ * exercise), RestPanel (the countdown) and FinishFlow (the end).
+ */
+public class WorkoutActivity extends BaseActivity {
+    public static final String EXTRA_PLAN_INDEX = "plan_index";
+    private static final String EXTRA_QUICK_EXERCISE = "quick_exercise";
+    private static final String STATE_OPEN = "open_exercise";
+    private static final String STATE_AFTER = "after";
+
+    private final SessionSetup setup = new SessionSetup(this);
+    private final ExerciseCards cards = new ExerciseCards(this);
+    private final List<WorkoutRow> rows = new ArrayList<>();
+    private Workout workout;
+    private Gym gym;
+    private WorkoutList adapter;
+    /** The exercise that opens when the reps left of the last set are answered, or null. */
+    private String afterAnswer;
+    /** The exercise order the list was last built from. */
+    private List<String> orderShown = new ArrayList<>();
+
+    static boolean hasData(ActivityResult result) {
+        return result.getResultCode() == RESULT_OK && result.getData() != null;
+    }
+
+    Workout workout() {
+        return workout;
+    }
+
+    Gym gym() {
+        return gym;
+    }
+
+    List<WorkoutRow> rows() {
+        return rows;
+    }
+
+    /** Draws the list and the bar again after any change of the sets. */
+    void setsChanged() {
+        adapter.refresh();
+        showBar();
+    }
+
+    private void showBar() {
+        float[] shares = new float[rows.size()];
+        for (int i = 0; i < shares.length; i++) {
+            shares[i] = (float) workout.plannedSetsDone(rows.get(i).exercise.getId())
+                    / Math.max(1, rows.get(i).target.getSets());
+        }
+        ((WorkoutBar) findViewById(R.id.workoutBar)).show(shares);
+    }
+
+    /** @return the card of this exercise, or null */
+    WorkoutRow rowOf(String exerciseId) {
+        for (WorkoutRow row : rows) {
+            if (row.exercise.getId().equals(exerciseId)) {
+                return row;
+            }
+        }
+        return null;
+    }
+
+    /** Opens this exercise and brings it to the top. A second tap on the open one changes nothing. */
+    void open(WorkoutRow row) {
+        if (row == null) {
+            return;
+        }
+        afterAnswer = null;
+        adapter.open(row.exercise.getId());
+    }
+
+    /**
+     * A set was logged: the rest starts, and the exercise of the next set opens by itself.
+     * @param more true while the open exercise has rows left
+     */
+    void setLogged(WorkoutRow row, boolean more) {
+        SetEntry latest = workout.getSets().get(workout.getSets().size() - 1);
+        String id = row.exercise.getId();
+        boolean turn = latest.fillsPlan() && Supersets.goesOn(workout, id);
+        String next = turn || !more ? Supersets.after(workout, id) : id;
+        setsChanged();
+        if (!next.equals(id)) {
+            open(rowOf(next));
+        }
+    }
+
+    /** The reps left were answered, or the rest is over: the exercise that waited for it opens. */
+    void goOn() {
+        if (afterAnswer != null) {
+            open(rowOf(afterAnswer));
+        }
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (!requireData()) {
+            return;
+        }
+        if (AppData.get().activeWorkout() == null && !getIntent().hasExtra(EXTRA_PLAN_INDEX)) {
+            // Nothing to resume (for example a rest notification or Resume tapped just after
+            // Finish). Only an explicit start may create a session, so a finished one is never
+            // replaced by a new empty "in progress" workout.
+            startActivity(new Intent(this, MainActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+            finish();
+            return;
+        }
+        setContentView(R.layout.activity_workout);
+        padBottomWithKeyboard(R.id.workoutControls);
+        setUpToolbar(R.string.title_workout, true);
+        // The phone lies next to the bar: the next number has to be readable without a tap.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        openWorkout();
+        // The same name as on Today and in the Resume row.
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(Formats.sessionName(this, workout));
+        }
+        buildRows();
+        showList(savedInstanceState);
+        AppData.get().saveWorkout(workout);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                leave();
+            }
+        });
+    }
+
+    /** A workout that was opened and left as it was is not kept. Everything else waits on Today. */
+    private void leave() {
+        finish();
+    }
+
+    private void openWorkout() {
+        workout = AppData.get().activeWorkout();
+        gym = SessionSetup.gymOf(workout);
+        if (workout == null) {
+            workout = setup.create(getIntent(), gym);
+        }
+        if (workout.getGymSnapshot() == null) {
+            workout.setGymSnapshot(SessionSetup.copyOf(gym));
+        }
+    }
+
+    /** Opens the exercise that was open before, the one "Log set" on Today asked for, or the next one. */
+    private void showList(Bundle saved) {
+        String wanted = saved != null ? saved.getString(STATE_OPEN) : getIntent().getStringExtra(EXTRA_QUICK_EXERCISE);
+        afterAnswer = saved == null ? null : saved.getString(STATE_AFTER);
+        WorkoutRow row = wanted == null ? null : rowOf(wanted);
+        adapter = new WorkoutList(this, cards, row != null ? wanted : Supersets.current(workout));
+        RecyclerView list = findViewById(R.id.exerciseList);
+        list.setAdapter(adapter);
+        showBar();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (adapter != null) {
+            out.putString(STATE_OPEN, adapter.openId());
+            out.putString(STATE_AFTER, afterAnswer);
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (workout == null) {
+            return;
+        }
+        Workout fresh = freshCopy();
+        if (fresh != null && !fresh.getExerciseOrder().equals(orderShown)) {
+            takeFreshCopy();
+            rebuild();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+    }
+
+    /** This workout as the app has it now, or null when it is not the active one any more. */
+    private Workout freshCopy() {
+        Workout fresh = AppData.get().activeWorkout();
+        return fresh != null && fresh.getId().equals(workout.getId()) ? fresh : null;
+    }
+
+    /** Goes on with the workout as the app has it now, when another screen or a sync replaced it. */
+    void takeFreshCopy() {
+        Workout fresh = freshCopy();
+        if (fresh != null) {
+            workout = fresh;
+        }
+    }
+
+    @Override
+    protected View snackbarAnchor() {
+        // The timer remains usable while a message is visible.
+        return findViewById(R.id.timerPanel);
+    }
+
+    private void buildRows() {
+        rows.clear();
+        rows.addAll(setup.rows(workout, gym, new ArrayList<>()));
+        orderShown = new ArrayList<>(workout.getExerciseOrder());
+        findViewById(R.id.emptyText).setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    /** Called after the list of exercises changed: new targets, new cards, save. */
+    void rebuild() {
+        buildRows();
+        adapter.notifyDataSetChanged();
+        setsChanged();
+        AppData.get().saveWorkout(workout);
+    }
+}

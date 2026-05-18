@@ -78,6 +78,13 @@ public class Prescription {
         return reason;
     }
 
+    /** The same target with another number of sets, for example an exercise closed after a replacement. */
+    public Prescription withSets(int newSets) {
+        return new Prescription(exerciseId, weight, reps, newSets, reason)
+                .withPlan(repsMax, rir, restSeconds).withRange(rangeMin, rangeMax).withRole(role)
+                .withGoals(goals.subList(0, Math.min(goals.size(), newSets)));
+    }
+
     /** Adds what the plan line says about the range, the effort and the rest. Returns this object. */
     public Prescription withPlan(int repsMax, int rir, int restSeconds) {
         this.repsMax = repsMax;

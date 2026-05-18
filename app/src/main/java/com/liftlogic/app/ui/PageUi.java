@@ -1,6 +1,7 @@
 package com.liftlogic.app.ui;
 
 import android.content.Context;
+import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -32,6 +33,13 @@ public final class PageUi {
         if (sp >= 18) {
             TextViewCompat.setLineHeight(t, Math.round(t.getTextSize() * 1.25f));
         }
+    }
+
+    /** The theme's ripple background, for a custom row that can be tapped. */
+    public static int ripple(Context c) {
+        TypedValue v = new TypedValue();
+        c.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, v, true);
+        return v.resourceId;
     }
 
     public static int dp(Context c, int n) {

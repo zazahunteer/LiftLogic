@@ -133,6 +133,7 @@ public class MainActivity extends BaseActivity implements HeaderHost {
 
         currentTab = validTab(savedInstanceState == null ? getIntent().getIntExtra(EXTRA_TAB, R.id.nav_today)
                 : savedInstanceState.getInt(KEY_TAB, R.id.nav_today));
+        findViewById(R.id.miniReturn).setOnClickListener(v -> startActivity(new Intent(this, WorkoutActivity.class)));
         navigation = findViewById(R.id.bottomNav);
         navigation.addTab(R.id.nav_today, R.drawable.ic_today, R.string.tab_today);
         navigation.addTab(R.id.nav_plan, R.drawable.ic_plan, R.string.tab_plan);
