@@ -5,12 +5,17 @@
     <!-- Shared feedback -->
     <string name="gx_couldnt_save">Couldn’t save. Try again.</string>
     <string name="gx_undo">Undo</string>
+    <string name="gx_set_logged_record">Set logged · new best</string>
+    <string name="gx_set_removed">Set removed</string>
 
     <!-- Gym retirement -->
     <plurals name="gx_excluded_replaced">
         <item quantity="one">1 excluded exercise was replaced for this workout</item>
         <item quantity="other">%d excluded exercises were replaced for this workout</item>
     </plurals>
+
+    <!-- Exercise content: technique, muscles, evidence -->
+    <string name="gx_how_to">How to do it</string>
 
     <!-- Replacement -->
     <string name="gx_replaced_from">Replaces %1$s</string>
@@ -19,6 +24,8 @@
 
 
     <!-- Workout -->
+    <string name="gx_exercise_technique_of">Exercise technique, %1$s</string>
+    <string name="gx_exercise_actions">More actions for %1$s</string>
     <string name="gx_remove_from_workout">Remove from this workout</string>
     <string name="gx_exercise_removed">Removed from this workout</string>
     <string name="gx_cant_remove_logged">It has logged sets, so it stays. Replace it instead to do the rest with another exercise.</string>

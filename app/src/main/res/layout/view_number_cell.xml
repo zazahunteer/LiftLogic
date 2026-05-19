@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A number of a set. Minus and plus appear around it after a tap (see NumberCell). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_set_cell"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <Button
+        android:id="@+id/cellMinus"
+        style="@style/Button.Step"
+        android:visibility="gone"
+        app:backgroundTint="@color/transparent"
+        app:icon="@drawable/ic_remove" />
+
+    <EditText
+        android:id="@+id/cellValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@null"
+        android:clickable="true"
+        android:focusable="false"
+        android:fontFeatureSettings="tnum"
+        android:gravity="center"
+        android:importantForAutofill="no"
+        android:minHeight="52dp"
+        android:padding="0dp"
+        android:singleLine="true"
+        android:textAppearance="@style/Text.CardTitle"
+        android:textColorHint="@color/text_muted" />
+
+    <Button
+        android:id="@+id/cellPlus"
+        style="@style/Button.Step"
+        android:visibility="gone"
+        app:backgroundTint="@color/transparent"
+        app:icon="@drawable/ic_add" />
+</LinearLayout>

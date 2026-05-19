@@ -5,6 +5,7 @@
     <string name="app_name">LiftLogic</string>
     <string name="tagline">Train smarter. Every set counts.</string>
     <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
     <string name="retry">Try again</string>
     <string name="send">Send</string>
     <!-- Read by TalkBack on the buttons beside a number -->
@@ -84,6 +85,12 @@
     <string name="workout_empty">No exercises yet. Tap Add exercise.</string>
     <string name="add_exercise">Add exercise</string>
     <string name="set_reps_label">Reps</string>
+    <string name="error_weight">Enter the weight</string>
+    <string name="error_weight_bar">Enter the weight, with the bar</string>
+    <string name="error_reps">Enter the reps</string>
+    <string name="set_badge_warm_up">W</string>
+    <string name="set_badge_drop">D</string>
+    <string name="discard">Leave</string>
     <string name="finish">Finish</string>
 
     <!-- History -->
@@ -135,6 +142,7 @@
         <item quantity="other">%1$d reps left</item>
     </plurals>
     <!-- A question with its unit: "Height, cm" -->
+    <string name="number_range">Enter a number from %1$s to %2$s</string>
     <string name="reason_as_written">As written in your plan.</string>
 
     <!-- Reported pain -->
