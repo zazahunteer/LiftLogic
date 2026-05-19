@@ -10,6 +10,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.core.view.ViewCompat;
+
 import com.liftlogic.app.R;
 
 /**
@@ -19,6 +21,21 @@ import com.liftlogic.app.R;
 public final class Rows {
 
     private Rows() {
+    }
+
+    /** A section heading. Sections are further apart than the rows inside them. */
+    public static TextView section(ViewGroup parent, CharSequence title) {
+        Context context = parent.getContext();
+        TextView heading = new TextView(context);
+        heading.setTextAppearance(R.style.Text_Section);
+        PageUi.fitLineHeight(heading);
+        heading.setText(title);
+        ViewCompat.setAccessibilityHeading(heading, true);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.topMargin = context.getResources().getDimensionPixelSize(R.dimen.section_gap);
+        params.bottomMargin = context.getResources().getDimensionPixelSize(R.dimen.space_s);
+        parent.addView(heading, params);
+        return heading;
     }
 
     /** An empty shared surface. Rows are added to it with {@link #add}. */

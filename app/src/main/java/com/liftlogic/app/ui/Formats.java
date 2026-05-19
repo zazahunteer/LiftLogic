@@ -1,6 +1,7 @@
 package com.liftlogic.app.ui;
 
 import android.content.Context;
+import android.widget.TextView;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.Workout;
@@ -28,6 +29,19 @@ public final class Formats {
     /** 80.0 becomes "80", 82.5 stays "82.5". */
     public static String weight(double kilograms) {
         return AppLanguage.number("0.##", kilograms);
+    }
+
+    /** Reads the number of a field. Gives the fallback when the field is empty or wrong. */
+    static double number(TextView field, double fallback) {
+        return number(field.getText().toString(), fallback);
+    }
+
+    static double number(String text, double fallback) {
+        try {
+            return Double.parseDouble(text.trim().replace(',', '.'));
+        } catch (NumberFormatException notANumber) {
+            return fallback;
+        }
     }
 
     /**

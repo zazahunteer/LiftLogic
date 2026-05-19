@@ -43,6 +43,7 @@ public class WorkoutActivity extends BaseActivity {
     private final List<WorkoutRow> rows = new ArrayList<>();
     private Workout workout;
     private Gym gym;
+    private SetSaver sets;
     private OpenSetStore openSets;
     private WorkoutList adapter;
     /** The exercise that opens when the reps left of the last set are answered, or null. */
@@ -66,8 +67,17 @@ public class WorkoutActivity extends BaseActivity {
         return rows;
     }
 
+    SetSaver sets() {
+        return sets;
+    }
+
     OpenSetStore openSets() {
         return openSets;
+    }
+
+    /** The sets of the open exercise, or null. */
+    SetTable table() {
+        return adapter == null ? null : adapter.table();
     }
 
     /** Draws the list and the bar again after any change of the sets. */
@@ -114,6 +124,7 @@ public class WorkoutActivity extends BaseActivity {
         boolean turn = latest.fillsPlan() && Supersets.goesOn(workout, id);
         String next = turn || !more ? Supersets.after(workout, id) : id;
         setsChanged();
+        sets.praise(latest);
         if (!next.equals(id)) {
             open(rowOf(next));
         }
@@ -151,6 +162,7 @@ public class WorkoutActivity extends BaseActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle(Formats.sessionName(this, workout));
         }
+        sets = new SetSaver(this);
         openSets = new OpenSetStore(this, workout.getId());
         buildRows();
         showList(savedInstanceState);
@@ -165,6 +177,7 @@ public class WorkoutActivity extends BaseActivity {
 
     /** A workout that was opened and left as it was is not kept. Everything else waits on Today. */
     private void leave() {
+        adapter.commit(false);
         finish();
     }
 
@@ -219,6 +232,9 @@ public class WorkoutActivity extends BaseActivity {
 
     @Override
     protected void onPause() {
+        if (adapter != null && !workout.isFinished()) {
+            adapter.commit(false);
+        }
         super.onPause();
     }
 

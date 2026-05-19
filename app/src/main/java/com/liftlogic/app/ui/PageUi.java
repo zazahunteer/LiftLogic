@@ -1,8 +1,13 @@
 package com.liftlogic.app.ui;
 
 import android.content.Context;
+import android.content.ContextWrapper;
+import android.text.InputType;
+import android.text.method.DigitsKeyListener;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -17,10 +22,20 @@ import com.liftlogic.app.R;
  * <p>
  */
 public final class PageUi {
+    /** A value this short sits on the right of its row. A longer one becomes a line under the title. */
+    private static final int DIALOG_SIDE_DP = 20;
+
     public static String goal(Context c, String goal) {
         int id = "STRENGTH".equals(goal) ? R.string.ux_goal_strength : "GENERAL".equals(goal) ? R.string.ux_goal_general
                 : "MUSCULAR_ENDURANCE".equals(goal) ? R.string.ux_goal_endurance : R.string.ux_goal_muscle;
         return c.getString(id);
+    }
+
+    public static BaseActivity host(Context context) {
+        while (context instanceof ContextWrapper && !(context instanceof BaseActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        return context instanceof BaseActivity ? (BaseActivity) context : null;
     }
 
     /**
@@ -76,5 +91,21 @@ public final class PageUi {
         b.setLayoutParams(lp);
         b.setOnClickListener(v -> run.run());
         return b;
+    }
+
+    /** A field for a number with a fraction. Android itself drops a typed comma; here both marks are kept. */
+    static <T extends TextView> T decimal(T field) {
+        field.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        field.setKeyListener(DigitsKeyListener.getInstance("0123456789.,"));
+        return field;
+    }
+
+    /** A bare field gets the side margins of a dialog. */
+    static View inDialog(View field) {
+        FrameLayout frame = new FrameLayout(field.getContext());
+        int side = dp(field.getContext(), DIALOG_SIDE_DP);
+        frame.setPadding(side, 0, side, 0);
+        frame.addView(field);
+        return frame;
     }
 }

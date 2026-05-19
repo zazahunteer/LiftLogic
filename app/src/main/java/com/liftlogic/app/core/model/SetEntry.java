@@ -36,6 +36,10 @@ public class SetEntry {
     private String type;
     private Boolean effortRecorded;
 
+    public void setEffortRecorded(Boolean value) {
+        effortRecorded = value;
+    }
+
     public static final String TYPE_WORK = "WORK";
     public static final String TYPE_WARMUP = "WARMUP";
     /** Lighter reps right after a working set. Real work, but not one of the planned sets. */
@@ -107,15 +111,39 @@ public class SetEntry {
         return weight;
     }
 
+    public void setWeight(double weight) {
+        this.weight = weight;
+    }
+
     public int getReps() {
         return reps;
+    }
+
+    public void setReps(int reps) {
+        this.reps = reps;
     }
 
     public int getRir() {
         return rir;
     }
 
+    public void setRir(int rir) {
+        this.rir = rir;
+    }
+
     public String getId() {
         return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getType() {
+        return type == null ? TYPE_WORK : type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 }

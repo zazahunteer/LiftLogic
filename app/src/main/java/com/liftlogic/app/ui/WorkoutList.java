@@ -26,6 +26,9 @@ final class WorkoutList extends RecyclerView.Adapter<WorkoutList.Holder> {
     private static final Object SAME_CARD = new Object();
 
     static final class Holder extends RecyclerView.ViewHolder {
+        /** The sets, when this is the open exercise. */
+        private SetTable table;
+
         Holder(View view) {
             super(view);
         }
@@ -34,6 +37,7 @@ final class WorkoutList extends RecyclerView.Adapter<WorkoutList.Holder> {
     private final WorkoutActivity screen;
     private final ExerciseCards cards;
     private String openId;
+    private SetTable table;
 
     WorkoutList(WorkoutActivity screen, ExerciseCards cards, String openId) {
         this.screen = screen;
@@ -49,6 +53,7 @@ final class WorkoutList extends RecyclerView.Adapter<WorkoutList.Holder> {
 
     /** Closes the open exercise and opens this one. Null closes all. */
     void open(@Nullable String exerciseId) {
+        commit(true);
         openId = exerciseId;
         refresh();
     }
@@ -58,7 +63,23 @@ final class WorkoutList extends RecyclerView.Adapter<WorkoutList.Holder> {
         if (openId != null && screen.rowOf(openId) == null) {
             openId = Supersets.current(screen.workout());
         }
+        if (openId == null) {
+            table = null;
+        }
         notifyItemRangeChanged(0, getItemCount(), SAME_CARD);
+    }
+
+    /** The sets of the open exercise, or null while it is not on the screen. */
+    @Nullable
+    SetTable table() {
+        return table;
+    }
+
+    /** Saves a number that is still open. @param ask false when the screen goes away */
+    void commit(boolean ask) {
+        if (table != null) {
+            table.commit(ask);
+        }
     }
 
     @Override
@@ -99,16 +120,29 @@ final class WorkoutList extends RecyclerView.Adapter<WorkoutList.Holder> {
             return;
         }
         WorkoutRow row = screen.rows().get(position);
-        bindLine(holder.itemView, row);
+        if (type == OPEN) {
+            table = OpenExercise.bind(screen, cards, holder.itemView, row);
+            holder.table = table;
+        } else {
+            bindLine(holder.itemView, row);
+        }
     }
 
     /** Scrolled away with a number open: the number is saved when the list stands still. */
     @Override
     public void onViewDetachedFromWindow(@NonNull Holder holder) {
+        SetTable left = holder.table;
+        if (left != null && left.isEditing()) {
+            holder.itemView.post(() -> left.commit(true));
+        }
     }
 
     @Override
     public void onViewRecycled(@NonNull Holder holder) {
+        if (holder.table == table) {
+            table = null;
+        }
+        holder.table = null;
     }
 
     private void bindLine(View view, WorkoutRow row) {

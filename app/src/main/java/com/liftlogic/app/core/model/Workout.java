@@ -218,6 +218,10 @@ public class Workout {
         return sets;
     }
 
+    public void setSets(List<SetEntry> sets) {
+        this.sets = sets == null ? new ArrayList<SetEntry>() : sets;
+    }
+
     public List<String> getExerciseOrder() {
         return exerciseOrder;
     }

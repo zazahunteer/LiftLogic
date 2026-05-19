@@ -12,6 +12,18 @@ public final class WeightUnits {
         return pounds() ? Pounds.fromKilograms(kg) : kg;
     }
 
+    public static double kg(double display) {
+        return pounds() ? Pounds.toKilograms(display) : display;
+    }
+
+    public static double fromInput(double input, double originalKg) {
+        return fromInput(input, originalKg, pounds());
+    }
+
+    public static double fromInput(double input, double originalKg, boolean pounds) {
+        return pounds ? Pounds.toKilograms(input) : input;
+    }
+
     public static String unit() {
         return AppLanguage.unit(pounds() ? "lb" : "kg");
     }

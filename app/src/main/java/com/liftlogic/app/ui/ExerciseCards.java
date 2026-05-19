@@ -14,6 +14,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.core.model.SetDraft;
 import com.liftlogic.app.core.model.Workout;
 
 import java.util.List;
@@ -45,6 +46,12 @@ final class ExerciseCards {
         BottomSheetDialog[] sheet = new BottomSheetDialog[1];
         Runnable close = () -> sheet[0].dismiss();
         addActions(Rows.group(content), row, close);
+        SetTable table = screen.table();
+        SetDraft next = table == null ? null : table.next();
+        if (next != null) {
+            table.commit(true);
+            Rows.section(content, screen.getString(R.string.next_set));
+        }
         sheet[0] = Sheets.show(screen, content, opener);
     }
 

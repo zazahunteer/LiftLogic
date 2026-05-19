@@ -1,15 +1,20 @@
 package com.liftlogic.app.ui;
 
+import android.app.Dialog;
 import android.os.Build;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleEventObserver;
@@ -109,6 +114,31 @@ public final class Sheets {
         OPEN.push(dialog);
         dialog.show();
         return dialog;
+    }
+
+    /** Puts the cursor into a field of an open sheet or dialog. The keyboard comes as soon as it can be taken. */
+    static void type(Dialog dialog, EditText field) {
+        Window window = dialog.getWindow();
+        if (window == null) {
+            return;
+        }
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        field.requestFocus();
+        Runnable keyboard = () -> WindowCompat.getInsetsController(window, field).show(WindowInsetsCompat.Type.ime());
+        if (field.hasWindowFocus()) {
+            keyboard.run();
+            return;
+        }
+        ViewTreeObserver.OnWindowFocusChangeListener waiting = new ViewTreeObserver.OnWindowFocusChangeListener() {
+            @Override
+            public void onWindowFocusChanged(boolean focused) {
+                if (focused) {
+                    field.getViewTreeObserver().removeOnWindowFocusChangeListener(this);
+                    field.post(keyboard);
+                }
+            }
+        };
+        field.getViewTreeObserver().addOnWindowFocusChangeListener(waiting);
     }
 
     private static void makeTall(BaseActivity activity, BottomSheetDialog dialog, View column) {
