@@ -46,6 +46,7 @@ public class WorkoutActivity extends BaseActivity {
     private SetSaver sets;
     private OpenSetStore openSets;
     private WorkoutList adapter;
+    private WorkoutScroll scroll;
     /** The exercise that opens when the reps left of the last set are answered, or null. */
     private String afterAnswer;
     /** The exercise order the list was last built from. */
@@ -112,6 +113,7 @@ public class WorkoutActivity extends BaseActivity {
         }
         afterAnswer = null;
         adapter.open(row.exercise.getId());
+        scroll.toTop(rows.indexOf(row));
     }
 
     /**
@@ -125,8 +127,13 @@ public class WorkoutActivity extends BaseActivity {
         String next = turn || !more ? Supersets.after(workout, id) : id;
         setsChanged();
         sets.praise(latest);
-        if (!next.equals(id)) {
+        if (next == null) {
+            scroll.toTop(rows.size());
+        } else if (!next.equals(id)) {
             open(rowOf(next));
+        } else {
+            // The rest timer takes room at the bottom.
+            scroll.keepVisible(() -> table() == null ? null : table().nextView());
         }
     }
 
@@ -199,8 +206,10 @@ public class WorkoutActivity extends BaseActivity {
         WorkoutRow row = wanted == null ? null : rowOf(wanted);
         adapter = new WorkoutList(this, cards, row != null ? wanted : Supersets.current(workout));
         RecyclerView list = findViewById(R.id.exerciseList);
+        scroll = new WorkoutScroll(list);
         list.setAdapter(adapter);
         showBar();
+        scroll.startAt(rows.indexOf(rowOf(adapter.openId())));
     }
 
     @Override
