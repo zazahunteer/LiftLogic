@@ -12,12 +12,15 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.OpenSets;
+import com.liftlogic.app.core.engine.SetCheck;
 import com.liftlogic.app.core.engine.SlotReplacement;
 import com.liftlogic.app.core.model.SetDraft;
 import com.liftlogic.app.core.model.SetEntry;
+import com.liftlogic.app.data.AppData;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -185,7 +188,18 @@ final class SetTable {
 
     /** Asks only about an unknown weight and about one that is far from the usual. */
     private void check(SetLine line, Runnable fine) {
-        {
+        double kilograms = line.kilograms();
+        SetCheck.Result check = SetCheck.of(row.exercise, line.kind(), kilograms, AppData.get().getWorkouts(),
+                screen.workout(), line.logged, row.target.getWeight());
+        if (check.kind == SetCheck.Kind.NO_WEIGHT) {
+            line.askWeight();
+        } else if (check.kind == SetCheck.Kind.UNUSUAL) {
+            new MaterialAlertDialogBuilder(screen).setTitle(numbers(line))
+                    .setMessage(screen.getString(R.string.weight_unusual,
+                            Formats.weight(WeightUnits.display(check.usual)) + " " + WeightUnits.unit()))
+                    .setNegativeButton(R.string.weight_unusual_change, null)
+                    .setPositiveButton(R.string.weight_unusual_save, (dialog, which) -> fine.run()).show();
+        } else {
             fine.run();
         }
     }

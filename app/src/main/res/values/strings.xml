@@ -87,6 +87,9 @@
     <string name="set_reps_label">Reps</string>
     <string name="error_weight">Enter the weight</string>
     <string name="error_weight_bar">Enter the weight, with the bar</string>
+    <string name="weight_unusual">Your usual weight here is about %1$s. Is this right?</string>
+    <string name="weight_unusual_save">Yes, save</string>
+    <string name="weight_unusual_change">Change</string>
     <string name="error_reps">Enter the reps</string>
     <string name="set_badge_warm_up">W</string>
     <string name="set_badge_drop">D</string>
