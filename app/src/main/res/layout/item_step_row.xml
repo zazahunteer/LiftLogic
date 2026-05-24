@@ -22,6 +22,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/Text.Title" />
+
+        <TextView
+            android:id="@+id/stepHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/Text.Caption"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout

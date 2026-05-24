@@ -51,6 +51,7 @@ final class ExerciseCards {
         if (next != null) {
             table.commit(true);
             Rows.section(content, screen.getString(R.string.next_set));
+            SetOptions.add(screen, row, null, next, content, close);
         }
         sheet[0] = Sheets.show(screen, content, opener);
     }

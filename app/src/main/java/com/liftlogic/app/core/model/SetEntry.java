@@ -44,6 +44,8 @@ public class SetEntry {
     public static final String TYPE_WARMUP = "WARMUP";
     /** Lighter reps right after a working set. Real work, but not one of the planned sets. */
     public static final String TYPE_DROP = "DROP";
+    /** A working set until no more reps were possible. */
+    public static final String TYPE_FAILURE = "FAILURE";
 
     /** Empty constructor, Firestore needs it to build the object. */
     public SetEntry() {

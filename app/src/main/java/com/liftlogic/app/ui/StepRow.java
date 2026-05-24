@@ -56,6 +56,21 @@ final class StepRow {
         parent.addView(view);
     }
 
+    /** A quiet line under the name, or null for none. */
+    StepRow hint(CharSequence text) {
+        TextView hint = view.findViewById(R.id.stepHint);
+        hint.setText(text);
+        hint.setVisibility(text == null ? View.GONE : View.VISIBLE);
+        return this;
+    }
+
+    /** What TalkBack says for the value, when the short text on the screen is not clear. */
+    StepRow say(Supplier<CharSequence> words) {
+        spoken = words;
+        refresh();
+        return this;
+    }
+
     void refresh() {
         value.setText(shown.get());
         value.setContentDescription(spoken.get());

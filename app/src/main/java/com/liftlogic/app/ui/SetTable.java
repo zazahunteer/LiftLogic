@@ -104,6 +104,7 @@ final class SetTable {
         tick.setOnClickListener(tapped -> tick(line));
         view.findViewById(R.id.setNumber).setOnClickListener(tapped -> {
             commit(true);
+            SetOptions.show(screen, row, logged, draft, line.title());
         });
         line.onNumbers(this::closeOthers, () -> commit(true));
         return line;
@@ -134,6 +135,15 @@ final class SetTable {
         if (record) {
             parts.add(screen.getString(R.string.set_record));
         }
+        String kind = SetTypePicker.name(screen, line.kind());
+        if (kind != null) {
+            parts.add(kind);
+        }
+        int rir = line.logged != null ? line.logged.effortKnown() ? line.logged.getRir() : SetDraft.NO_RIR
+                : line.draft.getRir();
+        if (rir != SetDraft.NO_RIR && SetTypePicker.asksEffort(line.kind())) {
+            parts.add(TargetText.repsLeft(screen, rir));
+        }
         return TextUtils.join(" · ", parts);
     }
 
@@ -142,9 +152,21 @@ final class SetTable {
         return done.isEmpty() ? null : done.get(done.size() - 1);
     }
 
+    /** True while the last set waits for the answer the plan wants. */
+    boolean asksRepsLeft() {
+        SetEntry last = lastLogged();
+        return row.target.getRir() >= 0 && last != null && !last.effortKnown()
+                && SetTypePicker.asksEffort(last.getType());
+    }
+
     /** The plan of this exercise names the reps left, so the last logged set asks for them. */
     private void askRepsLeft(LinearLayout answers, SetLine line) {
+        boolean asks = asksRepsLeft() && line.logged == lastLogged();
+        answers.setVisibility(asks ? View.VISIBLE : View.GONE);
         answers.removeAllViews();
+        if (!asks) {
+            return;
+        }
         TextView question = PageUi.text(screen, screen.getString(R.string.ux_rir), R.style.Text_Caption);
         answers.addView(question, new LinearLayout.LayoutParams(0, -2, 1));
         for (int i = 0; i <= QUICK_REPS_LEFT; i++) {

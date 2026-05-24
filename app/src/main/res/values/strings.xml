@@ -85,14 +85,24 @@
     <string name="workout_empty">No exercises yet. Tap Add exercise.</string>
     <string name="add_exercise">Add exercise</string>
     <string name="set_reps_label">Reps</string>
+    <string name="set_rir_none">Not recorded</string>
     <string name="error_weight">Enter the weight</string>
     <string name="error_weight_bar">Enter the weight, with the bar</string>
     <string name="weight_unusual">Your usual weight here is about %1$s. Is this right?</string>
     <string name="weight_unusual_save">Yes, save</string>
     <string name="weight_unusual_change">Change</string>
     <string name="error_reps">Enter the reps</string>
+    <string name="set_type_work">Working</string>
+    <string name="set_type_warm_up">Warm-up</string>
+    <string name="set_type_drop">Drop set</string>
+    <string name="set_type_failure">To failure</string>
+    <string name="set_chip_drop">Drop</string>
+    <string name="set_chip_failure">Failure</string>
     <string name="set_badge_warm_up">W</string>
     <string name="set_badge_drop">D</string>
+    <string name="set_note_ladder">Suggested for %1$s: %2$s. Does not count in the totals or records.</string>
+    <string name="set_note_drop">Counts in the totals, but not as one of the planned sets.</string>
+    <string name="set_note_failure">No reps were left. The weight goes up only after sets with something left.</string>
     <string name="discard">Leave</string>
     <string name="finish">Finish</string>
 
@@ -118,6 +128,9 @@
     <string name="plan_empty_title">No plan yet</string>
     <string name="plan_empty_text">Set your training days and focus. The plan is built from them; no equipment list is needed.</string>
     <string name="login_title">Welcome back</string>
+
+    <!-- ===== Version 2: shared ===== -->
+    <string name="no_value">–</string>
 
     <!-- ===== Version 2: Today ===== -->
     <string name="resume_workout">Resume workout</string>
@@ -147,6 +160,16 @@
     <!-- A question with its unit: "Height, cm" -->
     <string name="number_range">Enter a number from %1$s to %2$s</string>
     <string name="reason_as_written">As written in your plan.</string>
+
+    <!-- How hard the whole workout was -->
+    <string name="effort_optional">Optional. 1 is very easy, 10 is all you had.</string>
+    <string name="effort_1">Very easy</string>
+    <string name="effort_3">Easy</string>
+    <string name="effort_5">Moderate</string>
+    <string name="effort_7">Hard</string>
+    <string name="effort_9">Very hard</string>
+    <string name="effort_10">All you had</string>
+    <string name="effort_value">%1$d · %2$s</string>
 
     <!-- Reported pain -->
     <string name="skip_exercise">Skip today</string>

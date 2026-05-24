@@ -129,6 +129,8 @@ public class WorkoutActivity extends BaseActivity {
         sets.praise(latest);
         if (next == null) {
             scroll.toTop(rows.size());
+        } else if (!next.equals(id) && table() != null && table().asksRepsLeft()) {
+            afterAnswer = next;
         } else if (!next.equals(id)) {
             open(rowOf(next));
         } else {
@@ -141,6 +143,12 @@ public class WorkoutActivity extends BaseActivity {
     void goOn() {
         if (afterAnswer != null) {
             open(rowOf(afterAnswer));
+        }
+    }
+
+    void takeBack(SetEntry set) {
+        if (table() != null) {
+            table().takeBack(set);
         }
     }
 

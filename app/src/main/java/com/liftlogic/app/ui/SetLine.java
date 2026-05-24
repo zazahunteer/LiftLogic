@@ -80,6 +80,13 @@ final class SetLine {
         boolean counted = logged != null ? logged.fillsPlan() : draft.fillsPlan();
         badge.setText(counted ? String.valueOf(number) : screen.getString(SetEntry.TYPE_DROP.equals(kind)
                 ? R.string.set_badge_drop : R.string.set_badge_warm_up));
+        badge.setContentDescription(screen.getString(R.string.set_more_of, title()));
+    }
+
+    /** "Set 2", or the name of a set without a number. */
+    String title() {
+        boolean counted = logged != null ? logged.fillsPlan() : draft.fillsPlan();
+        return counted ? screen.getString(R.string.rd_set_number, number) : SetTypePicker.name(screen, kind());
     }
 
     String kind() {
