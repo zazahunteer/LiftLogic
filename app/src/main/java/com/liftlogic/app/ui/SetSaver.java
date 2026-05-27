@@ -3,6 +3,7 @@ package com.liftlogic.app.ui;
 import com.google.gson.Gson;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.SetLedger;
 import com.liftlogic.app.core.model.SetDraft;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
@@ -41,7 +42,10 @@ final class SetSaver {
         set.setId(id);
         Workout workout = screen.workout();
         List<SetEntry> backup = copyOf(workout.getSets());
-        workout.getSets().add(set);
+        if (!SetLedger.addOnce(workout, set)) {
+            screen.showMessage(R.string.ux_already_saved);
+            return true;
+        }
         return store(workout, backup);
     }
 
