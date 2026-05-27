@@ -12,7 +12,9 @@ import androidx.core.view.ViewCompat;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.OpenSets;
 import com.liftlogic.app.core.engine.Supersets;
+import com.liftlogic.app.core.model.BarbellExercise;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.SetDraft;
 import com.liftlogic.app.core.model.Workout;
@@ -58,6 +60,10 @@ final class ExerciseCards {
 
     private void addActions(LinearLayout group, WorkoutRow row, Runnable close) {
         String id = row.exercise.getId();
+        if (row.exercise instanceof BarbellExercise) {
+            add(group, R.drawable.ic_plates, R.string.plates, close, () -> PlateDialog.show(screen, screen.gym(),
+                    OpenSets.workingWeight(screen.workout(), row.exercise, row.target)));
+        }
         List<PlannedExercise> lines = Supersets.linesOf(screen.workout());
         int line = Supersets.indexOf(lines, id);
         if (Supersets.canLink(lines, line)) {

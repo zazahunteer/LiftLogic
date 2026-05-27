@@ -4,6 +4,7 @@
     <!-- General -->
     <string name="app_name">LiftLogic</string>
     <string name="tagline">Train smarter. Every set counts.</string>
+    <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
     <string name="retry">Try again</string>
@@ -84,6 +85,7 @@
     <string name="title_workout">Workout</string>
     <string name="workout_empty">No exercises yet. Tap Add exercise.</string>
     <string name="add_exercise">Add exercise</string>
+    <string name="plates">Plates</string>
     <string name="set_reps_label">Reps</string>
     <string name="set_rir_none">Not recorded</string>
     <string name="error_weight">Enter the weight</string>
@@ -92,6 +94,12 @@
     <string name="weight_unusual_save">Yes, save</string>
     <string name="weight_unusual_change">Change</string>
     <string name="error_reps">Enter the reps</string>
+    <string name="plates_title">Plates for the barbell</string>
+    <string name="plates_target_hint">Weight on the barbell, %1$s</string>
+    <string name="plates_bar_only">Enter a weight that is not less than the empty barbell.</string>
+    <string name="plates_empty_bar">Just the empty bar</string>
+    <string name="plates_exact">On each side: %1$s</string>
+    <string name="plates_closest">Closest possible: %1$s %2$s. On each side: %3$s</string>
     <string name="set_type_work">Working</string>
     <string name="set_type_warm_up">Warm-up</string>
     <string name="set_type_drop">Drop set</string>

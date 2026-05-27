@@ -24,6 +24,8 @@
 
 
     <!-- Workout -->
+    <string name="gx_plates_bar_hint">Bar weight, %1$s</string>
+    <string name="gx_plates_basis_note">Plates from %1$s to %2$s %3$s, as many as needed. This helper only calculates; it never changes the load you log.</string>
     <string name="gx_exercise_technique_of">Exercise technique, %1$s</string>
     <string name="gx_exercise_actions">More actions for %1$s</string>
     <string name="gx_remove_from_workout">Remove from this workout</string>
