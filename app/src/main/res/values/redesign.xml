@@ -2,4 +2,5 @@
 <string name="google_continue">Continue with Google</string>
 <string name="email_divider">or use email</string>
 <plurals name="logged_sets"><item quantity="one">%d set logged</item><item quantity="other">%d sets logged</item></plurals>
+<plurals name="planned_sets"><item quantity="one">%d set</item><item quantity="other">%d sets</item></plurals>
 </resources>

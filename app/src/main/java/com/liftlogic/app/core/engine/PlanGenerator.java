@@ -30,6 +30,8 @@ import java.util.Set;
  * the experience into reps, sets, rest and the choice of exercises.
  */
 public class PlanGenerator {
+    /** For an exercise that joins without a plan line. */
+    public static final int SETS_PER_EXERCISE = 3;
     public static final int MIN_EXERCISES = 3;
     public static final int MAX_EXERCISES = 8;
     public static final int MIN_MINUTES = 15;

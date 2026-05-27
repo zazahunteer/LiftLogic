@@ -27,6 +27,9 @@
     <color name="glass">#E61C1E22</color>
     <color name="glass_opaque">#1F2125</color>
     <color name="glass_stroke">#1FFFFFFF</color>
+    <!-- The account sheet shell: nearly opaque charcoal with a faint cold glow at the top -->
+    <color name="sheet_shell">#F51C1E22</color>
+    <color name="sheet_shell_glow">#33607A94</color>
     <!-- The selected tab: a higher charcoal pill, never a hue -->
     <color name="tab_selected">#383B41</color>
 
@@ -63,6 +66,7 @@
     <!-- Status: icons and short marks only, the meaning is in the words -->
     <color name="success">#7CC4B0</color>
     <color name="info">#91B9DA</color>
+    <color name="warning">#E0BE86</color>
     <color name="danger">#F0958A</color>
     <color name="on_danger">#3B0E0A</color>
     <color name="danger_container">#4A1B17</color>

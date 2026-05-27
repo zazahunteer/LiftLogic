@@ -1,8 +1,15 @@
 <resources>
+    <string name="ux_rir">Reps left</string>
+    <string name="ux_log_exercise">Log set · %1$s</string>
+    <string name="ux_set_not_saved">The set was not saved. Check the free space on the phone and try again. Your numbers are kept.</string>
+    <string name="ux_logged_units">%1$s %2$s × %3$s</string>
+    <string name="ux_discard_changes">Discard unsaved changes?</string>
+    <string name="ux_keep_editing">Keep editing</string>
     <plurals name="ux_exercises"><item quantity="one">%d exercise</item><item quantity="other">%d exercises</item></plurals>
     <string name="ux_completed_today">Completed today</string>
     <string name="ux_goal_muscle">Muscle gain</string>
     <string name="ux_goal_strength">Strength</string>
     <string name="ux_goal_general">General fitness</string>
     <string name="ux_goal_endurance">Muscular endurance</string>
+    <string name="ux_review_edits">Review edits</string>
 </resources>

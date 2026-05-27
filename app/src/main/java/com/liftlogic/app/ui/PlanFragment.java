@@ -88,6 +88,11 @@ public class PlanFragment extends Fragment {
         Context context = requireContext();
         View card = getLayoutInflater().inflate(R.layout.item_plan_day, days, false);
         ((TextView) card.findViewById(R.id.dayTitle)).setText(Formats.dayName(context, index, day.getTitle()));
+        String muscles = PlanWords.muscles(context, day);
+        TextView muscleLine = card.findViewById(R.id.dayMuscles);
+        muscleLine.setText(muscles);
+        muscleLine.setVisibility(muscles.isEmpty() ? View.GONE : View.VISIBLE);
+        ((TextView) card.findViewById(R.id.dayMeta)).setText(PlanWords.size(context, day));
         TextView badge = card.findViewById(R.id.dayBadge);
         badge.setVisibility(label == 0 ? View.GONE : View.VISIBLE);
         if (label != 0) {

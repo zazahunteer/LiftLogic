@@ -79,6 +79,17 @@ public class ProgressionEngineTest {
     }
 
     @Test
+    public void farBelowTheRangeLowersTheWeight() {
+        // The plan asked for 6 reps and only 3 went up. Without the saved target 3 reps would be
+        // a heavy day, which is another rep range and no longer judged here.
+        Workout last = TestData.workout(100, "bench_press", 100, 3, 0, 3);
+        SessionTargets.freeze(last, new Prescription("bench_press", 100, 6, 3, Prescription.Reason.ADD_REPS)
+                .withRange(6, 10), 90);
+        check(engine.prescribe(bench, history(last), gym, 3, null),
+                Prescription.Reason.TOO_HEAVY, 90, 6, 3);
+    }
+
+    @Test
     public void onlyTheNewestSessionCounts() {
         Workout old = TestData.workout(90, "bench_press", 60, 10, 3, 3);
         Workout last = TestData.workout(100, "bench_press", 80, 7, 2, 3);

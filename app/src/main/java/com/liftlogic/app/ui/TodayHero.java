@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -11,7 +12,10 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.NextWorkout;
 import com.liftlogic.app.core.engine.ProgressData;
+import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
@@ -98,6 +102,7 @@ final class TodayHero {
         int place = Math.floorMod(profile.getNextPlanIndex(), profile.getPlan().size());
         label.setText(R.string.widget_name);
         title.setText(Formats.dayName(today.requireContext(), place, day.getTitle()));
+        mainAction(R.string.start_workout, true, () -> openWorkout(place));
     }
 
     /** No equipment setup is needed: the only missing piece is a program. */
@@ -107,6 +112,7 @@ final class TodayHero {
         meta.setText(R.string.no_plan_meta);
         mainAction(R.string.create_plan, true, () -> today.startActivity(
                 FirstPlanActivity.intent(today.requireContext(), false)));
+        quietAction(quiet, text(R.string.empty_workout), () -> openWorkout(-1));
     }
 
     private void renderActive(Workout active) {
@@ -122,6 +128,14 @@ final class TodayHero {
             progress.setMax(planned);
             progress.setProgress(done);
             progress.setVisibility(View.VISIBLE);
+        }
+        mainAction(R.string.resume_workout, true, this::resume);
+        String next = nextExercise(active);
+        if (next != null) {
+            Exercise exercise = ExerciseCatalog.byId(next);
+            String name = exercise == null ? next : ExerciseWords.name(today.requireContext(), exercise);
+            quietAction(quiet, text(R.string.ux_log_exercise, name), () -> today.startActivity(
+                    new Intent(today.requireContext(), WorkoutActivity.class).putExtra("quick_exercise", next)));
         }
         if (active.getSets().isEmpty()) {
             quietAction(quietToo, text(R.string.discard_workout), () -> discard(active));
@@ -144,8 +158,20 @@ final class TodayHero {
     }
 
     private void renderRestDay(UserProfile profile, DayPlan day) {
+        int place = Math.floorMod(profile.getNextPlanIndex(), profile.getPlan().size());
         label.setText(R.string.rd_scheduled_rest);
         title.setText(R.string.rd_rest_day);
+        mainAction(R.string.rd_train_anyway, false, () -> openWorkout(place));
+    }
+
+    /** The exercise of the next set. When all are done, more sets of the first one. */
+    @Nullable
+    private static String nextExercise(Workout active) {
+        if (active.getExerciseOrder().isEmpty()) {
+            return null;
+        }
+        String current = Supersets.current(active);
+        return current != null ? current : active.getExerciseOrder().get(0);
     }
 
     /** The name of the workout in progress: the name it was started with, also if the plan changed since. */
@@ -169,6 +195,22 @@ final class TodayHero {
             }
         }
         return null;
+    }
+
+    /** Without a day of the plan the screen only opens what is going on and never starts a new workout. */
+    private void resume() {
+        today.startActivity(new Intent(today.requireContext(), WorkoutActivity.class));
+    }
+
+    /** @param planIndex the day of the plan to train, or -1 for a workout without a plan */
+    private void openWorkout(int planIndex) {
+        openWorkout(planIndex, 0);
+    }
+
+    /** @param minutes the time there is today, 0 for the whole day of the plan */
+    private void openWorkout(int planIndex, int minutes) {
+        today.startActivity(new Intent(today.requireContext(), WorkoutActivity.class)
+                .putExtra(WorkoutActivity.EXTRA_PLAN_INDEX, planIndex).putExtra(SessionSetup.EXTRA_TIME, minutes));
     }
 
     /** Takes a workout away that was not meant. One with sets can be brought back. */

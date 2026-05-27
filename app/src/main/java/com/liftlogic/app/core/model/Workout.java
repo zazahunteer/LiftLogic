@@ -20,6 +20,7 @@ public class Workout {
     private String id;
     private long dateMillis;
     private long epochDay;
+    private String gymId;
     private String gymName;
     private int planIndex = -1;
     private boolean finished;
@@ -34,14 +35,51 @@ public class Workout {
     /** Exercise id to the reason of its target, for example "DELOAD". */
     private Map<String, String> reasons = new HashMap<>();
 
+    private Gym gymSnapshot;
     private Map<String, PlannedExercise> prescriptions = new HashMap<>();
+    private Map<String, Integer> restOverrides = new HashMap<>();
+
+    public Gym getGymSnapshot() {
+        return gymSnapshot;
+    }
+
+    public void setGymSnapshot(Gym value) {
+        gymSnapshot = value;
+    }
 
     public Map<String, PlannedExercise> getPrescriptions() {
         return prescriptions;
     }
 
+    /**
+     * Replacements made during this session: new exercise id -> the id it replaced
+     * (older workouts have an empty map). Sets already logged keep their original
+     * exercise id, so history always shows the variant that was really done. An original
+     * that has logged sets stays in the session, closed at the sets it already has.
+     */
+    private Map<String, String> substitutions = new HashMap<>();
+
+    public Map<String, String> getSubstitutions() {
+        return substitutions;
+    }
+
+    public Map<String, Integer> getRestOverrides() {
+        return restOverrides;
+    }
+
     /** Empty constructor, Firestore needs it to build the object. */
     public Workout() {
+    }
+
+    /** Every set of one exercise with the warm-ups, in the order they were logged. For showing. */
+    public List<SetEntry> allSetsOf(String exerciseId) {
+        List<SetEntry> result = new ArrayList<>();
+        for (SetEntry set : sets) {
+            if (exerciseId.equals(set.getExerciseId())) {
+                result.add(set);
+            }
+        }
+        return result;
     }
 
     /** All sets of the workout without the warm-ups. Counting and statistics use these. */
@@ -140,8 +178,20 @@ public class Workout {
         this.epochDay = epochDay;
     }
 
+    public String getGymId() {
+        return gymId;
+    }
+
+    public void setGymId(String gymId) {
+        this.gymId = gymId;
+    }
+
     public String getGymName() {
         return gymName;
+    }
+
+    public void setGymName(String gymName) {
+        this.gymName = gymName;
     }
 
     public int getPlanIndex() {
@@ -166,6 +216,10 @@ public class Workout {
 
     public List<SetEntry> getSets() {
         return sets;
+    }
+
+    public void setSets(List<SetEntry> sets) {
+        this.sets = sets == null ? new ArrayList<SetEntry>() : sets;
     }
 
     public List<String> getExerciseOrder() {
@@ -194,5 +248,9 @@ public class Workout {
 
     public int getPlanRevision() {
         return planRevision;
+    }
+
+    public void setPlanRevision(int planRevision) {
+        this.planRevision = planRevision;
     }
 }

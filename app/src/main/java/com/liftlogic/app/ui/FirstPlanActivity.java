@@ -216,6 +216,8 @@ public final class FirstPlanActivity extends BaseActivity {
             DayPlan day = plan.get(i);
             View card = LayoutInflater.from(this).inflate(R.layout.item_first_day, content, false);
             ((TextView) card.findViewById(R.id.dayTitle)).setText(Formats.dayName(this, i, day.getTitle()));
+            String meta = PlanWords.muscles(this, day) + "\n" + PlanWords.size(this, day);
+            ((TextView) card.findViewById(R.id.dayMeta)).setText(meta);
             content.addView(card);
         }
         next.setText(data.finishedWorkouts().isEmpty() ? R.string.first_start : R.string.start_workout);
@@ -225,6 +227,9 @@ public final class FirstPlanActivity extends BaseActivity {
     private void save(boolean start) {
         startActivity(new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        if (start) {
+            startActivity(new Intent(this, WorkoutActivity.class).putExtra(WorkoutActivity.EXTRA_PLAN_INDEX, 0));
+        }
         finish();
     }
 }

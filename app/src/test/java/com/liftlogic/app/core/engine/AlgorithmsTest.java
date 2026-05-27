@@ -3,6 +3,7 @@ package com.liftlogic.app.core.engine;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import com.liftlogic.app.core.TestData;
@@ -21,6 +22,7 @@ import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +32,8 @@ import java.util.Set;
  * Tests of the algorithms: plates, plateau, substitution graph, plan, volume, voice.
  */
 public class AlgorithmsTest {
+    private static final List<String> NOTHING_BLOCKED = Collections.emptyList();
+
     @Test
     public void platesWhereTakingTheBiggestFirstFails() {
         List<PlateStack> stacks = Arrays.asList(new PlateStack(25, 1), new PlateStack(10, 3));
@@ -105,6 +109,43 @@ public class AlgorithmsTest {
         }
         for (Exercise exercise : ExerciseCatalog.all()) {
             assertTrue(exercise.getId(), exercise.getMinReps() < exercise.getMaxReps());
+        }
+    }
+
+    @Test
+    public void dijkstraFindsTheShortestWay() {
+        Map<String, Integer> distances = new SubstitutionGraph().shortestDistances("bench_press");
+
+        assertEquals(Integer.valueOf(0), distances.get("bench_press"));
+        assertEquals(Integer.valueOf(1), distances.get("db_bench_press"));
+        assertEquals(Integer.valueOf(2), distances.get("incline_db_press"));
+        // Two ways lead to the push-up, both through one stop: 1 + 2.
+        assertEquals(Integer.valueOf(3), distances.get("push_up"));
+        // The cable fly is 3 away through the dumbbell press, not 6 through the push-up.
+        assertEquals(Integer.valueOf(3), distances.get("cable_fly"));
+        assertNull(distances.get("squat"));
+    }
+
+    @Test
+    public void substituteDependsOnTheGym() {
+        SubstitutionGraph graph = new SubstitutionGraph();
+        Exercise bench = ExerciseCatalog.byId("bench_press");
+
+        assertEquals("db_bench_press",
+                graph.findSubstitute(bench, TestData.gym(Equipment.DUMBBELLS), NOTHING_BLOCKED).getId());
+        assertEquals("push_up",
+                graph.findSubstitute(bench, TestData.gym(), NOTHING_BLOCKED).getId());
+        assertEquals("incline_db_press", graph.findSubstitute(bench, TestData.gym(Equipment.DUMBBELLS),
+                Arrays.asList("db_bench_press")).getId());
+
+        // Without any equipment there is nothing for the back.
+        assertNull(graph.findSubstitute(ExerciseCatalog.byId("barbell_row"), TestData.gym(), NOTHING_BLOCKED));
+
+        List<Exercise> forSquat = graph.alternatives(ExerciseCatalog.byId("squat"),
+                TestData.fullGym(), NOTHING_BLOCKED, 3);
+        assertEquals(3, forSquat.size());
+        for (Exercise exercise : forSquat) {
+            assertEquals(MuscleGroup.QUADS, exercise.getPrimary());
         }
     }
 

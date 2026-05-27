@@ -1,0 +1,48 @@
+package com.liftlogic.app.ui;
+
+import android.content.Context;
+
+import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.SessionTime;
+import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.ExerciseCatalog;
+import com.liftlogic.app.core.model.MuscleGroup;
+import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.Prefs;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+/** A plan day and its lines in a few plain words. */
+final class PlanWords {
+    /** More names than this do not fit into one line. */
+    private static final int MOST_MUSCLES = 3;
+
+    private PlanWords() {
+    }
+
+    /** "Chest, Back, Biceps": what the day trains most, the biggest share first. */
+    static String muscles(Context context, DayPlan day) {
+        Map<MuscleGroup, Integer> sets = new EnumMap<>(MuscleGroup.class);
+        for (PlannedExercise line : day.getExercises()) {
+            Exercise exercise = ExerciseCatalog.byId(line.getExerciseId());
+            if (exercise != null) {
+                sets.merge(exercise.getPrimary(), line.getSets(), Integer::sum);
+            }
+        }
+        List<MuscleGroup> order = new ArrayList<>(sets.keySet());
+        order.sort((first, second) -> sets.get(second) - sets.get(first));
+        return Labels.names(context, order.subList(0, Math.min(MOST_MUSCLES, order.size())));
+    }
+
+    /** "7 exercises · about 55 min". */
+    static String size(Context context, DayPlan day) {
+        int minutes = SessionTime.minutes(day, AppData.get().getProfile(), new Prefs(context).getRestSeconds());
+        String exercises = Formats.count(context, R.plurals.ux_exercises, day.getExercises().size());
+        return minutes <= 0 ? exercises : exercises + " · " + context.getString(R.string.plan_minutes, minutes);
+    }
+}

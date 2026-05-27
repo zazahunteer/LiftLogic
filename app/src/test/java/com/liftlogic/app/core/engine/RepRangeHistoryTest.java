@@ -78,6 +78,28 @@ public class RepRangeHistoryTest {
     }
 
     @Test
+    public void missingTheTargetIsNotAnotherRange() {
+        // The plan asked for 8 to 10 reps and only 5 went up: the weight was too heavy.
+        Workout failed = TestData.workout(100, BENCH_ID, 90, 5, 0, 3);
+        Prescription asked = next(line(8, 10), Collections.<Workout>emptyList());
+        SessionTargets.freeze(failed, new Prescription(BENCH_ID, 90, 8, 3, Prescription.Reason.ADD_REPS)
+                .withPlan(10, -1, 0).withRange(asked.getRangeMin(), asked.getRangeMax()), 90);
+        Prescription next = next(line(8, 10), Collections.singletonList(failed));
+        assertEquals(Prescription.Reason.TOO_HEAVY, next.getReason());
+        assertEquals(80, next.getWeight(), 0);
+    }
+
+    @Test
+    public void aHeavySingleInsteadOfThePlanIsNotTheNewWorkingWeight() {
+        List<Workout> history = plain(80, 8);
+        Workout single = TestData.workout(102, BENCH_ID, 120, 1, 0, 1);
+        SessionTargets.freeze(single, new Prescription(BENCH_ID, 80, 9, 3, Prescription.Reason.ADD_REPS)
+                .withRange(6, 10), 90);
+        history.add(single);
+        assertEquals(80, next(line(6, 10), history).getWeight(), 0);
+    }
+
+    @Test
     public void aFlatHeavyDayDoesNotUnloadTheVolumeDay() {
         List<Workout> history = new ArrayList<>();
         for (int i = 0; i < 5; i++) {

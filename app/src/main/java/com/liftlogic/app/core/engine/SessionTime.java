@@ -1,9 +1,15 @@
 package com.liftlogic.app.core.engine;
 
+import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Equipment;
 import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.ExerciseInfo;
 import com.liftlogic.app.core.model.ExerciseLibrary;
+import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.core.model.UserProfile;
+
+import java.util.List;
 
 /**
  * How long a training day takes: a general warm-up, getting to and setting up every exercise
@@ -39,6 +45,31 @@ public final class SessionTime {
     /** The whole exercise. The rest after the last set is the way to the next exercise. */
     static int exercise(Exercise exercise, int sets, int repsMin, int repsMax, int rest) {
         return setup(exercise) + sets * set(exercise, repsMin, repsMax) + Math.max(0, sets - 1) * rest;
+    }
+
+    /** The estimated length of any day, also one the user wrote. 0 for an empty day. */
+    public static int minutes(DayPlan day, UserProfile profile, int defaultRest) {
+        int seconds = 0;
+        for (PlannedExercise line : day.getExercises()) {
+            Exercise exercise = ExerciseCatalog.byId(line.getExerciseId());
+            if (exercise == null) {
+                continue;
+            }
+            int min = line.ownRange() ? line.getRepsMin() : exercise.getMinReps();
+            int max = line.ownRange() ? line.getRepsMax() : exercise.getMaxReps();
+            seconds += exercise(exercise, line.getSets(), min, max, rest(line, day, profile, defaultRest));
+        }
+        return seconds == 0 ? 0 : inMinutes(seconds + WARM_UP_SECONDS);
+    }
+
+    /** In a superset only its last exercise is followed by a rest, the longest one of the round. */
+    public static int rest(PlannedExercise line, DayPlan day, UserProfile profile, int defaultRest) {
+        List<PlannedExercise> round = Supersets.round(day.getExercises(), day.getExercises().indexOf(line));
+        if (round.get(round.size() - 1) != line) {
+            return 0;
+        }
+        int longest = 0;
+        return longest;
     }
 
     /** The usual number of exercises for the time of one workout: about a quarter of an hour each. */

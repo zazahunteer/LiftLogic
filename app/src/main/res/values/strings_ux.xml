@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Texts of the simpler screens (branch ux). -->
 <resources>
+    <string name="ux_reps_left_hint">How many more could you do?</string>
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
+    <string name="add_set">Add set</string>
+    <string name="why_short">%1$s: you did %2$s</string>
+    <string name="next_set">Next set</string>
+    <string name="set_column">Set</string>
+    <string name="set_delete">Delete set</string>
+    <string name="set_more_of">%1$s, more choices</string>
+    <string name="set_record">New record</string>
+    <string name="set_say">Say the set</string>
+    <string name="set_say_note">The numbers are filled in. You tick the set.</string>
+    <string name="weight_each_column">%1$s each</string>
+    <string name="set_weight_name">Weight</string>
     <string name="plan_next">Next</string>
+    <string name="empty_workout">Empty workout</string>
     <string name="no_plan_meta">Three short questions, then your plan is ready</string>
     <plurals name="week_done_of">
         <item quantity="one">%1$d of %2$d workouts</item>

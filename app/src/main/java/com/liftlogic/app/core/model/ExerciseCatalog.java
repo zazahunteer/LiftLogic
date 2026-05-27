@@ -312,6 +312,17 @@ public final class ExerciseCatalog {
         return EXERCISES.containsKey(id);
     }
 
+    /** The exercises whose main muscle is this one, most important first. */
+    public static List<Exercise> forMuscle(MuscleGroup muscle) {
+        List<Exercise> result = new ArrayList<>();
+        for (Exercise exercise : EXERCISES.values()) {
+            if (exercise.getPrimary() == muscle) {
+                result.add(exercise);
+            }
+        }
+        return result;
+    }
+
     public static List<Link> links() {
         return Collections.unmodifiableList(LINKS);
     }

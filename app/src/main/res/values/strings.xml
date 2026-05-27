@@ -4,7 +4,9 @@
     <!-- General -->
     <string name="app_name">LiftLogic</string>
     <string name="tagline">Train smarter. Every set counts.</string>
+    <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
     <string name="retry">Try again</string>
     <string name="send">Send</string>
     <!-- Read by TalkBack on the buttons beside a number -->
@@ -52,6 +54,18 @@
     <string name="tab_plan">Plan</string>
     <string name="tab_progress">Progress</string>
 
+    <!-- Targets and reasons -->
+    <string name="reason_first_time">First time. Pick a weight that leaves 2 reps left.</string>
+    <string name="reason_estimated_start">You have not trained this rep range yet. The weight is a careful estimate from your other sets, so change it if it feels wrong.</string>
+    <string name="reason_add_reps">Same weight, try to add reps.</string>
+    <string name="reason_increase_weight">You reached the top of the range. The weight goes up.</string>
+    <string name="reason_too_heavy">Last time was too heavy. The weight goes down a little.</string>
+    <string name="reason_hold">Repeat the last workout.</string>
+    <string name="reason_maxed_out">You reached the top of the range. Try a harder exercise.</string>
+    <string name="reason_deload">No progress over several similar workouts. This one is lighter, to recover.</string>
+    <string name="reason_after_deload">Back to work after the easy week.</string>
+    <string name="reason_light_day">Lighter workout today, as you chose. No record attempts.</string>
+
     <!-- Today tab -->
     <string name="today_in_progress">Workout in progress</string>
     <string name="create_plan">Create plan</string>
@@ -65,9 +79,40 @@
     <string name="plan_unlock_text">Your days and exercises stay yours. LiftLogic only sets the weight and reps of the next workout from your results, and makes a day lighter when you agree to it.</string>
     <string name="plan_unlock">Turn on progression</string>
     <string name="plan_unlock_keep">Keep it that way</string>
+    <string name="plan_minutes">about %1$d min</string>
 
     <!-- Workout screen -->
     <string name="title_workout">Workout</string>
+    <string name="workout_empty">No exercises yet. Tap Add exercise.</string>
+    <string name="add_exercise">Add exercise</string>
+    <string name="plates">Plates</string>
+    <string name="set_reps_label">Reps</string>
+    <string name="set_rir_none">Not recorded</string>
+    <string name="error_weight">Enter the weight</string>
+    <string name="error_weight_bar">Enter the weight, with the bar</string>
+    <string name="weight_unusual">Your usual weight here is about %1$s. Is this right?</string>
+    <string name="weight_unusual_save">Yes, save</string>
+    <string name="weight_unusual_change">Change</string>
+    <string name="error_reps">Enter the reps</string>
+    <string name="plates_title">Plates for the barbell</string>
+    <string name="plates_target_hint">Weight on the barbell, %1$s</string>
+    <string name="plates_bar_only">Enter a weight that is not less than the empty barbell.</string>
+    <string name="plates_empty_bar">Just the empty bar</string>
+    <string name="plates_exact">On each side: %1$s</string>
+    <string name="plates_closest">Closest possible: %1$s %2$s. On each side: %3$s</string>
+    <string name="set_type_work">Working</string>
+    <string name="set_type_warm_up">Warm-up</string>
+    <string name="set_type_drop">Drop set</string>
+    <string name="set_type_failure">To failure</string>
+    <string name="set_chip_drop">Drop</string>
+    <string name="set_chip_failure">Failure</string>
+    <string name="set_badge_warm_up">W</string>
+    <string name="set_badge_drop">D</string>
+    <string name="set_note_ladder">Suggested for %1$s: %2$s. Does not count in the totals or records.</string>
+    <string name="set_note_drop">Counts in the totals, but not as one of the planned sets.</string>
+    <string name="set_note_failure">No reps were left. The weight goes up only after sets with something left.</string>
+    <string name="discard">Leave</string>
+    <string name="finish">Finish</string>
 
     <!-- History -->
     <string name="workout_deleted">Workout deleted</string>
@@ -92,9 +137,50 @@
     <string name="plan_empty_text">Set your training days and focus. The plan is built from them; no equipment list is needed.</string>
     <string name="login_title">Welcome back</string>
 
+    <!-- ===== Version 2: shared ===== -->
+    <string name="no_value">–</string>
+
     <!-- ===== Version 2: Today ===== -->
+    <string name="resume_workout">Resume workout</string>
     <string name="discard_workout">Discard</string>
+    <string name="target_range">%1$d–%2$d reps</string>
+    <string name="target_rest">rest %1$s</string>
+    <!-- The short reason next to the target. %1$s is a weight with its unit, "2.5 kg" -->
+    <string name="why_increase">+%1$s: last time every set reached %2$d reps</string>
+    <string name="why_add_reps">+1 rep: last time %1$s</string>
+    <string name="why_too_heavy">−%1$s: last time %2$s was below the range</string>
+    <string name="why_hold_no_reserve">Same weight: last time you had no reps left</string>
+    <string name="why_hold_recovery">Same as last time: you chose an easier day</string>
+    <string name="why_deload">−%1$s: no progress lately, so an easier workout</string>
+    <string name="why_after_deload">+%1$s: back to the weight before the easier workout</string>
+    <string name="why_light_day">Easier today, as you chose</string>
+    <string name="why_first_time">First time: pick a weight that leaves 2 reps</string>
+    <string name="why_estimate">New rep range: an estimate from your other sets</string>
+    <string name="why_maxed_out">Top of the range: try a harder variant</string>
+    <string name="why_as_written">As written in your plan</string>
+    <string name="why_no_weight">No weight yet: pick one that leaves 2 reps</string>
+    <!-- The sets of one exercise with one weight: "80 kg × 10, 10, 9" -->
+    <string name="weight_by_reps">%1$s × %2$s</string>
+    <plurals name="reps_left">
+        <item quantity="one">%1$d rep left</item>
+        <item quantity="other">%1$d reps left</item>
+    </plurals>
+    <!-- A question with its unit: "Height, cm" -->
+    <string name="number_range">Enter a number from %1$s to %2$s</string>
+    <string name="reason_as_written">As written in your plan.</string>
+
+    <!-- How hard the whole workout was -->
+    <string name="effort_optional">Optional. 1 is very easy, 10 is all you had.</string>
+    <string name="effort_1">Very easy</string>
+    <string name="effort_3">Easy</string>
+    <string name="effort_5">Moderate</string>
+    <string name="effort_7">Hard</string>
+    <string name="effort_9">Very hard</string>
+    <string name="effort_10">All you had</string>
+    <string name="effort_value">%1$d · %2$s</string>
 
     <!-- Reported pain -->
+    <string name="skip_exercise">Skip today</string>
+    <string name="exercise_skipped">Exercise skipped</string>
     <string name="widget_name">Next workout</string>
 </resources>

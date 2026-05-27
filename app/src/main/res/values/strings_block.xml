@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Training blocks with a planned easy week -->
+<resources>
+    <string name="reason_easy_week">The planned easy week at the end of your block: 10% less weight and one set fewer. You recover now, so the next block starts from your full weights. This week does not count as a step back.</string>
+    <string name="why_easy_week">Planned easy week of your block</string>
+</resources>

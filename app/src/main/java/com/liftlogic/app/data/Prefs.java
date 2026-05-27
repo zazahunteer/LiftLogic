@@ -12,6 +12,7 @@ public class Prefs {
     private static final String KEY_REST_SECONDS = "rest_seconds";
     private static final String KEY_HAD_ACCOUNT = "had_account";
 
+    public static final int DEFAULT_REST_SECONDS = 120;
     public static final int MIN_REST_SECONDS = 30;
     public static final int MAX_REST_SECONDS = 300;
 
@@ -19,6 +20,10 @@ public class Prefs {
 
     public Prefs(Context context) {
         preferences = context.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
+    }
+
+    public int getRestSeconds() {
+        return preferences.getInt(KEY_REST_SECONDS, DEFAULT_REST_SECONDS);
     }
 
     public void setRestSeconds(int seconds) {
