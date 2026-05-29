@@ -1,5 +1,7 @@
 package com.liftlogic.app.ui;
 
+import android.view.HapticFeedbackConstants;
+
 import com.google.gson.Gson;
 
 import com.liftlogic.app.R;
@@ -99,6 +101,7 @@ final class SetSaver {
 
     /** The only message after a tick: a new record. Everything else is visible in the row itself. */
     void praise(SetEntry set) {
+        screen.getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
         if (isRecord(set)) {
             screen.showFeedback(Feedback.Kind.SAVED, screen.getString(R.string.gx_set_logged_record), 0, null);
         }
