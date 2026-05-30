@@ -10,6 +10,7 @@ import com.liftlogic.app.core.model.SetDraft;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.RestStore;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -116,5 +117,6 @@ final class SetSaver {
     /** Takes a set out of the workout, with the rest it started. */
     void remove(SetEntry set) {
         AppData.get().saveWorkout(screen.workout());
+        new RestStore(screen).undo(set.getId());
     }
 }

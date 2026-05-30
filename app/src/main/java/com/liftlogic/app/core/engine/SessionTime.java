@@ -69,6 +69,9 @@ public final class SessionTime {
             return 0;
         }
         int longest = 0;
+        for (PlannedExercise part : round) {
+            longest = Math.max(longest, RestPolicy.seconds(part, day, profile, defaultRest));
+        }
         return longest;
     }
 

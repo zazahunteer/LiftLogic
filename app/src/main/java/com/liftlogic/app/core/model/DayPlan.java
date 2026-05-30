@@ -39,6 +39,12 @@ public class DayPlan {
     private int minutesLow;
     private int minutesHigh;
 
+    private Integer defaultRestSeconds;
+
+    public Integer getDefaultRestSeconds() {
+        return defaultRestSeconds;
+    }
+
     /** Empty constructor, Firestore needs it to build the object. */
     public DayPlan() {
     }

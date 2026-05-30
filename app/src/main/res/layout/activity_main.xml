@@ -55,6 +55,17 @@
                 android:textAppearance="@style/Text.Title" />
 
             <Button
+                android:id="@+id/miniRest"
+                style="@style/Button.Ghost.Muted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:maxLines="1"
+                android:paddingStart="@dimen/space_s"
+                android:paddingEnd="@dimen/space_s"
+                android:text="@string/ux_current_rest" />
+
+            <Button
                 android:id="@+id/miniReturn"
                 style="@style/Button.Ghost"
                 android:layout_width="wrap_content"

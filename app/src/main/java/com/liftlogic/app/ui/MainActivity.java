@@ -7,6 +7,7 @@ import android.os.Looper;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -22,9 +23,11 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.RestClock;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.ProfilePhotoStore;
+import com.liftlogic.app.data.RestStore;
 import com.liftlogic.app.ui.views.GlassTabBar;
 
 import java.util.ArrayDeque;
@@ -77,11 +80,23 @@ public class MainActivity extends BaseActivity implements HeaderHost {
                 mini.setVisibility(wanted);
             }
             if (workout != null) {
+                RestStore store = new RestStore(MainActivity.this);
+                RestClock clock = store.read();
+                long left = clock != null && workout.getId().equals(clock.sessionId) ? store.left(clock) : 0;
                 TextView title = findViewById(R.id.miniTitle);
                 String name = Formats.sessionName(MainActivity.this, workout);
                 if (!name.contentEquals(title.getText())) {
                     title.setText(name);
                     findViewById(R.id.miniReturn).setContentDescription(getString(R.string.rd_resume_named, name));
+                }
+                Button rest = findViewById(R.id.miniRest);
+                rest.setVisibility(left > 0 ? View.VISIBLE : View.GONE);
+                String label =
+                        Formats.clock((int) Math.ceil(left / 1000.0)) + (clock != null && clock.paused ? getString(
+                                R.string.ux_paused) : "");
+                if (!rest.getText().toString().equals(label)) {
+                    rest.setText(label);
+                    rest.setContentDescription(getString(R.string.ux_rest_remaining, label));
                 }
             }
             miniHandler.postDelayed(this, 500);

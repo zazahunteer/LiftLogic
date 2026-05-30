@@ -195,6 +195,9 @@ public final class AppData {
     }
 
     public void deleteWorkout(Workout workout) {
+        if (!workout.isFinished()) {
+            LocalWorkoutJournal.clearRestFor(workout.getId());
+        }
         sync.workoutChanged();
         workouts.remove(workout);
         stores.workouts.delete(workout.getId());
