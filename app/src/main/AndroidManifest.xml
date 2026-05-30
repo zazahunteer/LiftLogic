@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Lets the app notice when the internet goes away and comes back. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Notifications: rest timer, workout reminders, weekly report. Asked at runtime on Android 13+. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Other apps this app talks to: text to speech, speech recognition, camera. -->
     <queries>

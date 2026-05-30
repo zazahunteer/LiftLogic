@@ -54,6 +54,11 @@
     <string name="tab_plan">Plan</string>
     <string name="tab_progress">Progress</string>
 
+    <!-- Notifications -->
+    <string name="channel_timer">Rest timer</string>
+    <string name="channel_reminders">Workout reminders</string>
+    <string name="channel_reports">Progress reports</string>
+
     <!-- Targets and reasons -->
     <string name="reason_first_time">First time. Pick a weight that leaves 2 reps left.</string>
     <string name="reason_estimated_start">You have not trained this rep range yet. The weight is a careful estimate from your other sets, so change it if it feels wrong.</string>
