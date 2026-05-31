@@ -58,6 +58,10 @@
     <string name="channel_timer">Rest timer</string>
     <string name="channel_reminders">Workout reminders</string>
     <string name="channel_reports">Progress reports</string>
+    <string name="timer_title">Rest: %1$s</string>
+    <string name="timer_add">+15</string>
+    <string name="timer_skip">Skip</string>
+    <string name="speech_rest_over">Rest is over.</string>
 
     <!-- Targets and reasons -->
     <string name="reason_first_time">First time. Pick a weight that leaves 2 reps left.</string>
@@ -187,5 +191,7 @@
     <!-- Reported pain -->
     <string name="skip_exercise">Skip today</string>
     <string name="exercise_skipped">Exercise skipped</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_resume">Resume</string>
     <string name="widget_name">Next workout</string>
 </resources>
