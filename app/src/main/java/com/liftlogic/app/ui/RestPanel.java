@@ -69,6 +69,7 @@ final class RestPanel implements RestTimerService.Listener {
         time = screen.findViewById(R.id.timerText);
         next = screen.findViewById(R.id.timerNext);
         progress = screen.findViewById(R.id.timerProgress);
+        panel.setOnClickListener(v -> RestEditor.show(screen, screen.workout()));
         View less = screen.findViewById(R.id.timerLess);
         View add = screen.findViewById(R.id.timerAdd);
         View skip = screen.findViewById(R.id.timerSkip);

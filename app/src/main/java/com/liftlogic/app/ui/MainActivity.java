@@ -98,6 +98,7 @@ public class MainActivity extends BaseActivity implements HeaderHost {
                     rest.setText(label);
                     rest.setContentDescription(getString(R.string.ux_rest_remaining, label));
                 }
+                rest.setOnClickListener(v -> RestEditor.show(MainActivity.this, workout));
             }
             miniHandler.postDelayed(this, 500);
         }

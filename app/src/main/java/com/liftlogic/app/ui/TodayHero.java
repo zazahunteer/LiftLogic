@@ -54,6 +54,12 @@ final class TodayHero {
         main = root.findViewById(R.id.startWorkout);
         quiet = root.findViewById(R.id.heroSecondary);
         quietToo = root.findViewById(R.id.heroTertiary);
+        rest.setOnClickListener(button -> {
+            Workout active = AppData.get().activeWorkout();
+            if (active != null) {
+                RestEditor.show((BaseActivity) today.requireActivity(), active);
+            }
+        });
     }
 
     void render() {

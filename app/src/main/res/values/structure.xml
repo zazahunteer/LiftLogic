@@ -2,12 +2,25 @@
     <string name="ux_rir">Reps left</string>
     <string name="ux_log_exercise">Log set · %1$s</string>
     <string name="ux_current_rest">Rest now</string>
+    <string name="ux_current_rest_scope">These buttons change only this rest.</string>
     <string name="ux_plus_15">+15 seconds</string>
+    <string name="ux_minus_15">−15 seconds</string>
+    <string name="ux_pause_resume">Pause / Resume</string>
+    <string name="ux_total_seconds">Length in seconds</string>
+    <string name="ux_exercise_today">For this exercise today</string>
+    <string name="ux_apply_duration">Use this length</string>
     <string name="ux_skip_rest">Skip rest</string>
+    <string name="ux_save_to_plan">Save to plan</string>
+    <string name="ux_plan_changed">The plan is different now. Change the day in Plan.</string>
+    <string name="ux_template_scope">Change the rest of this exercise in the plan too? The workout in progress stays as it is.</string>
+    <string name="ux_invalid_duration">Enter 0–7200 seconds</string>
     <string name="ux_paused">\u0020· Paused</string>
+    <string name="ux_close">Close</string>
     <string name="ux_set_not_saved">The set was not saved. Check the free space on the phone and try again. Your numbers are kept.</string>
     <string name="ux_logged_units">%1$s %2$s × %3$s</string>
     <string name="ux_rest_remaining">Rest · %1$s</string>
+    <string name="ux_pause_rest">Pause rest</string>
+    <string name="ux_resume_rest">Resume rest</string>
     <string name="ux_discard_changes">Discard unsaved changes?</string>
     <string name="ux_keep_editing">Keep editing</string>
     <plurals name="ux_exercises"><item quantity="one">%d exercise</item><item quantity="other">%d exercises</item></plurals>
