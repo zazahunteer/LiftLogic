@@ -45,6 +45,7 @@ public class WorkoutActivity extends BaseActivity {
     private Gym gym;
     private SetSaver sets;
     private OpenSetStore openSets;
+    private RestPanel rest;
     private WorkoutList adapter;
     private WorkoutScroll scroll;
     /** The exercise that opens when the reps left of the last set are answered, or null. */
@@ -122,6 +123,7 @@ public class WorkoutActivity extends BaseActivity {
      */
     void setLogged(WorkoutRow row, boolean more) {
         SetEntry latest = workout.getSets().get(workout.getSets().size() - 1);
+        rest.start(row, latest);
         String id = row.exercise.getId();
         boolean turn = latest.fillsPlan() && Supersets.goesOn(workout, id);
         String next = turn || !more ? Supersets.after(workout, id) : id;
@@ -179,6 +181,7 @@ public class WorkoutActivity extends BaseActivity {
         }
         sets = new SetSaver(this);
         openSets = new OpenSetStore(this, workout.getId());
+        rest = new RestPanel(this);
         buildRows();
         showList(savedInstanceState);
         AppData.get().saveWorkout(workout);
@@ -232,6 +235,9 @@ public class WorkoutActivity extends BaseActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        if (rest != null) {
+            rest.onStart();
+        }
     }
 
     @Override
@@ -257,6 +263,9 @@ public class WorkoutActivity extends BaseActivity {
 
     @Override
     protected void onStop() {
+        if (rest != null) {
+            rest.onStop();
+        }
         super.onStop();
     }
 

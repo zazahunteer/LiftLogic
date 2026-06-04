@@ -43,7 +43,15 @@
         <item name="android:letterSpacing">-0.01</item>
     </style>
 
-
+    <!-- One big number: a logged energy value, a timer, a central chart result -->
+    <style name="Text.Hero">
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:fontFamily">@font/geist_bold</item>
+        <item name="fontFamily">@font/geist_bold</item>
+        <item name="android:textSize">@dimen/text_hero</item>
+        <item name="lineHeight">54sp</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
 
     <!-- A heading of a section inside a screen -->
     <style name="Text.Section">

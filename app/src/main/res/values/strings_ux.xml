@@ -13,6 +13,8 @@
     <string name="set_record">New record</string>
     <string name="set_say">Say the set</string>
     <string name="set_say_note">The numbers are filled in. You tick the set.</string>
+    <string name="timer_less">−15</string>
+    <string name="timer_less_spoken">15 seconds less</string>
     <string name="weight_each_column">%1$s each</string>
     <string name="set_weight_name">Weight</string>
     <string name="plan_next">Next</string>
