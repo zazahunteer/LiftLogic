@@ -175,6 +175,7 @@ final class RestPanel implements RestTimerService.Listener {
             store.start(workout.getId(), logged.getId(), current.exercise.getId(), seconds);
             if (seconds > 0) {
                 RestTimerService.start(screen, seconds, text, following == null ? text : speech(following));
+                screen.notifications.askForRestTimer();
             }
         } catch (IllegalStateException notAllowed) {
             // Android did not allow the service to start now. The workout goes on without the timer.

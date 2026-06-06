@@ -193,6 +193,14 @@
     <string name="effort_10">All you had</string>
     <string name="effort_value">%1$d · %2$s</string>
 
+    <!-- Notifications -->
+    <string name="notify_title">Turn on notifications?</string>
+    <string name="notify_why_rest">LiftLogic shows the rest countdown in a notification, so you see it when the screen is locked or another app is open.</string>
+    <string name="notify_not_now">Not now</string>
+    <string name="notify_continue">Continue</string>
+    <string name="notify_open_settings">Open settings</string>
+    <string name="notify_still_off">Notifications are off for LiftLogic</string>
+
     <!-- Reported pain -->
     <string name="skip_exercise">Skip today</string>
     <string name="exercise_skipped">Exercise skipped</string>
