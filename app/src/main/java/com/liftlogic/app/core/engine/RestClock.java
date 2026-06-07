@@ -24,6 +24,9 @@ public final class RestClock {
         if (paused) {
             return Math.max(0, remaining);
         }
+        if (currentBoot != boot && wall < anchorWall) {
+            return 0;
+        }
         long passed = currentBoot == boot && elapsed >= anchorElapsed ? elapsed - anchorElapsed : wall - anchorWall;
         return Math.max(0, remaining - Math.max(0, passed));
     }
