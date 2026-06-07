@@ -43,6 +43,9 @@ public final class SessionTargets {
      */
     public static void freeze(Workout workout, Prescription target, PlannedExercise planned, DayPlan day,
             UserProfile profile, int usualRest) {
+        int rest = RestPolicy.seconds(planned, day, profile, usualRest);
+        target.withPlan(target.getRepsMax(), target.getRir(), rest);
+        freeze(workout, target, rest);
         if (planned != null) {
             workout.getPrescriptions().get(target.getExerciseId()).setSupersetGroup(planned.getSupersetGroup());
         }

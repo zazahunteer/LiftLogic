@@ -54,6 +54,15 @@
     <string name="tab_plan">Plan</string>
     <string name="tab_progress">Progress</string>
 
+    <!-- Notifications -->
+    <string name="channel_timer">Rest timer</string>
+    <string name="channel_reminders">Workout reminders</string>
+    <string name="channel_reports">Progress reports</string>
+    <string name="timer_title">Rest: %1$s</string>
+    <string name="timer_add">+15</string>
+    <string name="timer_skip">Skip</string>
+    <string name="speech_rest_over">Rest is over.</string>
+
     <!-- Targets and reasons -->
     <string name="reason_first_time">First time. Pick a weight that leaves 2 reps left.</string>
     <string name="reason_estimated_start">You have not trained this rep range yet. The weight is a careful estimate from your other sets, so change it if it feels wrong.</string>
@@ -94,6 +103,11 @@
     <string name="weight_unusual_save">Yes, save</string>
     <string name="weight_unusual_change">Change</string>
     <string name="error_reps">Enter the reps</string>
+    <string name="next_none">Last set done</string>
+    <string name="next_exercise">Next: %1$s</string>
+    <string name="speech_next_weight">Next: %1$s, %2$s kilos, %3$s.</string>
+    <string name="speech_next_pounds">Next: %1$s, %2$s pounds, %3$s.</string>
+    <string name="speech_next_reps">Next: %1$s, %2$s.</string>
     <string name="plates_title">Plates for the barbell</string>
     <string name="plates_target_hint">Weight on the barbell, %1$s</string>
     <string name="plates_bar_only">Enter a weight that is not less than the empty barbell.</string>
@@ -179,8 +193,18 @@
     <string name="effort_10">All you had</string>
     <string name="effort_value">%1$d · %2$s</string>
 
+    <!-- Notifications -->
+    <string name="notify_title">Turn on notifications?</string>
+    <string name="notify_why_rest">LiftLogic shows the rest countdown in a notification, so you see it when the screen is locked or another app is open.</string>
+    <string name="notify_not_now">Not now</string>
+    <string name="notify_continue">Continue</string>
+    <string name="notify_open_settings">Open settings</string>
+    <string name="notify_still_off">Notifications are off for LiftLogic</string>
+
     <!-- Reported pain -->
     <string name="skip_exercise">Skip today</string>
     <string name="exercise_skipped">Exercise skipped</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_resume">Resume</string>
     <string name="widget_name">Next workout</string>
 </resources>

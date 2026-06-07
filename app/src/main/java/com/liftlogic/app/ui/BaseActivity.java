@@ -85,6 +85,9 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
         return network != null && network.isOnline();
     }
 
+    /** Asks for notifications when a feature needs them. */
+    protected final NotificationAccess notifications = new NotificationAccess(this);
+
     /**
      * Android can close the app in the background and later reopen a screen
      * with empty memory. In that case the screen sends the user through the

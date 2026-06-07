@@ -12,6 +12,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.NextWorkout;
 import com.liftlogic.app.core.engine.ProgressData;
+import com.liftlogic.app.core.engine.RestClock;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Exercise;
@@ -19,6 +20,7 @@ import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.RestStore;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -52,6 +54,12 @@ final class TodayHero {
         main = root.findViewById(R.id.startWorkout);
         quiet = root.findViewById(R.id.heroSecondary);
         quietToo = root.findViewById(R.id.heroTertiary);
+        rest.setOnClickListener(button -> {
+            Workout active = AppData.get().activeWorkout();
+            if (active != null) {
+                RestEditor.show((BaseActivity) today.requireActivity(), active);
+            }
+        });
     }
 
     void render() {
@@ -75,6 +83,7 @@ final class TodayHero {
         } else {
             renderNext(data, profile, day);
         }
+        renderRest();
     }
 
     private String text(int name, Object... parts) {
@@ -162,6 +171,22 @@ final class TodayHero {
         label.setText(R.string.rd_scheduled_rest);
         title.setText(R.string.rd_rest_day);
         mainAction(R.string.rd_train_anyway, false, () -> openWorkout(place));
+    }
+
+    /** The running rest of the session. On Today it lives in the card, not in a second bar. */
+    void renderRest() {
+        Workout active = AppData.get().activeWorkout();
+        RestStore store = new RestStore(today.requireContext());
+        RestClock clock = active == null ? null : store.read();
+        long left = clock != null && active.getId().equals(clock.sessionId) ? store.left(clock) : 0;
+        rest.setVisibility(left > 0 ? View.VISIBLE : View.GONE);
+        if (left > 0) {
+            String line = text(R.string.ux_rest_remaining, Formats.clock((int) Math.ceil(left / 1000.0)))
+                    + (clock.paused ? text(R.string.ux_paused) : "");
+            if (!line.contentEquals(rest.getText())) {
+                rest.setText(line);
+            }
+        }
     }
 
     /** The exercise of the next set. When all are done, more sets of the first one. */

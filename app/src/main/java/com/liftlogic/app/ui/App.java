@@ -7,6 +7,7 @@ import android.os.StrictMode;
 
 import androidx.annotation.NonNull;
 
+import com.liftlogic.app.background.NotificationHelper;
 import com.liftlogic.app.data.Backend;
 import com.liftlogic.app.data.LocalWorkoutJournal;
 
@@ -22,6 +23,7 @@ public class App extends Application {
             reportSlowWork();
         }
         Backend.init(this);
+        NotificationHelper.createChannels(this);
         LocalWorkoutJournal.init(this);
     }
 
@@ -29,6 +31,7 @@ public class App extends Application {
     @Override
     public void onConfigurationChanged(@NonNull Configuration configuration) {
         super.onConfigurationChanged(configuration);
+        NotificationHelper.createChannels(this);
     }
 
     /** Only while developing: the log names every place that makes the screen wait for the disk or the network. */

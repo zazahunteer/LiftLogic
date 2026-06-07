@@ -10,6 +10,8 @@ import android.content.SharedPreferences;
 public class Prefs {
     private static final String FILE = "liftlogic_settings";
     private static final String KEY_REST_SECONDS = "rest_seconds";
+    private static final String KEY_VOICE = "voice_enabled";
+    private static final String KEY_ASKED_NOTIFICATIONS = "asked_notifications";
     private static final String KEY_HAD_ACCOUNT = "had_account";
 
     public static final int DEFAULT_REST_SECONDS = 120;
@@ -29,6 +31,18 @@ public class Prefs {
     public void setRestSeconds(int seconds) {
         int safe = Math.max(MIN_REST_SECONDS, Math.min(MAX_REST_SECONDS, seconds));
         preferences.edit().putInt(KEY_REST_SECONDS, safe).apply();
+    }
+
+    public boolean isVoiceEnabled() {
+        return preferences.getBoolean(KEY_VOICE, true);
+    }
+
+    public boolean wasAskedForNotifications() {
+        return preferences.getBoolean(KEY_ASKED_NOTIFICATIONS, false);
+    }
+
+    public void setAskedForNotifications() {
+        preferences.edit().putBoolean(KEY_ASKED_NOTIFICATIONS, true).apply();
     }
 
     /** False on a new phone, where the app starts with a new account and not with "Welcome back". */

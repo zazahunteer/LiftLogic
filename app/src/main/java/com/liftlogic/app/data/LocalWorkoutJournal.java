@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.google.gson.Gson;
+import com.liftlogic.app.core.engine.RestClock;
 import com.liftlogic.app.core.model.Workout;
 
 import java.util.ArrayList;
@@ -56,6 +57,14 @@ public final class LocalWorkoutJournal {
             }
         }
         return ids;
+    }
+
+    public static void clearRestFor(String id) {
+        RestStore store = new RestStore(context);
+        RestClock state = store.read();
+        if (state != null && id.equals(state.sessionId)) {
+            store.clear();
+        }
     }
 
     public static void delete(String id) {

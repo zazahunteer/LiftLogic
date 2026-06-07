@@ -26,6 +26,7 @@ public class TodayFragment extends Fragment {
     private final Runnable restTick = new Runnable() {
         @Override
         public void run() {
+            hero.renderRest();
             restHandler.postDelayed(this, REST_TICK_MILLIS);
         }
     };

@@ -6,9 +6,23 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Lets the app notice when the internet goes away and comes back. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Notifications: rest timer, workout reminders, weekly report. Asked at runtime on Android 13+. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The rest timer keeps counting when the screen is off or the app is in the background. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Android 16: the running rest stays on top of the lock screen and in the status bar. Granted without a question. -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- A short vibration when the rest is over. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Keeps the rest countdown exact while the screen is off. Granted without a question. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <!-- Other apps this app talks to: text to speech, speech recognition, camera. -->
     <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
@@ -65,6 +79,16 @@
             android:exported="false"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Rest timer between sets. Runs as a foreground service with a notification. -->
+        <service
+            android:name=".background.RestTimerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Rest timer between sets that the user starts and sees in a notification" />
+        </service>
     </application>
 
 </manifest>
