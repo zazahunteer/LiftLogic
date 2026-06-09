@@ -58,6 +58,12 @@ public class Workout {
      * that has logged sets stays in the session, closed at the sets it already has.
      */
     private Map<String, String> substitutions = new HashMap<>();
+    /** The minutes of the shorter version the user chose for this day, 0 for the usual one. */
+    private int shortMinutes;
+
+    public int getShortMinutes() {
+        return shortMinutes;
+    }
 
     public Map<String, String> getSubstitutions() {
         return substitutions;
@@ -136,6 +142,17 @@ public class Workout {
             }
         }
         return result;
+    }
+
+    /** Ids of the exercises in this workout, each one once, in the order of the first set. */
+    public List<String> exerciseIds() {
+        List<String> ids = new ArrayList<>();
+        for (SetEntry set : workSets()) {
+            if (!ids.contains(set.getExerciseId())) {
+                ids.add(set.getExerciseId());
+            }
+        }
+        return ids;
     }
 
     /** The best set score of one exercise, or 0 when it was not done. */
