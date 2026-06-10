@@ -155,6 +155,26 @@ public class Workout {
         return ids;
     }
 
+    /** Total volume: the sum of weight * reps of all sets. */
+    public double volume() {
+        double total = 0;
+        for (SetEntry set : workSets()) {
+            total += set.getWeight() * set.getReps();
+        }
+        return total;
+    }
+
+    /** The heaviest weight used for one exercise, or 0 when it was not done. */
+    public double topWeight(String exerciseId) {
+        double top = 0;
+        for (SetEntry set : setsOf(exerciseId)) {
+            if (!set.isSyncConflict()) {
+                top = Math.max(top, set.getWeight());
+            }
+        }
+        return top;
+    }
+
     /** The best set score of one exercise, or 0 when it was not done. */
     public double bestScore(String exerciseId) {
         double best = 0;

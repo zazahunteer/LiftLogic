@@ -145,8 +145,15 @@ public final class WorkoutSummary {
     private void findRecords(Workout done, List<Workout> finished) {
         List<Workout> before = new ArrayList<>(finished);
         before.removeIf(other -> other.getDateMillis() > done.getDateMillis());
+        Set<String> ids = RecordTracker.recordsOf(done, before);
         for (String exercise : done.exerciseIds()) {
             SetEntry best = null;
+            for (SetEntry set : done.setsOf(exercise)) {
+                if (set.getId() != null && ids.contains(set.getId())) {
+                    // Every record of the workout beat the one before it, so the last one is the best.
+                    best = set;
+                }
+            }
             if (best != null) {
                 records.add(best);
             }

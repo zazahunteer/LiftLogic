@@ -25,6 +25,10 @@ public class SetEntry {
         return syncConflict;
     }
 
+    public void setSyncConflict(boolean value) {
+        syncConflict = value;
+    }
+
     private String exerciseId;
     private double weight;
     private int reps;

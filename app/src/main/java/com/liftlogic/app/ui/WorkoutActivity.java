@@ -84,6 +84,7 @@ public class WorkoutActivity extends BaseActivity {
 
     /** Draws the list and the bar again after any change of the sets. */
     void setsChanged() {
+        sets.findRecords();
         adapter.refresh();
         showBar();
     }
@@ -216,6 +217,7 @@ public class WorkoutActivity extends BaseActivity {
         afterAnswer = saved == null ? null : saved.getString(STATE_AFTER);
         WorkoutRow row = wanted == null ? null : rowOf(wanted);
         adapter = new WorkoutList(this, cards, row != null ? wanted : Supersets.current(workout));
+        sets.findRecords();
         RecyclerView list = findViewById(R.id.exerciseList);
         scroll = new WorkoutScroll(list);
         list.setAdapter(adapter);

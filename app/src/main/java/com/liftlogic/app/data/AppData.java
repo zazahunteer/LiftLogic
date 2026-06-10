@@ -157,6 +157,11 @@ public final class AppData {
         return result;
     }
 
+    /** True while the older workouts are not here yet, so "best ever" can not be claimed. */
+    public boolean historyMayBeIncomplete() {
+        return !sync.hasWholeHistory();
+    }
+
     /** The workout that was started and not finished yet, or null. */
     public Workout activeWorkout() {
         for (Workout workout : workouts) {

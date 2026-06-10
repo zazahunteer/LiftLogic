@@ -48,6 +48,10 @@ final class DataSync {
         return state;
     }
 
+    boolean hasWholeHistory() {
+        return whole;
+    }
+
     void changed() {
         writes++;
     }

@@ -16,6 +16,7 @@ import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 public class WorkoutSummaryTest {
     private final UserProfile profile = new UserProfile();
@@ -79,5 +80,19 @@ public class WorkoutSummaryTest {
         assertEquals("w100bench_press", summary(done).previous.getId());
         assertEquals(2.5, summary(done).changes.get(0).weight, 0);
         assertNull("nothing like it before", summary(all.get(1)).previous);
+    }
+
+    @Test
+    public void oneRecordForEachExerciseAndTheFirstTimeIsNone() {
+        Workout first = session(100, 0, "squat", 100, 5, 5);
+        assertTrue(summary(first).records.isEmpty());
+        Workout done = session(107, 0, "squat", 102.5, 5);
+        add(done, "squat", 105, 5);
+        add(done, "db_curl", 12, 10);
+        List<SetEntry> records = summary(done).records;
+        assertEquals(1, records.size());
+        assertEquals(105, records.get(0).getWeight(), 0);
+        session(114, 0, "squat", 140, 5);
+        assertEquals("a later workout does not take the record away", 1, summary(done).records.size());
     }
 }
