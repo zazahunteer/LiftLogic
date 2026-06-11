@@ -34,6 +34,7 @@ public class SetEntry {
     private int reps;
     /** Reps in reserve. Only means something when {@link #effortKnown()}; otherwise 0 is stored. */
     private int rir;
+    private long timeMillis;
     /** A unique id, so the same set is never saved twice. Old sets have none. */
     private String id;
     /** One of the TYPE_ names below. Empty in old sets, which were all working sets. */
@@ -60,6 +61,7 @@ public class SetEntry {
         this.weight = weight;
         this.reps = reps;
         this.rir = rir;
+        this.timeMillis = timeMillis;
         this.id = UUID.randomUUID().toString();
         this.type = TYPE_WORK;
     }
@@ -135,6 +137,14 @@ public class SetEntry {
 
     public void setRir(int rir) {
         this.rir = rir;
+    }
+
+    public long getTimeMillis() {
+        return timeMillis;
+    }
+
+    public void setTimeMillis(long timeMillis) {
+        this.timeMillis = timeMillis;
     }
 
     public String getId() {

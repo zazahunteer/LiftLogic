@@ -24,7 +24,12 @@ public class Workout {
     private String gymName;
     private int planIndex = -1;
     private boolean finished;
+    /** When the user confirmed Finish (device clock), 0 for an open or an older workout. Set once. */
+    private long finishedAtMillis;
+    private int durationSeconds;
     private int readinessScore = -1;
+    /** When the user chose to go on after a long pause. 0 when that never happened. */
+    private long resumedAtMillis;
     /** The name of the plan day at the moment of the workout, kept even if the plan changes later. */
     private String planTitle;
     /** The revision of the plan this workout was started from, 0 when unknown. */
@@ -97,6 +102,23 @@ public class Workout {
             }
         }
         return result;
+    }
+
+    /** The moments of the logged sets, for the session clock. */
+    public List<Long> setTimes() {
+        List<Long> times = new ArrayList<>();
+        for (SetEntry set : sets) {
+            times.add(set.getTimeMillis());
+        }
+        return times;
+    }
+
+    public long getResumedAtMillis() {
+        return resumedAtMillis;
+    }
+
+    public void setResumedAtMillis(long resumedAtMillis) {
+        this.resumedAtMillis = resumedAtMillis;
     }
 
     /**
@@ -245,6 +267,22 @@ public class Workout {
 
     public void setFinished(boolean finished) {
         this.finished = finished;
+    }
+
+    public long getFinishedAtMillis() {
+        return finishedAtMillis;
+    }
+
+    public void setFinishedAtMillis(long finishedAtMillis) {
+        this.finishedAtMillis = finishedAtMillis;
+    }
+
+    public int getDurationSeconds() {
+        return durationSeconds;
+    }
+
+    public void setDurationSeconds(int durationSeconds) {
+        this.durationSeconds = durationSeconds;
     }
 
     public int getReadinessScore() {

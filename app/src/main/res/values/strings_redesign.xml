@@ -20,6 +20,7 @@
 
     <!-- The record of a workout -->
     <string name="rd_set_number">Set %1$d</string>
+    <string name="rd_minutes">%1$d min</string>
     <plurals name="rd_reps">
         <item quantity="one">%d rep</item>
         <item quantity="other">%d reps</item>

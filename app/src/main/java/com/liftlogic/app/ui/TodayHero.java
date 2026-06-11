@@ -14,6 +14,7 @@ import com.liftlogic.app.core.engine.NextWorkout;
 import com.liftlogic.app.core.engine.ProgressData;
 import com.liftlogic.app.core.engine.RestClock;
 import com.liftlogic.app.core.engine.Supersets;
+import com.liftlogic.app.core.engine.WorkoutCompletion;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
@@ -72,7 +73,10 @@ final class TodayHero {
         quiet.setVisibility(View.GONE);
         quietToo.setVisibility(View.GONE);
 
-        if (active != null) {
+        if (active != null && !active.getSets().isEmpty()
+                && WorkoutCompletion.forgotten(active, System.currentTimeMillis())) {
+            renderForgotten(active);
+        } else if (active != null) {
             renderActive(active);
         } else if (workoutOfToday() != null) {
             renderFinished(workoutOfToday());
@@ -149,6 +153,26 @@ final class TodayHero {
         if (active.getSets().isEmpty()) {
             quietAction(quietToo, text(R.string.discard_workout), () -> discard(active));
         }
+    }
+
+    /** Hours without a set: the user went home. The length of the workout comes from its sets, not from the clock. */
+    private void renderForgotten(Workout active) {
+        label.setText(titleOf(active));
+        title.setText(text(R.string.forgotten_card, ProgressText.day(ProgressData.day(active, ZoneId.systemDefault()))));
+        meta.setText(count(R.plurals.logged_sets, active.workSets().size()));
+        mainAction(R.string.forgotten_save, true, () -> finishForgotten(active));
+        quietAction(quiet, text(R.string.forgotten_continue), () -> continueForgotten(active));
+        quietAction(quietToo, text(R.string.forgotten_delete), () -> discard(active));
+    }
+
+    private void finishForgotten(Workout active) {
+        ((BaseActivity) today.requireActivity()).showMessage(R.string.gx_finish_not_saved);
+    }
+
+    private void continueForgotten(Workout active) {
+        active.setResumedAtMillis(System.currentTimeMillis());
+        AppData.get().saveWorkout(active);
+        resume();
     }
 
     private void renderFinished(Workout done) {

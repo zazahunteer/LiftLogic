@@ -38,4 +38,6 @@
 
 
 
+    <!-- Finish and the per-exercise statistics route -->
+    <string name="gx_finish_not_saved">Workout not finished: it couldn’t be saved on this phone. Your sets are kept.</string>
 </resources>

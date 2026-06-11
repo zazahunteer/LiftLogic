@@ -39,6 +39,7 @@ final class RestPanel implements RestTimerService.Listener {
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
+            screen.showSessionTime();
             showCountdown();
             handler.postDelayed(this, TICK_MILLIS);
         }

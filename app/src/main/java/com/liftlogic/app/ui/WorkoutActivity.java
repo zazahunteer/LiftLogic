@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResult;
@@ -11,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.Supersets;
+import com.liftlogic.app.core.engine.WorkoutCompletion;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
@@ -50,6 +52,7 @@ public class WorkoutActivity extends BaseActivity {
     private WorkoutScroll scroll;
     /** The exercise that opens when the reps left of the last set are answered, or null. */
     private String afterAnswer;
+    private TextView sessionTime;
     /** The exercise order the list was last built from. */
     private List<String> orderShown = new ArrayList<>();
 
@@ -183,9 +186,11 @@ public class WorkoutActivity extends BaseActivity {
         sets = new SetSaver(this);
         openSets = new OpenSetStore(this, workout.getId());
         rest = new RestPanel(this);
+        sessionTime = findViewById(R.id.sessionTime);
         buildRows();
         showList(savedInstanceState);
         AppData.get().saveWorkout(workout);
+        showSessionTime();
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -287,6 +292,15 @@ public class WorkoutActivity extends BaseActivity {
         Workout fresh = freshCopy();
         if (fresh != null) {
             workout = fresh;
+        }
+    }
+
+    /** The training time in minutes: it stands still in a long pause and goes on with the next set. */
+    void showSessionTime() {
+        long minutes = WorkoutCompletion.activeMillis(workout, System.currentTimeMillis()) / 60_000;
+        String time = getString(R.string.rd_minutes, (int) minutes);
+        if (!time.contentEquals(sessionTime.getText())) {
+            sessionTime.setText(time);
         }
     }
 

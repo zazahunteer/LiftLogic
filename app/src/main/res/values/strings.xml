@@ -125,6 +125,8 @@
     <string name="set_note_ladder">Suggested for %1$s: %2$s. Does not count in the totals or records.</string>
     <string name="set_note_drop">Counts in the totals, but not as one of the planned sets.</string>
     <string name="set_note_failure">No reps were left. The weight goes up only after sets with something left.</string>
+    <string name="forgotten_continue">Continue</string>
+    <string name="forgotten_delete">Delete</string>
     <string name="discard">Leave</string>
     <string name="finish">Finish</string>
 
