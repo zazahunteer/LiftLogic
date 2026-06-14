@@ -43,6 +43,18 @@ public final class OpenSetStore {
         return known;
     }
 
+    /** True when the user has already changed a number of a row that is not ticked. */
+    public boolean hasOwnNumbers(List<String> exerciseIds) {
+        for (String id : exerciseIds) {
+            for (SetDraft draft : of(id)) {
+                if (!draft.isUntouched() || draft.isAdded()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private List<SetDraft> read(String exerciseId) {
         try {
             SetDraft[] saved = JSON.fromJson(prefs.getString(exerciseId, "[]"), SetDraft[].class);

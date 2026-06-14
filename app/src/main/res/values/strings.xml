@@ -125,9 +125,19 @@
     <string name="set_note_ladder">Suggested for %1$s: %2$s. Does not count in the totals or records.</string>
     <string name="set_note_drop">Counts in the totals, but not as one of the planned sets.</string>
     <string name="set_note_failure">No reps were left. The weight goes up only after sets with something left.</string>
+    <string name="forgotten_title">Is this workout over?</string>
+    <string name="forgotten_text">Nothing was logged since %1$s. Saved so far: %2$s. If you finish, the workout ends at its last set.</string>
+    <string name="forgotten_empty">You opened it %1$s and logged no sets.</string>
+    <string name="forgotten_finish">Finish</string>
     <string name="forgotten_continue">Continue</string>
     <string name="forgotten_delete">Delete</string>
+    <string name="forgotten_delete_title">Delete this workout?</string>
+    <plurals name="forgotten_delete_text">
+        <item quantity="one">Its %d set will be gone from your history.</item>
+        <item quantity="other">Its %d sets will be gone from your history.</item>
+    </plurals>
     <string name="discard">Leave</string>
+    <string name="finish_title">Finish the workout?</string>
     <string name="finish">Finish</string>
 
     <!-- History -->

@@ -4,6 +4,7 @@
 <resources>
     <!-- Shared feedback -->
     <string name="gx_couldnt_save">Couldn’t save. Try again.</string>
+    <string name="gx_retry">Retry</string>
     <string name="gx_undo">Undo</string>
     <string name="gx_set_logged_record">Set logged · new best</string>
     <string name="gx_set_removed">Set removed</string>

@@ -205,4 +205,13 @@ final class RestPanel implements RestTimerService.Listener {
     private WorkoutRow nextRow(WorkoutRow current) {
         return screen.rowOf(Supersets.after(screen.workout(), current.exercise.getId()));
     }
+
+    /** Ends the countdown and its notification, also when the service is not bound right now. */
+    void stop() {
+        if (service != null) {
+            service.skip();
+        } else {
+            screen.stopService(new Intent(screen, RestTimerService.class));
+        }
+    }
 }

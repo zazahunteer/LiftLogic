@@ -41,6 +41,7 @@ public class WorkoutActivity extends BaseActivity {
     private static final String STATE_AFTER = "after";
 
     private final SessionSetup setup = new SessionSetup(this);
+    private final FinishFlow finish = new FinishFlow(this);
     private final ExerciseCards cards = new ExerciseCards(this);
     private final List<WorkoutRow> rows = new ArrayList<>();
     private Workout workout;
@@ -55,6 +56,8 @@ public class WorkoutActivity extends BaseActivity {
     private TextView sessionTime;
     /** The exercise order the list was last built from. */
     private List<String> orderShown = new ArrayList<>();
+    /** The exercises of a workout that was made by this screen, or null when it was going on already. */
+    private List<String> orderCreated;
 
     static boolean hasData(ActivityResult result) {
         return result.getResultCode() == RESULT_OK && result.getData() != null;
@@ -72,12 +75,20 @@ public class WorkoutActivity extends BaseActivity {
         return rows;
     }
 
+    RestPanel rest() {
+        return rest;
+    }
+
     SetSaver sets() {
         return sets;
     }
 
     OpenSetStore openSets() {
         return openSets;
+    }
+
+    FinishFlow finishFlow() {
+        return finish;
     }
 
     /** The sets of the open exercise, or null. */
@@ -152,6 +163,10 @@ public class WorkoutActivity extends BaseActivity {
         }
     }
 
+    void saveOpenNumber() {
+        adapter.commit(true);
+    }
+
     void takeBack(SetEntry set) {
         if (table() != null) {
             table().takeBack(set);
@@ -202,7 +217,12 @@ public class WorkoutActivity extends BaseActivity {
     /** A workout that was opened and left as it was is not kept. Everything else waits on Today. */
     private void leave() {
         adapter.commit(false);
-        finish();
+        if (orderCreated != null && workout.getSets().isEmpty() && !openSets.hasOwnNumbers(orderCreated)
+                && workout.getExerciseOrder().equals(orderCreated)) {
+            finish.leaveEmpty();
+        } else {
+            finish();
+        }
     }
 
     private void openWorkout() {
@@ -210,6 +230,7 @@ public class WorkoutActivity extends BaseActivity {
         gym = SessionSetup.gymOf(workout);
         if (workout == null) {
             workout = setup.create(getIntent(), gym);
+            orderCreated = new ArrayList<>(workout.getExerciseOrder());
         }
         if (workout.getGymSnapshot() == null) {
             workout.setGymSnapshot(SessionSetup.copyOf(gym));
@@ -253,11 +274,17 @@ public class WorkoutActivity extends BaseActivity {
         if (workout == null) {
             return;
         }
+        if (workout.isFinished() && !finish.isCompleting()) {
+            // Finished meanwhile (by a sync from another device): this screen must not stay editable.
+            finish.showResult();
+            return;
+        }
         Workout fresh = freshCopy();
         if (fresh != null && !fresh.getExerciseOrder().equals(orderShown)) {
             takeFreshCopy();
             rebuild();
         }
+        finish.askAboutForgotten();
     }
 
     @Override
@@ -278,6 +305,7 @@ public class WorkoutActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        finish.close();
         super.onDestroy();
     }
 

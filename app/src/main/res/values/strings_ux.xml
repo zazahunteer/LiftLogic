@@ -5,6 +5,11 @@
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
     <string name="add_set">Add set</string>
+    <string name="finish_go_on">Keep going</string>
+    <plurals name="finish_sets_left">
+        <item quantity="one">%1$d planned set is not done.</item>
+        <item quantity="other">%1$d planned sets are not done.</item>
+    </plurals>
     <string name="why_short">%1$s: you did %2$s</string>
     <string name="next_set">Next set</string>
     <string name="set_column">Set</string>
