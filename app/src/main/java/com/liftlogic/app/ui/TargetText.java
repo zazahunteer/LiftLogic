@@ -24,6 +24,22 @@ public final class TargetText {
     private TargetText() {
     }
 
+    /** For example "3 x 8 · 82.5 kg". */
+    public static String target(Context context, Exercise exercise, Prescription target) {
+        if (!exercise.isWeighted()) {
+            return context.getString(R.string.target_reps, sets(context, target), reps(context, target));
+        }
+        if (target.getWeight() <= 0) {
+            return context.getString(R.string.target_pick_weight, sets(context, target), reps(context, target));
+        }
+        if (target.getReason() == Prescription.Reason.ESTIMATED_START) {
+            return context.getString(R.string.target_estimate, target.getSets(), target.getReps(),
+                    Formats.weight(WeightUnits.display(target.getWeight())), WeightUnits.unit());
+        }
+        return context.getString(R.string.ux_target_units, target.getSets(), target.getReps(),
+                Formats.weight(WeightUnits.display(target.getWeight())), WeightUnits.unit());
+    }
+
     /**
      * What the plan line adds to the target: the rep range, the effort and the
      * rest. For example "range 3-5 · 2 RIR · rest 3:00". Empty when the plan says nothing.
@@ -181,5 +197,13 @@ public final class TargetText {
             default:
                 return context.getString(R.string.reason_light_day);
         }
+    }
+
+    private static String sets(Context context, Prescription target) {
+        return Formats.count(context, R.plurals.planned_sets, target.getSets());
+    }
+
+    private static String reps(Context context, Prescription target) {
+        return Formats.count(context, R.plurals.rd_reps, target.getReps());
     }
 }

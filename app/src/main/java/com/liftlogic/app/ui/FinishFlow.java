@@ -159,6 +159,7 @@ final class FinishFlow {
 
     /** The result opens in place of this screen, so Back can never reopen a finished workout. */
     void showResult() {
+        screen.startActivity(WorkoutResultActivity.intent(screen, screen.workout().getId()));
         screen.finish();
     }
 }

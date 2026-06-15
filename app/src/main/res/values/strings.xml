@@ -64,8 +64,11 @@
     <string name="speech_rest_over">Rest is over.</string>
 
     <!-- Targets and reasons -->
+    <string name="target_reps">%1$s × %2$s</string>
+    <string name="target_pick_weight">%1$s × %2$s, pick the weight</string>
     <string name="reason_first_time">First time. Pick a weight that leaves 2 reps left.</string>
     <string name="reason_estimated_start">You have not trained this rep range yet. The weight is a careful estimate from your other sets, so change it if it feels wrong.</string>
+    <string name="target_estimate">%1$d × %2$d · about %3$s %4$s (estimate)</string>
     <string name="reason_add_reps">Same weight, try to add reps.</string>
     <string name="reason_increase_weight">You reached the top of the range. The weight goes up.</string>
     <string name="reason_too_heavy">Last time was too heavy. The weight goes down a little.</string>
@@ -143,6 +146,9 @@
     <!-- History -->
     <string name="workout_deleted">Workout deleted</string>
 
+    <!-- AI coach -->
+    <string name="accepted">Done</string>
+
     <!-- ===== Redesign: shared ===== -->
     <string name="loading_timeout">This is taking longer than usual. Check the internet and try again.</string>
 
@@ -196,6 +202,7 @@
     <string name="reason_as_written">As written in your plan.</string>
 
     <!-- How hard the whole workout was -->
+    <string name="effort_question">How hard was it?</string>
     <string name="effort_optional">Optional. 1 is very easy, 10 is all you had.</string>
     <string name="effort_1">Very easy</string>
     <string name="effort_3">Easy</string>

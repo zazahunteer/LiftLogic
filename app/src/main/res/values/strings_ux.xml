@@ -12,6 +12,8 @@
     </plurals>
     <string name="why_short">%1$s: you did %2$s</string>
     <string name="next_set">Next set</string>
+    <string name="result_title">Workout done</string>
+    <string name="result_time">Time</string>
     <string name="set_column">Set</string>
     <string name="set_delete">Delete set</string>
     <string name="set_more_of">%1$s, more choices</string>

@@ -28,6 +28,8 @@ public class Workout {
     private long finishedAtMillis;
     private int durationSeconds;
     private int readinessScore = -1;
+    /** How hard the whole session felt, 0 to 10. -1 means the user did not answer. */
+    private int sessionRpe = -1;
     /** When the user chose to go on after a long pause. 0 when that never happened. */
     private long resumedAtMillis;
     /** The name of the plan day at the moment of the workout, kept even if the plan changes later. */
@@ -311,6 +313,15 @@ public class Workout {
 
     public void setReasons(Map<String, String> reasons) {
         this.reasons = reasons == null ? new HashMap<String, String>() : reasons;
+    }
+
+    public int getSessionRpe() {
+        return sessionRpe;
+    }
+
+    /** Records how hard the whole workout was, 1 to 10, or -1 to take the answer back. */
+    public void rate(int effort, long nowMillis) {
+        sessionRpe = effort >= 1 && effort <= 10 ? effort : -1;
     }
 
     public String getPlanTitle() {

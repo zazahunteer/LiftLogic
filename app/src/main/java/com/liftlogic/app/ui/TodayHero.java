@@ -166,7 +166,11 @@ final class TodayHero {
     }
 
     private void finishForgotten(Workout active) {
-        ((BaseActivity) today.requireActivity()).showMessage(R.string.gx_finish_not_saved);
+        if (WorkoutEnd.save(active)) {
+            today.startActivity(WorkoutResultActivity.intent(today.requireContext(), active.getId()));
+        } else {
+            ((BaseActivity) today.requireActivity()).showMessage(R.string.gx_finish_not_saved);
+        }
     }
 
     private void continueForgotten(Workout active) {

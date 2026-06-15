@@ -17,6 +17,7 @@
     <string name="ux_paused">\u0020· Paused</string>
     <string name="ux_close">Close</string>
     <string name="ux_set_not_saved">The set was not saved. Check the free space on the phone and try again. Your numbers are kept.</string>
+    <string name="ux_target_units">%1$d × %2$d · %3$s %4$s</string>
     <string name="ux_logged_units">%1$s %2$s × %3$s</string>
     <string name="ux_rest_remaining">Rest · %1$s</string>
     <string name="ux_pause_rest">Pause rest</string>
