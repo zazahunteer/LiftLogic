@@ -211,6 +211,7 @@
     <string name="effort_9">Very hard</string>
     <string name="effort_10">All you had</string>
     <string name="effort_value">%1$d · %2$s</string>
+    <string name="effort_not_rated">Not rated</string>
 
     <!-- Notifications -->
     <string name="notify_title">Turn on notifications?</string>

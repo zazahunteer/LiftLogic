@@ -41,6 +41,10 @@ public class SetEntry {
     private String type;
     private Boolean effortRecorded;
 
+    public Boolean getEffortRecorded() {
+        return effortRecorded;
+    }
+
     public void setEffortRecorded(Boolean value) {
         effortRecorded = value;
     }
@@ -87,6 +91,11 @@ public class SetEntry {
     /** True for a set the plan asks for: a working set that is not a drop set. */
     public boolean fillsPlan() {
         return countsAsWork() && !TYPE_DROP.equals(type);
+    }
+
+    /** False for an old set saved before set types existed. It still counts as a working set. */
+    public boolean hasRecordedType() {
+        return type != null;
     }
 
     /**

@@ -91,6 +91,9 @@ public final class WorkoutResultActivity extends PageActivity {
             AppData.get().saveWorkout(workout);
         });
         content.addView(effort.view);
+
+        Rows.add(Rows.group(content), R.drawable.ic_history, getString(R.string.result_all_sets),
+                getString(R.string.result_all_sets_note), null, () -> SessionSheet.show(this, workout, this::redraw, null));
     }
 
     /** The time, the sets and the total, side by side. */

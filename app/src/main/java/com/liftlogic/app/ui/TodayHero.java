@@ -186,6 +186,8 @@ final class TodayHero {
         String line = count(R.plurals.logged_sets, done.workSets().size())
                 + (gym == null || gym.isEmpty() ? "" : " · " + gym);
         meta.setText(line);
+        mainAction(R.string.ux_view_summary, false, () -> SessionSheet.show(
+                (BaseActivity) today.requireActivity(), done, today::render, main));
     }
 
     /** A rest day only when the user's schedule says so. No schedule means no claim. */
