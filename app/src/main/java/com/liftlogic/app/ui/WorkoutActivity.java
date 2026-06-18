@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResult;
@@ -11,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.Supersets;
+import com.liftlogic.app.core.engine.WorkoutCompletion;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
@@ -39,6 +41,7 @@ public class WorkoutActivity extends BaseActivity {
     private static final String STATE_AFTER = "after";
 
     private final SessionSetup setup = new SessionSetup(this);
+    private final FinishFlow finish = new FinishFlow(this);
     private final ExerciseCards cards = new ExerciseCards(this);
     private final List<WorkoutRow> rows = new ArrayList<>();
     private Workout workout;
@@ -50,8 +53,11 @@ public class WorkoutActivity extends BaseActivity {
     private WorkoutScroll scroll;
     /** The exercise that opens when the reps left of the last set are answered, or null. */
     private String afterAnswer;
+    private TextView sessionTime;
     /** The exercise order the list was last built from. */
     private List<String> orderShown = new ArrayList<>();
+    /** The exercises of a workout that was made by this screen, or null when it was going on already. */
+    private List<String> orderCreated;
 
     static boolean hasData(ActivityResult result) {
         return result.getResultCode() == RESULT_OK && result.getData() != null;
@@ -69,12 +75,20 @@ public class WorkoutActivity extends BaseActivity {
         return rows;
     }
 
+    RestPanel rest() {
+        return rest;
+    }
+
     SetSaver sets() {
         return sets;
     }
 
     OpenSetStore openSets() {
         return openSets;
+    }
+
+    FinishFlow finishFlow() {
+        return finish;
     }
 
     /** The sets of the open exercise, or null. */
@@ -84,6 +98,7 @@ public class WorkoutActivity extends BaseActivity {
 
     /** Draws the list and the bar again after any change of the sets. */
     void setsChanged() {
+        sets.findRecords();
         adapter.refresh();
         showBar();
     }
@@ -148,6 +163,10 @@ public class WorkoutActivity extends BaseActivity {
         }
     }
 
+    void saveOpenNumber() {
+        adapter.commit(true);
+    }
+
     void takeBack(SetEntry set) {
         if (table() != null) {
             table().takeBack(set);
@@ -182,9 +201,11 @@ public class WorkoutActivity extends BaseActivity {
         sets = new SetSaver(this);
         openSets = new OpenSetStore(this, workout.getId());
         rest = new RestPanel(this);
+        sessionTime = findViewById(R.id.sessionTime);
         buildRows();
         showList(savedInstanceState);
         AppData.get().saveWorkout(workout);
+        showSessionTime();
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -196,7 +217,12 @@ public class WorkoutActivity extends BaseActivity {
     /** A workout that was opened and left as it was is not kept. Everything else waits on Today. */
     private void leave() {
         adapter.commit(false);
-        finish();
+        if (orderCreated != null && workout.getSets().isEmpty() && !openSets.hasOwnNumbers(orderCreated)
+                && workout.getExerciseOrder().equals(orderCreated)) {
+            finish.leaveEmpty();
+        } else {
+            finish();
+        }
     }
 
     private void openWorkout() {
@@ -204,6 +230,7 @@ public class WorkoutActivity extends BaseActivity {
         gym = SessionSetup.gymOf(workout);
         if (workout == null) {
             workout = setup.create(getIntent(), gym);
+            orderCreated = new ArrayList<>(workout.getExerciseOrder());
         }
         if (workout.getGymSnapshot() == null) {
             workout.setGymSnapshot(SessionSetup.copyOf(gym));
@@ -216,6 +243,7 @@ public class WorkoutActivity extends BaseActivity {
         afterAnswer = saved == null ? null : saved.getString(STATE_AFTER);
         WorkoutRow row = wanted == null ? null : rowOf(wanted);
         adapter = new WorkoutList(this, cards, row != null ? wanted : Supersets.current(workout));
+        sets.findRecords();
         RecyclerView list = findViewById(R.id.exerciseList);
         scroll = new WorkoutScroll(list);
         list.setAdapter(adapter);
@@ -246,11 +274,17 @@ public class WorkoutActivity extends BaseActivity {
         if (workout == null) {
             return;
         }
+        if (workout.isFinished() && !finish.isCompleting()) {
+            // Finished meanwhile (by a sync from another device): this screen must not stay editable.
+            finish.showResult();
+            return;
+        }
         Workout fresh = freshCopy();
         if (fresh != null && !fresh.getExerciseOrder().equals(orderShown)) {
             takeFreshCopy();
             rebuild();
         }
+        finish.askAboutForgotten();
     }
 
     @Override
@@ -271,6 +305,7 @@ public class WorkoutActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        finish.close();
         super.onDestroy();
     }
 
@@ -285,6 +320,15 @@ public class WorkoutActivity extends BaseActivity {
         Workout fresh = freshCopy();
         if (fresh != null) {
             workout = fresh;
+        }
+    }
+
+    /** The training time in minutes: it stands still in a long pause and goes on with the next set. */
+    void showSessionTime() {
+        long minutes = WorkoutCompletion.activeMillis(workout, System.currentTimeMillis()) / 60_000;
+        String time = getString(R.string.rd_minutes, (int) minutes);
+        if (!time.contentEquals(sessionTime.getText())) {
+            sessionTime.setText(time);
         }
     }
 

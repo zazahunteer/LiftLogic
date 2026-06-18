@@ -170,6 +170,8 @@ final class WorkoutList extends RecyclerView.Adapter<WorkoutList.Holder> {
             ButtonStyles.setGhost(add);
         }
         MaterialButton finish = view.findViewById(R.id.finishWorkout);
+        finish.setEnabled(!screen.finishFlow().isCompleting());
+        finish.setOnClickListener(tapped -> screen.finishFlow().confirmFinish());
         // The light button is the tick of the next set until nothing is left.
         ButtonStyles.setPrimary(finish, !empty && Supersets.current(screen.workout()) == null);
     }

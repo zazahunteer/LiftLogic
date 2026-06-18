@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Before, during and after a workout: warm-up, supersets, the summary. -->
 <resources>
+    <string name="sum_records">New records</string>
+    <string name="sum_compared">Compared with %1$s</string>
+    <string name="sum_same">Same</string>
+    <string name="sum_next">Next time</string>
+    <plurals name="sum_reps_more">
+        <item quantity="one">+%d rep</item>
+        <item quantity="other">+%d reps</item>
+    </plurals>
+    <plurals name="sum_reps_fewer">
+        <item quantity="one">−%d rep</item>
+        <item quantity="other">−%d reps</item>
+    </plurals>
     <string name="superset_link">Superset with the next exercise</string>
     <string name="superset_unlink">Take out of the superset</string>
     <string name="why_similar_start">First time: a careful weight, change it if it feels wrong</string>

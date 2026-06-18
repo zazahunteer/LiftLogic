@@ -4,6 +4,7 @@
 <resources>
     <!-- Shared feedback -->
     <string name="gx_couldnt_save">Couldn’t save. Try again.</string>
+    <string name="gx_retry">Retry</string>
     <string name="gx_undo">Undo</string>
     <string name="gx_set_logged_record">Set logged · new best</string>
     <string name="gx_set_removed">Set removed</string>
@@ -38,4 +39,6 @@
 
 
 
+    <!-- Finish and the per-exercise statistics route -->
+    <string name="gx_finish_not_saved">Workout not finished: it couldn’t be saved on this phone. Your sets are kept.</string>
 </resources>

@@ -6,7 +6,10 @@ import android.widget.TextView;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.Workout;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.Locale;
 
 /**
@@ -16,6 +19,8 @@ public final class Formats {
 
     private static final String DATE = "EEE, d MMM";
     private static final String DATE_YEAR = "EEE, d MMM yyyy";
+    private static final String DATE_TIME = "EEE d MMM, HH:mm";
+    private static final String DATE_TIME_YEAR = "EEE d MMM yyyy, HH:mm";
     private static final String LONG_DATE = "EEEE, d MMMM";
 
     private Formats() {
@@ -65,6 +70,12 @@ public final class Formats {
     /** 65 seconds become "1:05". */
     public static String clock(int seconds) {
         return String.format(Locale.US, "%d:%02d", seconds / 60, seconds % 60);
+    }
+
+    /** A moment becomes a text like "Thu 12 Nov, 21:14". */
+    public static String dateTime(long millis) {
+        ZonedDateTime moment = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault());
+        return AppLanguage.date(moment.getYear() == LocalDate.now().getYear() ? DATE_TIME : DATE_TIME_YEAR).format(moment);
     }
 
     /** A day number becomes a text like "Mon, 3 Nov". */

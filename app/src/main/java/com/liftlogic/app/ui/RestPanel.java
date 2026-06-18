@@ -39,6 +39,7 @@ final class RestPanel implements RestTimerService.Listener {
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
+            screen.showSessionTime();
             showCountdown();
             handler.postDelayed(this, TICK_MILLIS);
         }
@@ -203,5 +204,14 @@ final class RestPanel implements RestTimerService.Listener {
     /** The exercise of the next set: its superset first, then the same one until its sets are done. */
     private WorkoutRow nextRow(WorkoutRow current) {
         return screen.rowOf(Supersets.after(screen.workout(), current.exercise.getId()));
+    }
+
+    /** Ends the countdown and its notification, also when the service is not bound right now. */
+    void stop() {
+        if (service != null) {
+            service.skip();
+        } else {
+            screen.stopService(new Intent(screen, RestTimerService.class));
+        }
     }
 }

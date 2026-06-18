@@ -29,7 +29,7 @@ import java.util.function.Consumer;
  * - Snackbar announces itself to TalkBack politely and does not take focus.
  * - With animations off it fades instead of sliding.
  * - A message that must survive a screen change (a sheet or editor that closes after
- *   saving) is handed over with the post on return and shown by the next screen.
+ *   saving) is handed over with {@link #postOnReturn} and shown by the next screen.
  * - Persistent problems are never only here; the screen also writes them next to the
  *   field or feature.
  */
@@ -152,6 +152,14 @@ public final class Feedback {
             previous.dismiss();
         }
         current = new WeakReference<>(null);
+    }
+
+    /** @param onAction gets the screen the message is shown on, so it can draw the result */
+    static void postOnReturn(Kind kind, String text, @StringRes int action, @Nullable Consumer<BaseActivity> onAction) {
+        pendingKind = kind;
+        pendingText = text;
+        pendingAction = action;
+        pendingRun = onAction;
     }
 
     /** Shows a message handed over by a closed screen. Called by every screen when it resumes. */

@@ -6,8 +6,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.data.AppData;
 
 import java.util.function.IntConsumer;
 
@@ -89,8 +92,37 @@ public final class EffortScale {
                 : word(view.getContext(), answer));
     }
 
+    /** 1 to 10, or {@link #NO_ANSWER}. */
+    public int answer() {
+        return answer;
+    }
+
     private static String word(Context context, int value) {
         int[] words = {R.string.effort_1, R.string.effort_3, R.string.effort_5, R.string.effort_7, R.string.effort_9};
         return context.getString(value == HIGHEST ? R.string.effort_10 : words[(value - 1) / 2]);
+    }
+
+    /** "7 · Hard", or that there is no answer. */
+    public static String label(Context context, Workout workout) {
+        int value = workout.getSessionRpe();
+        return value < 1 || value > HIGHEST ? context.getString(R.string.effort_not_rated)
+                : context.getString(R.string.effort_value, value, word(context, value));
+    }
+
+    /** Asks about a finished workout and saves the answer when it changed. */
+    public static void edit(BaseActivity activity, Workout workout, Runnable onSaved) {
+        EffortScale scale = new EffortScale(activity, workout.getSessionRpe() >= 1 ? workout.getSessionRpe() : NO_ANSWER);
+        new MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.effort_question)
+                .setView(scale.view)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.save, (dialog, which) -> {
+                    if (scale.answer() != workout.getSessionRpe()) {
+                        workout.rate(scale.answer(), System.currentTimeMillis());
+                        AppData.get().saveWorkout(workout);
+                    }
+                    onSaved.run();
+                })
+                .show();
     }
 }

@@ -25,16 +25,25 @@ public class SetEntry {
         return syncConflict;
     }
 
+    public void setSyncConflict(boolean value) {
+        syncConflict = value;
+    }
+
     private String exerciseId;
     private double weight;
     private int reps;
     /** Reps in reserve. Only means something when {@link #effortKnown()}; otherwise 0 is stored. */
     private int rir;
+    private long timeMillis;
     /** A unique id, so the same set is never saved twice. Old sets have none. */
     private String id;
     /** One of the TYPE_ names below. Empty in old sets, which were all working sets. */
     private String type;
     private Boolean effortRecorded;
+
+    public Boolean getEffortRecorded() {
+        return effortRecorded;
+    }
 
     public void setEffortRecorded(Boolean value) {
         effortRecorded = value;
@@ -56,6 +65,7 @@ public class SetEntry {
         this.weight = weight;
         this.reps = reps;
         this.rir = rir;
+        this.timeMillis = timeMillis;
         this.id = UUID.randomUUID().toString();
         this.type = TYPE_WORK;
     }
@@ -81,6 +91,11 @@ public class SetEntry {
     /** True for a set the plan asks for: a working set that is not a drop set. */
     public boolean fillsPlan() {
         return countsAsWork() && !TYPE_DROP.equals(type);
+    }
+
+    /** False for an old set saved before set types existed. It still counts as a working set. */
+    public boolean hasRecordedType() {
+        return type != null;
     }
 
     /**
@@ -131,6 +146,14 @@ public class SetEntry {
 
     public void setRir(int rir) {
         this.rir = rir;
+    }
+
+    public long getTimeMillis() {
+        return timeMillis;
+    }
+
+    public void setTimeMillis(long timeMillis) {
+        this.timeMillis = timeMillis;
     }
 
     public String getId() {

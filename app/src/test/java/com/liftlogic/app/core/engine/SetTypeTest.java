@@ -1,6 +1,7 @@
 package com.liftlogic.app.core.engine;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import com.google.gson.Gson;
@@ -36,6 +37,24 @@ public class SetTypeTest {
         workout.setFinished(true);
         workout.setSets(new ArrayList<>(Arrays.asList(sets)));
         return workout;
+    }
+
+    @Test
+    public void aWarmUpIsNoVolumeNoRecordAndNoPlannedSet() {
+        Workout workout = workout(set(SetEntry.TYPE_WARMUP, "bench_press", 100, 10),
+                set(SetEntry.TYPE_WORK, "bench_press", 60, 8));
+        assertEquals(1, workout.plannedSetsDone("bench_press"));
+        assertEquals(480, workout.volume(), 0.001);
+        assertEquals(60, workout.topWeight("bench_press"), 0.001);
+
+        boolean[] record = {false};
+        RecordTracker records = new RecordTracker(Collections.singletonList(
+                workout(set(SetEntry.TYPE_WORK, "bench_press", 60, 8))));
+        records.setListener((id, before, now) -> record[0] = true);
+        records.onSetLogged(set(SetEntry.TYPE_WARMUP, "bench_press", 100, 10));
+        assertFalse("a mistyped warm-up is not a record", record[0]);
+        records.onSetLogged(set(SetEntry.TYPE_FAILURE, "bench_press", 62.5, 8));
+        assertTrue("and it does not hide a real one", record[0]);
     }
 
     @Test

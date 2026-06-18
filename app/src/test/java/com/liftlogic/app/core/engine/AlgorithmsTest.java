@@ -15,6 +15,7 @@ import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.PlateStack;
+import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
@@ -265,5 +266,26 @@ public class AlgorithmsTest {
         assertEquals(VolumeCalculator.Status.BELOW, VolumeCalculator.status(3, calves));
         assertEquals(VolumeCalculator.Status.IN_RANGE, VolumeCalculator.status(12, calves));
         assertEquals(VolumeCalculator.Status.ABOVE, VolumeCalculator.status(12.5, calves));
+    }
+
+    @Test
+    public void recordEventFiresOnlyForABetterSet() {
+        List<Workout> history = Arrays.asList(TestData.workout(100, "bench_press", 80, 8, 2, 3));
+        RecordTracker tracker = new RecordTracker(history);
+        final List<String> events = new ArrayList<>();
+        tracker.setListener(new PersonalRecordListener() {
+            @Override
+            public void onPersonalRecord(String exerciseId, double oldBest, double newBest) {
+                events.add(exerciseId + " " + Math.round(oldBest) + " " + Math.round(newBest));
+            }
+        });
+
+        tracker.onSetLogged(new SetEntry("bench_press", 80, 8, 2, 0));
+        tracker.onSetLogged(new SetEntry("squat", 100, 5, 2, 0));
+        assertTrue(events.isEmpty());
+
+        tracker.onSetLogged(new SetEntry("bench_press", 82.5, 8, 2, 0));
+        tracker.onSetLogged(new SetEntry("bench_press", 82.5, 8, 2, 0));
+        assertEquals(Arrays.asList("bench_press 107 110"), events);
     }
 }

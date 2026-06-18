@@ -64,8 +64,11 @@
     <string name="speech_rest_over">Rest is over.</string>
 
     <!-- Targets and reasons -->
+    <string name="target_reps">%1$s × %2$s</string>
+    <string name="target_pick_weight">%1$s × %2$s, pick the weight</string>
     <string name="reason_first_time">First time. Pick a weight that leaves 2 reps left.</string>
     <string name="reason_estimated_start">You have not trained this rep range yet. The weight is a careful estimate from your other sets, so change it if it feels wrong.</string>
+    <string name="target_estimate">%1$d × %2$d · about %3$s %4$s (estimate)</string>
     <string name="reason_add_reps">Same weight, try to add reps.</string>
     <string name="reason_increase_weight">You reached the top of the range. The weight goes up.</string>
     <string name="reason_too_heavy">Last time was too heavy. The weight goes down a little.</string>
@@ -125,11 +128,26 @@
     <string name="set_note_ladder">Suggested for %1$s: %2$s. Does not count in the totals or records.</string>
     <string name="set_note_drop">Counts in the totals, but not as one of the planned sets.</string>
     <string name="set_note_failure">No reps were left. The weight goes up only after sets with something left.</string>
+    <string name="forgotten_title">Is this workout over?</string>
+    <string name="forgotten_text">Nothing was logged since %1$s. Saved so far: %2$s. If you finish, the workout ends at its last set.</string>
+    <string name="forgotten_empty">You opened it %1$s and logged no sets.</string>
+    <string name="forgotten_finish">Finish</string>
+    <string name="forgotten_continue">Continue</string>
+    <string name="forgotten_delete">Delete</string>
+    <string name="forgotten_delete_title">Delete this workout?</string>
+    <plurals name="forgotten_delete_text">
+        <item quantity="one">Its %d set will be gone from your history.</item>
+        <item quantity="other">Its %d sets will be gone from your history.</item>
+    </plurals>
     <string name="discard">Leave</string>
+    <string name="finish_title">Finish the workout?</string>
     <string name="finish">Finish</string>
 
     <!-- History -->
     <string name="workout_deleted">Workout deleted</string>
+
+    <!-- AI coach -->
+    <string name="accepted">Done</string>
 
     <!-- ===== Redesign: shared ===== -->
     <string name="loading_timeout">This is taking longer than usual. Check the internet and try again.</string>
@@ -184,6 +202,7 @@
     <string name="reason_as_written">As written in your plan.</string>
 
     <!-- How hard the whole workout was -->
+    <string name="effort_question">How hard was it?</string>
     <string name="effort_optional">Optional. 1 is very easy, 10 is all you had.</string>
     <string name="effort_1">Very easy</string>
     <string name="effort_3">Easy</string>
@@ -192,6 +211,7 @@
     <string name="effort_9">Very hard</string>
     <string name="effort_10">All you had</string>
     <string name="effort_value">%1$d · %2$s</string>
+    <string name="effort_not_rated">Not rated</string>
 
     <!-- Notifications -->
     <string name="notify_title">Turn on notifications?</string>

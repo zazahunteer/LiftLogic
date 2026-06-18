@@ -24,7 +24,14 @@ public class Workout {
     private String gymName;
     private int planIndex = -1;
     private boolean finished;
+    /** When the user confirmed Finish (device clock), 0 for an open or an older workout. Set once. */
+    private long finishedAtMillis;
+    private int durationSeconds;
     private int readinessScore = -1;
+    /** How hard the whole session felt, 0 to 10. -1 means the user did not answer. */
+    private int sessionRpe = -1;
+    /** When the user chose to go on after a long pause. 0 when that never happened. */
+    private long resumedAtMillis;
     /** The name of the plan day at the moment of the workout, kept even if the plan changes later. */
     private String planTitle;
     /** The revision of the plan this workout was started from, 0 when unknown. */
@@ -58,6 +65,12 @@ public class Workout {
      * that has logged sets stays in the session, closed at the sets it already has.
      */
     private Map<String, String> substitutions = new HashMap<>();
+    /** The minutes of the shorter version the user chose for this day, 0 for the usual one. */
+    private int shortMinutes;
+
+    public int getShortMinutes() {
+        return shortMinutes;
+    }
 
     public Map<String, String> getSubstitutions() {
         return substitutions;
@@ -91,6 +104,23 @@ public class Workout {
             }
         }
         return result;
+    }
+
+    /** The moments of the logged sets, for the session clock. */
+    public List<Long> setTimes() {
+        List<Long> times = new ArrayList<>();
+        for (SetEntry set : sets) {
+            times.add(set.getTimeMillis());
+        }
+        return times;
+    }
+
+    public long getResumedAtMillis() {
+        return resumedAtMillis;
+    }
+
+    public void setResumedAtMillis(long resumedAtMillis) {
+        this.resumedAtMillis = resumedAtMillis;
     }
 
     /**
@@ -136,6 +166,37 @@ public class Workout {
             }
         }
         return result;
+    }
+
+    /** Ids of the exercises in this workout, each one once, in the order of the first set. */
+    public List<String> exerciseIds() {
+        List<String> ids = new ArrayList<>();
+        for (SetEntry set : workSets()) {
+            if (!ids.contains(set.getExerciseId())) {
+                ids.add(set.getExerciseId());
+            }
+        }
+        return ids;
+    }
+
+    /** Total volume: the sum of weight * reps of all sets. */
+    public double volume() {
+        double total = 0;
+        for (SetEntry set : workSets()) {
+            total += set.getWeight() * set.getReps();
+        }
+        return total;
+    }
+
+    /** The heaviest weight used for one exercise, or 0 when it was not done. */
+    public double topWeight(String exerciseId) {
+        double top = 0;
+        for (SetEntry set : setsOf(exerciseId)) {
+            if (!set.isSyncConflict()) {
+                top = Math.max(top, set.getWeight());
+            }
+        }
+        return top;
     }
 
     /** The best set score of one exercise, or 0 when it was not done. */
@@ -210,6 +271,22 @@ public class Workout {
         this.finished = finished;
     }
 
+    public long getFinishedAtMillis() {
+        return finishedAtMillis;
+    }
+
+    public void setFinishedAtMillis(long finishedAtMillis) {
+        this.finishedAtMillis = finishedAtMillis;
+    }
+
+    public int getDurationSeconds() {
+        return durationSeconds;
+    }
+
+    public void setDurationSeconds(int durationSeconds) {
+        this.durationSeconds = durationSeconds;
+    }
+
     public int getReadinessScore() {
         return readinessScore;
     }
@@ -236,6 +313,15 @@ public class Workout {
 
     public void setReasons(Map<String, String> reasons) {
         this.reasons = reasons == null ? new HashMap<String, String>() : reasons;
+    }
+
+    public int getSessionRpe() {
+        return sessionRpe;
+    }
+
+    /** Records how hard the whole workout was, 1 to 10, or -1 to take the answer back. */
+    public void rate(int effort, long nowMillis) {
+        sessionRpe = effort >= 1 && effort <= 10 ? effort : -1;
     }
 
     public String getPlanTitle() {

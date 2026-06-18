@@ -3,6 +3,7 @@ package com.liftlogic.app.ui;
 import com.google.gson.Gson;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.RecordTracker;
 import com.liftlogic.app.core.engine.SetLedger;
 import com.liftlogic.app.core.model.SetDraft;
 import com.liftlogic.app.core.model.SetEntry;
@@ -25,6 +26,12 @@ final class SetSaver {
 
     SetSaver(WorkoutActivity screen) {
         this.screen = screen;
+    }
+
+    /** Marks the records again after every change of the sets. Without the whole history nothing is called a record. */
+    void findRecords() {
+        recordSets = AppData.get().historyMayBeIncomplete() ? Collections.emptySet()
+                : RecordTracker.recordsOf(screen.workout(), AppData.get().getWorkouts());
     }
 
     boolean isRecord(SetEntry set) {
