@@ -55,11 +55,13 @@ final class FinishFlow {
                     AppData.get().saveWorkout(workout);
                     screen.showSessionTime();
                 });
-        question.setPositiveButton(R.string.forgotten_finish, (d, which) -> {
-            // This dialog still counts as open while its button is handled.
-            dialog = null;
-            confirmFinish();
-        });
+        if (sets > 0) {
+            question.setPositiveButton(R.string.forgotten_finish, (d, which) -> {
+                // This dialog still counts as open while its button is handled.
+                dialog = null;
+                confirmFinish();
+            });
+        }
         dialog = question.show();
     }
 
