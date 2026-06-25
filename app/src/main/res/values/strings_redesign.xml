@@ -19,18 +19,25 @@
 
 
     <!-- The record of a workout -->
+    <string name="rd_working_sets">Working sets</string>
+    <string name="rd_tonnage">Total weight</string>
     <string name="rd_warm_up">Warm-up</string>
     <string name="rd_set_number">Set %1$d</string>
     <string name="rd_drop_set">Drop set</string>
     <string name="rd_type_unknown">Older record, set type unknown</string>
     <string name="rd_delete_workout">Delete workout</string>
     <string name="rd_minutes">%1$d min</string>
+    <plurals name="rd_sets_without_load">
+        <item quantity="one">Partial: %d set has no countable load</item>
+        <item quantity="other">Partial: %d sets have no countable load</item>
+    </plurals>
     <plurals name="rd_reps">
         <item quantity="one">%d rep</item>
         <item quantity="other">%d reps</item>
     </plurals>
     <string name="rd_value_unit">%1$s %2$s</string>
     <string name="rd_weight_reps">%1$s × %2$d</string>
+    <string name="rd_no_value">—</string>
 
     <!-- The same four periods, read by TalkBack -->
     <string name="rd_no_workouts">No completed workouts yet</string>

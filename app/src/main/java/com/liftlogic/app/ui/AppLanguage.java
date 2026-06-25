@@ -82,6 +82,13 @@ public final class AppLanguage {
                 text -> new DecimalFormat(text, DecimalFormatSymbols.getInstance(now.locale))).format(value);
     }
 
+    /** The sign in front of a number that has its unit already: "+" and "2.5 kg". */
+    static String sign(double change) {
+        String sign = change > 0 ? "+" : change < 0 ? "−" : "";
+        // Without the mark the sign goes to the wrong side of the number in Hebrew.
+        return rightToLeft() && !sign.isEmpty() ? '\u200E' + sign : sign;
+    }
+
     private static boolean rightToLeft() {
         String language = now.locale.getLanguage();
         return "iw".equals(language) || "he".equals(language);

@@ -13,8 +13,11 @@ import androidx.core.view.ViewCompat;
 import com.google.android.material.button.MaterialButton;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ProgressAnalytics;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+
+import java.util.Collections;
 
 /** Right after Finish: how it went, what changes next time, and one question that can be skipped. */
 public final class WorkoutResultActivity extends PageActivity {
@@ -103,8 +106,11 @@ public final class WorkoutResultActivity extends PageActivity {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         params.topMargin = PageUi.dp(this, 12);
         content.addView(line, params);
+        ProgressAnalytics.Tonnage total = ProgressAnalytics.tonnage(Collections.singletonList(workout));
         addNumber(line, getString(R.string.rd_minutes, Math.max(1, workout.getDurationSeconds() / 60)),
                 getString(R.string.result_time));
+        addNumber(line, String.valueOf(total.sets), getString(R.string.rd_working_sets));
+        addNumber(line, ProgressText.tonnage(this, total), getString(R.string.rd_tonnage));
     }
 
     /** The watch may send it minutes later: then it waits in the record of the workout. */

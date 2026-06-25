@@ -3,12 +3,15 @@ package com.liftlogic.app.ui;
 import android.widget.LinearLayout;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ProgressAnalytics;
 import com.liftlogic.app.core.engine.WorkoutSummary;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+
+import java.util.Collections;
 
 /** The part of the workout sheet that answers "how did it go": records, the last same workout and next time. */
 final class WorkoutSummaryViews {
@@ -80,9 +83,16 @@ final class WorkoutSummaryViews {
         for (WorkoutSummary.Change change : summary.changes) {
             Rows.add(group, 0, ExerciseWords.name(activity, change.exercise), null, text(activity, change), null);
         }
+        ProgressAnalytics.Tonnage before = ProgressAnalytics.tonnage(Collections.singletonList(previous));
+        content.addView(PageUi.text(activity, activity.getString(R.string.sum_last_time,
+                Formats.count(activity, R.plurals.planned_sets, before.sets), ProgressText.tonnage(activity, before)),
+                R.style.Text_Caption));
     }
 
     private static String text(BaseActivity activity, WorkoutSummary.Change change) {
+        if (change.weight != 0) {
+            return ProgressText.metricChange(activity, ProgressAnalytics.Metric.TOP_WEIGHT, change.weight);
+        }
         return change.reps == 0 ? activity.getString(R.string.sum_same)
                 : Formats.count(activity, change.reps > 0 ? R.plurals.sum_reps_more : R.plurals.sum_reps_fewer,
                         Math.abs(change.reps));

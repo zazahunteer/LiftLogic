@@ -6,4 +6,6 @@
 
 
     <string name="progress_empty_strength">Finish a workout to see your strength over time.</string>
+    <string name="progress_no_work">No working sets yet</string>
+    <string name="progress_no_work_text">Warm-up sets are saved, but only working sets count here.</string>
 </resources>

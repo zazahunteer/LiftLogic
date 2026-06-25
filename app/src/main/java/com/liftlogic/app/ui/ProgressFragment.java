@@ -11,9 +11,11 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ProgressAnalytics;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
 
+import java.time.ZoneId;
 import java.util.List;
 
 /** The third tab: everything about results, in three places. Strength, History and Body. */
@@ -81,6 +83,10 @@ public class ProgressFragment extends Fragment {
             boolean checking = AppData.get().syncState() == AppData.SyncState.REFRESHING;
             showEmpty(checking ? R.string.rd_checking_workouts : R.string.rd_no_workouts,
                     checking ? 0 : R.string.progress_empty_strength);
+            return true;
+        }
+        if (ProgressAnalytics.loggedExercises(all, ZoneId.systemDefault()).isEmpty()) {
+            showEmpty(R.string.progress_no_work, R.string.progress_no_work_text);
             return true;
         }
         return false;
