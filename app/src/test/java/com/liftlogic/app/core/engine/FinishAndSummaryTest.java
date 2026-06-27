@@ -8,10 +8,14 @@ import org.junit.Test;
 
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 /**
@@ -74,5 +78,110 @@ public class FinishAndSummaryTest {
         workout.setFinished(true);
         workout.getSets().addAll(Arrays.asList(sets));
         return workout;
+    }
+
+    @Test
+    public void noSessionsGivesAnEmptySummary() {
+        ExerciseSummary summary = ExerciseSummary.of(new ArrayList<>(), "bench_press", true, DAY - 30, DAY, UTC);
+        assertEquals(ExerciseSummary.State.NONE, summary.state);
+        assertEquals(0, summary.sessions);
+        assertNull(summary.latestTop);
+    }
+
+    @Test
+    public void oneSessionIsAFirstResultWithoutChange() {
+        List<Workout> all = Collections.singletonList(done(DAY, "a", set("bench_press", 60, 8, 1)));
+        ExerciseSummary summary = ExerciseSummary.of(all, "bench_press", true, DAY - 30, DAY, UTC);
+        assertEquals(ExerciseSummary.State.FIRST, summary.state);
+        assertEquals(1, summary.sessions);
+        assertEquals(60, summary.latestTop.getWeight(), 0);
+        assertNull(summary.previousTop);
+    }
+
+    @Test
+    public void sameRepsOnTwoDaysGivesALoadChange() {
+        List<Workout> all = Arrays.asList(
+                done(DAY - 7, "a", set("bench_press", 60, 8, 1)),
+                done(DAY, "b", set("bench_press", 65, 8, 2)));
+        ExerciseSummary summary = ExerciseSummary.of(all, "bench_press", true, DAY - 30, DAY, UTC);
+        assertEquals(ExerciseSummary.State.COMPARED, summary.state);
+        assertEquals(2, summary.sessions);
+        assertEquals(5, summary.change, 0.0001);
+        assertEquals(8, summary.latestTop.getReps());
+        assertEquals(DAY - 7, summary.previousDay);
+        assertEquals("b", summary.latestWorkout.getId());
+    }
+
+    @Test
+    public void differentRepsAreNotTurnedIntoAnImprovement() {
+        List<Workout> all = Arrays.asList(
+                done(DAY - 7, "a", set("bench_press", 60, 10, 1)),
+                done(DAY, "b", set("bench_press", 70, 3, 2)));
+        ExerciseSummary summary = ExerciseSummary.of(all, "bench_press", true, DAY - 30, DAY, UTC);
+        assertEquals(ExerciseSummary.State.NOT_COMPARABLE, summary.state);
+        assertEquals(2, summary.sessions);
+        assertEquals(70, summary.best.getWeight(), 0);
+    }
+
+    @Test
+    public void comparisonSkipsBackToTheLastSessionWithTheSameReps() {
+        List<Workout> all = Arrays.asList(
+                done(DAY - 14, "a", set("bench_press", 55, 8, 1)),
+                done(DAY - 7, "b", set("bench_press", 70, 3, 2)),
+                done(DAY, "c", set("bench_press", 62.5, 8, 3)));
+        ExerciseSummary summary = ExerciseSummary.of(all, "bench_press", true, DAY - 30, DAY, UTC);
+        assertEquals(ExerciseSummary.State.COMPARED, summary.state);
+        assertEquals(7.5, summary.change, 0.0001);
+        assertEquals("a", summary.previousWorkout.getId());
+    }
+
+    @Test
+    public void otherVariantsWarmUpsOpenSessionsAndOtherPeriodsDoNotCount() {
+        SetEntry warmUp = set("bench_press", 100, 8, 1);
+        warmUp.setType(SetEntry.TYPE_WARMUP);
+        Workout unfinished = done(DAY, "open", set("bench_press", 120, 8, 5));
+        unfinished.setFinished(false);
+        List<Workout> all = Arrays.asList(
+                done(DAY - 90, "old", set("bench_press", 40, 8, 0)),
+                done(DAY - 7, "a", warmUp, set("bench_press", 60, 8, 2)),
+                done(DAY - 3, "dumbbell", set("db_bench_press", 30, 8, 3)),
+                done(DAY - 1, "b", set("bench_press", 65, 8, 4)),
+                unfinished);
+        ExerciseSummary summary = ExerciseSummary.of(all, "bench_press", true, DAY - 30, DAY, UTC);
+        assertEquals(2, summary.sessions);
+        assertEquals(65, summary.latestTop.getWeight(), 0);
+        assertEquals(5, summary.change, 0.0001);
+        assertEquals(65, summary.best.getWeight(), 0);
+    }
+
+    @Test
+    public void replacementKeepsOriginalAndPerformedSetsApart() {
+        // The original exercise was logged first, then the slot was replaced and the new one performed.
+        Workout swapped = done(DAY, "swap", set("bench_press", 60, 8, 1), set("db_bench_press", 26, 10, 2));
+        List<Workout> all = Collections.singletonList(swapped);
+        assertEquals(60, ExerciseSummary.of(all, "bench_press", true, DAY, DAY, UTC).latestTop.getWeight(), 0);
+        assertEquals(26, ExerciseSummary.of(all, "db_bench_press", true, DAY, DAY, UTC).latestTop.getWeight(), 0);
+    }
+
+    @Test
+    public void bodyweightComparesRepsAndIgnoresAddedLoad() {
+        List<Workout> all = Arrays.asList(
+                done(DAY - 7, "a", set("pull_up", 0, 6, 1)),
+                done(DAY, "b", set("pull_up", 0, 8, 2), set("pull_up", 10, 5, 3)));
+        ExerciseSummary summary = ExerciseSummary.of(all, "pull_up", false, DAY - 30, DAY, UTC);
+        assertEquals(ExerciseSummary.State.COMPARED, summary.state);
+        assertEquals(2, summary.change, 0);
+        assertEquals(8, summary.latestTop.getReps());
+    }
+
+    @Test
+    public void localDayBoundaryUsesTheGivenZone() {
+        // 23:30 UTC on DAY is already the next day in UTC+2.
+        Workout late = done(DAY, "late", set("bench_press", 60, 8, 1));
+        late.setDateMillis(DAY * TestData.DAY_MILLIS + 23 * 3_600_000L + 30 * 60_000L);
+        List<Workout> all = Collections.singletonList(late);
+        assertEquals(1, ExerciseSummary.of(all, "bench_press", true, DAY, DAY, UTC).sessions);
+        assertEquals(0, ExerciseSummary.of(all, "bench_press", true, DAY, DAY, ZoneOffset.ofHours(2)).sessions);
+        assertEquals(1, ExerciseSummary.of(all, "bench_press", true, DAY + 1, DAY + 1, ZoneOffset.ofHours(2)).sessions);
     }
 }
