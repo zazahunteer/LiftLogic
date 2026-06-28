@@ -72,6 +72,11 @@ public final class Formats {
         return String.format(Locale.US, "%d:%02d", seconds / 60, seconds % 60);
     }
 
+    /** A moment becomes a text like "Mon, 3 Nov". */
+    public static String date(long millis) {
+        return day(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay());
+    }
+
     /** A moment becomes a text like "Thu 12 Nov, 21:14". */
     public static String dateTime(long millis) {
         ZonedDateTime moment = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault());

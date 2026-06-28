@@ -54,6 +54,8 @@ final class OpenExercise {
         String words = TargetText.shortWhy(screen, row.exercise, row.target, row.basis);
         reason.setText(words);
         reason.setVisibility(words.isEmpty() ? View.GONE : View.VISIBLE);
+        reason.setOnClickListener(tapped -> MetricSheet.show(screen, screen.getString(R.string.ux_prescription_details),
+                TargetText.explanation(screen, row), null, null));
     }
 
     private static void bindPain(WorkoutActivity screen, ExerciseCards cards, View card, WorkoutRow row,

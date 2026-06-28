@@ -39,7 +39,13 @@
     <string name="rd_weight_reps">%1$s × %2$d</string>
     <string name="rd_no_value">—</string>
 
+    <!-- Progress -->
+    <string name="rd_strength">Strength</string>
     <!-- The same four periods, read by TalkBack -->
+    <string name="period_4w_spoken">4 weeks</string>
+    <string name="period_12w_spoken">12 weeks</string>
+    <string name="period_1y_spoken">1 year</string>
+    <string name="period_all_spoken">All time</string>
     <string name="rd_no_workouts">No completed workouts yet</string>
     <string name="rd_checking_workouts">Checking for your workouts…</string>
     <string name="rd_sync_updating">Updating from your account…</string>

@@ -15,6 +15,12 @@
         android:paddingStart="@dimen/screen_margin"
         android:paddingEnd="@dimen/screen_margin"
         android:paddingBottom="@dimen/space_s">
+
+        <!-- The one row of places: Strength, History, Body -->
+        <com.liftlogic.app.ui.views.SegmentedView
+            android:id="@+id/placeSelector"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -76,6 +82,23 @@
                     android:layout_marginTop="@dimen/space_m" />
             </LinearLayout>
 
+            <!-- History: built in code by HistoryPanel -->
+            <LinearLayout
+                android:id="@+id/historySection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/space_l"
+                android:visibility="gone" />
+
+            <!-- Body: built in code by BodyPanel -->
+            <LinearLayout
+                android:id="@+id/bodySection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/space_l"
+                android:visibility="gone" />
 
             <!-- Strength -->
             <LinearLayout

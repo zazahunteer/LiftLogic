@@ -4,6 +4,7 @@
     <string name="ux_reps_left_hint">How many more could you do?</string>
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
+    <string name="history_title">History</string>
     <string name="add_set">Add set</string>
     <string name="finish_go_on">Keep going</string>
     <plurals name="finish_sets_left">
@@ -52,5 +53,7 @@
     <string name="first_plan_note">You can change everything later in Plan.</string>
     <string name="first_start">Start first workout</string>
     <string name="first_look_around">Look around first</string>
+    <string name="period_title">Period</string>
+    <string name="period_choose">Period: %1$s. Tap to change</string>
     <string name="week_by_muscle">This week by muscle</string>
 </resources>

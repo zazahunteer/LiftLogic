@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.data.ProgressFilters;
 
 /**
  * The first tab. It answers one question first: what is the next step and how
@@ -87,6 +88,7 @@ public class TodayFragment extends Fragment {
 
     /** Progress > History at one day. */
     private void openHistory(long day) {
+        new ProgressFilters(requireContext()).openHistory(day);
         ((HeaderHost) requireActivity()).selectTab(R.id.nav_progress);
     }
 }
