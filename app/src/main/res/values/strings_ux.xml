@@ -53,7 +53,12 @@
     <string name="first_plan_note">You can change everything later in Plan.</string>
     <string name="first_start">Start first workout</string>
     <string name="first_look_around">Look around first</string>
+    <string name="chart_metric_title">What to show</string>
+    <string name="chart_metric_choose">Showing: %1$s. Tap to change</string>
     <string name="period_title">Period</string>
     <string name="period_choose">Period: %1$s. Tap to change</string>
+    <string name="chart_less_on">%1$s less than on %2$s</string>
+    <string name="chart_less_in">%1$s less than in %2$s</string>
     <string name="week_by_muscle">This week by muscle</string>
+    <string name="records_title">Records</string>
 </resources>
