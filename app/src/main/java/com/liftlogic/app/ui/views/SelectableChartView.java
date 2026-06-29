@@ -55,6 +55,14 @@ public abstract class SelectableChartView extends View {
     /** What TalkBack reads for a point. */
     protected abstract String describeItem(int index);
 
+    public void setListener(Listener listener) {
+        this.listener = listener;
+    }
+
+    public int getSelectedIndex() {
+        return selected;
+    }
+
     /** Call after the data changed, so TalkBack sees the new points. */
     protected void dataChanged() {
         helper.invalidateRoot();

@@ -16,6 +16,7 @@ import java.time.LocalDate;
 public final class ProgressText {
 
     private static final String DAY_MONTH = "d MMM";
+    private static final String DAY_MONTH_YEAR = "d MMM yyyy";
 
     private ProgressText() {
     }
@@ -75,7 +76,56 @@ public final class ProgressText {
         return AppLanguage.sign(change) + metricValue(context, metric, Math.abs(change));
     }
 
+    public static String metricName(Context context, Metric metric) {
+        switch (metric) {
+            case ESTIMATED_MAX:
+                return context.getString(R.string.rd_metric_e1rm);
+            case TOP_WEIGHT:
+                return context.getString(R.string.rd_metric_top);
+            case VOLUME:
+                return context.getString(R.string.rd_metric_volume);
+            case BEST_REPS:
+                return context.getString(R.string.rd_metric_reps);
+            default:
+                return context.getString(R.string.rd_metric_sets);
+        }
+    }
+
+    /** The rule that picks the value of a workout, shown next to the metric. */
+    public static String metricRule(Context context, Metric metric) {
+        switch (metric) {
+            case ESTIMATED_MAX:
+                return context.getString(R.string.rd_rule_e1rm);
+            case TOP_WEIGHT:
+                return context.getString(R.string.rd_rule_top);
+            case VOLUME:
+                return context.getString(R.string.rd_rule_volume);
+            case BEST_REPS:
+                return context.getString(R.string.rd_rule_reps);
+            default:
+                return context.getString(R.string.rd_rule_sets);
+        }
+    }
+
     public static String day(long epochDay) {
         return AppLanguage.date(DAY_MONTH).format(LocalDate.ofEpochDay(epochDay));
+    }
+
+    public static String dayWithYear(long epochDay) {
+        return AppLanguage.date(DAY_MONTH_YEAR).format(LocalDate.ofEpochDay(epochDay));
+    }
+
+    /** "16 – 22 Nov", with the year only when the range leaves the current one. */
+    public static String range(long from, long to) {
+        LocalDate start = LocalDate.ofEpochDay(from);
+        LocalDate end = LocalDate.ofEpochDay(to);
+        boolean otherYear = start.getYear() != LocalDate.now().getYear() || end.getYear() != LocalDate.now().getYear();
+        if (from == to) {
+            return otherYear ? dayWithYear(from) : day(from);
+        }
+        String first = start.getMonth() == end.getMonth() && start.getYear() == end.getYear()
+                ? String.valueOf(start.getDayOfMonth())
+                : otherYear ? dayWithYear(from) : day(from);
+        return first + " – " + (otherYear ? dayWithYear(to) : day(to));
     }
 }

@@ -27,12 +27,14 @@ public class ProgressFragment extends Fragment {
     private View root;
     private ProgressFilters filters;
     private SegmentedView placeSelector;
+    private StrengthPanel strengthPanel;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, @Nullable Bundle state) {
         root = LowScreen.unpin(inflater.inflate(R.layout.fragment_progress, parent, false), R.id.selectors, R.id.progressScroll);
         filters = new ProgressFilters(requireContext());
+        BaseActivity activity = (BaseActivity) requireActivity();
         placeSelector = root.findViewById(R.id.placeSelector);
         placeSelector.setOptions(Arrays.asList(getString(R.string.rd_strength), getString(R.string.history_title),
                 getString(R.string.bx_body)));
@@ -41,6 +43,7 @@ public class ProgressFragment extends Fragment {
             render();
             ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
         });
+        strengthPanel = new StrengthPanel(activity, root, filters);
         return root;
     }
 
@@ -83,6 +86,7 @@ public class ProgressFragment extends Fragment {
             renderSyncNote();
             if (!showNothingLogged(AppData.get().finishedWorkouts())) {
                 show(R.id.strengthSection, true);
+                strengthPanel.render();
             }
         }
     }
