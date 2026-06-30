@@ -63,6 +63,8 @@
     <string name="rd_choose_exercise_title">Choose exercise</string>
     <string name="rd_muscle_hint_week">Sets per muscle, with your weekly target range outlined. Tap a muscle to see its exercises.</string>
     <string name="rd_muscle_rule">A set counts 1 for the main muscle and 0.5 for a helping muscle.</string>
+    <string name="rd_search_log">Search your exercises</string>
+    <string name="rd_no_match">No logged exercise matches.</string>
 
 
     <!-- Metrics -->

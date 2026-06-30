@@ -89,4 +89,25 @@ public final class ExerciseTexts {
         Entry entry = of(exercise.getId());
         return entry == null || entry.name == null ? exercise.getName() : entry.name;
     }
+
+    /** Like {@link ExerciseLibrary#matches}, and also by the names in this language. */
+    public boolean matches(Exercise exercise, String query) {
+        if (ExerciseLibrary.matches(exercise, query)) {
+            return true;
+        }
+        Entry entry = of(exercise.getId());
+        if (entry == null || entry.name == null) {
+            return false;
+        }
+        String wanted = ExerciseLibrary.normalise(query);
+        if (ExerciseLibrary.startsAWord(entry.name, wanted)) {
+            return true;
+        }
+        for (String alias : entry.aliases) {
+            if (ExerciseLibrary.startsAWord(alias, wanted)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

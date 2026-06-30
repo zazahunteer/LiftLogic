@@ -158,6 +158,14 @@
                             android:layout_weight="1" />
                     </com.liftlogic.app.ui.views.ButtonRow>
                 </LinearLayout>
+
+                <!-- All exercises and the review of the week, added from code -->
+                <LinearLayout
+                    android:id="@+id/progressMore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:orientation="vertical" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

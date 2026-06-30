@@ -17,6 +17,7 @@ import com.liftlogic.app.core.engine.ProgressAnalytics.Period;
 import com.liftlogic.app.core.engine.ProgressAnalytics.Range;
 import com.liftlogic.app.core.engine.ProgressAnalytics.SessionResult;
 import com.liftlogic.app.core.engine.ProgressAnalytics;
+import com.liftlogic.app.core.engine.TimeAgo;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
@@ -240,6 +241,11 @@ public final class ExerciseChartPanel {
             line += " · " + activity.getString(R.string.rd_partial);
         }
         caption.setText(line);
+
+        String fall = tapped ? null : fallAtTheEnd();
+        String words = tapped ? sincePrevious(point) : fall != null ? fall : sinceStart();
+        change.setVisibility(words == null ? View.GONE : View.VISIBLE);
+        change.setText(words);
     }
 
     /** "29 kg less than on 21 Dec", or null when the last point is not clearly lower than the one before it. */
@@ -252,6 +258,30 @@ public final class ExerciseChartPanel {
         String size = ProgressText.metricValue(activity, metric, before.value - points.get(points.size() - 1).value);
         return ChartFall.isTotal(metric, granularity) ? activity.getString(R.string.chart_less_in, size, when(before))
                 : activity.getString(R.string.chart_less_on, size, ProgressText.day(before.source.day));
+    }
+
+    /** "5 kg more than 12 weeks ago": the last point against the first one of the period. */
+    @Nullable
+    private String sinceStart() {
+        ChartPoint first = points.get(0);
+        ChartPoint last = points.get(points.size() - 1);
+        long days = last.source.day - first.source.day;
+        if (points.size() < 2 || days < 1) {
+            return null;
+        }
+        // Counted from today, because that is what "ago" means.
+        String ago = ago(TimeAgo.of(LocalDate.now().toEpochDay() - first.source.day));
+        double more = last.value - first.value;
+        String size = ProgressText.metricValue(activity, metric, Math.abs(more));
+        if (size.equals(ProgressText.metricValue(activity, metric, 0))) {
+            return activity.getString(R.string.chart_same, ago);
+        }
+        return activity.getString(more > 0 ? R.string.chart_more : R.string.chart_less, size, ago);
+    }
+
+    private String ago(TimeAgo time) {
+        int[] words = {R.plurals.days_ago, R.plurals.weeks_ago, R.plurals.months_ago, R.plurals.years_ago};
+        return Formats.count(activity, words[time.unit.ordinal()], time.count);
     }
 
     /** A week or month of totals has no single "previous workout" to compare with. */
