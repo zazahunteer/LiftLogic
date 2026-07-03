@@ -17,6 +17,8 @@ public final class ProgressText {
 
     private static final String DAY_MONTH = "d MMM";
     private static final String DAY_MONTH_YEAR = "d MMM yyyy";
+    private static final String MONTH = "LLL";
+    private static final String MONTH_YEAR = "LLL yyyy";
 
     private ProgressText() {
     }
@@ -127,5 +129,14 @@ public final class ProgressText {
                 ? String.valueOf(start.getDayOfMonth())
                 : otherYear ? dayWithYear(from) : day(from);
         return first + " – " + (otherYear ? dayWithYear(to) : day(to));
+    }
+
+    /** A short axis label for a week or a month. */
+    public static String axis(long day, ProgressAnalytics.Granularity granularity, boolean longRange) {
+        LocalDate date = LocalDate.ofEpochDay(day);
+        if (granularity == ProgressAnalytics.Granularity.MONTH) {
+            return AppLanguage.date(longRange ? MONTH_YEAR : MONTH).format(date);
+        }
+        return AppLanguage.date(DAY_MONTH).format(date);
     }
 }

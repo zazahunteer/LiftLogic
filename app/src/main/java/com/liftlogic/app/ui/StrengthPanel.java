@@ -35,6 +35,8 @@ final class StrengthPanel {
         root.findViewById(R.id.weekHow).setOnClickListener(view -> MetricSheet.show(activity,
                 activity.getString(R.string.rd_how_calculated), activity.getString(R.string.rd_muscle_hint_week)
                         + "\n\n" + activity.getString(R.string.rd_muscle_rule), null, null));
+        root.findViewById(R.id.weekAll).setOnClickListener(view ->
+                activity.startActivity(new Intent(activity, VolumeActivity.class)));
 
         LinearLayout more = Rows.group(root.findViewById(R.id.progressMore));
         Rows.add(more, 0, activity.getString(R.string.all_exercises), activity.getString(R.string.all_exercises_note), null,

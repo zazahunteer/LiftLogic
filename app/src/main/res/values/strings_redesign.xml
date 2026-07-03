@@ -61,11 +61,20 @@
     <string name="rd_no_valid_records">No comparable sets yet.</string>
     <string name="rd_vs_previous">%1$s vs the workout before (%2$s, %3$s)</string>
     <string name="rd_choose_exercise_title">Choose exercise</string>
+    <string name="rd_by_muscle">By muscle</string>
+    <string name="rd_muscle_hint">Sets per muscle. Tap a muscle to see its exercises.</string>
     <string name="rd_muscle_hint_week">Sets per muscle, with your weekly target range outlined. Tap a muscle to see its exercises.</string>
     <string name="rd_muscle_rule">A set counts 1 for the main muscle and 0.5 for a helping muscle.</string>
+    <string name="rd_week_to_date">Week to date</string>
+    <string name="rd_month_to_date">Month to date</string>
+    <string name="rd_same_days_last_week">%1$s in the same days last week</string>
     <string name="rd_search_log">Search your exercises</string>
     <string name="rd_no_match">No logged exercise matches.</string>
-
+    <string name="rd_volume_rules">Sets counts every working set of finished workouts. Warm-ups are left out.\n\nTotal weight adds weight × reps as logged. Barbell weight is the total on the bar. Dumbbell weight is the weight of one dumbbell, even when you lift a pair. Bodyweight sets and sets without a weight count as sets but not in the total, and the total is then marked partial.\n\nBy muscle, a set counts 1 for the main muscle and 0.5 for a helping muscle.</string>
+    <plurals name="rd_unknown_type">
+        <item quantity="one">%d older set has no recorded type and is counted as a working set.</item>
+        <item quantity="other">%d older sets have no recorded type and are counted as working sets.</item>
+    </plurals>
 
     <!-- Metrics -->
     <string name="rd_metric_e1rm">Estimated max</string>

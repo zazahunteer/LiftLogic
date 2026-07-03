@@ -156,6 +156,14 @@
                             android:layout_width="0dp"
                             android:layout_height="1dp"
                             android:layout_weight="1" />
+
+                        <Button
+                            android:id="@+id/weekAll"
+                            style="@style/Button.Ghost"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="-12dp"
+                            android:text="@string/volume_all_weeks" />
                     </com.liftlogic.app.ui.views.ButtonRow>
                 </LinearLayout>
 
