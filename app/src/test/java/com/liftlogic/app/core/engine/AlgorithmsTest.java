@@ -269,6 +269,28 @@ public class AlgorithmsTest {
     }
 
     @Test
+    public void weeklySummary() {
+        List<Workout> history = new ArrayList<>();
+        for (int i = 0; i < 6; i++) {
+            history.add(TestData.workout(75 + i * 5, "bench_press", 80, 8, 2, 3));
+        }
+        UserProfile profile = profile(3, 5);
+        WeeklyStats stats = WeeklyStats.build(history, profile, 100);
+
+        // The week is days 94 to 100, so it holds the sessions of day 95 and day 100.
+        assertEquals(2, stats.getWorkouts());
+        assertEquals(6, stats.getSets());
+        assertEquals(6 * 80 * 8, stats.getVolume(), 0.0001);
+        assertTrue(stats.getBelow().contains(MuscleGroup.CHEST));
+        assertEquals(Arrays.asList(ExerciseCatalog.byId("bench_press")), stats.getStuckExercises());
+        assertTrue(stats.toText(profile).contains("Chest (CHEST): 6.0 sets, target 8 to 18"));
+
+        assertEquals(0, WeeklyStats.daysSinceTrained(MuscleGroup.CHEST, history, 100));
+        assertEquals(3, WeeklyStats.daysSinceTrained(MuscleGroup.CHEST, history, 103));
+        assertEquals(-1, WeeklyStats.daysSinceTrained(MuscleGroup.QUADS, history, 100));
+    }
+
+    @Test
     public void recordEventFiresOnlyForABetterSet() {
         List<Workout> history = Arrays.asList(TestData.workout(100, "bench_press", 80, 8, 2, 3));
         RecordTracker tracker = new RecordTracker(history);
