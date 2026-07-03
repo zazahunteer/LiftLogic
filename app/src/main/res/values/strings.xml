@@ -191,6 +191,7 @@
     <string name="why_maxed_out">Top of the range: try a harder variant</string>
     <string name="why_as_written">As written in your plan</string>
     <string name="why_no_weight">No weight yet: pick one that leaves 2 reps</string>
+    <string name="why_last_time">Last time, %1$s: %2$s</string>
     <!-- The sets of one exercise with one weight: "80 kg × 10, 10, 9" -->
     <string name="weight_by_reps">%1$s × %2$s</string>
     <plurals name="reps_left">

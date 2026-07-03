@@ -19,26 +19,74 @@
 
 
     <!-- The record of a workout -->
+    <string name="rd_working_sets">Working sets</string>
+    <string name="rd_tonnage">Total weight</string>
     <string name="rd_warm_up">Warm-up</string>
     <string name="rd_set_number">Set %1$d</string>
     <string name="rd_drop_set">Drop set</string>
     <string name="rd_type_unknown">Older record, set type unknown</string>
     <string name="rd_delete_workout">Delete workout</string>
     <string name="rd_minutes">%1$d min</string>
+    <plurals name="rd_sets_without_load">
+        <item quantity="one">Partial: %d set has no countable load</item>
+        <item quantity="other">Partial: %d sets have no countable load</item>
+    </plurals>
     <plurals name="rd_reps">
         <item quantity="one">%d rep</item>
         <item quantity="other">%d reps</item>
     </plurals>
     <string name="rd_value_unit">%1$s %2$s</string>
     <string name="rd_weight_reps">%1$s × %2$d</string>
+    <string name="rd_no_value">—</string>
 
+    <!-- Progress -->
+    <string name="rd_strength">Strength</string>
     <!-- The same four periods, read by TalkBack -->
+    <string name="period_4w_spoken">4 weeks</string>
+    <string name="period_12w_spoken">12 weeks</string>
+    <string name="period_1y_spoken">1 year</string>
+    <string name="period_all_spoken">All time</string>
     <string name="rd_no_workouts">No completed workouts yet</string>
     <string name="rd_checking_workouts">Checking for your workouts…</string>
     <string name="rd_sync_updating">Updating from your account…</string>
     <string name="rd_sync_saved">Showing records saved on this phone.</string>
+    <string name="rd_none_in_period">No workouts in this period.</string>
+    <string name="rd_show_all_time">Show all time</string>
+    <string name="rd_how_calculated">How is this counted?</string>
+    <string name="rd_view_workout">View workout</string>
+    <string name="rd_pr">PR</string>
+    <string name="rd_partial">partial</string>
+    <string name="rd_latest_on">Latest on %1$s</string>
+    <string name="rd_no_load_records">No sets with a recorded load yet.</string>
+    <string name="rd_no_valid_records">No comparable sets yet.</string>
+    <string name="rd_vs_previous">%1$s vs the workout before (%2$s, %3$s)</string>
+    <string name="rd_choose_exercise_title">Choose exercise</string>
+    <string name="rd_by_muscle">By muscle</string>
+    <string name="rd_muscle_hint">Sets per muscle. Tap a muscle to see its exercises.</string>
+    <string name="rd_muscle_hint_week">Sets per muscle, with your weekly target range outlined. Tap a muscle to see its exercises.</string>
+    <string name="rd_muscle_rule">A set counts 1 for the main muscle and 0.5 for a helping muscle.</string>
+    <string name="rd_week_to_date">Week to date</string>
+    <string name="rd_month_to_date">Month to date</string>
+    <string name="rd_same_days_last_week">%1$s in the same days last week</string>
+    <string name="rd_search_log">Search your exercises</string>
+    <string name="rd_no_match">No logged exercise matches.</string>
+    <string name="rd_volume_rules">Sets counts every working set of finished workouts. Warm-ups are left out.\n\nTotal weight adds weight × reps as logged. Barbell weight is the total on the bar. Dumbbell weight is the weight of one dumbbell, even when you lift a pair. Bodyweight sets and sets without a weight count as sets but not in the total, and the total is then marked partial.\n\nBy muscle, a set counts 1 for the main muscle and 0.5 for a helping muscle.</string>
+    <plurals name="rd_unknown_type">
+        <item quantity="one">%d older set has no recorded type and is counted as a working set.</item>
+        <item quantity="other">%d older sets have no recorded type and are counted as working sets.</item>
+    </plurals>
 
-
+    <!-- Metrics -->
+    <string name="rd_metric_e1rm">Estimated max</string>
+    <string name="rd_metric_top">Top weight</string>
+    <string name="rd_metric_volume">Total weight</string>
+    <string name="rd_metric_reps">Best reps</string>
+    <string name="rd_metric_sets">Sets</string>
+    <string name="rd_rule_e1rm">An estimate, not a tested max. Each workout shows its best working set: weight × (1 + (reps + reps left) ÷ 30). Reps left are used only when every set of the exercise has them. Warm-ups and sets without a load are left out.</string>
+    <string name="rd_rule_top">The heaviest working set of each workout. On equal weight, the set with more reps is shown.</string>
+    <string name="rd_rule_volume">Weight × reps of this exercise\'s working sets in each workout. Dumbbell exercises use the weight of one dumbbell, even when you lift a pair.</string>
+    <string name="rd_rule_reps">The most reps in one working set without added weight.</string>
+    <string name="rd_rule_sets">The number of working sets in each workout.</string>
     <!-- Shell, Plan and Profile refinements -->
     <string name="rd_resume_named">Resume %1$s</string>
 </resources>

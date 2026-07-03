@@ -49,6 +49,7 @@ import static com.liftlogic.app.core.model.MuscleRegion.TRICEPS;
 import static com.liftlogic.app.core.model.MuscleRegion.UPPER_BACK;
 
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -269,5 +270,47 @@ public final class ExerciseLibrary {
     /** The facts of a built-in exercise, or null for an unknown or the user's own exercise. */
     public static ExerciseInfo of(String id) {
         return id == null ? null : INFO.get(id);
+    }
+
+    /**
+     * True when the query matches the name or an alias from the start of a word. Case and
+     * spaces/hyphens are ignored, so "pull up", "pull-up" and "pullup" find the same exercise,
+     * and "row" finds Barbell Row but not "narrow-grip" variants.
+     */
+    public static boolean matches(Exercise exercise, String query) {
+        String wanted = normalise(query);
+        if (wanted.isEmpty()) {
+            return true;
+        }
+        if (startsAWord(exercise.getName(), wanted)) {
+            return true;
+        }
+        ExerciseInfo info = of(exercise.getId());
+        if (info != null) {
+            for (String alias : info.aliases) {
+                if (startsAWord(alias, wanted)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** True when the text, read from the start of one of its words, begins with the query. */
+    static boolean startsAWord(String text, String wanted) {
+        String lower = text.toLowerCase(Locale.ROOT);
+        for (int i = 0; i < lower.length(); i++) {
+            boolean wordStart = i == 0 || !Character.isLetterOrDigit(lower.charAt(i - 1));
+            if (wordStart && Character.isLetterOrDigit(lower.charAt(i)) && normalise(lower.substring(i)).startsWith(wanted)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Spaces, hyphens and quotes do not matter, also the Hebrew ones, and most Russians type "е" for "ё". */
+    static String normalise(String text) {
+        return text == null ? ""
+                : text.toLowerCase(Locale.ROOT).replace('ё', 'е').replaceAll("[\\s\\-_'\"\u2019\u05BE\u05F3\u05F4]", "");
     }
 }

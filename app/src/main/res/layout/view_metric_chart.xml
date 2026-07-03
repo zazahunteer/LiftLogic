@@ -9,11 +9,123 @@
     android:orientation="vertical"
     android:padding="@dimen/card_padding">
 
+    <!-- The exercise and its number. On Progress a tap chooses another exercise. -->
+    <LinearLayout
+        android:id="@+id/chartExercise"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
+            <TextView
+                android:id="@+id/chartExerciseName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/Text.Secondary" />
 
+            <TextView
+                android:id="@+id/chartValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:textAppearance="@style/Text.ChartValue"
+                app:lineHeight="36sp" />
+        </LinearLayout>
 
+        <TextView
+            android:id="@+id/chartRecord"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_s"
+            android:background="@drawable/bg_badge_accent"
+            android:paddingStart="@dimen/space_s"
+            android:paddingTop="2dp"
+            android:paddingEnd="@dimen/space_s"
+            android:paddingBottom="2dp"
+            android:text="@string/rd_pr"
+            android:textAppearance="@style/Text.Overline.Accent"
+            android:visibility="gone" />
 
+        <ImageView
+            android:id="@+id/chartChoose"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="@dimen/space_s"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_expand_more"
+            app:tint="@color/text_secondary" />
+    </LinearLayout>
+
+    <!-- "5 kg more than 12 weeks ago", or what changed since the workout before the tapped one -->
+    <TextView
+        android:id="@+id/chartChange"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textAppearance="@style/Text.Secondary.Num"
+        android:textColor="@color/text"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/chartCaption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/Text.Secondary.Num" />
+
+    <com.liftlogic.app.ui.views.LineChartView
+        android:id="@+id/chart"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chart_height"
+        android:layout_marginTop="@dimen/space_m" />
+
+    <TextView
+        android:id="@+id/chartEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_m"
+        android:textAppearance="@style/Text.Secondary"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/chartWiden"
+        style="@style/Button.Secondary.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:text="@string/rd_show_all_time"
+        android:visibility="gone" />
+
+    <!-- What the chart shows: the period and the number, each with its value on the button -->
+    <com.liftlogic.app.ui.views.ButtonRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_m"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/chartPeriod"
+            style="@style/Button.Secondary.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_s"
+            app:icon="@drawable/ic_expand_more"
+            app:iconGravity="textEnd" />
+
+        <Button
+            android:id="@+id/chartMetric"
+            style="@style/Button.Secondary.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_expand_more"
+            app:iconGravity="textEnd" />
+    </com.liftlogic.app.ui.views.ButtonRow>
 
     <com.liftlogic.app.ui.views.ButtonRow
         android:layout_width="match_parent"
@@ -23,9 +135,25 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
+        <Button
+            android:id="@+id/chartHow"
+            style="@style/Button.Ghost.Muted"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-12dp"
+            android:text="@string/rd_how_calculated" />
+
         <View
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/chartOpen"
+            style="@style/Button.Ghost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="-12dp"
+            android:text="@string/rd_view_workout" />
     </com.liftlogic.app.ui.views.ButtonRow>
 </LinearLayout>

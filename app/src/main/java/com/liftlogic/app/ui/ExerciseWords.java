@@ -62,4 +62,8 @@ public final class ExerciseWords {
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return both;
     }
+
+    static boolean matches(Context context, Exercise exercise, String query) {
+        return texts(context).matches(exercise, query);
+    }
 }

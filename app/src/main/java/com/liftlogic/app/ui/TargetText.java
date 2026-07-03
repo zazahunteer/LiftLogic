@@ -149,6 +149,17 @@ public final class TargetText {
         }
     }
 
+    /** Everything behind the target, for the sheet that opens after a tap on the reason. */
+    public static String explanation(Context context, WorkoutRow row) {
+        String text = row.target.getReason() == Prescription.Reason.AS_WRITTEN && missesWeight(row.exercise, row.target)
+                ? context.getString(R.string.why_no_weight) : reason(context, row.target.getReason());
+        if (row.basis != null) {
+            text += "\n\n" + context.getString(R.string.why_last_time, Formats.date(row.basis.dateMillis),
+                    sets(context, row.exercise, row.basis));
+        }
+        return text + "\n\n" + details(context, row.target);
+    }
+
     private static String sets(Context context, Exercise exercise, TargetBasis basis) {
         String reps = reps(basis, ", ");
         return exercise.isWeighted() ? context.getString(R.string.weight_by_reps, weight(context, basis.weight), reps)

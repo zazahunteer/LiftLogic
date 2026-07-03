@@ -73,6 +73,13 @@ public final class ExerciseHistory {
         return inRange(RepRange.of(exercise), exercise, sessions);
     }
 
+    /** The sessions in the same or a close rep range as the last one. */
+    public static List<Workout> sameRangeAsLast(Exercise exercise, List<Workout> sessions) {
+        Workout last = sessions.get(sessions.size() - 1);
+        RepRange range = RepRange.ofSession(last, exercise);
+        return range == null ? new ArrayList<>(Collections.singletonList(last)) : inRange(range, exercise, sessions);
+    }
+
     private static List<Workout> inRange(RepRange wanted, Exercise exercise, List<Workout> sessions) {
         List<Workout> result = new ArrayList<>();
         for (Workout session : sessions) {

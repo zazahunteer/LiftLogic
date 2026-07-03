@@ -40,6 +40,8 @@
         android:theme="@style/Theme.LiftLogic"
         tools:targetApi="33">
 
+        <activity android:name=".ui.VolumeActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
+        <activity android:name=".ui.LoggedExercisesActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
         <!-- No screen is built again when the phone turns: an open set keeps the numbers that were typed. -->
         <!-- First screen: decides where to go (login, setup or main). -->
         <activity

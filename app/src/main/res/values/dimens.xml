@@ -43,6 +43,9 @@
     <dimen name="avatar">60dp</dimen>
     <!-- The account avatar in the header of the main tabs -->
     <dimen name="header_avatar">34dp</dimen>
+    <dimen name="chart_height">200dp</dimen>
+    <dimen name="spark_width">64dp</dimen>
+    <dimen name="spark_height">24dp</dimen>
     <dimen name="empty_icon">64dp</dimen>
     <dimen name="header_height">64dp</dimen>
     <!-- The title line is about 38dp tall, so this puts its centre on the centre of the 48dp Coach target -->

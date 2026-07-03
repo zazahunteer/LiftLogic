@@ -149,6 +149,26 @@ public class ProgressionEngine {
         return lighter(exercise, OneRepMax.weightFor(best.estimatedMax(), reps), share, gym);
     }
 
+    /**
+     * True when the exercise has stopped improving. The heavy and the volume sessions are judged
+     * apart, and progress in one of them is progress.
+     */
+    public boolean isStuck(Exercise exercise, List<Workout> history) {
+        String id = exercise.getId();
+        List<Workout> rest = ExerciseHistory.sessions(exercise, history);
+        boolean stuck = false;
+        while (!rest.isEmpty()) {
+            List<Workout> group = ExerciseHistory.sameRangeAsLast(exercise, rest);
+            List<Workout> full = ExerciseHistory.withoutLightDays(id, group);
+            if (trend(id, full) == PlateauDetector.Trend.PROGRESSING) {
+                return false;
+            }
+            stuck |= isStuck(id, full);
+            rest.removeAll(group);
+        }
+        return stuck;
+    }
+
     /** The same question for sessions that are already in one rep range, oldest first. */
     public boolean isStuck(String exerciseId, List<Workout> sessions) {
         PlateauDetector.Trend trend = trend(exerciseId, sessions);

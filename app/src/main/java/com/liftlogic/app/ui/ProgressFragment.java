@@ -8,22 +8,42 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ProgressAnalytics;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.ProgressFilters;
+import com.liftlogic.app.ui.views.SegmentedView;
 
+import java.time.ZoneId;
+import java.util.Arrays;
 import java.util.List;
 
 /** The third tab: everything about results, in three places. Strength, History and Body. */
 public class ProgressFragment extends Fragment {
     private View root;
+    private ProgressFilters filters;
+    private SegmentedView placeSelector;
+    private StrengthPanel strengthPanel;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, @Nullable Bundle state) {
         root = LowScreen.unpin(inflater.inflate(R.layout.fragment_progress, parent, false), R.id.selectors, R.id.progressScroll);
+        filters = new ProgressFilters(requireContext());
+        BaseActivity activity = (BaseActivity) requireActivity();
+        placeSelector = root.findViewById(R.id.placeSelector);
+        placeSelector.setOptions(Arrays.asList(getString(R.string.rd_strength), getString(R.string.history_title),
+                getString(R.string.bx_body)));
+        placeSelector.setListener(index -> {
+            filters.place(index);
+            render();
+            ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
+        });
+        strengthPanel = new StrengthPanel(activity, root, filters);
         return root;
     }
 
@@ -53,19 +73,33 @@ public class ProgressFragment extends Fragment {
             return;
         }
         ((HeaderHost) requireActivity()).setHeader(getString(R.string.tab_progress), null);
+        int place = filters.place();
+        placeSelector.select(place);
+        show(R.id.bodySection, place == ProgressFilters.PLACE_BODY);
+        show(R.id.historySection, place == ProgressFilters.PLACE_HISTORY);
         show(R.id.strengthSection, false);
         show(R.id.emptyCard, false);
         show(R.id.syncNote, false);
-        {
+        if (place == ProgressFilters.PLACE_HISTORY) {
+            renderHistory();
+        } else {
             renderSyncNote();
             if (!showNothingLogged(AppData.get().finishedWorkouts())) {
                 show(R.id.strengthSection, true);
+                strengthPanel.render();
             }
         }
     }
 
     private void show(int id, boolean visible) {
         root.findViewById(id).setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
+    private void renderHistory() {
+        Long day = filters.takeHistoryDay();
+        if (day != null) {
+            ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
+        }
     }
 
     private void renderSyncNote() {
@@ -81,6 +115,10 @@ public class ProgressFragment extends Fragment {
             boolean checking = AppData.get().syncState() == AppData.SyncState.REFRESHING;
             showEmpty(checking ? R.string.rd_checking_workouts : R.string.rd_no_workouts,
                     checking ? 0 : R.string.progress_empty_strength);
+            return true;
+        }
+        if (ProgressAnalytics.loggedExercises(all, ZoneId.systemDefault()).isEmpty()) {
+            showEmpty(R.string.progress_no_work, R.string.progress_no_work_text);
             return true;
         }
         return false;

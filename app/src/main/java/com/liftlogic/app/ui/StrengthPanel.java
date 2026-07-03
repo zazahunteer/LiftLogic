@@ -1,0 +1,75 @@
+package com.liftlogic.app.ui;
+
+import android.content.Intent;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.core.view.ViewCompat;
+
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ChartStart;
+import com.liftlogic.app.core.engine.ProgressAnalytics;
+import com.liftlogic.app.core.engine.ProgressAnalytics.LoggedExercise;
+import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.ProgressFilters;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.List;
+
+/** Progress > Strength: the chart of one exercise, the newest records and the muscles of this week. */
+final class StrengthPanel {
+    private final BaseActivity activity;
+    private final View root;
+    private final ProgressFilters filters;
+    private final ExerciseChartPanel chart;
+
+    StrengthPanel(BaseActivity activity, View root, ProgressFilters filters) {
+        this.activity = activity;
+        this.root = root;
+        this.filters = filters;
+        chart = new ExerciseChartPanel(activity, root.findViewById(R.id.metricChart), filters, this::render);
+        chart.setExerciseChooser(this::chooseExercise);
+        root.findViewById(R.id.weekHow).setOnClickListener(view -> MetricSheet.show(activity,
+                activity.getString(R.string.rd_how_calculated), activity.getString(R.string.rd_muscle_hint_week)
+                        + "\n\n" + activity.getString(R.string.rd_muscle_rule), null, null));
+        root.findViewById(R.id.weekAll).setOnClickListener(view ->
+                activity.startActivity(new Intent(activity, VolumeActivity.class)));
+
+        LinearLayout more = Rows.group(root.findViewById(R.id.progressMore));
+        Rows.add(more, 0, activity.getString(R.string.all_exercises), activity.getString(R.string.all_exercises_note), null,
+                () -> activity.startActivity(new Intent(activity, LoggedExercisesActivity.class)));
+    }
+
+    private static List<LoggedExercise> logged() {
+        return ProgressAnalytics.loggedExercises(AppData.get().finishedWorkouts(), ZoneId.systemDefault());
+    }
+
+    void render() {
+        LocalDate today = LocalDate.now();
+        chart.bind(ChartStart.of(logged(), filters.exercise(), ProgressAnalytics.range(filters.period(),
+                today.toEpochDay(), AppData.get().finishedWorkouts(), ZoneId.systemDefault())).exercise);
+        renderRecords();
+    }
+
+    private void renderRecords() {
+        LinearLayout holder = root.findViewById(R.id.recordsSection);
+        holder.removeAllViews();
+        Rows.section(holder, activity.getString(R.string.records_title));
+    }
+
+    /** Every trained exercise with its last result, the newest first. */
+    private void chooseExercise() {
+        LinearLayout content = PageUi.column(activity);
+        int pad = activity.getResources().getDimensionPixelSize(R.dimen.screen_margin);
+        content.setPadding(pad, 0, pad, pad);
+        TextView title = PageUi.text(activity, activity.getString(R.string.rd_choose_exercise_title), R.style.Text_Section);
+        ViewCompat.setAccessibilityHeading(title, true);
+        title.setPadding(0, 0, 0, PageUi.dp(activity, 12));
+        content.addView(title);
+        BottomSheetDialog[] sheet = new BottomSheetDialog[1];
+        sheet[0] = Sheets.show(activity, content, root.findViewById(R.id.chartExercise));
+    }
+}

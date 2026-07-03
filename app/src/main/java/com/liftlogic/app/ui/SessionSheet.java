@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ProgressAnalytics;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.SetEntry;
@@ -18,6 +19,7 @@ import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -88,10 +90,17 @@ public final class SessionSheet {
 
     /** The sets, the total weight and the pulse, when a watch measured it. */
     private static LinearLayout addTotals(BaseActivity activity, LinearLayout content, Workout workout) {
+        ProgressAnalytics.Tonnage totals = ProgressAnalytics.tonnage(Collections.singletonList(workout));
         LinearLayout summary = Rows.newGroup(activity);
         LinearLayout.LayoutParams summaryParams = new LinearLayout.LayoutParams(-1, -2);
         summaryParams.topMargin = PageUi.dp(activity, 12);
         content.addView(summary, summaryParams);
+        Rows.add(summary, 0, activity.getString(R.string.rd_working_sets), null,
+                String.valueOf(totals.sets), null);
+        Rows.add(summary, 0, activity.getString(R.string.rd_tonnage),
+                totals.isPartial() ? activity.getResources().getQuantityString(R.plurals.rd_sets_without_load,
+                        totals.uncountedSets(), totals.uncountedSets()) : null,
+                ProgressText.tonnage(activity, totals), null);
         return summary;
     }
 

@@ -164,6 +164,14 @@
         <item name="android:textSize">@dimen/text_secondary</item>
         <item name="android:textColor">@color/text_secondary</item>
     </style>
+    <!-- The main value of a chart -->
+    <style name="Text.ChartValue">
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:fontFamily">@font/geist_bold</item>
+        <item name="fontFamily">@font/geist_bold</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
 
     <!-- Kept for older layouts -->
 

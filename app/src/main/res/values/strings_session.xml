@@ -3,6 +3,7 @@
 <resources>
     <string name="sum_records">New records</string>
     <string name="sum_compared">Compared with %1$s</string>
+    <string name="sum_last_time">Last time: %1$s · %2$s</string>
     <string name="sum_same">Same</string>
     <string name="sum_next">Next time</string>
     <plurals name="sum_reps_more">

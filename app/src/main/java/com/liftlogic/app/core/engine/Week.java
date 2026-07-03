@@ -1,9 +1,12 @@
 package com.liftlogic.app.core.engine;
 
+import com.liftlogic.app.core.model.Workout;
+
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
 import java.time.temporal.WeekFields;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -13,6 +16,17 @@ import java.util.Locale;
 public final class Week {
 
     private static final DayOfWeek GROUP_FIRST_DAY = DayOfWeek.MONDAY;
+
+    /** What one member did in a week. */
+    public static final class Totals {
+        public final int sets;
+        public final double volume;
+
+        private Totals(int sets, double volume) {
+            this.sets = sets;
+            this.volume = volume;
+        }
+    }
 
     private Week() {
     }
@@ -29,5 +43,18 @@ public final class Week {
     /** The first day of the week of every group, as days since 1970-01-01. */
     public static long groupStart(LocalDate day) {
         return start(day, GROUP_FIRST_DAY).toEpochDay();
+    }
+
+    /** The finished work since a day. */
+    public static Totals totals(List<Workout> history, long fromEpochDay) {
+        int sets = 0;
+        double volume = 0;
+        for (Workout workout : history) {
+            if (workout.isFinished() && workout.getEpochDay() >= fromEpochDay) {
+                sets += workout.workSets().size();
+                volume += workout.volume();
+            }
+        }
+        return new Totals(sets, volume);
     }
 }

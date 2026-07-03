@@ -4,6 +4,7 @@
     <string name="ux_reps_left_hint">How many more could you do?</string>
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
+    <string name="history_title">History</string>
     <string name="add_set">Add set</string>
     <string name="finish_go_on">Keep going</string>
     <plurals name="finish_sets_left">
@@ -52,5 +53,35 @@
     <string name="first_plan_note">You can change everything later in Plan.</string>
     <string name="first_start">Start first workout</string>
     <string name="first_look_around">Look around first</string>
+    <string name="chart_metric_title">What to show</string>
+    <string name="chart_metric_choose">Showing: %1$s. Tap to change</string>
+    <string name="period_title">Period</string>
+    <string name="period_choose">Period: %1$s. Tap to change</string>
+    <string name="chart_more">%1$s more than %2$s</string>
+    <string name="chart_less">%1$s less than %2$s</string>
+    <string name="chart_less_on">%1$s less than on %2$s</string>
+    <string name="chart_less_in">%1$s less than in %2$s</string>
+    <string name="chart_same">The same as %1$s</string>
+    <plurals name="days_ago">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <plurals name="weeks_ago">
+        <item quantity="one">%d week ago</item>
+        <item quantity="other">%d weeks ago</item>
+    </plurals>
+    <plurals name="months_ago">
+        <item quantity="one">%d month ago</item>
+        <item quantity="other">%d months ago</item>
+    </plurals>
+    <plurals name="years_ago">
+        <item quantity="one">%d year ago</item>
+        <item quantity="other">%d years ago</item>
+    </plurals>
     <string name="week_by_muscle">This week by muscle</string>
+    <string name="volume_all_weeks">Weeks and months</string>
+    <string name="all_exercises">All exercises</string>
+    <string name="all_exercises_note">Everything you have logged, with a search</string>
+    <string name="records_title">Records</string>
+    <string name="result_change">%1$s: %2$s</string>
 </resources>
