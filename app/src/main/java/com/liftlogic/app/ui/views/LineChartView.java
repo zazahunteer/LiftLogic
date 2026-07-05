@@ -249,8 +249,10 @@ public class LineChartView extends SelectableChartView {
         }
         canvas.drawPath(path, linePaint);
 
+        boolean dots = count <= DOTS_UP_TO;
         for (int i = 0; i < count; i++) {
-            if (count <= DOTS_UP_TO) {
+            boolean alone = !points.get(i).connected && (i == count - 1 || !points.get(i + 1).connected);
+            if (dots || alone) {
                 canvas.drawCircle(itemX(i), yOf(points.get(i).value), 3.25f * density, pointPaint);
             }
         }
