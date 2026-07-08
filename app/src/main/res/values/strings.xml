@@ -143,7 +143,13 @@
     <string name="finish_title">Finish the workout?</string>
     <string name="finish">Finish</string>
 
+    <!-- Exercise library -->
+    <string name="all_muscles">All muscles</string>
+
     <!-- History -->
+    <string name="history_empty">Finished workouts appear here with every set you logged.</string>
+    <string name="history_empty_filtered">No workouts for this day and muscle. Try another filter.</string>
+    <string name="history_muscle_label">Muscle</string>
     <string name="workout_deleted">Workout deleted</string>
 
     <!-- AI coach -->

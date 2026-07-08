@@ -5,6 +5,7 @@
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
     <string name="history_title">History</string>
+    <string name="history_older">Show older</string>
     <string name="add_set">Add set</string>
     <string name="finish_go_on">Keep going</string>
     <plurals name="finish_sets_left">

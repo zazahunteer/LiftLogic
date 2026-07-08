@@ -28,6 +28,7 @@ public class ProgressFragment extends Fragment {
     private ProgressFilters filters;
     private SegmentedView placeSelector;
     private StrengthPanel strengthPanel;
+    private HistoryPanel historyPanel;
 
     @Nullable
     @Override
@@ -44,6 +45,7 @@ public class ProgressFragment extends Fragment {
             ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
         });
         strengthPanel = new StrengthPanel(activity, root, filters);
+        historyPanel = new HistoryPanel(activity, root.findViewById(R.id.historySection));
         return root;
     }
 
@@ -98,8 +100,10 @@ public class ProgressFragment extends Fragment {
     private void renderHistory() {
         Long day = filters.takeHistoryDay();
         if (day != null) {
+            historyPanel.show(day);
             ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
         }
+        historyPanel.render();
     }
 
     private void renderSyncNote() {
