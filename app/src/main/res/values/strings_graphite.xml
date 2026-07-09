@@ -19,10 +19,14 @@
     <string name="gx_how_to">How to do it</string>
 
     <!-- Replacement -->
+    <string name="gx_search_exercises">Search exercises</string>
     <string name="gx_replaced_from">Replaces %1$s</string>
     <string name="gx_closed_original">Replaced · %1$s logged</string>
 
 
+    <!-- Strength records -->
+    <string name="gx_records">Strength records</string>
+    <string name="gx_add_record">Add record</string>
 
     <!-- Workout -->
     <string name="gx_plates_bar_hint">Bar weight, %1$s</string>
@@ -39,6 +43,8 @@
 
 
 
+    <!-- strength records and account -->
+    <string name="gx_records_separate">Manual records stay separate from your workouts.</string>
     <!-- Finish and the per-exercise statistics route -->
     <string name="gx_finish_not_saved">Workout not finished: it couldn’t be saved on this phone. Your sets are kept.</string>
 </resources>

@@ -16,6 +16,7 @@
 
     <!-- Profile -->
     <string name="history_limited">Not all workouts are on this phone yet. The older ones appear when the app reaches your account.</string>
+    <string name="rd_records_limited">Not all workouts are on this phone yet, so older results are not compared.</string>
 
     <!-- Plan -->
     <string name="rd_day_title">Day %1$d · %2$s</string>

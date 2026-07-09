@@ -84,5 +84,8 @@
     <string name="all_exercises">All exercises</string>
     <string name="all_exercises_note">Everything you have logged, with a search</string>
     <string name="records_title">Records</string>
+    <string name="records_all">All records</string>
+    <string name="records_add">Add a record</string>
+    <string name="records_none_note">A record appears when you beat an earlier result. You can also add one you already know.</string>
     <string name="result_change">%1$s: %2$s</string>
 </resources>

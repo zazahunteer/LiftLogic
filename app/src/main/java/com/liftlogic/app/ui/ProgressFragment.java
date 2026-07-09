@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -140,5 +141,8 @@ public class ProgressFragment extends Fragment {
         show(R.id.emptyAction, AppData.get().activeWorkout() == null);
         root.findViewById(R.id.emptyAction).setOnClickListener(
                 view -> ((HeaderHost) requireActivity()).selectTab(R.id.nav_today));
+        // A record from before the app needs no workout.
+        root.findViewById(R.id.emptyRecords).setOnClickListener(
+                view -> startActivity(new Intent(requireContext(), RecordsActivity.class)));
     }
 }
