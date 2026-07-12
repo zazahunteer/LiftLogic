@@ -98,7 +98,18 @@ public final class RecordsActivity extends BaseActivity {
         super.onResume();
         if (list != null) {
             render();
+            load();
         }
+    }
+
+    private void load() {
+        RecordList.load(this, () -> {
+            loadFailed = false;
+            render();
+        }, () -> {
+            loadFailed = true;
+            render();
+        });
     }
 
     private void render() {
@@ -112,6 +123,13 @@ public final class RecordsActivity extends BaseActivity {
             search.setText("");
             return; // the empty search draws the list
         }
+        // Records of the workouts are on this phone already; only the typed ones can be on their way.
+        boolean waiting = AppData.get().strength().cached() == null;
+        if (records.isEmpty() && !waiting) {
+            EmptyState.add(list, R.drawable.ic_eq_barbell, getString(R.string.gx_records_empty_title),
+                    getString(R.string.records_none_note), 0, null);
+            return;
+        }
         LinearLayout group = Rows.group(list);
         String query = search.getText().toString().trim();
         for (RecordList.Entry record : records) {
@@ -121,6 +139,16 @@ public final class RecordsActivity extends BaseActivity {
         }
         if (group.getChildCount() == 0) {
             list.removeView(group);
+            if (!waiting) {
+                note(R.string.gx_no_results_title);
+            }
+        }
+        if (waiting && loadFailed) {
+            // A persistent problem is written here, with one way to recover.
+            note(R.string.gx_records_failed);
+            list.addView(PageUi.action(this, getString(R.string.gx_retry), false, this::load));
+        } else if (waiting) {
+            note(R.string.gx_records_loading);
         }
         note(R.string.gx_records_separate);
         if (AppData.get().historyMayBeIncomplete()) {

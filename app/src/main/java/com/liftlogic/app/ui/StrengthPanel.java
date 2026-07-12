@@ -27,6 +27,8 @@ final class StrengthPanel {
     private final View root;
     private final ProgressFilters filters;
     private final ExerciseChartPanel chart;
+    /** Records the user typed come from the account once; until then the list shows those of the workouts. */
+    private boolean askedForRecords;
 
     StrengthPanel(BaseActivity activity, View root, ProgressFilters filters) {
         this.activity = activity;
@@ -57,6 +59,10 @@ final class StrengthPanel {
     }
 
     private void renderRecords() {
+        if (!askedForRecords && AppData.get().strength().cached() == null) {
+            askedForRecords = true;
+            RecordList.load(activity, this::renderRecords, null);
+        }
         LinearLayout holder = root.findViewById(R.id.recordsSection);
         holder.removeAllViews();
         Rows.section(holder, activity.getString(R.string.records_title));

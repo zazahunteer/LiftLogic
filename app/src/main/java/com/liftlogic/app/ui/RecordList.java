@@ -6,6 +6,9 @@ import android.view.ViewGroup;
 import androidx.annotation.Nullable;
 
 import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.StrengthRecord;
+import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.DataCallback;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,5 +65,24 @@ final class RecordList {
         List<Entry> entries = new ArrayList<>();
         entries.sort((first, second) -> Long.compare(second.day, first.day));
         return entries;
+    }
+
+    /** Asks the account for the typed records. The phone shows its copy meanwhile. */
+    static void load(BaseActivity activity, Runnable done, @Nullable Runnable failed) {
+        AppData.get().strength().load(new DataCallback<List<StrengthRecord>>() {
+            @Override
+            public void onSuccess(List<StrengthRecord> result) {
+                if (!activity.isDestroyed()) {
+                    done.run();
+                }
+            }
+
+            @Override
+            public void onError(Exception error) {
+                if (!activity.isDestroyed() && failed != null) {
+                    failed.run();
+                }
+            }
+        });
     }
 }

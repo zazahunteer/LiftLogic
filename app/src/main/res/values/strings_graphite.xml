@@ -27,6 +27,9 @@
     <!-- Strength records -->
     <string name="gx_records">Strength records</string>
     <string name="gx_add_record">Add record</string>
+    <string name="gx_records_empty_title">No records yet</string>
+    <string name="gx_records_loading">Loading records…</string>
+    <string name="gx_records_failed">Couldn’t load records. Check the connection and try again.</string>
 
     <!-- Workout -->
     <string name="gx_plates_bar_hint">Bar weight, %1$s</string>
@@ -42,6 +45,8 @@
 
 
 
+    <!-- exercise library -->
+    <string name="gx_no_results_title">No exercises match</string>
 
     <!-- strength records and account -->
     <string name="gx_records_separate">Manual records stay separate from your workouts.</string>
