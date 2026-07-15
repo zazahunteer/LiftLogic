@@ -156,6 +156,10 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
         Feedback.show(this, snackbarAnchor(), Feedback.Kind.INFO, text, 0, null);
     }
 
+    /** Something deleted on another screen came back: a screen that lists it draws itself again. */
+    void onRestored() {
+    }
+
     /** A committed result: one icon, the words and an optional truthful action. */
     protected void showFeedback(Feedback.Kind kind, String text, int action, Runnable onAction) {
         Feedback.show(this, snackbarAnchor(), kind, text, action, onAction);

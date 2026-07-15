@@ -68,6 +68,7 @@ final class TodayWeek {
             DayCellView cell = (DayCellView) strip.getChildAt(i);
             cell.bind(Labels.shortest(activity, date.getDayOfWeek()), String.valueOf(date.getDayOfMonth()), isToday,
                     false, completed, scheduled, !completed && pauses.isPaused(day));
+            cell.setContentDescription(MonthGrid.describe(activity, date, isToday, completed, scheduled));
         }
     }
 }

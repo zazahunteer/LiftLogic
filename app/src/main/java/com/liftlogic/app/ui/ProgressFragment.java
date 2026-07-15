@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -28,6 +29,7 @@ public class ProgressFragment extends Fragment {
     private ProgressFilters filters;
     private SegmentedView placeSelector;
     private StrengthPanel strengthPanel;
+    private HistoryPanel historyPanel;
 
     @Nullable
     @Override
@@ -44,6 +46,7 @@ public class ProgressFragment extends Fragment {
             ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
         });
         strengthPanel = new StrengthPanel(activity, root, filters);
+        historyPanel = new HistoryPanel(activity, root.findViewById(R.id.historySection));
         return root;
     }
 
@@ -98,8 +101,10 @@ public class ProgressFragment extends Fragment {
     private void renderHistory() {
         Long day = filters.takeHistoryDay();
         if (day != null) {
+            historyPanel.show(day);
             ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
         }
+        historyPanel.render();
     }
 
     private void renderSyncNote() {
@@ -136,5 +141,8 @@ public class ProgressFragment extends Fragment {
         show(R.id.emptyAction, AppData.get().activeWorkout() == null);
         root.findViewById(R.id.emptyAction).setOnClickListener(
                 view -> ((HeaderHost) requireActivity()).selectTab(R.id.nav_today));
+        // A record from before the app needs no workout.
+        root.findViewById(R.id.emptyRecords).setOnClickListener(
+                view -> startActivity(new Intent(requireContext(), RecordsActivity.class)));
     }
 }

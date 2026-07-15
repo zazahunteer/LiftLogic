@@ -102,11 +102,14 @@ public class PlanFragment extends Fragment {
     }
 
     private void addRows(UserProfile profile) {
+        Context context = requireContext();
         LinearLayout group = Rows.group(rows);
         if (profile.hasPlan() && profile.planLocked()) {
             Rows.add(group, 0, getString(R.string.plan_locked_title), getString(R.string.plan_locked_text), null,
                     this::confirmUnlock);
         }
+        Rows.add(group, R.drawable.ic_progress, getString(R.string.gx_records), null, null,
+                () -> startActivity(RecordsActivity.intent(context)));
     }
 
     /** Older versions locked a plan after any edit, so the user may not know that nothing progresses. */

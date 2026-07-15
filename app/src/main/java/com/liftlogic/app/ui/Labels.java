@@ -4,6 +4,7 @@ import android.content.Context;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.LoadConvention;
 import com.liftlogic.app.core.model.MuscleGroup;
 
 import java.time.DayOfWeek;
@@ -25,6 +26,10 @@ public final class Labels {
 
     public static String of(Context context, MuscleGroup muscle) {
         return at(context, R.array.label_muscles, muscle);
+    }
+
+    static String of(Context context, LoadConvention load) {
+        return at(context, R.array.label_loads, load);
     }
 
     /** "Quads, Glutes, Chest" */

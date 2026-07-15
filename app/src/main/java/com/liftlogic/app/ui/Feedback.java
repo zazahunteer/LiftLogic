@@ -154,6 +154,11 @@ public final class Feedback {
         current = new WeakReference<>(null);
     }
 
+    /** Keeps a message for the screen the user returns to after this one closes. */
+    public static void postOnReturn(Kind kind, String text) {
+        postOnReturn(kind, text, 0, null);
+    }
+
     /** @param onAction gets the screen the message is shown on, so it can draw the result */
     static void postOnReturn(Kind kind, String text, @StringRes int action, @Nullable Consumer<BaseActivity> onAction) {
         pendingKind = kind;

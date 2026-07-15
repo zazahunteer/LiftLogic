@@ -80,6 +80,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_m" />
+
+                <Button
+                    android:id="@+id/emptyRecords"
+                    style="@style/Button.Ghost.Muted"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:text="@string/records_title" />
             </LinearLayout>
 
             <!-- History: built in code by HistoryPanel -->

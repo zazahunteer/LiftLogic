@@ -29,6 +29,12 @@ abstract class PageActivity extends BaseActivity {
         redraw();
     }
 
+    /** Something deleted on another screen came back. */
+    @Override
+    void onRestored() {
+        redraw();
+    }
+
     final void redraw() {
         if (content != null) {
             content.removeAllViews();

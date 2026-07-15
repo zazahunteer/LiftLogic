@@ -21,10 +21,14 @@ import java.util.List;
 
 /** Progress > Strength: the chart of one exercise, the newest records and the muscles of this week. */
 final class StrengthPanel {
+    private static final int RECORDS_SHOWN = 3;
+
     private final BaseActivity activity;
     private final View root;
     private final ProgressFilters filters;
     private final ExerciseChartPanel chart;
+    /** Records the user typed come from the account once; until then the list shows those of the workouts. */
+    private boolean askedForRecords;
 
     StrengthPanel(BaseActivity activity, View root, ProgressFilters filters) {
         this.activity = activity;
@@ -55,9 +59,22 @@ final class StrengthPanel {
     }
 
     private void renderRecords() {
+        if (!askedForRecords && AppData.get().strength().cached() == null) {
+            askedForRecords = true;
+            RecordList.load(activity, this::renderRecords, null);
+        }
         LinearLayout holder = root.findViewById(R.id.recordsSection);
         holder.removeAllViews();
         Rows.section(holder, activity.getString(R.string.records_title));
+        LinearLayout group = Rows.group(holder);
+        List<RecordList.Entry> records = RecordList.all(activity);
+        for (RecordList.Entry record : records.subList(0, Math.min(RECORDS_SHOWN, records.size()))) {
+            record.addTo(group, false);
+        }
+        Rows.add(group, 0, activity.getString(records.isEmpty() ? R.string.records_add : R.string.records_all),
+                records.isEmpty() ? activity.getString(R.string.records_none_note) : null,
+                records.isEmpty() ? null : String.valueOf(records.size()),
+                () -> activity.startActivity(new Intent(activity, RecordsActivity.class)));
     }
 
     /** Every trained exercise with its last result, the newest first. */

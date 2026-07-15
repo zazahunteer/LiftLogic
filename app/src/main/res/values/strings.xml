@@ -7,6 +7,7 @@
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
+    <string name="delete">Delete</string>
     <string name="retry">Try again</string>
     <string name="send">Send</string>
     <!-- Read by TalkBack on the buttons beside a number -->
@@ -143,7 +144,13 @@
     <string name="finish_title">Finish the workout?</string>
     <string name="finish">Finish</string>
 
+    <!-- Exercise library -->
+    <string name="all_muscles">All muscles</string>
+
     <!-- History -->
+    <string name="history_empty">Finished workouts appear here with every set you logged.</string>
+    <string name="history_empty_filtered">No workouts for this day and muscle. Try another filter.</string>
+    <string name="history_muscle_label">Muscle</string>
     <string name="workout_deleted">Workout deleted</string>
 
     <!-- AI coach -->
