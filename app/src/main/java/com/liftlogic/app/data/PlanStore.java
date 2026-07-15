@@ -3,6 +3,7 @@ package com.liftlogic.app.data;
 import com.google.firebase.firestore.Source;
 import com.liftlogic.app.core.engine.PlanGenerator;
 import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
 
 import java.util.List;
@@ -80,5 +81,31 @@ public final class PlanStore {
         profile.setPlanMode(mode.name());
         profile.setNextPlanIndex(0);
         data.saveProfile();
+    }
+
+    /**
+     * "Use as starting load": writes the load into every plan line of that exercise. The
+     * existing engine already uses a planned weight when the exercise has no history yet
+     * (and as the fixed load of a locked plan). Logged workouts are not touched.
+     * @return how many plan lines changed
+     */
+    public int applyStartingLoad(String exerciseId, double kg) {
+        UserProfile profile = data.getProfile();
+        if (profile == null) {
+            return 0;
+        }
+        int changed = 0;
+        for (DayPlan day : profile.getPlan()) {
+            for (PlannedExercise line : day.getExercises()) {
+                if (exerciseId.equals(line.getExerciseId())) {
+                    line.setWeight(kg);
+                    changed++;
+                }
+            }
+        }
+        if (changed > 0) {
+            data.saveProfile();
+        }
+        return changed;
     }
 }

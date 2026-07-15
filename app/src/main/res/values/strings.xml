@@ -7,6 +7,7 @@
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
+    <string name="delete">Delete</string>
     <string name="retry">Try again</string>
     <string name="send">Send</string>
     <!-- Read by TalkBack on the buttons beside a number -->

@@ -87,5 +87,6 @@
     <string name="records_all">All records</string>
     <string name="records_add">Add a record</string>
     <string name="records_none_note">A record appears when you beat an earlier result. You can also add one you already know.</string>
+    <string name="record_added">Added by you</string>
     <string name="result_change">%1$s: %2$s</string>
 </resources>

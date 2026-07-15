@@ -5,7 +5,9 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
+import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.StrengthRecord;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DataCallback;
@@ -63,8 +65,21 @@ final class RecordList {
     /** All records of this phone, the newest first. */
     static List<Entry> all(BaseActivity activity) {
         List<Entry> entries = new ArrayList<>();
+        List<StrengthRecord> typed = AppData.get().strength().cached();
+        if (typed != null) {
+            for (StrengthRecord record : typed) {
+                entries.add(typed(activity, record));
+            }
+        }
         entries.sort((first, second) -> Long.compare(second.day, first.day));
         return entries;
+    }
+
+    private static Entry typed(BaseActivity activity, StrengthRecord record) {
+        String from = activity.getString(R.string.record_added) + " · " + RecordWords.type(activity, record.typeOrDefault());
+        return new Entry(activity, ExerciseCatalog.byId(record.getExerciseId()), record.getExerciseId(),
+                record.getEpochDay(), RecordWords.value(activity, record) + " · " + ProgressText.day(record.getEpochDay()),
+                from, true, StrengthRecordActivity.edit(activity, record.getId()));
     }
 
     /** Asks the account for the typed records. The phone shows its copy meanwhile. */

@@ -74,6 +74,7 @@ public final class RecordsActivity extends BaseActivity {
         MaterialButton add = findViewById(R.id.pageAction);
         add.setText(R.string.gx_add_record);
         add.setIconResource(R.drawable.ic_add);
+        add.setOnClickListener(view -> startActivity(StrengthRecordActivity.create(this)));
     }
 
     @Override
@@ -100,6 +101,12 @@ public final class RecordsActivity extends BaseActivity {
             render();
             load();
         }
+    }
+
+    /** A record that was just deleted came back. */
+    @Override
+    void onRestored() {
+        render();
     }
 
     private void load() {

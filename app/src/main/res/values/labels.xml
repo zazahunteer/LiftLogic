@@ -14,6 +14,15 @@
         <item>Calves</item>
         <item>Abs</item>
     </string-array>
+    <string-array name="label_loads">
+        <item>Total on the bar, the bar included</item>
+        <item>Weight of one dumbbell</item>
+        <item>Weight of the one dumbbell or kettlebell you hold</item>
+        <item>Machine setting; machines differ, so compare only on the same machine</item>
+        <item>Plates on the bar end; not comparable with a full barbell</item>
+        <item>Body weight; reps are the measure</item>
+        <item>Band tension isn’t recorded as weight; reps are the measure</item>
+    </string-array>
     <string-array name="label_days">
         <item>Full body</item>
         <item>Upper body</item>

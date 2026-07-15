@@ -30,6 +30,47 @@
     <string name="gx_records_empty_title">No records yet</string>
     <string name="gx_records_loading">Loading records…</string>
     <string name="gx_records_failed">Couldn’t load records. Check the connection and try again.</string>
+    <string name="gx_record_type">Type</string>
+    <string name="gx_type_best_set">Best set</string>
+    <string name="gx_type_one_rm">Real max, 1 rep</string>
+    <string name="gx_type_starting_load">Starting load</string>
+    <string name="gx_type_best_set_hint">Actual weight and reps of one hard set</string>
+    <string name="gx_type_one_rm_hint">A single you really lifted, not an estimate</string>
+    <string name="gx_type_starting_load_hint">The weight to begin this exercise with in your plan</string>
+    <string name="gx_record_exercise">Exercise</string>
+    <string name="gx_choose_exercise">Choose an exercise</string>
+    <string name="gx_record_date">Date</string>
+    <string name="gx_record_weight">Weight (%1$s)</string>
+    <string name="gx_record_weight_dumbbell">Weight of one dumbbell (%1$s)</string>
+    <string name="gx_record_added_load">Added load (%1$s), optional</string>
+    <string name="gx_record_reps">Reps</string>
+    <string name="gx_record_machine">Which machine, optional</string>
+    <string name="gx_record_note">Note, optional</string>
+    <string name="gx_save_record">Save record</string>
+    <string name="gx_delete_record">Delete record</string>
+    <string name="gx_delete_record_body">This removes only this record. Workouts stay as they are.</string>
+    <string name="gx_record_saved">Strength record saved</string>
+    <string name="gx_record_saved_local">Strength record saved on this device</string>
+    <string name="gx_record_deleted">Strength record deleted</string>
+    <string name="gx_record_sync_failed">A strength record couldn’t be saved to your account. It’s still on this device.</string>
+    <string name="gx_error_exercise">Choose an exercise</string>
+    <string name="gx_error_weight">Enter a weight above 0</string>
+    <string name="gx_error_reps">Enter whole reps from 1 to 100</string>
+    <string name="gx_error_date">The date can’t be in the future</string>
+    <string name="gx_error_type">This type needs a loaded exercise</string>
+    <string name="gx_bodyweight_reps">Body weight × %1$d</string>
+    <string name="gx_bodyweight_plus">Body weight + %1$s × %2$d</string>
+    <string name="gx_use_starting_load">Use as starting load</string>
+    <string name="gx_starting_load_body">%1$s at %2$s for %3$s in your plan. It’s used until you log this exercise, or always when only you change the plan. Workouts already logged don’t change.</string>
+    <plurals name="gx_plan_lines">
+        <item quantity="one">%d plan line</item>
+        <item quantity="other">%d plan lines</item>
+    </plurals>
+    <string name="gx_starting_load_applied">Starting load set</string>
+    <string name="gx_starting_load_none">This exercise isn’t in your plan yet. Add it to a day first.</string>
+    <string name="gx_discard_record">Discard this record?</string>
+    <string name="gx_keep_editing">Keep editing</string>
+    <string name="gx_discard">Discard</string>
 
     <!-- Workout -->
     <string name="gx_plates_bar_hint">Bar weight, %1$s</string>
