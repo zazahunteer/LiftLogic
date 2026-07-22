@@ -29,6 +29,11 @@
     <string name="weight_each_column">%1$s each</string>
     <string name="set_weight_name">Weight</string>
     <string name="plan_next">Next</string>
+    <string name="library_chosen">Chosen</string>
+    <plurals name="library_add">
+        <item quantity="one">Done, %d added</item>
+        <item quantity="other">Done, %d added</item>
+    </plurals>
     <string name="empty_workout">Empty workout</string>
     <string name="forgotten_card">Unfinished workout from %1$s</string>
     <string name="forgotten_save">Finish and save</string>

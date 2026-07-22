@@ -14,6 +14,61 @@
         <item>Calves</item>
         <item>Abs</item>
     </string-array>
+    <string-array name="label_regions">
+        <item>Chest</item>
+        <item>Front shoulders</item>
+        <item>Side shoulders</item>
+        <item>Rear shoulders</item>
+        <item>Biceps and elbow flexors</item>
+        <item>Triceps</item>
+        <item>Forearms and grip</item>
+        <item>Abs</item>
+        <item>Obliques</item>
+        <item>Upper back and traps</item>
+        <item>Lats</item>
+        <item>Lower back</item>
+        <item>Glutes</item>
+        <item>Quads</item>
+        <item>Inner thighs</item>
+        <item>Hamstrings</item>
+        <item>Calves</item>
+    </string-array>
+    <string-array name="label_patterns">
+        <item>Horizontal push</item>
+        <item>Vertical push</item>
+        <item>Dip</item>
+        <item>Chest fly</item>
+        <item>Horizontal pull</item>
+        <item>Vertical pull</item>
+        <item>Straight-arm pull</item>
+        <item>Shrug</item>
+        <item>Lateral raise</item>
+        <item>Rear-shoulder pull</item>
+        <item>Knee-dominant squat</item>
+        <item>Single-leg knee-dominant</item>
+        <item>Knee extension</item>
+        <item>Hip hinge</item>
+        <item>Hip extension</item>
+        <item>Hip abduction</item>
+        <item>Knee flexion</item>
+        <item>Calf raise</item>
+        <item>Elbow flexion</item>
+        <item>Elbow extension</item>
+        <item>Wrist and grip</item>
+        <item>Trunk flexion</item>
+        <item>Trunk stability</item>
+    </string-array>
+    <string-array name="label_equipment">
+        <item>Barbell and plates</item>
+        <item>Dumbbells</item>
+        <item>Cable station</item>
+        <item>Machines</item>
+        <item>Pull-up bar</item>
+        <item>Dip bars</item>
+        <item>No equipment</item>
+        <item>Kettlebell</item>
+        <item>Resistance band</item>
+    </string-array>
     <string-array name="label_loads">
         <item>Total on the bar, the bar included</item>
         <item>Weight of one dumbbell</item>

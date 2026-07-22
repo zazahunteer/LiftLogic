@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resistance band: an original LiftLogic line pictogram. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4,12C7,6 9,18 12,12C15,6 17,18 20,12 M2,12 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0 M20,12 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0"
+        android:strokeWidth="1.7"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
