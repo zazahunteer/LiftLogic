@@ -6,6 +6,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.core.view.ViewCompat;
+import androidx.core.widget.NestedScrollView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.liftlogic.app.R;
@@ -86,7 +87,18 @@ final class StrengthPanel {
         ViewCompat.setAccessibilityHeading(title, true);
         title.setPadding(0, 0, 0, PageUi.dp(activity, 12));
         content.addView(title);
+        LinearLayout group = Rows.group(content);
         BottomSheetDialog[] sheet = new BottomSheetDialog[1];
+        for (LoggedExercise item : logged()) {
+            LastResult last = LastResult.of(activity, item);
+            View row = ExerciseRows.add(group, item.exercise, last.line, 0, () -> {
+                sheet[0].dismiss();
+                filters.exercise(item.exercise.getId());
+                render();
+                ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
+            });
+            ExerciseRows.bind(row, item.exercise, last.line, last.change, 0);
+        }
         sheet[0] = Sheets.show(activity, content, root.findViewById(R.id.chartExercise));
     }
 }

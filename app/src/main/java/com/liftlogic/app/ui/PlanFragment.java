@@ -17,6 +17,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
@@ -110,6 +111,9 @@ public class PlanFragment extends Fragment {
         }
         Rows.add(group, R.drawable.ic_progress, getString(R.string.gx_records), null, null,
                 () -> startActivity(RecordsActivity.intent(context)));
+        Rows.add(group, R.drawable.ic_search, getString(R.string.gx_library), null,
+                Formats.count(context, R.plurals.ux_exercises, ExerciseCatalog.all().size()),
+                () -> startActivity(ExerciseLibraryActivity.browse(context)));
     }
 
     /** Older versions locked a plan after any edit, so the user may not know that nothing progresses. */

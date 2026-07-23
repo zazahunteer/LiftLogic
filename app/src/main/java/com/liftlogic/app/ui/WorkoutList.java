@@ -162,6 +162,7 @@ final class WorkoutList extends RecyclerView.Adapter<WorkoutList.Holder> {
 
     private void bindEnd(View view) {
         MaterialButton add = view.findViewById(R.id.addExercise);
+        add.setOnClickListener(tapped -> cards.pick());
         // An empty workout needs an exercise first, so that button calls then.
         boolean empty = screen.workout().getExerciseOrder().isEmpty();
         if (empty) {

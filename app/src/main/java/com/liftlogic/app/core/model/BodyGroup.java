@@ -39,4 +39,14 @@ public enum BodyGroup {
                 return CORE;
         }
     }
+
+    /** Finds a section by its enum name, or null. */
+    public static BodyGroup fromName(String name) {
+        for (BodyGroup group : values()) {
+            if (group.name().equals(name)) {
+                return group;
+            }
+        }
+        return null;
+    }
 }

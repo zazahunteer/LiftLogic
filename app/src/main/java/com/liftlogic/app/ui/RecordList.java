@@ -58,6 +58,9 @@ final class RecordList {
             Runnable open = () -> activity.startActivity(target);
             if (exercise == null) {
                 Rows.add(group, 0, name, source == null ? result : result + "\n" + source, null, open);
+            } else {
+                ExerciseRows.bind(ExerciseRows.add(group, exercise, result, R.drawable.ic_chevron_right, open),
+                        exercise, result, source, R.drawable.ic_chevron_right);
             }
         }
     }

@@ -94,6 +94,7 @@ public final class LoggedExercisesActivity extends BaseActivity {
     private View row(LinearLayout group, LoggedExercise item, Range range) {
         LastResult last = LastResult.of(this, item);
         View row = getLayoutInflater().inflate(R.layout.item_logged_exercise, group, false);
+        ExerciseRows.bind(row, item.exercise, last.line, last.change, R.drawable.ic_chevron_right);
         List<Float> values = new ArrayList<>();
         for (SessionResult result : last.results) {
             if (range.contains(result.day)) {

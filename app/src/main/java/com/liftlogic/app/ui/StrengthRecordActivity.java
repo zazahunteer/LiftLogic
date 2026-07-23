@@ -83,6 +83,14 @@ public class StrengthRecordActivity extends BaseActivity {
 
     private final ActivityResultLauncher<Intent> chooseExercise = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    String id = result.getData().getStringExtra(ExerciseLibraryActivity.EXTRA_EXERCISE_ID);
+                    if (id != null && ExerciseCatalog.byId(id) != null) {
+                        exerciseId = id;
+                        exerciseError.setVisibility(View.GONE);
+                        bindExercise();
+                    }
+                }
             });
 
     public static Intent create(Context context) {
@@ -160,6 +168,9 @@ public class StrengthRecordActivity extends BaseActivity {
     private void build() {
         LinearLayout content = findViewById(R.id.pageContent);
         Rows.section(content, getString(R.string.gx_record_exercise));
+        LinearLayout exerciseGroup = Rows.group(content);
+        exerciseRow = Rows.add(exerciseGroup, 0, getString(R.string.gx_choose_exercise), null, null,
+                () -> chooseExercise.launch(ExerciseLibraryActivity.pick(this)));
         exerciseError = errorLine(content);
 
         typeHeading = Rows.section(content, getString(R.string.gx_record_type));
