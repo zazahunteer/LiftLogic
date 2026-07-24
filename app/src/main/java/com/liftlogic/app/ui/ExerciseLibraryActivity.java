@@ -38,7 +38,7 @@ import java.util.Set;
 
 /**
  * The exercise library: a search field, one row of body parts and a list with pictures. The other
- * filters (one muscle, equipment, movement) are in a sheet (the library filter sheet).
+ * filters (one muscle, equipment, movement) are in a sheet ({@link LibraryFilterSheet}).
  * <p>
  * Browsing never changes a plan. In pick mode a tap on a row chooses the exercise, or marks several
  * that are added with one button. The picture opens the technique without leaving the list.
@@ -102,6 +102,7 @@ public class ExerciseLibraryActivity extends BaseActivity implements LibraryList
         applied = findViewById(R.id.libraryApplied);
         list = findViewById(R.id.libraryList);
         SystemBars.padBottomWithKeyboard(mode == Mode.SEVERAL ? findViewById(R.id.libraryBar) : list);
+        LibraryFilterSheet.placeButton(this);
         list.setLayoutManager(new LinearLayoutManager(this));
         list.setAdapter(adapter);
         DividerItemDecoration divider = new DividerItemDecoration(this, DividerItemDecoration.VERTICAL);
@@ -110,6 +111,10 @@ public class ExerciseLibraryActivity extends BaseActivity implements LibraryList
 
         restore(savedInstanceState);
         addGroups();
+        filtersButton.setOnClickListener(view -> LibraryFilterSheet.show(this, filter, query(), changed -> {
+            filter = changed;
+            renderFromTop();
+        }));
         listenToSearch();
         findViewById(R.id.libraryAdd).setOnClickListener(view -> finish());
         render();

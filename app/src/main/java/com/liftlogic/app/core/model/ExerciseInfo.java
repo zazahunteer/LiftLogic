@@ -41,4 +41,9 @@ public final class ExerciseInfo {
         aliases.addAll(Arrays.asList(names));
         return this;
     }
+
+    /** True when the region is a primary or secondary target. */
+    public boolean involves(MuscleRegion region) {
+        return primary.contains(region) || secondary.contains(region);
+    }
 }

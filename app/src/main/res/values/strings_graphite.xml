@@ -28,6 +28,9 @@
 
     <!-- Library -->
     <string name="gx_library">Exercise library</string>
+    <string name="gx_filter_muscle">Muscle</string>
+    <string name="gx_filter_pattern">Movement</string>
+    <string name="gx_filter_equipment">Equipment</string>
 
     <!-- Strength records -->
     <string name="gx_records">Strength records</string>
@@ -102,7 +105,17 @@
         <item quantity="one">%d exercise</item>
         <item quantity="other">%d exercises</item>
     </plurals>
+    <plurals name="gx_show_results">
+        <item quantity="one">Show %d exercise</item>
+        <item quantity="other">Show %d exercises</item>
+    </plurals>
+    <string name="gx_show_none">No matching exercises</string>
+    <string name="gx_clear_all">Clear all</string>
+    <string name="gx_cancel">Cancel</string>
+    <string name="gx_show_all_patterns">Show all patterns</string>
+    <string name="gx_show_fewer">Show fewer</string>
     <string name="gx_remove_filter">Remove filter: %1$s</string>
+    <string name="gx_filters_logic">Choices in one section are combined with “or”; sections are combined with “and”.</string>
     <string name="gx_no_results_title">No exercises match</string>
     <string name="gx_no_results_body">Try another name or remove a filter.</string>
     <string name="gx_group_chest">Chest</string>
