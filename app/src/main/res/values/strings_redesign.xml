@@ -85,6 +85,10 @@
         <item quantity="other">%d older sets have no recorded type and are counted as working sets.</item>
     </plurals>
 
+    <!-- Exercise details and demonstrations -->
+    <string name="rd_exercise">Exercise</string>
+    <string name="rd_select_exercise">Select this exercise</string>
+
     <!-- Metrics -->
     <string name="rd_metric_e1rm">Estimated max</string>
     <string name="rd_metric_top">Top weight</string>

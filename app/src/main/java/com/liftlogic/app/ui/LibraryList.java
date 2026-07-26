@@ -151,6 +151,8 @@ final class LibraryList extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         Context context = view.getContext();
         Exercise exercise = item.exercise;
         String taken = callbacks.taken(exercise);
+        ExerciseRows.bind(view, exercise, taken != null ? taken : ExerciseRows.meta(context, exercise), item.text,
+                callbacks.sign(exercise));
         view.setAlpha(taken == null ? 1 : .5f);
         view.setOnClickListener(tapped -> callbacks.onExercise(exercise));
         boolean picking = callbacks.isPicking();

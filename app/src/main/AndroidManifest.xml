@@ -88,6 +88,10 @@
             android:name=".ui.WorkoutResultActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false" />
+        <activity
+            android:name=".ui.ExerciseDetailActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:exported="false" />
 
         <!-- Rest timer between sets. Runs as a foreground service with a notification. -->
         <service

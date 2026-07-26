@@ -40,6 +40,10 @@ public final class ExerciseWords {
         return texts;
     }
 
+    static ExerciseTexts.Entry of(Context context, Exercise exercise) {
+        return texts(context).of(exercise.getId());
+    }
+
     /** The name inside a sentence or where one line is all there is. */
     public static String name(Context context, Exercise exercise) {
         return texts(context).name(exercise);

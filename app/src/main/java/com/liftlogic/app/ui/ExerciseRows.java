@@ -10,6 +10,8 @@ import android.widget.TextView;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.Equipment;
 import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.ExerciseInfo;
+import com.liftlogic.app.core.model.ExerciseLibrary;
 
 /**
  * One exercise row, the same in the library and among replacement candidates: the picture
@@ -53,6 +55,7 @@ public final class ExerciseRows {
     public static void bind(View row, Exercise exercise, CharSequence rating) {
         Context context = row.getContext();
         ((TextView) row.findViewById(R.id.choiceName)).setText(ExerciseWords.title(context, exercise));
+        ((TextView) row.findViewById(R.id.choiceMeta)).setText(meta(context, exercise));
         TextView ratingView = row.findViewById(R.id.choiceRating);
         ratingView.setVisibility(rating == null ? View.GONE : View.VISIBLE);
         ratingView.setText(rating);
@@ -92,5 +95,14 @@ public final class ExerciseRows {
             default:
                 return R.drawable.ic_eq_bodyweight;
         }
+    }
+
+    /** "Dumbbells · Quads, Glutes", or the user's own exercise. */
+    public static String meta(Context context, Exercise exercise) {
+        ExerciseInfo info = ExerciseLibrary.of(exercise.getId());
+        if (info == null) {
+            return Labels.of(context, exercise.getEquipment()) + " · " + context.getString(R.string.gx_own_exercise);
+        }
+        return Labels.of(context, exercise.getEquipment()) + " · " + ExerciseContent.names(info.getPrimary(), context);
     }
 }

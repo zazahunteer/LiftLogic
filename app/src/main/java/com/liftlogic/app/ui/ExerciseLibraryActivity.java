@@ -277,7 +277,9 @@ public class ExerciseLibraryActivity extends BaseActivity implements LibraryList
 
     @Override
     public void onExercise(Exercise exercise) {
-        if (taken(exercise) == null) {
+        if (mode == Mode.BROWSE) {
+            startActivity(ExerciseDetailActivity.intent(this, exercise.getId(), ExerciseDetailActivity.ENTRY_LIBRARY));
+        } else if (taken(exercise) == null) {
             choose(exercise.getId(), !chosen.contains(exercise.getId()));
         }
     }

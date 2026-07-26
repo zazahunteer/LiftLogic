@@ -120,6 +120,11 @@ public final class SessionSheet {
                         : activity.getString(R.string.rd_set_number, number);
                 Rows.add(group, 0, ProgressText.setValue(activity, set), details(activity, set), label, null);
             }
+            if (exercise != null) {
+                Rows.add(group, R.drawable.ic_progress, activity.getString(R.string.gx_view_statistics),
+                        ExerciseWords.name(activity, exercise), null, () -> activity.startActivity(
+                                ExerciseDetailActivity.intent(activity, id, ExerciseDetailActivity.ENTRY_PROGRESS)));
+            }
         }
     }
 

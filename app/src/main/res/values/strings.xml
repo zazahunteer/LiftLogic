@@ -148,6 +148,7 @@
     <!-- Exercise library -->
     <string name="title_pick_exercise">Exercises</string>
     <string name="all_muscles">All muscles</string>
+    <string name="exercise_details">%1$s · %2$s</string>
 
     <!-- History -->
     <string name="history_empty">Finished workouts appear here with every set you logged.</string>

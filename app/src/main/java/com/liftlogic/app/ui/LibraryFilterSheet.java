@@ -220,6 +220,7 @@ final class LibraryFilterSheet {
         LinearLayout content = PageUi.column(body.getContext());
         ChipGroup group = new ChipGroup(body.getContext());
         content.addView(group, new LinearLayout.LayoutParams(-1, -2));
+        ExerciseContent.addDisclosure(body, title, content, open);
         return group;
     }
 

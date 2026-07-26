@@ -104,6 +104,8 @@ public final class LoggedExercisesActivity extends BaseActivity {
         SparklineView line = row.findViewById(R.id.loggedSpark);
         line.setVisibility(values.size() > 1 ? View.VISIBLE : View.GONE);
         line.setValues(values);
+        row.setOnClickListener(view -> startActivity(ExerciseDetailActivity.intent(this, item.exercise.getId(),
+                ExerciseDetailActivity.ENTRY_PROGRESS)));
         return row;
     }
 }

@@ -2,6 +2,7 @@ package com.liftlogic.app.core.model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -40,6 +41,14 @@ public final class ExerciseInfo {
     ExerciseInfo aka(String... names) {
         aliases.addAll(Arrays.asList(names));
         return this;
+    }
+
+    public List<MuscleRegion> getPrimary() {
+        return Collections.unmodifiableList(primary);
+    }
+
+    public List<MuscleRegion> getSecondary() {
+        return Collections.unmodifiableList(secondary);
     }
 
     /** True when the region is a primary or secondary target. */
