@@ -5,6 +5,9 @@
     <string name="ux_technique_basis">What this is based on</string>
     <string name="ux_muscle_main">main</string>
     <string name="ux_muscle_helps">helps</string>
+    <string name="ux_my_results">My results</string>
+    <string name="ux_best_value">Best %1$s</string>
+    <string name="ux_no_results">None yet</string>
     <string name="ux_reps_left_hint">How many more could you do?</string>
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>

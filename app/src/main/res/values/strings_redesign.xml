@@ -87,6 +87,11 @@
 
     <!-- Exercise details and demonstrations -->
     <string name="rd_exercise">Exercise</string>
+    <string name="rd_key_sets">Key sets</string>
+    <string name="rd_best_set">Best set</string>
+    <string name="rd_latest_set">Latest set</string>
+    <string name="rd_sessions">Workouts</string>
+    <string name="rd_show_all_sessions">Show all %1$d workouts</string>
     <string name="rd_select_exercise">Select this exercise</string>
 
     <!-- Metrics -->

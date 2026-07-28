@@ -36,6 +36,7 @@ public class ExerciseDetailActivity extends BaseActivity {
 
     private Exercise exercise;
     private String entry;
+    private ExerciseResults results;
 
     public static Intent intent(Context context, String exerciseId, String entry) {
         return new Intent(context, ExerciseDetailActivity.class)
@@ -66,11 +67,19 @@ public class ExerciseDetailActivity extends BaseActivity {
 
         bindFacts();
         bindAction();
+
+        boolean wantsResults = ENTRY_PROGRESS.equals(entry);
+        results = new ExerciseResults(this, exercise,
+                savedInstanceState == null ? wantsResults : savedInstanceState.getBoolean(KEY_RESULTS_OPEN));
+        if (wantsResults && savedInstanceState == null) {
+            results.scrollTo();
+        }
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
+        outState.putBoolean(KEY_RESULTS_OPEN, results != null && results.isOpen());
     }
 
     @Override
@@ -80,6 +89,9 @@ public class ExerciseDetailActivity extends BaseActivity {
             bindAction();
         }
         super.onResume();
+        if (exercise != null) {
+            results.render();
+        }
     }
 
     @Override

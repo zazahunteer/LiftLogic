@@ -147,4 +147,21 @@
     <!-- Finish and the per-exercise statistics route -->
     <string name="gx_finish_not_saved">Workout not finished: it couldn’t be saved on this phone. Your sets are kept.</string>
     <string name="gx_view_statistics">View statistics</string>
+    <string name="gx_stats_summary">Summary · %1$s</string>
+    <string name="gx_stats_sessions">Finished workouts</string>
+    <string name="gx_stats_sessions_hint">Finished workouts with a logged working set</string>
+    <string name="gx_stats_none_in_period">No workouts in this period</string>
+    <string name="gx_stats_latest">Latest top set</string>
+    <string name="gx_stats_first">First recorded result</string>
+    <string name="gx_stats_first_hint">A change appears after a second workout.</string>
+    <string name="gx_stats_change_at_reps">Change in sets of %1$d</string>
+    <string name="gx_stats_change_reps">Change in reps</string>
+    <string name="gx_stats_vs">%1$s on %2$s vs %3$s on %4$s</string>
+    <string name="gx_stats_same">No change</string>
+    <string name="gx_stats_no_same_reps">No earlier set of %1$d</string>
+    <string name="gx_stats_no_comparison">No earlier workout to compare with</string>
+    <string name="gx_stats_no_same_reps_hint">A change is shown only between sets with the same reps.</string>
+    <string name="gx_stats_best_in_period">Best set in this period</string>
+    <string name="gx_stats_source">Actual logged working sets from finished workouts. Warm-ups, plan targets and manual strength records are not included.</string>
+    <string name="gx_stats_load">Load: %1$s.</string>
 </resources>
