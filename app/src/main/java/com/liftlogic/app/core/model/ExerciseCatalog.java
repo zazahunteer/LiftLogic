@@ -307,6 +307,18 @@ public final class ExerciseCatalog {
         return builtIn != null ? builtIn : CUSTOM.get(id);
     }
 
+    /** Replaces the user's own exercises. Called when a profile is loaded and at sign out (null). */
+    public static synchronized void setCustom(List<CustomExercise> custom) {
+        CUSTOM.clear();
+        if (custom != null) {
+            for (CustomExercise item : custom) {
+                if (item.getId() != null && !EXERCISES.containsKey(item.getId())) {
+                    CUSTOM.put(item.getId(), item.toExercise());
+                }
+            }
+        }
+    }
+
     /** True for an exercise from the built-in library. */
     public static boolean isBuiltIn(String id) {
         return EXERCISES.containsKey(id);

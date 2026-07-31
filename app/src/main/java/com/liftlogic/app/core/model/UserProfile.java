@@ -36,6 +36,8 @@ public class UserProfile {
     private String planMode = "GENERATED";
     /** Grows every time the plan is replaced. Old workouts keep the number they were done with. */
     private int planRevision;
+    /** Exercises the user added, for example from an imported program. */
+    private List<CustomExercise> customExercises = new ArrayList<>();
     /** True after the user agreed that questions and training data go to the AI model. */
     private boolean aiConsent;
     /** KG or LB, for showing weights. Inside the app everything is kilograms. */
@@ -263,6 +265,10 @@ public class UserProfile {
 
     public void setPlanRevision(int planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public List<CustomExercise> getCustomExercises() {
+        return customExercises;
     }
 
     public boolean isAiConsent() {
