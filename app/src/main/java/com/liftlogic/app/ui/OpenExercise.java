@@ -2,6 +2,7 @@ package com.liftlogic.app.ui;
 
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.core.view.ViewCompat;
@@ -24,6 +25,8 @@ final class OpenExercise {
         title.setText(ExerciseWords.title(screen, row.exercise));
         // TalkBack can jump from one exercise to the next.
         ViewCompat.setAccessibilityHeading(title, true);
+        ImageView picture = card.findViewById(R.id.exercisePicture);
+        ExerciseRows.picture(picture, row.exercise);
         text(card, R.id.exerciseLast, lastTime(screen, row));
 
         View info = card.findViewById(R.id.exerciseInfo);

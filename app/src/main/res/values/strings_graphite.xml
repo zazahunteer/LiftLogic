@@ -17,12 +17,34 @@
 
     <!-- Exercise content: technique, muscles, evidence -->
     <string name="gx_how_to">How to do it</string>
+    <string name="gx_muscles">Muscles</string>
+    <string name="gx_pattern">Movement</string>
+    <string name="gx_equipment">Equipment</string>
+    <string name="gx_load_logged">Load you log</string>
+    <string name="gx_one_side">One side at a time</string>
+    <string name="gx_rep_range">Default rep range</string>
+    <string name="gx_rep_range_value">%1$d–%2$d reps</string>
+    <string name="gx_content_pending">Cues and muscle regions were written for LiftLogic from common coaching instruction and basic anatomy. A qualified coach hasn’t reviewed them yet.</string>
+    <string name="gx_evidence_body">The pictures show which muscles an exercise mainly trains, not how much. Muscle activity measured during a single workout (surface EMG) doesn’t reliably predict long-term growth, so LiftLogic shows no activation percentages or rankings.</string>
+    <string name="gx_sources">Sources</string>
+    <string name="gx_source_acsm">Programming context: ACSM position stand on resistance training in healthy adults (Currier et al., 2026). General guidance; it doesn’t rank individual exercises.</string>
+    <string name="gx_source_emg">Limits of acute surface EMG as a proxy for hypertrophy: Vigotsky et al., Sports Medicine, 2022.</string>
+    <string name="gx_source_note">References as listed in the project brief; full citation details aren’t verified in this release.</string>
 
     <!-- Replacement -->
     <string name="gx_search_exercises">Search exercises</string>
+    <string name="gx_clear_filters">Clear filters</string>
     <string name="gx_replaced_from">Replaces %1$s</string>
     <string name="gx_closed_original">Replaced · %1$s logged</string>
+    <string name="gx_how_fit_rated">How fit is rated</string>
+    <string name="gx_fit_rubric">Ratings are a selection aid, not a measure of how good an exercise is. For a replacement, LiftLogic compares the movement pattern, the primary target, the role (multi-joint or single-joint), how the load is tracked and the catalog’s own similarity links. Strong match: same pattern and target. Close match: same pattern with differences. Different pattern: it trains differently, so it may suit another slot better. For a goal such as quad emphasis: Strong fit when the region is a primary target with load you can progress in small steps; Good fit when it is primary but body weight only; Situational when the region only helps. Ties keep catalog order, so the list is the same every time.</string>
 
+    <!-- Library -->
+    <string name="gx_library">Exercise library</string>
+    <string name="gx_filter_muscle">Muscle</string>
+    <string name="gx_filter_pattern">Movement</string>
+    <string name="gx_filter_equipment">Equipment</string>
+    <string name="gx_own_exercise">Your own exercise</string>
 
     <!-- Strength records -->
     <string name="gx_records">Strength records</string>
@@ -85,12 +107,61 @@
 
 
 
+    <!-- exercise detail, media stage, muscle panel -->
+    <string name="gx_expanded">Expanded</string>
+    <string name="gx_collapsed">Collapsed</string>
 
     <!-- exercise library -->
+    <string name="gx_filters">Filters</string>
+    <string name="gx_filters_active">Filters · %1$d</string>
+    <plurals name="gx_filters_applied">
+        <item quantity="one">Filters, %d applied</item>
+        <item quantity="other">Filters, %d applied</item>
+    </plurals>
+    <plurals name="gx_result_count">
+        <item quantity="one">%d exercise</item>
+        <item quantity="other">%d exercises</item>
+    </plurals>
+    <plurals name="gx_show_results">
+        <item quantity="one">Show %d exercise</item>
+        <item quantity="other">Show %d exercises</item>
+    </plurals>
+    <string name="gx_show_none">No matching exercises</string>
+    <string name="gx_clear_all">Clear all</string>
+    <string name="gx_cancel">Cancel</string>
+    <string name="gx_show_all_patterns">Show all patterns</string>
+    <string name="gx_show_fewer">Show fewer</string>
+    <string name="gx_remove_filter">Remove filter: %1$s</string>
+    <string name="gx_filters_logic">Choices in one section are combined with “or”; sections are combined with “and”.</string>
     <string name="gx_no_results_title">No exercises match</string>
+    <string name="gx_no_results_body">Try another name or remove a filter.</string>
+    <string name="gx_group_chest">Chest</string>
+    <string name="gx_group_back">Back</string>
+    <string name="gx_group_shoulders">Shoulders</string>
+    <string name="gx_group_legs">Legs</string>
+    <string name="gx_group_arms">Arms</string>
+    <string name="gx_group_core">Core</string>
 
     <!-- strength records and account -->
     <string name="gx_records_separate">Manual records stay separate from your workouts.</string>
     <!-- Finish and the per-exercise statistics route -->
     <string name="gx_finish_not_saved">Workout not finished: it couldn’t be saved on this phone. Your sets are kept.</string>
+    <string name="gx_view_statistics">View statistics</string>
+    <string name="gx_stats_summary">Summary · %1$s</string>
+    <string name="gx_stats_sessions">Finished workouts</string>
+    <string name="gx_stats_sessions_hint">Finished workouts with a logged working set</string>
+    <string name="gx_stats_none_in_period">No workouts in this period</string>
+    <string name="gx_stats_latest">Latest top set</string>
+    <string name="gx_stats_first">First recorded result</string>
+    <string name="gx_stats_first_hint">A change appears after a second workout.</string>
+    <string name="gx_stats_change_at_reps">Change in sets of %1$d</string>
+    <string name="gx_stats_change_reps">Change in reps</string>
+    <string name="gx_stats_vs">%1$s on %2$s vs %3$s on %4$s</string>
+    <string name="gx_stats_same">No change</string>
+    <string name="gx_stats_no_same_reps">No earlier set of %1$d</string>
+    <string name="gx_stats_no_comparison">No earlier workout to compare with</string>
+    <string name="gx_stats_no_same_reps_hint">A change is shown only between sets with the same reps.</string>
+    <string name="gx_stats_best_in_period">Best set in this period</string>
+    <string name="gx_stats_source">Actual logged working sets from finished workouts. Warm-ups, plan targets and manual strength records are not included.</string>
+    <string name="gx_stats_load">Load: %1$s.</string>
 </resources>

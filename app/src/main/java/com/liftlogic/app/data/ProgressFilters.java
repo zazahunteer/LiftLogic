@@ -21,6 +21,10 @@ public final class ProgressFilters {
         return p.getString("exercise", null);
     }
 
+    public void exercise(String id) {
+        p.edit().putString("exercise", id).apply();
+    }
+
     /** The default is 12 weeks: recent, and long enough to read a trend. */
     public ProgressAnalytics.Period period() {
         try {

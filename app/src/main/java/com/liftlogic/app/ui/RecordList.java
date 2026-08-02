@@ -6,12 +6,17 @@ import android.view.ViewGroup;
 import androidx.annotation.Nullable;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ProgressAnalytics;
+import com.liftlogic.app.core.engine.ProgressAnalytics.LoggedExercise;
+import com.liftlogic.app.core.engine.ProgressAnalytics.Metric;
+import com.liftlogic.app.core.engine.ProgressAnalytics.SessionResult;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.StrengthRecord;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DataCallback;
 
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -58,6 +63,9 @@ final class RecordList {
             Runnable open = () -> activity.startActivity(target);
             if (exercise == null) {
                 Rows.add(group, 0, name, source == null ? result : result + "\n" + source, null, open);
+            } else {
+                ExerciseRows.bind(ExerciseRows.add(group, exercise, result, R.drawable.ic_chevron_right, open),
+                        exercise, result, source, R.drawable.ic_chevron_right);
             }
         }
     }
@@ -71,8 +79,34 @@ final class RecordList {
                 entries.add(typed(activity, record));
             }
         }
+        for (LoggedExercise item : ProgressAnalytics.loggedExercises(AppData.get().finishedWorkouts(),
+                ZoneId.systemDefault())) {
+            Entry entry = fromWorkouts(activity, item.exercise);
+            if (entry != null) {
+                entries.add(entry);
+            }
+        }
         entries.sort((first, second) -> Long.compare(second.day, first.day));
         return entries;
+    }
+
+    /** The best result of an exercise, or null when no result has beaten an earlier one yet. */
+    @Nullable
+    private static Entry fromWorkouts(BaseActivity activity, Exercise exercise) {
+        Metric metric = ProgressAnalytics.metricsFor(exercise).get(0);
+        List<SessionResult> results = ProgressAnalytics.sessions(AppData.get().finishedWorkouts(), exercise, metric,
+                ZoneId.systemDefault());
+        if (ProgressAnalytics.recordWorkoutIds(results).isEmpty()) {
+            return null;
+        }
+        SessionResult best = ProgressAnalytics.best(results);
+        String value = ProgressText.metricValue(activity, metric, best.value);
+        String set = best.set == null ? value : ProgressText.setValue(activity, best.set);
+        // For repetitions the set and the value are the same words.
+        String from = activity.getString(R.string.record_from_workout) + (set.equals(value) ? ""
+                : " · " + ProgressText.metricName(activity, metric) + " " + value);
+        return new Entry(activity, exercise, null, best.day, set + " · " + ProgressText.day(best.day), from, false,
+                ExerciseDetailActivity.intent(activity, exercise.getId(), ExerciseDetailActivity.ENTRY_PROGRESS));
     }
 
     private static Entry typed(BaseActivity activity, StrengthRecord record) {

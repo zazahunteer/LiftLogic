@@ -30,4 +30,14 @@ public enum MuscleGroup {
     public boolean isSmall() {
         return this == FOREARMS || this == CALVES || this == ABS;
     }
+
+    /** Finds a muscle by its enum name. Returns null for an unknown name. */
+    public static MuscleGroup fromName(String name) {
+        for (MuscleGroup muscle : values()) {
+            if (muscle.name().equals(name)) {
+                return muscle;
+            }
+        }
+        return null;
+    }
 }

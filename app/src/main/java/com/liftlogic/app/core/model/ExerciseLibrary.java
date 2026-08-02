@@ -48,7 +48,10 @@ import static com.liftlogic.app.core.model.MuscleRegion.SIDE_DELTS;
 import static com.liftlogic.app.core.model.MuscleRegion.TRICEPS;
 import static com.liftlogic.app.core.model.MuscleRegion.UPPER_BACK;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -270,6 +273,11 @@ public final class ExerciseLibrary {
     /** The facts of a built-in exercise, or null for an unknown or the user's own exercise. */
     public static ExerciseInfo of(String id) {
         return id == null ? null : INFO.get(id);
+    }
+
+    /** Every documented entry, in library order. */
+    public static List<ExerciseInfo> all() {
+        return Collections.unmodifiableList(new ArrayList<>(INFO.values()));
     }
 
     /**

@@ -24,11 +24,18 @@ import java.util.List;
 /** What the buttons of the open exercise do, and the changes of the list of exercises. */
 final class ExerciseCards {
     private final WorkoutActivity screen;
+    private final ActivityResultLauncher<Intent> picker;
     private final ActivityResultLauncher<Intent> replacer;
 
     /** Created with the activity: it has to register for results before it starts. */
     ExerciseCards(WorkoutActivity screen) {
         this.screen = screen;
+        picker = screen.registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(), result -> {
+                    if (WorkoutActivity.hasData(result)) {
+                        add(result.getData().getStringExtra(ExerciseLibraryActivity.EXTRA_EXERCISE_ID));
+                    }
+                });
         replacer = screen.registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(), result -> {
                     if (WorkoutActivity.hasData(result)) {
@@ -92,6 +99,24 @@ final class ExerciseCards {
             close.run();
             run.run();
         });
+    }
+
+    /** Opens the library to add an exercise. */
+    void pick() {
+        picker.launch(ExerciseLibraryActivity.pick(screen));
+    }
+
+    private void add(String exerciseId) {
+        if (exerciseId == null) {
+            return;
+        }
+        if (screen.workout().getExerciseOrder().contains(exerciseId)) {
+            screen.showMessage(R.string.exercise_already);
+        } else {
+            screen.workout().getExerciseOrder().add(exerciseId);
+            screen.rebuild();
+            screen.open(screen.rowOf(exerciseId));
+        }
     }
 
     /** The replacement screen changed the session; show it and offer a truthful Undo. */

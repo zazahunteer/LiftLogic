@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Texts of the simpler screens (branch ux). -->
 <resources>
+    <string name="ux_more_technique">More about technique</string>
+    <string name="ux_technique_basis">What this is based on</string>
+    <string name="ux_muscle_main">main</string>
+    <string name="ux_muscle_helps">helps</string>
+    <string name="ux_my_results">My results</string>
+    <string name="ux_best_value">Best %1$s</string>
+    <string name="ux_no_results">None yet</string>
     <string name="ux_reps_left_hint">How many more could you do?</string>
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
@@ -29,6 +36,11 @@
     <string name="weight_each_column">%1$s each</string>
     <string name="set_weight_name">Weight</string>
     <string name="plan_next">Next</string>
+    <string name="library_chosen">Chosen</string>
+    <plurals name="library_add">
+        <item quantity="one">Done, %d added</item>
+        <item quantity="other">Done, %d added</item>
+    </plurals>
     <string name="empty_workout">Empty workout</string>
     <string name="forgotten_card">Unfinished workout from %1$s</string>
     <string name="forgotten_save">Finish and save</string>
@@ -87,6 +99,7 @@
     <string name="records_all">All records</string>
     <string name="records_add">Add a record</string>
     <string name="records_none_note">A record appears when you beat an earlier result. You can also add one you already know.</string>
+    <string name="record_from_workout">From a workout</string>
     <string name="record_added">Added by you</string>
     <string name="result_change">%1$s: %2$s</string>
 </resources>

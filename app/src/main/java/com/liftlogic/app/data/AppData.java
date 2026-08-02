@@ -1,5 +1,6 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
@@ -129,6 +130,7 @@ public final class AppData {
         if (newProfile != null) {
             stores.users.rememberProfile(newProfile);
         }
+        ExerciseCatalog.setCustom(newProfile == null ? null : newProfile.getCustomExercises());
     }
 
     public UserProfile getProfile() {
@@ -138,6 +140,7 @@ public final class AppData {
     /** Creates the first profile of a new user and saves it. */
     public void createProfile(String name, String email) {
         profile = new UserProfile();
+        ExerciseCatalog.setCustom(null);
         profile.setName(name);
         sync.changed();
         stores.users.createProfile(profile);

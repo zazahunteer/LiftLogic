@@ -3,9 +3,13 @@ package com.liftlogic.app.ui;
 import android.content.Context;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.model.BodyGroup;
 import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.Equipment;
 import com.liftlogic.app.core.model.LoadConvention;
+import com.liftlogic.app.core.model.MovementPattern;
 import com.liftlogic.app.core.model.MuscleGroup;
+import com.liftlogic.app.core.model.MuscleRegion;
 
 import java.time.DayOfWeek;
 import java.util.Collection;
@@ -26,6 +30,18 @@ public final class Labels {
 
     public static String of(Context context, MuscleGroup muscle) {
         return at(context, R.array.label_muscles, muscle);
+    }
+
+    static String of(Context context, MuscleRegion region) {
+        return at(context, R.array.label_regions, region);
+    }
+
+    static String of(Context context, MovementPattern pattern) {
+        return at(context, R.array.label_patterns, pattern);
+    }
+
+    static String of(Context context, Equipment equipment) {
+        return at(context, R.array.label_equipment, equipment);
     }
 
     static String of(Context context, LoadConvention load) {
@@ -65,6 +81,12 @@ public final class Labels {
             muscles.append(muscles.length() == 0 ? "" : ", ").append(of(context, muscle));
         }
         return muscles.toString();
+    }
+
+    static String of(Context context, BodyGroup group) {
+        int[] names = {R.string.gx_group_chest, R.string.gx_group_back, R.string.gx_group_shoulders,
+                R.string.gx_group_legs, R.string.gx_group_arms, R.string.gx_group_core};
+        return context.getString(names[group.ordinal()]);
     }
 
     /** The name of a day above a narrow column: "M", "Пн". */

@@ -25,4 +25,8 @@ public enum LoadConvention {
         this.label = label;
         this.weighted = weighted;
     }
+
+    public boolean isWeighted() {
+        return weighted;
+    }
 }
