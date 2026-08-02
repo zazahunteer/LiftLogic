@@ -126,6 +126,10 @@ public class Gym {
         return barWeight;
     }
 
+    public void setBarWeight(double barWeight) {
+        this.barWeight = barWeight;
+    }
+
     public double getDumbbellStep() {
         return dumbbellStep;
     }
