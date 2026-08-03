@@ -57,6 +57,11 @@ public final class Labels {
         return text.toString();
     }
 
+    /** The same label inside a sentence. */
+    static String small(String label) {
+        return label.toLowerCase(AppLanguage.locale());
+    }
+
     /**
      * The title of a plan day. The plan keeps the English one it was made with ("Upper body A", or the list
      * of muscles in older plans); a title typed by the user is shown as it is.

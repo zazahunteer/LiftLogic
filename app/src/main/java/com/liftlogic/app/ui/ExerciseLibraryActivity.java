@@ -22,6 +22,7 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ExerciseFit;
 import com.liftlogic.app.core.engine.LibraryFilter;
 import com.liftlogic.app.core.model.BodyGroup;
 import com.liftlogic.app.core.model.Equipment;
@@ -220,6 +221,11 @@ public class ExerciseLibraryActivity extends BaseActivity implements LibraryList
                 }
             }
         } else {
+            for (Exercise exercise : shown) {
+                items.add(LibraryList.Item.row(exercise, only == null ? null : getString(R.string.gx_rating_line,
+                        ExerciseRows.goalFit(this, ExerciseFit.forRegion(exercise, only)),
+                        getString(R.string.gx_for_region, Labels.small(Labels.of(this, only))))));
+            }
             if (shown.isEmpty()) {
                 items.add(LibraryList.Item.empty());
             } else if (only != null) {

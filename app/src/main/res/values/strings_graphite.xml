@@ -34,6 +34,7 @@
     <!-- Replacement -->
     <string name="gx_search_exercises">Search exercises</string>
     <string name="gx_clear_filters">Clear filters</string>
+    <string name="gx_rating_line">%1$s · %2$s</string>
     <string name="gx_replaced_from">Replaces %1$s</string>
     <string name="gx_closed_original">Replaced · %1$s logged</string>
     <string name="gx_how_fit_rated">How fit is rated</string>
@@ -44,6 +45,10 @@
     <string name="gx_filter_muscle">Muscle</string>
     <string name="gx_filter_pattern">Movement</string>
     <string name="gx_filter_equipment">Equipment</string>
+    <string name="gx_for_region">For %1$s emphasis</string>
+    <string name="gx_strong_fit">Strong fit</string>
+    <string name="gx_good_fit">Good fit</string>
+    <string name="gx_situational">Situational</string>
     <string name="gx_own_exercise">Your own exercise</string>
 
     <!-- Strength records -->

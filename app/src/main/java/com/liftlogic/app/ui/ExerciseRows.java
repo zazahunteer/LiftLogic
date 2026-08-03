@@ -8,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ExerciseFit;
 import com.liftlogic.app.core.model.Equipment;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseInfo;
@@ -104,5 +105,16 @@ public final class ExerciseRows {
             return Labels.of(context, exercise.getEquipment()) + " · " + context.getString(R.string.gx_own_exercise);
         }
         return Labels.of(context, exercise.getEquipment()) + " · " + ExerciseContent.names(info.getPrimary(), context);
+    }
+
+    public static String goalFit(Context context, ExerciseFit.GoalFit fit) {
+        switch (fit) {
+            case STRONG_FIT:
+                return context.getString(R.string.gx_strong_fit);
+            case GOOD_FIT:
+                return context.getString(R.string.gx_good_fit);
+            default:
+                return context.getString(R.string.gx_situational);
+        }
     }
 }
