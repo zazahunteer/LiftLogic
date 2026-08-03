@@ -10,9 +10,11 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.view.ViewCompat;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.gson.Gson;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.OpenSets;
+import com.liftlogic.app.core.engine.SlotReplacement;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.model.BarbellExercise;
 import com.liftlogic.app.core.model.PlannedExercise;
@@ -123,6 +125,27 @@ final class ExerciseCards {
     private void onReplaced(Intent data) {
         screen.takeFreshCopy();
         screen.rebuild();
+        if (data.getBooleanExtra(ReplaceExerciseActivity.RESULT_PROGRAM, false)) {
+            // A program change was confirmed explicitly; it is not undone from a snackbar.
+            screen.showFeedback(Feedback.Kind.REPLACED, screen.getString(R.string.gx_replaced_both), 0, null);
+            return;
+        }
+        String newId = data.getStringExtra(ReplaceExerciseActivity.RESULT_NEW);
+        screen.open(screen.rowOf(newId));
+        String originalJson = data.getStringExtra(ReplaceExerciseActivity.RESULT_ORIGINAL);
+        screen.showFeedback(Feedback.Kind.REPLACED, screen.getString(R.string.gx_replaced_workout), R.string.gx_undo,
+                () -> undoReplace(newId, originalJson));
+    }
+
+    private void undoReplace(String newId, String originalJson) {
+        PlannedExercise original = originalJson == null ? null
+                : new Gson().fromJson(originalJson, PlannedExercise.class);
+        if (SlotReplacement.undoInWorkout(screen.workout(), newId, original)) {
+            screen.rebuild();
+            screen.open(original == null ? null : screen.rowOf(original.getExerciseId()));
+        } else {
+            screen.showMessage(R.string.gx_undo_unavailable);
+        }
     }
 
     /** Leaves out an exercise that loads a painful place. */

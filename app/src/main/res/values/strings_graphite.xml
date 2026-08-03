@@ -32,9 +32,26 @@
     <string name="gx_source_note">References as listed in the project brief; full citation details aren’t verified in this release.</string>
 
     <!-- Replacement -->
+    <string name="gx_replace_exercise">Replace exercise</string>
+    <string name="gx_replacing">Replacing</string>
+    <string name="gx_slot_workout">This workout · exercise %1$d of %2$d</string>
+    <string name="gx_slot_plan">%1$s · exercise %2$d of %3$d</string>
+    <string name="gx_slot_targets">%1$s · %2$s</string>
+    <string name="gx_slot_logged">%1$s already has %2$s logged. Those sets stay on %1$s; the replacement gets the remaining sets.</string>
+    <string name="gx_equipment_filter">Equipment for this choice</string>
+    <string name="gx_any_equipment">Any</string>
     <string name="gx_search_exercises">Search exercises</string>
+    <string name="gx_closest">Closest alternatives</string>
+    <string name="gx_other_options">Other options</string>
+    <string name="gx_show_more">Show %1$d more</string>
+    <string name="gx_no_candidates">No alternatives match. Clear the equipment filter or search by name.</string>
     <string name="gx_clear_filters">Clear filters</string>
     <string name="gx_rating_line">%1$s · %2$s</string>
+    <string name="gx_replaced_workout">Exercise replaced for this workout</string>
+    <string name="gx_replaced_both">Replaced in this workout and the plan</string>
+    <string name="gx_slot_changed">This slot changed meanwhile. Nothing was replaced; review it again.</string>
+    <string name="gx_already_in_day">%1$s is already on this day.</string>
+    <string name="gx_undo_unavailable">Can’t undo: a set is already logged on the new exercise.</string>
     <string name="gx_replaced_from">Replaces %1$s</string>
     <string name="gx_closed_original">Replaced · %1$s logged</string>
     <string name="gx_how_fit_rated">How fit is rated</string>

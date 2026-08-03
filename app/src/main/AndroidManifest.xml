@@ -40,6 +40,7 @@
         android:theme="@style/Theme.LiftLogic"
         tools:targetApi="33">
 
+        <activity android:name=".ui.ReplaceExerciseActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ExerciseLibraryActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.RecordsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
         <activity android:name=".ui.VolumeActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
