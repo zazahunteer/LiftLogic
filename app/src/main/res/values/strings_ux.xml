@@ -41,6 +41,8 @@
         <item quantity="one">Done, %d added</item>
         <item quantity="other">Done, %d added</item>
     </plurals>
+    <string name="replace_this_workout">Replace in this workout</string>
+    <string name="replace_plan_too">Replace in the plan too</string>
     <string name="empty_workout">Empty workout</string>
     <string name="forgotten_card">Unfinished workout from %1$s</string>
     <string name="forgotten_save">Finish and save</string>

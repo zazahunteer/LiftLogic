@@ -3,6 +3,7 @@ package com.liftlogic.app.ui;
 import android.content.Context;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ExerciseFit;
 import com.liftlogic.app.core.model.BodyGroup;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Equipment;
@@ -60,6 +61,35 @@ public final class Labels {
     /** The same label inside a sentence. */
     static String small(String label) {
         return label.toLowerCase(AppLanguage.locale());
+    }
+
+    /** Why this exercise fits a slot, or what is different: "Same hip hinge pattern". */
+    static String of(Context context, ExerciseFit.Note note) {
+        switch (note.kind) {
+            case SAME_PATTERN:
+                return context.getString(R.string.fit_same_pattern, small(of(context, note.pattern)));
+            case OTHER_PATTERN:
+                return context.getString(R.string.fit_other_pattern, of(context, note.pattern),
+                        small(of(context, note.insteadOf)));
+            case SAME_TARGET:
+                return context.getString(R.string.fit_same_target, small(of(context, note.region)));
+            case HELPER_ONLY:
+                return context.getString(R.string.fit_helper_only, of(context, note.region));
+            case OTHER_TARGET:
+                return context.getString(R.string.fit_other_target);
+            case MULTI_JOINT:
+                return context.getString(R.string.fit_multi_joint);
+            case SINGLE_JOINT:
+                return context.getString(R.string.fit_single_joint);
+            case OTHER_LOAD:
+                return context.getString(R.string.fit_other_load, small(of(context, note.load)));
+            case ONE_SIDE:
+                return context.getString(R.string.fit_one_side);
+            case BOTH_SIDES:
+                return context.getString(R.string.fit_both_sides);
+            default:
+                return context.getString(R.string.fit_uses, small(of(context, note.equipment)));
+        }
     }
 
     /**

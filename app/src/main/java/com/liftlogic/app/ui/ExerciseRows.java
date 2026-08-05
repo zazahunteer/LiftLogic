@@ -23,6 +23,14 @@ public final class ExerciseRows {
     private ExerciseRows() {
     }
 
+    public static View create(ViewGroup parent, Exercise exercise, CharSequence rating, Runnable onClick) {
+        Context context = parent.getContext();
+        View row = LayoutInflater.from(context).inflate(R.layout.item_exercise_choice, parent, false);
+        bind(row, exercise, rating);
+        row.setOnClickListener(view -> onClick.run());
+        return row;
+    }
+
     /**
      * A row with its own second line, for a plan day, a workout or a record.
      * @param end the sign at the end of the row, or 0 for none
@@ -105,6 +113,17 @@ public final class ExerciseRows {
             return Labels.of(context, exercise.getEquipment()) + " · " + context.getString(R.string.gx_own_exercise);
         }
         return Labels.of(context, exercise.getEquipment()) + " · " + ExerciseContent.names(info.getPrimary(), context);
+    }
+
+    public static String label(Context context, ExerciseFit.Label label) {
+        switch (label) {
+            case STRONG_MATCH:
+                return context.getString(R.string.gx_strong_match);
+            case CLOSE_MATCH:
+                return context.getString(R.string.gx_close_match);
+            default:
+                return context.getString(R.string.gx_different_pattern);
+        }
     }
 
     public static String goalFit(Context context, ExerciseFit.GoalFit fit) {

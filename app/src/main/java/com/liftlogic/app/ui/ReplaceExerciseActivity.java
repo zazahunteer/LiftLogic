@@ -247,6 +247,7 @@ public class ReplaceExerciseActivity extends BaseActivity {
             }
             if ((equipment.isEmpty() || equipment.contains(exercise.getEquipment()))
                     && ExerciseWords.matches(this, exercise, query)) {
+                group.addView(ExerciseRows.create(group, exercise, null, () -> ReplacePreview.show(this, slot, exercise, null)));
                 count++;
             }
         }
