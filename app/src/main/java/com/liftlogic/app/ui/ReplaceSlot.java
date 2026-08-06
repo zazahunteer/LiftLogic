@@ -134,6 +134,11 @@ final class ReplaceSlot {
         PlannedExercise original = workout.getPrescriptions().get(current.getId());
         String originalJson = original == null ? null : json.toJson(original);
         int[] line = planToo ? planLineOfActive() : null;
+        SlotReplacement.Result result = SessionSetup.replacements(workout).apply(workout, current, candidate);
+        if (!result.changed()) {
+            return screen.getString(result.outcome == SlotReplacement.Outcome.ALREADY_PRESENT
+                    ? R.string.gx_already_in_session : R.string.gx_slot_changed, ExerciseWords.name(screen, candidate));
+        }
         data.saveWorkout(workout);
         screen.setResult(Activity.RESULT_OK, new Intent()
                 .putExtra(ReplaceExerciseActivity.RESULT_NEW, candidate.getId())

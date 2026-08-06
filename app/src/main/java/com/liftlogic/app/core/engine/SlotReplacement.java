@@ -4,6 +4,7 @@ import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.core.model.Prescription;
 import com.liftlogic.app.core.model.Workout;
 
 /**
@@ -53,6 +54,64 @@ public final class SlotReplacement {
     public static boolean isClosed(Workout workout, String exerciseId) {
         return workout.getSubstitutions().containsValue(exerciseId)
                 && !workout.allSetsOf(exerciseId).isEmpty();
+    }
+
+    /**
+     * Replaces in the session. The caller saves the workout afterwards.
+     *
+     * @param slot the prescription the original had in this session, or null when unknown
+     */
+    public static Result inWorkout(Workout workout, String oldId, Exercise replacement, PlannedExercise slot) {
+        String newId = replacement.getId();
+        int index = workout.getExerciseOrder().indexOf(oldId);
+        if (index < 0) {
+            return new Result(Outcome.NOT_FOUND, 0, 0, false);
+        }
+        if (workout.getExerciseOrder().contains(newId)) {
+            return new Result(Outcome.ALREADY_PRESENT, 0, 0, false);
+        }
+        int planned = slot != null ? Math.max(1, slot.getSets()) : 3;
+        int logged = workout.plannedSetsDone(oldId);
+        boolean anyLogged = !workout.allSetsOf(oldId).isEmpty();
+        int remaining = planned - logged;
+
+        PlannedExercise prescription = lineFor(oldId, replacement, slot, anyLogged ? remaining : planned);
+        boolean loadCleared = slot != null && slot.getWeight() > 0;
+        if (anyLogged) {
+            workout.getExerciseOrder().add(index + 1, newId);
+        } else {
+            workout.getExerciseOrder().set(index, newId);
+            workout.getPrescriptions().remove(oldId);
+            workout.getReasons().remove(oldId);
+        }
+        workout.getPrescriptions().put(newId, prescription);
+        workout.getReasons().put(newId, Prescription.Reason.AS_WRITTEN.name());
+        workout.getSubstitutions().put(newId, oldId);
+        return new Result(anyLogged ? Outcome.ADDED_AFTER_LOGGED : Outcome.REPLACED_IN_PLACE,
+                logged, prescription.getSets(), loadCleared);
+    }
+
+    /** What the new exercise is asked to do in this slot. The load stays open. */
+    static PlannedExercise lineFor(String oldId, Exercise replacement, PlannedExercise slot, int sets) {
+        PlannedExercise line = new PlannedExercise(replacement.getId(), sets);
+        line.setRepsMin(replacement.getMinReps());
+        line.setRepsMax(replacement.getMaxReps());
+        if (slot != null) {
+            // Keep a range only where it is valid for the replacement; otherwise use its own.
+            // repsMin of a session line is the target of the day; the range itself is kept next to it.
+            boolean keep = sameKind(oldId, replacement);
+            int asked = slot.getRangeMin() > 0 ? slot.getRangeMin() : slot.getRepsMin();
+            int min = keep && asked > 0 ? asked : replacement.getMinReps();
+            int max = keep && slot.getRepsMax() >= min ? slot.getRepsMax() : replacement.getMaxReps();
+            line.setRepsMin(min);
+            line.setRepsMax(Math.max(min, max));
+            line.setRir(slot.getRir());
+            line.setRestOverrideSeconds(slot.getRestOverrideSeconds());
+            line.setSupersetGroup(slot.getSupersetGroup());
+        }
+        line.setRangeMin(line.getRepsMin());
+        line.setRangeMax(line.getRepsMax());
+        return line;
     }
 
     /**

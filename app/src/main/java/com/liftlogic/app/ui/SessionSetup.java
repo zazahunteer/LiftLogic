@@ -6,6 +6,7 @@ import com.google.gson.Gson;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.PlanGenerator;
 import com.liftlogic.app.core.engine.ProgressionEngine;
+import com.liftlogic.app.core.engine.QuickReplacement;
 import com.liftlogic.app.core.engine.SessionBuilder;
 import com.liftlogic.app.core.engine.SessionTargets;
 import com.liftlogic.app.core.engine.SlotReplacement;
@@ -70,6 +71,12 @@ final class SessionSetup {
     /** Nothing changes the targets of a day yet. */
     private static TrainingAdvice advice() {
         return null;
+    }
+
+    /** Replacements for the exercises of this workout, with the first weight for each. */
+    static QuickReplacement replacements(Workout workout) {
+        AppData data = AppData.get();
+        return new QuickReplacement(data.finishedWorkouts(), gymOf(workout), data.getProfile().planLocked(), advice());
     }
 
     /**

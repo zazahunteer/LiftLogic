@@ -59,6 +59,7 @@
     <string name="gx_replaced_workout">Exercise replaced for this workout</string>
     <string name="gx_replaced_both">Replaced in this workout and the plan</string>
     <string name="gx_slot_changed">This slot changed meanwhile. Nothing was replaced; review it again.</string>
+    <string name="gx_already_in_session">%1$s is already in this workout.</string>
     <string name="gx_already_in_day">%1$s is already on this day.</string>
     <string name="gx_undo_unavailable">Can’t undo: a set is already logged on the new exercise.</string>
     <string name="gx_replaced_from">Replaces %1$s</string>
