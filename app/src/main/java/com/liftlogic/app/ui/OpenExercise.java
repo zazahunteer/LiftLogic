@@ -67,6 +67,7 @@ final class OpenExercise {
         boolean painful = row.painMark != null && !closed && !done;
         card.findViewById(R.id.painMark).setVisibility(painful ? View.VISIBLE : View.GONE);
         ((TextView) card.findViewById(R.id.painText)).setText(row.painMark);
+        card.findViewById(R.id.painReplace).setOnClickListener(tapped -> cards.replace(row));
         View skip = card.findViewById(R.id.painSkip);
         skip.setVisibility(screen.workout().allSetsOf(row.exercise.getId()).isEmpty() ? View.VISIBLE : View.GONE);
         skip.setOnClickListener(tapped -> cards.skip(row));

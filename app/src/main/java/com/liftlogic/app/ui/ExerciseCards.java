@@ -69,6 +69,10 @@ final class ExerciseCards {
 
     private void addActions(LinearLayout group, WorkoutRow row, Runnable close) {
         String id = row.exercise.getId();
+        boolean closed = SlotReplacement.isClosed(screen.workout(), id);
+        if (!closed) {
+            add(group, R.drawable.ic_swap, R.string.gx_replace, close, () -> replace(row));
+        }
         if (row.exercise instanceof BarbellExercise) {
             add(group, R.drawable.ic_plates, R.string.plates, close, () -> PlateDialog.show(screen, screen.gym(),
                     OpenSets.workingWeight(screen.workout(), row.exercise, row.target)));
@@ -119,6 +123,12 @@ final class ExerciseCards {
             screen.rebuild();
             screen.open(screen.rowOf(exerciseId));
         }
+    }
+
+    /** A few similar exercises first, the whole library behind them. */
+    void replace(WorkoutRow row) {
+        QuickReplaceSheet.show(screen, row, this::undoReplace,
+                () -> replacer.launch(ReplaceExerciseActivity.forWorkout(screen, row.exercise.getId())));
     }
 
     /** The replacement screen changed the session; show it and offer a truthful Undo. */

@@ -105,6 +105,14 @@
                 android:orientation="horizontal">
 
                 <Button
+                    android:id="@+id/painReplace"
+                    style="@style/Button.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-12dp"
+                    android:text="@string/gx_replace" />
+
+                <Button
                     android:id="@+id/painSkip"
                     style="@style/Button.Ghost.Muted"
                     android:layout_width="wrap_content"
