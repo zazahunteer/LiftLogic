@@ -74,6 +74,10 @@ public class DayPlan {
         return exercises;
     }
 
+    public void setExercises(List<PlannedExercise> exercises) {
+        this.exercises = exercises == null ? new ArrayList<PlannedExercise>() : exercises;
+    }
+
     public String getNote() {
         return note;
     }
