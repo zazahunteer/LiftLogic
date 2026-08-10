@@ -73,7 +73,7 @@ public final class SlotReplacement {
         int planned = slot != null ? Math.max(1, slot.getSets()) : 3;
         int logged = workout.plannedSetsDone(oldId);
         boolean anyLogged = !workout.allSetsOf(oldId).isEmpty();
-        int remaining = planned - logged;
+        int remaining = Math.max(1, planned - logged);
 
         PlannedExercise prescription = lineFor(oldId, replacement, slot, anyLogged ? remaining : planned);
         boolean loadCleared = slot != null && slot.getWeight() > 0;
