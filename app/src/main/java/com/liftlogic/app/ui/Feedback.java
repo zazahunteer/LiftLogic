@@ -41,6 +41,8 @@ public final class Feedback {
         SAVED(R.drawable.ic_fb_saved, R.color.success),
         /** Committed on this device only; the cloud copy follows later. */
         LOCAL(R.drawable.ic_fb_device, R.color.info),
+        /** An exercise was replaced. */
+        REPLACED(R.drawable.ic_fb_swap, R.color.text_secondary),
         /** Neutral information. */
         INFO(R.drawable.ic_fb_info, R.color.info),
         /** Could not save; the input is kept. */

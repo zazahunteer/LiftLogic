@@ -32,8 +32,36 @@
     <string name="gx_source_note">References as listed in the project brief; full citation details aren’t verified in this release.</string>
 
     <!-- Replacement -->
+    <string name="gx_replace_exercise">Replace exercise</string>
+    <string name="gx_replacing">Replacing</string>
+    <string name="gx_slot_workout">This workout · exercise %1$d of %2$d</string>
+    <string name="gx_slot_plan">%1$s · exercise %2$d of %3$d</string>
+    <string name="gx_slot_targets">%1$s · %2$s</string>
+    <string name="gx_slot_logged">%1$s already has %2$s logged. Those sets stay on %1$s; the replacement gets the remaining sets.</string>
+    <string name="gx_equipment_filter">Equipment for this choice</string>
+    <string name="gx_any_equipment">Any</string>
     <string name="gx_search_exercises">Search exercises</string>
+    <string name="gx_closest">Closest alternatives</string>
+    <string name="gx_other_options">Other options</string>
+    <string name="gx_show_more">Show %1$d more</string>
+    <string name="gx_no_candidates">No alternatives match. Clear the equipment filter or search by name.</string>
     <string name="gx_clear_filters">Clear filters</string>
+    <string name="gx_strong_match">Strong match</string>
+    <string name="gx_close_match">Close match</string>
+    <string name="gx_different_pattern">Different pattern</string>
+    <string name="gx_rating_line">%1$s · %2$s</string>
+    <string name="gx_why">Why it fits</string>
+    <string name="gx_what_changes">What changes</string>
+    <string name="gx_no_load_transfer">Kilograms are not the same in another exercise. The target comes from your own sets of this exercise. The first time it is a careful guess or empty, so choose what feels right.</string>
+    <string name="gx_confirm_replace">Replace</string>
+    <string name="gx_confirm_program_title">Change the plan?</string>
+    <string name="gx_confirm_program_body">%1$s will replace %2$s on %3$s for future workouts. Past workouts keep what you really did.</string>
+    <string name="gx_replaced_workout">Exercise replaced for this workout</string>
+    <string name="gx_replaced_both">Replaced in this workout and the plan</string>
+    <string name="gx_slot_changed">This slot changed meanwhile. Nothing was replaced; review it again.</string>
+    <string name="gx_already_in_session">%1$s is already in this workout.</string>
+    <string name="gx_already_in_day">%1$s is already on this day.</string>
+    <string name="gx_undo_unavailable">Can’t undo: a set is already logged on the new exercise.</string>
     <string name="gx_replaced_from">Replaces %1$s</string>
     <string name="gx_closed_original">Replaced · %1$s logged</string>
     <string name="gx_how_fit_rated">How fit is rated</string>
@@ -44,6 +72,10 @@
     <string name="gx_filter_muscle">Muscle</string>
     <string name="gx_filter_pattern">Movement</string>
     <string name="gx_filter_equipment">Equipment</string>
+    <string name="gx_for_region">For %1$s emphasis</string>
+    <string name="gx_strong_fit">Strong fit</string>
+    <string name="gx_good_fit">Good fit</string>
+    <string name="gx_situational">Situational</string>
     <string name="gx_own_exercise">Your own exercise</string>
 
     <!-- Strength records -->
@@ -98,6 +130,7 @@
     <string name="gx_plates_bar_hint">Bar weight, %1$s</string>
     <string name="gx_plates_basis_note">Plates from %1$s to %2$s %3$s, as many as needed. This helper only calculates; it never changes the load you log.</string>
     <string name="gx_exercise_technique_of">Exercise technique, %1$s</string>
+    <string name="gx_replace">Replace</string>
     <string name="gx_exercise_actions">More actions for %1$s</string>
     <string name="gx_remove_from_workout">Remove from this workout</string>
     <string name="gx_exercise_removed">Removed from this workout</string>

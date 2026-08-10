@@ -18,4 +18,14 @@
     <string name="superset_unlink">Take out of the superset</string>
     <string name="why_similar_start">First time: a careful weight, change it if it feels wrong</string>
     <string name="reason_similar_start">You have not done this exercise yet. The weight is a careful guess from the exercise it replaces and is lower on purpose. If the first set is too easy, add weight in the next one.</string>
+    <string name="swap_title">Instead of %1$s</string>
+    <string name="swap_text">Similar exercises, other equipment first. Only for this workout, and logged sets stay.</string>
+    <string name="swap_known">You have done it: your own weight</string>
+    <string name="swap_careful">First time: a careful weight</string>
+    <string name="swap_unknown">First time: start light</string>
+    <string name="swap_later">Do it later</string>
+    <string name="swap_later_text">Moves to the end of this workout</string>
+    <string name="swap_moved">%1$s moved to the end</string>
+    <string name="swap_all">All exercises</string>
+    <string name="swap_body_weight">Body weight, counted in reps</string>
 </resources>

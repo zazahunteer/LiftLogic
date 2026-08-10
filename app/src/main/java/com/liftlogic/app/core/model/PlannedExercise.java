@@ -96,6 +96,10 @@ public class PlannedExercise {
         return exerciseId;
     }
 
+    public void setExerciseId(String exerciseId) {
+        this.exerciseId = exerciseId;
+    }
+
     public int getSets() {
         return sets;
     }

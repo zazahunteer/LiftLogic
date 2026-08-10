@@ -87,6 +87,17 @@
         <item>Legs</item>
         <item>Arms and abs</item>
     </string-array>
+    <string name="fit_same_pattern">Same %1$s pattern</string>
+    <string name="fit_other_pattern">%1$s instead of %2$s</string>
+    <string name="fit_same_target">Primary target: %1$s</string>
+    <string name="fit_helper_only">%1$s only as a helper</string>
+    <string name="fit_other_target">Different primary target</string>
+    <string name="fit_multi_joint">Multi-joint instead of single-joint</string>
+    <string name="fit_single_joint">Single-joint instead of multi-joint</string>
+    <string name="fit_other_load">Load is tracked differently: %1$s</string>
+    <string name="fit_one_side">One side at a time</string>
+    <string name="fit_both_sides">Both sides together</string>
+    <string name="fit_uses">Uses %1$s</string>
     <!-- The language of this folder. Dates and numbers follow it. -->
     <string name="language_tag">en-US</string>
     <!-- Every language is written in itself, so it can be found from any other one. -->

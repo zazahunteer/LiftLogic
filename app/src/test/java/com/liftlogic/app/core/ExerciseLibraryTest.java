@@ -4,8 +4,10 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.liftlogic.app.core.engine.ExerciseFit;
 import com.liftlogic.app.core.model.Equipment;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
@@ -18,8 +20,10 @@ import com.liftlogic.app.core.model.MuscleRegion;
 
 import org.junit.Test;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -139,6 +143,67 @@ public class ExerciseLibraryTest {
     }
 
     @Test
+    public void closestSquatAlternativesAreKneeDominant() {
+        List<ExerciseFit.Candidate> ranked = ExerciseFit.rankFor(ExerciseCatalog.byId("squat"),
+                new HashSet<String>(), null);
+        for (int i = 0; i < 4; i++) {
+            assertEquals(ranked.get(i).exercise.getId(), MovementPattern.SQUAT,
+                    ExerciseLibrary.of(ranked.get(i).exercise.getId()).pattern);
+            assertEquals(ExerciseFit.Label.STRONG_MATCH, ranked.get(i).label);
+        }
+        for (ExerciseFit.Candidate candidate : ranked) {
+            if (candidate.exercise.getId().equals("romanian_deadlift")) {
+                assertEquals(ExerciseFit.Label.DIFFERENT_PATTERN, candidate.label);
+            }
+        }
+    }
+
+    @Test
+    public void rankingIsDeterministicAndRespectsBlockedAndFilters() {
+        Exercise bench = ExerciseCatalog.byId("bench_press");
+        Set<String> blocked = new HashSet<>(Collections.singletonList("db_bench_press"));
+        List<String> first = ids(ExerciseFit.rankFor(bench, blocked, null));
+        List<String> second = ids(ExerciseFit.rankFor(bench, blocked, null));
+        assertEquals(first, second);
+        assertFalse(first.contains("db_bench_press"));
+        assertFalse(first.contains("bench_press"));
+
+        Set<Equipment> machines = new HashSet<>(Collections.singletonList(Equipment.MACHINES));
+        for (ExerciseFit.Candidate candidate : ExerciseFit.rankFor(bench, blocked, machines)) {
+            assertEquals(Equipment.MACHINES, candidate.exercise.getEquipment());
+        }
+    }
+
+    @Test
+    public void isolationReplacementNamesTheRoleDifference() {
+        ExerciseFit.Candidate fly = null;
+        for (ExerciseFit.Candidate candidate : ExerciseFit.rankFor(ExerciseCatalog.byId("bench_press"),
+                new HashSet<String>(), null)) {
+            if (candidate.exercise.getId().equals("pec_deck")) {
+                fly = candidate;
+            }
+        }
+        assertNotNull(fly);
+        boolean namesTheRole = false;
+        for (ExerciseFit.Note difference : fly.differences) {
+            namesTheRole |= difference.kind == ExerciseFit.NoteKind.SINGLE_JOINT;
+        }
+        assertTrue(namesTheRole);
+        assertEquals(ExerciseFit.Label.DIFFERENT_PATTERN, fly.label);
+    }
+
+    @Test
+    public void goalFitNamesContextAndAvoidsFalseCertainty() {
+        assertEquals(ExerciseFit.GoalFit.STRONG_FIT,
+                ExerciseFit.forRegion(ExerciseCatalog.byId("leg_extension"), MuscleRegion.QUADS));
+        assertEquals(ExerciseFit.GoalFit.GOOD_FIT,
+                ExerciseFit.forRegion(ExerciseCatalog.byId("bodyweight_squat"), MuscleRegion.QUADS));
+        assertEquals(ExerciseFit.GoalFit.SITUATIONAL,
+                ExerciseFit.forRegion(ExerciseCatalog.byId("bench_press"), MuscleRegion.TRICEPS));
+        assertNull(ExerciseFit.forRegion(ExerciseCatalog.byId("bench_press"), MuscleRegion.CALVES));
+    }
+
+    @Test
     public void conventionAllowsEverythingAndKeepsSavedSteps() {
         Gym convention = Gym.conventional(null, false);
         for (Equipment item : Equipment.values()) {
@@ -158,5 +223,13 @@ public class ExerciseLibraryTest {
         assertEquals("home", kept.getId());
         // The saved gym itself is untouched.
         assertFalse(legacy.has(Equipment.MACHINES));
+    }
+
+    private static List<String> ids(List<ExerciseFit.Candidate> candidates) {
+        List<String> result = new ArrayList<>();
+        for (ExerciseFit.Candidate candidate : candidates) {
+            result.add(candidate.exercise.getId());
+        }
+        return result;
     }
 }

@@ -56,6 +56,14 @@ public final class Sheets {
         return show(activity, content, opener, false);
     }
 
+    /** The buttons stay in sight under content that scrolls, so nobody has to look for them. */
+    static BottomSheetDialog showWithButtons(BaseActivity activity, View content, View buttons) {
+        LinearLayout whole = PageUi.column(activity);
+        whole.addView(scrolling(activity, content), new LinearLayout.LayoutParams(-1, -2, 1));
+        whole.addView(buttons, new LinearLayout.LayoutParams(-1, -2));
+        return show(activity, new BottomSheetDialog(activity), whole, null);
+    }
+
     private static NestedScrollView scrolling(BaseActivity activity, View content) {
         LinearLayout column = PageUi.column(activity);
         column.addView(new BottomSheetDragHandleView(activity), new LinearLayout.LayoutParams(-1, -2));

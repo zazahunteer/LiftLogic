@@ -45,6 +45,13 @@ public final class Rows {
         return group;
     }
 
+    /** A group with some air above it, when no heading separates it from what comes before. */
+    static LinearLayout nextGroup(ViewGroup parent) {
+        LinearLayout group = group(parent);
+        ((LinearLayout.LayoutParams) group.getLayoutParams()).topMargin = PageUi.dp(parent.getContext(), 12);
+        return group;
+    }
+
     public static LinearLayout newGroup(Context context) {
         LinearLayout group = new LinearLayout(context);
         group.setOrientation(LinearLayout.VERTICAL);
