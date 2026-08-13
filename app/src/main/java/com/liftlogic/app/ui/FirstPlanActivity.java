@@ -218,6 +218,7 @@ public final class FirstPlanActivity extends BaseActivity {
             ((TextView) card.findViewById(R.id.dayTitle)).setText(Formats.dayName(this, i, day.getTitle()));
             String meta = PlanWords.muscles(this, day) + "\n" + PlanWords.size(this, day);
             ((TextView) card.findViewById(R.id.dayMeta)).setText(meta);
+            PictureStrip.show(card.findViewById(R.id.dayPictures), PictureStrip.exercises(day));
             content.addView(card);
         }
         next.setText(data.finishedWorkouts().isEmpty() ? R.string.first_start : R.string.start_workout);

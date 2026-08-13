@@ -99,6 +99,7 @@ public class PlanFragment extends Fragment {
         if (label != 0) {
             badge.setText(label);
         }
+        card.setOnClickListener(tapped -> startActivity(PlanDayActivity.intent(context, index)));
         days.addView(card);
     }
 

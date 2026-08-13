@@ -70,6 +70,7 @@
     <color name="info">#91B9DA</color>
     <color name="warning">#E0BE86</color>
     <color name="danger">#F0958A</color>
+    <color name="danger_soft">#1FF0958A</color>
     <color name="on_danger">#3B0E0A</color>
     <color name="danger_container">#4A1B17</color>
     <color name="on_danger_container">#FFDAD5</color>

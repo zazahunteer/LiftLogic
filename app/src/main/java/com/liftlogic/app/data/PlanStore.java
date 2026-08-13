@@ -2,10 +2,12 @@ package com.liftlogic.app.data;
 
 import com.google.firebase.firestore.Source;
 import com.liftlogic.app.core.engine.PlanGenerator;
+import com.liftlogic.app.core.engine.ProfileRules;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Goal, program mode and every change of the plan. The plan it replaces is kept as an older revision. */
@@ -81,6 +83,40 @@ public final class PlanStore {
         profile.setPlanMode(mode.name());
         profile.setNextPlanIndex(0);
         data.saveProfile();
+    }
+
+    /**
+     * Saves a change inside the days of the plan. The plan becomes the user's own, and the one
+     * from before the change stays in the history. The place in the cycle does not move.
+     * @param before the plan before this change, from the copy
+     */
+    public void saveEdit(List<DayPlan> before) {
+        UserProfile profile = data.getProfile();
+        ProfileRules.planEdited(profile);
+        data.saveProfile();
+    }
+
+    /** Undoes the removal of one exercise. The plan may be a newer object by now, so the day is looked up again. */
+    public void putBack(int day, int line, PlannedExercise removed) {
+        List<DayPlan> plan = data.getProfile().getPlan();
+        if (day < 0 || day >= plan.size()) {
+            return;
+        }
+        List<PlannedExercise> lines = plan.get(day).getExercises();
+        lines.add(Math.min(line, lines.size()), removed);
+        data.notifyChanged();
+    }
+
+    /** Undoes a replacement. False when the line has another exercise by now, and then nothing changes. */
+    public boolean swapBack(int day, int line, String replacementId, PlannedExercise original) {
+        List<DayPlan> plan = data.getProfile().getPlan();
+        List<PlannedExercise> lines = day < 0 || day >= plan.size() ? new ArrayList<>() : plan.get(day).getExercises();
+        if (line < 0 || line >= lines.size() || !lines.get(line).getExerciseId().equals(replacementId)) {
+            return false;
+        }
+        lines.set(line, original);
+        data.notifyChanged();
+        return true;
     }
 
     /**

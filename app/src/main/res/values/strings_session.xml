@@ -14,8 +14,10 @@
         <item quantity="one">−%d rep</item>
         <item quantity="other">−%d reps</item>
     </plurals>
+    <string name="superset_with">Superset with %1$s</string>
     <string name="superset_link">Superset with the next exercise</string>
     <string name="superset_unlink">Take out of the superset</string>
+    <string name="superset_what">One set of each without a rest, then the rest.</string>
     <string name="why_similar_start">First time: a careful weight, change it if it feels wrong</string>
     <string name="reason_similar_start">You have not done this exercise yet. The weight is a careful guess from the exercise it replaces and is lower on purpose. If the first set is too easy, add weight in the next one.</string>
     <string name="swap_title">Instead of %1$s</string>

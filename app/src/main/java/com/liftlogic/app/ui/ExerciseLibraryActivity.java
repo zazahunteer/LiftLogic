@@ -13,6 +13,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -32,6 +33,7 @@ import com.liftlogic.app.core.model.MovementPattern;
 import com.liftlogic.app.core.model.MuscleRegion;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -81,6 +83,23 @@ public class ExerciseLibraryActivity extends BaseActivity implements LibraryList
     /** One tap picks one exercise. It comes back as {@link #EXTRA_EXERCISE_ID}. */
     public static Intent pick(Context context) {
         return browse(context).putExtra(EXTRA_MODE, Mode.ONE.name());
+    }
+
+    /**
+     * Adds as many as the user marks, whichever way they leave. They come back as {@link #EXTRA_EXERCISE_IDS}.
+     *
+     * @param taken     ids that are there already
+     * @param takenNote what their row says about it
+     */
+    static Intent several(Context context, @StringRes int title, Collection<String> taken, @StringRes int takenNote) {
+        return browse(context).putExtra(EXTRA_MODE, Mode.SEVERAL.name()).putExtra(EXTRA_TITLE, title)
+                .putStringArrayListExtra(EXTRA_TAKEN, new ArrayList<>(taken)).putExtra(EXTRA_TAKEN_NOTE, takenNote);
+    }
+
+    /** What {@link #several} brought back, never null. */
+    static List<String> idsOf(Intent data) {
+        List<String> ids = data == null ? null : data.getStringArrayListExtra(EXTRA_EXERCISE_IDS);
+        return ids == null ? new ArrayList<>() : ids;
     }
 
     @Override

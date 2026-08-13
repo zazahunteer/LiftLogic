@@ -13,4 +13,14 @@ public final class ProfileRules {
         return profile.getBlock() != null && profile.getBlock().isFor(id) || profile.getLiftGoals() != null
                 && UserProfile.Goal.STRENGTH.name().equals(profile.getLiftGoals().get(id));
     }
+
+    /**
+     * The user changed a day by hand, so the plan is theirs now. It still progresses: only an
+     * explicit choice of the user locks a plan.
+     */
+    public static void planEdited(UserProfile profile) {
+        if (profile.planModeValue() == UserProfile.PlanMode.GENERATED) {
+            profile.setPlanMode(UserProfile.PlanMode.CUSTOM_ADVISED.name());
+        }
+    }
 }

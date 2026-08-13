@@ -124,6 +124,15 @@ public final class AppData {
         sync.refreshAgain();
     }
 
+    /** A screen that edits the plan was opened. Changes of other devices wait until it is closed. */
+    public void beginEditing() {
+        sync.beginEditing();
+    }
+
+    public void endEditing() {
+        sync.endEditing();
+    }
+
     /** Every place that receives a profile goes through here, so the user's own exercises are always known. */
     void setProfile(UserProfile newProfile) {
         profile = newProfile;

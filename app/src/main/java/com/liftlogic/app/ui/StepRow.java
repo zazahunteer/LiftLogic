@@ -71,6 +71,13 @@ final class StepRow {
         return this;
     }
 
+    /** A tap on the value itself, for typing an exact number. */
+    StepRow onValue(int label, Runnable run) {
+        value.setBackgroundResource(PageUi.ripple(view.getContext()));
+        value.setOnClickListener(tapped -> run.run());
+        return this;
+    }
+
     void refresh() {
         value.setText(shown.get());
         value.setContentDescription(spoken.get());

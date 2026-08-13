@@ -1,5 +1,11 @@
 <resources>
+    <string name="ux_day_rest_seconds_0_means_no_rest">Day rest · seconds · 0 means no rest</string>
+    <string name="ux_sets">Sets</string>
+    <string name="ux_minimum_reps">Minimum reps</string>
+    <string name="ux_maximum_reps">Maximum reps</string>
     <string name="ux_rir">Reps left</string>
+    <string name="ux_not_prescribed">Not set</string>
+    <string name="ux_use_inherited_rest">Use the usual rest</string>
     <string name="ux_log_exercise">Log set · %1$s</string>
     <string name="ux_current_rest">Rest now</string>
     <string name="ux_current_rest_scope">These buttons change only this rest.</string>
@@ -20,6 +26,9 @@
     <string name="ux_target_units">%1$d × %2$d · %3$s %4$s</string>
     <string name="ux_logged_units">%1$s %2$s × %3$s</string>
     <string name="ux_rest_remaining">Rest · %1$s</string>
+    <string name="ux_weight_unit">Weight · %1$s</string>
+    <string name="ux_move_up">Move up</string>
+    <string name="ux_move_down">Move down</string>
     <string name="ux_pause_rest">Pause rest</string>
     <string name="ux_resume_rest">Resume rest</string>
     <string name="ux_discard_changes">Discard unsaved changes?</string>

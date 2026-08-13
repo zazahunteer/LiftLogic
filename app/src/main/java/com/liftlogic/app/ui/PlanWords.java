@@ -45,4 +45,27 @@ final class PlanWords {
         String exercises = Formats.count(context, R.plurals.ux_exercises, day.getExercises().size());
         return minutes <= 0 ? exercises : exercises + " · " + context.getString(R.string.plan_minutes, minutes);
     }
+
+    /** "6 to 10", or one number when both ends are the same. */
+    static String range(Context context, PlannedExercise line) {
+        int low = lowest(line);
+        int high = highest(line);
+        return low == high ? String.valueOf(low) : context.getString(R.string.plan_range, low, high);
+    }
+
+    /** A line of an older plan has no range of its own and uses the one of the exercise. */
+    static int lowest(PlannedExercise line) {
+        Exercise exercise = ExerciseCatalog.byId(line.getExerciseId());
+        return line.ownRange() || exercise == null ? line.getRepsMin() : exercise.getMinReps();
+    }
+
+    static int highest(PlannedExercise line) {
+        Exercise exercise = ExerciseCatalog.byId(line.getExerciseId());
+        return line.ownRange() || exercise == null ? line.getRepsMax() : exercise.getMaxReps();
+    }
+
+    static String name(Context context, PlannedExercise line) {
+        Exercise exercise = ExerciseCatalog.byId(line.getExerciseId());
+        return exercise == null ? line.getExerciseId() : ExerciseWords.name(context, exercise);
+    }
 }

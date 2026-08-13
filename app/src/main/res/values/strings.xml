@@ -86,12 +86,16 @@
 
     <!-- Plan tab -->
     <string name="plan_day">Day %1$d</string>
+    <string name="rest_for_all_use">Use for all</string>
     <string name="plan_locked_title">Only you change this plan</string>
     <string name="plan_locked_text">Weights and reps stay as written, nothing progresses. Tap to change.</string>
     <string name="plan_unlock_title">Let the plan progress?</string>
     <string name="plan_unlock_text">Your days and exercises stay yours. LiftLogic only sets the weight and reps of the next workout from your results, and makes a day lighter when you agree to it.</string>
     <string name="plan_unlock">Turn on progression</string>
     <string name="plan_unlock_keep">Keep it that way</string>
+    <string name="plan_edit_note">The workout you have already started does not change.</string>
+    <string name="plan_edit_note_locked">Only you change the plan, so these numbers are used exactly as written.</string>
+    <string name="plan_weight_auto">Auto</string>
     <string name="plan_minutes">about %1$d min</string>
 
     <!-- Workout screen -->
@@ -154,6 +158,7 @@
     <string name="history_empty">Finished workouts appear here with every set you logged.</string>
     <string name="history_empty_filtered">No workouts for this day and muscle. Try another filter.</string>
     <string name="history_muscle_label">Muscle</string>
+    <string name="plan_exercise_removed">Exercise removed from the plan</string>
     <string name="workout_deleted">Workout deleted</string>
 
     <!-- AI coach -->
