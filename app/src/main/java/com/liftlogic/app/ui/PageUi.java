@@ -6,7 +6,9 @@ import android.text.InputType;
 import android.text.method.DigitsKeyListener;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -74,6 +76,14 @@ public final class PageUi {
         t.setText(s);
         t.setPadding(0, dp(c, 8), 0, dp(c, 8));
         return t;
+    }
+
+    /** The quiet "More" under the few things most people need. */
+    static View more(ViewGroup parent, Runnable run) {
+        View button = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_more, parent, false);
+        button.setOnClickListener(tapped -> run.run());
+        parent.addView(button);
+        return button;
     }
 
     public static MaterialButton action(Context c, CharSequence title, boolean primary, Runnable run) {
