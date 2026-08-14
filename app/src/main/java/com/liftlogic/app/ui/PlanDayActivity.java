@@ -120,6 +120,7 @@ public final class PlanDayActivity extends BaseActivity {
             finish();
             return;
         }
+        before = AppData.get().plans().copy();
         redraw();
     }
 
@@ -180,6 +181,7 @@ public final class PlanDayActivity extends BaseActivity {
         if (unsaved) {
             unsaved = false;
             AppData.get().plans().saveEdit(before);
+            before = AppData.get().plans().copy();
         }
     }
 
@@ -188,6 +190,7 @@ public final class PlanDayActivity extends BaseActivity {
         if (chosen.isEmpty() || day == null) {
             return;
         }
+        List<DayPlan> old = AppData.get().plans().copy();
         for (String id : chosen) {
             Exercise exercise = ExerciseCatalog.byId(id);
             if (exercise == null || ids().contains(id)) {
@@ -198,6 +201,7 @@ public final class PlanDayActivity extends BaseActivity {
             line.setRepsMax(exercise.getMaxReps());
             day.getExercises().add(line);
         }
+        AppData.get().plans().saveEdit(old);
         adapter.show(-1);
         // The answer of the library comes before the screen is shown again.
         list.post(() -> list.smoothScrollToPosition(day.getExercises().size()));
@@ -216,6 +220,7 @@ public final class PlanDayActivity extends BaseActivity {
                 PlannedExercise.class);
         Feedback.undo(this, getString(R.string.plan_exercise_replaced), () -> {
             if (AppData.get().plans().swapBack(dayIndex, line, replacementId, original)) {
+                before = AppData.get().plans().copy();
                 redraw();
             } else {
                 showMessage(R.string.gx_undo_unavailable);
@@ -227,9 +232,11 @@ public final class PlanDayActivity extends BaseActivity {
         saveNow();
         PlannedExercise removed = day().getExercises().remove(line);
         AppData.get().plans().saveEdit(before);
+        before = AppData.get().plans().copy();
         adapter.show(-1);
         Feedback.undo(this, getString(R.string.plan_exercise_removed), () -> {
             AppData.get().plans().putBack(dayIndex, line, removed);
+            before = AppData.get().plans().copy();
             redraw();
         });
     }

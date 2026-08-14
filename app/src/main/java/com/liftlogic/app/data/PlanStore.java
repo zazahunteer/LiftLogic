@@ -6,7 +6,9 @@ import com.liftlogic.app.core.engine.ProfileRules;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.core.model.Workout;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,20 +80,56 @@ public final class PlanStore {
      */
     public void apply(List<DayPlan> newPlan, UserProfile.PlanMode mode, String source) {
         UserProfile profile = data.getProfile();
+        if (profile.hasPlan()) {
+            keepRevision(new ArrayList<>(profile.getPlan()));
+        }
         profile.setPlan(newPlan);
         profile.setPlanRevision(profile.getPlanRevision() + 1);
         profile.setPlanMode(mode.name());
+        profile.setPlanSource(source);
+        profile.setPlanStartEpochDay(LocalDate.now().toEpochDay());
         profile.setNextPlanIndex(0);
         data.saveProfile();
+    }
+
+    private void keepRevision(List<DayPlan> plan) {
+        UserProfile profile = data.getProfile();
+        PlanRevision old = new PlanRevision();
+        old.setRevision(profile.getPlanRevision());
+        old.setPlan(plan);
+        old.setSource(profile.getPlanSource());
+        old.setMode(profile.getPlanMode());
+        old.setStartEpochDay(profile.getPlanStartEpochDay());
+        old.setReplacedAtMillis(System.currentTimeMillis());
+        data.users().savePlanRevision(old);
+    }
+
+    /** The plan as it is now, for {@link #saveEdit}. */
+    public List<DayPlan> copy() {
+        return PlanRevision.copyOf(data.getProfile().getPlan());
     }
 
     /**
      * Saves a change inside the days of the plan. The plan becomes the user's own, and the one
      * from before the change stays in the history. The place in the cycle does not move.
-     * @param before the plan before this change, from the copy
+     * @param before the plan before this change, from {@link #copy}
      */
     public void saveEdit(List<DayPlan> before) {
         UserProfile profile = data.getProfile();
+        long today = LocalDate.now().toEpochDay();
+        if (!PlanRevision.continuesEdit(profile, today)) {
+            keepRevision(before);
+            int revision = profile.getPlanRevision();
+            profile.setPlanRevision(revision + 1);
+            profile.setPlanSource(PlanRevision.SOURCE_EDITED);
+            profile.setPlanStartEpochDay(today);
+            Workout active = data.activeWorkout();
+            if (active != null && active.getPlanIndex() >= 0 && active.getPlanRevision() == revision) {
+                // The running workout still belongs to its day: an edit moves no days.
+                active.setPlanRevision(revision + 1);
+                data.saveWorkout(active);
+            }
+        }
         ProfileRules.planEdited(profile);
         data.saveProfile();
     }
@@ -102,8 +140,10 @@ public final class PlanStore {
         if (day < 0 || day >= plan.size()) {
             return;
         }
+        List<DayPlan> before = copy();
         List<PlannedExercise> lines = plan.get(day).getExercises();
         lines.add(Math.min(line, lines.size()), removed);
+        saveEdit(before);
         data.notifyChanged();
     }
 
@@ -114,7 +154,9 @@ public final class PlanStore {
         if (line < 0 || line >= lines.size() || !lines.get(line).getExerciseId().equals(replacementId)) {
             return false;
         }
+        List<DayPlan> before = copy();
         lines.set(line, original);
+        saveEdit(before);
         data.notifyChanged();
         return true;
     }

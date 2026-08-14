@@ -128,6 +128,12 @@ public class UserRepository {
                 .addOnFailureListener(callback::onError);
     }
 
+    /** Keeps a copy of a plan that is being replaced. The id is the revision, so a repeat changes nothing. */
+    public void savePlanRevision(PlanRevision revision) {
+        userDocument.collection("plans").document(String.valueOf(revision.getRevision())).set(revision)
+                .addOnFailureListener(error -> Log.w(TAG, "Plan revision was not saved", error));
+    }
+
     public void deleteGym(String gymId) {
         gyms().document(gymId).delete()
                 .addOnFailureListener(error -> Log.w(TAG, "Gym was not deleted", error));
