@@ -134,6 +134,23 @@ public class UserRepository {
                 .addOnFailureListener(error -> Log.w(TAG, "Plan revision was not saved", error));
     }
 
+    /** The older plans, newest first. */
+    public void loadPlanRevisions(DataCallback<List<PlanRevision>> callback) {
+        userDocument.collection("plans").get()
+                .addOnSuccessListener(snapshot -> {
+                    if (snapshot.isEmpty() && snapshot.getMetadata().isFromCache()) {
+                        // Without internet an empty copy does not mean that there are no older plans.
+                        callback.onError(new IllegalStateException("Plan history is not on this phone"));
+                        return;
+                    }
+                    List<PlanRevision> result = snapshot.toObjects(PlanRevision.class);
+                    Collections.sort(result, (first, second) ->
+                            Integer.compare(second.getRevision(), first.getRevision()));
+                    callback.onSuccess(result);
+                })
+                .addOnFailureListener(callback::onError);
+    }
+
     public void deleteGym(String gymId) {
         gyms().document(gymId).delete()
                 .addOnFailureListener(error -> Log.w(TAG, "Gym was not deleted", error));

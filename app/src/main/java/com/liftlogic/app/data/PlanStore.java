@@ -161,6 +161,21 @@ public final class PlanStore {
         return true;
     }
 
+    /** Makes an older plan the current one. It gets a new number, and the plan of now joins the history. */
+    public void restore(PlanRevision old) {
+        UserProfile.PlanMode mode;
+        try {
+            mode = UserProfile.PlanMode.valueOf(old.getMode());
+        } catch (RuntimeException unknown) {
+            mode = UserProfile.PlanMode.CUSTOM_ADVISED;
+        }
+        apply(PlanRevision.copyOf(old.getPlan()), mode, PlanRevision.SOURCE_RESTORED);
+    }
+
+    public void loadRevisions(DataCallback<List<PlanRevision>> callback) {
+        data.users().loadPlanRevisions(callback);
+    }
+
     /**
      * "Use as starting load": writes the load into every plan line of that exercise. The
      * existing engine already uses a planned weight when the exercise has no history yet

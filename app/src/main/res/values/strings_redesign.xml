@@ -20,6 +20,10 @@
 
     <!-- Plan -->
     <string name="rd_day_title">Day %1$d · %2$s</string>
+    <plurals name="rd_plan_days">
+        <item quantity="one">%d-day cycle</item>
+        <item quantity="other">%d-day cycle</item>
+    </plurals>
 
     <!-- Calendar -->
     <string name="rd_previous_month">Previous month</string>

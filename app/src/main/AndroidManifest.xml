@@ -45,6 +45,7 @@
         <activity android:name=".ui.RecordsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
         <activity android:name=".ui.VolumeActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
         <activity android:name=".ui.LoggedExercisesActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
+        <activity android:name=".ui.PlanHistoryActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
         <activity android:name=".ui.StrengthRecordActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <!-- No screen is built again when the phone turns: an open set keeps the numbers that were typed. -->
         <!-- First screen: decides where to go (login, setup or main). -->
