@@ -38,6 +38,8 @@
     <string name="set_weight_name">Weight</string>
     <string name="show_more">More</string>
     <string name="plan_next">Next</string>
+    <string name="plan_settings">Plan settings</string>
+    <string name="plan_settings_hint">Goal, days, rest and who changes the plan</string>
     <string name="title_plan_day">Plan day</string>
     <string name="plan_range">%1$d to %2$d</string>
     <string name="plan_exact_reps">set the fewest and the most reps</string>
@@ -50,6 +52,12 @@
     <string name="plan_remove">Remove</string>
     <string name="plan_day_has_it">Already in this day</string>
     <string name="library_chosen">Chosen</string>
+    <string name="plan_now">Now</string>
+    <string name="plan_after">After</string>
+    <string name="plan_see_changes">See what changes</string>
+    <string name="plan_per_workout">Exercises per workout</string>
+    <string name="plan_experience">Experience</string>
+    <string name="plan_rebuild_hint">You see the days now and after before anything changes</string>
     <plurals name="library_add">
         <item quantity="one">Done, %d added</item>
         <item quantity="other">Done, %d added</item>
@@ -58,6 +66,7 @@
         <item quantity="one">%d exercise has its own rest</item>
         <item quantity="other">%d exercises have their own rest</item>
     </plurals>
+    <string name="schedule_or_keep">Or save only the answers and keep your days.</string>
     <string name="plan_exercise_replaced">Exercise replaced</string>
     <string name="replace_this_workout">Replace in this workout</string>
     <string name="replace_plan_too">Replace in the plan too</string>

@@ -3,12 +3,19 @@ package com.liftlogic.app.data;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.google.gson.Gson;
+import com.liftlogic.app.core.model.UserProfile;
+
+import java.util.List;
+
 /**
  * Small settings that live on the phone in SharedPreferences.
  * The real data (profile, workouts) is in Firestore, not here.
  */
 public class Prefs {
     private static final String FILE = "liftlogic_settings";
+    private static final String KEY_TRAINING_DAYS = "training_days";
+    private static final String KEY_PAUSES = "pauses";
     private static final String KEY_REST_SECONDS = "rest_seconds";
     private static final String KEY_VOICE = "voice_enabled";
     private static final String KEY_ASKED_NOTIFICATIONS = "asked_notifications";
@@ -22,6 +29,31 @@ public class Prefs {
 
     public Prefs(Context context) {
         preferences = context.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
+    }
+
+    /**
+     * Copies the days and the pauses of the profile.
+     *
+     * @return true when they were different here, so the alarm is out of date
+     */
+    public boolean setSchedule(UserProfile profile) {
+        String days = preferences.getString(KEY_TRAINING_DAYS, "");
+        String pauses = preferences.getString(KEY_PAUSES, "[]");
+        String now = new Gson().toJson(profile.getPauses());
+        setTrainingDays(profile.getTrainingDays());
+        preferences.edit().putString(KEY_PAUSES, now).apply();
+        return !days.equals(preferences.getString(KEY_TRAINING_DAYS, "")) || !pauses.equals(now);
+    }
+
+    private void setTrainingDays(List<Integer> days) {
+        StringBuilder text = new StringBuilder();
+        for (int day : days) {
+            if (text.length() > 0) {
+                text.append(',');
+            }
+            text.append(day);
+        }
+        preferences.edit().putString(KEY_TRAINING_DAYS, text.toString()).apply();
     }
 
     public int getRestSeconds() {
