@@ -57,7 +57,12 @@
     <string name="plan_see_changes">See what changes</string>
     <string name="plan_per_workout">Exercises per workout</string>
     <string name="plan_experience">Experience</string>
+    <string name="plan_focus_hint">More strength or more muscle in single exercises</string>
+    <string name="plan_focus_note">These exercises are trained for their own goal and come first in a new plan.</string>
+    <string name="plan_never_note">LiftLogic never puts these into a new plan or suggests them.</string>
+    <string name="plan_never_remove">Allow again</string>
     <string name="plan_rebuild_hint">You see the days now and after before anything changes</string>
+    <string name="list_removed">Removed from the list</string>
     <plurals name="library_add">
         <item quantity="one">Done, %d added</item>
         <item quantity="other">Done, %d added</item>

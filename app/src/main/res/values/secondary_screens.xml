@@ -12,6 +12,11 @@
     <string name="choice_mode_scope">Your days and the workout in progress stay as they are.</string>
     <string name="choice_goal_scope">Your goal sets the reps, the rest and the exercises of plans the app builds, and it guides Coach advice.</string>
     <string name="change_program_mode">Change it</string>
+    <string-array name="priority_choices">
+        <item>Like my goal</item>
+        <item>Strength</item>
+        <item>Muscle gain</item>
+    </string-array>
     <string name="schedule_rebuild_detail">LiftLogic builds new days from these settings and starts from day one. Finished workouts and the one in progress keep their exercises.</string>
     <string name="schedule_rebuild_own">You changed these days yourself. LiftLogic can build new ones from your answers, and yours stay in the plan history.</string>
     <string name="schedule_keep_days">Keep my days</string>

@@ -198,6 +198,13 @@ public final class PlanSettingsActivity extends ProfilePage {
                 }));
         Rows.section(content, getString(R.string.setup_priority));
         addMuscles(content);
+        LinearLayout lists = Rows.nextGroup(content);
+        Rows.add(lists, 0, getString(R.string.ux_lift_priorities), getString(R.string.plan_focus_hint),
+                String.valueOf(profile.getLiftGoals().size()),
+                () -> startActivity(ChosenExercisesActivity.focus(this)));
+        Rows.add(lists, 0, getString(R.string.ux_exercise_exclusions), null,
+                String.valueOf(profile.getExcludedExercises().size()),
+                () -> startActivity(ChosenExercisesActivity.never(this)));
         LinearLayout last = Rows.nextGroup(content);
         Rows.add(last, 0, getString(R.string.plan_history), getString(R.string.plan_history_summary), null,
                 () -> startActivity(PlanHistoryActivity.intent(this)));
