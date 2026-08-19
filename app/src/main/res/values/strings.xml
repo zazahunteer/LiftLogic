@@ -128,6 +128,22 @@
     <string name="plan_edit_note_locked">Only you change the plan, so these numbers are used exactly as written.</string>
     <string name="plan_weight_auto">Auto</string>
     <string name="regenerate">Build a new plan</string>
+    <string name="volume_title">This week by muscle</string>
+    <string name="volume_covered">%1$d of %2$d muscles</string>
+    <string name="volume_all_covered">Every muscle gets enough sets</string>
+    <string name="volume_low">Too few sets: %1$s</string>
+    <string name="volume_low_many">Some muscles get too few sets</string>
+    <string name="volume_all_covered_detail">With this plan every muscle reaches its weekly number of sets. The number depends on your goal and experience.</string>
+    <string name="volume_low_detail">Sets a week in this plan, and how many your goal and experience need. A helping muscle counts half.</string>
+    <string name="volume_line">%1$s: %2$s of %3$d</string>
+    <string name="volume_options">What would help. The plan is built again from day one, your history stays.</string>
+    <string name="volume_option_effect">Enough for %1$d of %2$d muscles</string>
+    <plurals name="volume_more_exercises">
+        <item quantity="one">%d more exercise a workout</item>
+        <item quantity="other">%d more exercises a workout</item>
+    </plurals>
+    <string name="volume_more_minutes">%1$d more minutes</string>
+    <string name="volume_more_day">Train on %1$s too</string>
     <string name="plan_minutes">about %1$d min</string>
     <string name="plan_updated">The plan was updated</string>
 

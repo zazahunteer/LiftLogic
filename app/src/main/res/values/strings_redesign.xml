@@ -78,8 +78,10 @@
     <string name="rd_by_muscle">By muscle</string>
     <string name="rd_muscle_hint">Sets per muscle. Tap a muscle to see its exercises.</string>
     <string name="rd_muscle_hint_week">Sets per muscle, with your weekly target range outlined. Tap a muscle to see its exercises.</string>
+    <string name="rd_no_sets_period">No sets recorded in this period.</string>
     <string name="rd_target_range">target %1$d to %2$d</string>
     <string name="rd_muscle_rule">A set counts 1 for the main muscle and 0.5 for a helping muscle.</string>
+    <string name="rd_counts_as">counts as %1$s</string>
     <string name="rd_week_to_date">Week to date</string>
     <string name="rd_month_to_date">Month to date</string>
     <string name="rd_same_days_last_week">%1$s in the same days last week</string>

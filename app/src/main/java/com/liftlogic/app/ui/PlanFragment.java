@@ -110,6 +110,9 @@ public class PlanFragment extends Fragment {
             Rows.add(group, 0, getString(R.string.plan_locked_title), getString(R.string.plan_locked_text), null,
                     this::confirmUnlock);
         }
+        if (profile.hasPlan()) {
+            PlanVolume.addRow((BaseActivity) requireActivity(), group, this::render);
+        }
         Rows.add(group, R.drawable.ic_progress, getString(R.string.gx_records), null, null,
                 () -> startActivity(RecordsActivity.intent(context)));
         Rows.add(group, R.drawable.ic_search, getString(R.string.gx_library), null,

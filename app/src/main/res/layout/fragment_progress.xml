@@ -145,6 +145,20 @@
                     android:paddingEnd="@dimen/card_padding"
                     android:paddingBottom="@dimen/space_xs">
 
+                    <com.liftlogic.app.ui.views.MuscleBarsView
+                        android:id="@+id/weekMuscles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@+id/weekMusclesEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/space_m"
+                        android:paddingBottom="@dimen/space_m"
+                        android:text="@string/week_no_sets"
+                        android:textAppearance="@style/Text.Secondary"
+                        android:visibility="gone" />
 
                     <com.liftlogic.app.ui.views.ButtonRow
                         android:layout_width="match_parent"
