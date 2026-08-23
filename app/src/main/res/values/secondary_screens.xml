@@ -1,3 +1,24 @@
 <resources>
+    <string-array name="plan_mode_names">
+        <item>LiftLogic can adjust it</item>
+        <item>Only me</item>
+        <item>Coach can suggest changes</item>
+    </string-array>
+    <string-array name="plan_mode_details">
+        <item>LiftLogic builds your days and sets the next weight from your results.</item>
+        <item>The weight, reps and sets stay exactly as you wrote them. Good for a plan from your own coach.</item>
+        <item>The days are yours. LiftLogic sets the next weight and reps from your results, and changes sets only when you accept it.</item>
+    </string-array>
+    <string name="choice_mode_scope">Your days and the workout in progress stay as they are.</string>
+    <string name="choice_goal_scope">Your goal sets the reps, the rest and the exercises of plans the app builds, and it guides Coach advice.</string>
+    <string name="change_program_mode">Change it</string>
+    <string-array name="priority_choices">
+        <item>Like my goal</item>
+        <item>Strength</item>
+        <item>Muscle gain</item>
+    </string-array>
+    <string name="schedule_rebuild_detail">LiftLogic builds new days from these settings and starts from day one. Finished workouts and the one in progress keep their exercises.</string>
+    <string name="schedule_rebuild_own">You changed these days yourself. LiftLogic can build new ones from your answers, and yours stay in the plan history.</string>
+    <string name="schedule_keep_days">Keep my days</string>
     <string name="technique_each_side">The map shows the regions used on each working side.</string>
 </resources>

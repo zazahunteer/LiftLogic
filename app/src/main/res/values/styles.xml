@@ -311,6 +311,12 @@
         <item name="rippleColor">@color/ripple</item>
     </style>
 
+    <style name="Button.Ghost.Danger">
+        <item name="android:textColor">@color/danger</item>
+        <item name="iconTint">@color/danger</item>
+        <item name="rippleColor">@color/danger_soft</item>
+    </style>
+
     <!-- Older names, so nothing breaks -->
 
     <!-- A round button with only an icon -->

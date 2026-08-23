@@ -36,6 +36,10 @@ public class UserProfile {
     private String planMode = "GENERATED";
     /** Grows every time the plan is replaced. Old workouts keep the number they were done with. */
     private int planRevision;
+    /** Where the plan came from: "generated", "manual", "csv", "xlsx" or "json". */
+    private String planSource;
+    /** The day from which the current plan is in use. */
+    private long planStartEpochDay;
     /** Exercises the user added, for example from an imported program. */
     private List<CustomExercise> customExercises = new ArrayList<>();
     /** True after the user agreed that questions and training data go to the AI model. */
@@ -265,6 +269,22 @@ public class UserProfile {
 
     public void setPlanRevision(int planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public String getPlanSource() {
+        return planSource;
+    }
+
+    public void setPlanSource(String planSource) {
+        this.planSource = planSource;
+    }
+
+    public long getPlanStartEpochDay() {
+        return planStartEpochDay;
+    }
+
+    public void setPlanStartEpochDay(long planStartEpochDay) {
+        this.planStartEpochDay = planStartEpochDay;
     }
 
     public List<CustomExercise> getCustomExercises() {

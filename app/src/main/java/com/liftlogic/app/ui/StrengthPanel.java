@@ -13,6 +13,8 @@ import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.ChartStart;
 import com.liftlogic.app.core.engine.ProgressAnalytics;
 import com.liftlogic.app.core.engine.ProgressAnalytics.LoggedExercise;
+import com.liftlogic.app.core.engine.ProgressData;
+import com.liftlogic.app.core.engine.Week;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.ProgressFilters;
 
@@ -28,6 +30,7 @@ final class StrengthPanel {
     private final View root;
     private final ProgressFilters filters;
     private final ExerciseChartPanel chart;
+    private final MuscleSets week;
     /** Records the user typed come from the account once; until then the list shows those of the workouts. */
     private boolean askedForRecords;
 
@@ -37,6 +40,8 @@ final class StrengthPanel {
         this.filters = filters;
         chart = new ExerciseChartPanel(activity, root.findViewById(R.id.metricChart), filters, this::render);
         chart.setExerciseChooser(this::chooseExercise);
+        week = new MuscleSets(activity, root.findViewById(R.id.weekMuscles), root.findViewById(R.id.weekMusclesEmpty),
+                this::render);
         root.findViewById(R.id.weekHow).setOnClickListener(view -> MetricSheet.show(activity,
                 activity.getString(R.string.rd_how_calculated), activity.getString(R.string.rd_muscle_hint_week)
                         + "\n\n" + activity.getString(R.string.rd_muscle_rule), null, null));
@@ -57,6 +62,9 @@ final class StrengthPanel {
         chart.bind(ChartStart.of(logged(), filters.exercise(), ProgressAnalytics.range(filters.period(),
                 today.toEpochDay(), AppData.get().finishedWorkouts(), ZoneId.systemDefault())).exercise);
         renderRecords();
+        long monday = Week.start(today, AppLanguage.firstDay()).toEpochDay();
+        week.show(ProgressData.completed(AppData.get().finishedWorkouts(), monday, today.toEpochDay(),
+                ZoneId.systemDefault()), true, ProgressText.range(monday, today.toEpochDay()));
     }
 
     private void renderRecords() {

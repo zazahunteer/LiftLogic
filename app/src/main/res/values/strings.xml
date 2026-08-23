@@ -10,6 +10,7 @@
     <string name="delete">Delete</string>
     <string name="retry">Try again</string>
     <string name="send">Send</string>
+    <string name="loading">Loading…</string>
     <!-- Read by TalkBack on the buttons beside a number -->
     <string name="offline_signed_out">No internet. You need it to sign in or to create an account.</string>
     <string name="offline_message">No internet. Your changes are saved on the phone and will sync later.</string>
@@ -47,7 +48,14 @@
 
     <!-- Training setup -->
     <string name="title_first_setup">Four questions for your plan</string>
+    <string name="setup_experience">How long have you been training?</string>
+    <string name="setup_experience_beginner">Less than 6 months</string>
+    <string name="setup_experience_intermediate">6 months to 2 years</string>
+    <string name="setup_experience_advanced">More than 2 years</string>
+    <string name="setup_minutes">Time for one workout</string>
     <string name="setup_minutes_value">%1$d min</string>
+    <string name="setup_priority">Muscles to grow first (up to 3)</string>
+    <string name="error_max_priority">Choose up to 3 muscles</string>
     <string name="error_no_days">Choose one day or more</string>
 
     <!-- Main screen -->
@@ -86,13 +94,58 @@
 
     <!-- Plan tab -->
     <string name="plan_day">Day %1$d</string>
+    <string name="regenerate_title">Build a new plan?</string>
+    <string name="rest_for_all_use">Use for all</string>
+    <string name="plan_history">Plan history</string>
+    <string name="plan_history_summary">Look at an older plan or use it again</string>
+    <string name="plan_history_note">Every plan you used before is here. Tap one to see it and what has changed since.</string>
+    <string name="plan_history_empty">No older plans yet. When you change your days or build a new plan, the old one is kept here.</string>
+    <string name="plan_history_error">The older plans could not be loaded. Check the internet and try again.</string>
+    <string name="plan_version_now">Your plan now</string>
+    <string name="plan_version">Version %1$d</string>
+    <string name="plan_source_app">Built by LiftLogic</string>
+    <string name="plan_source_edited">Edited by you</string>
+    <string name="plan_source_restored">Taken from the history</string>
+    <string name="plan_source_own">Your own plan</string>
+    <string name="plan_since">since %1$s</string>
+    <string name="plan_until">until %1$s</string>
+    <string name="plan_changed_since">What has changed since</string>
+    <string name="plan_no_changes">Nothing: your plan now asks for the same work.</string>
+    <string name="plan_change_added">Added: %1$s, %2$s a week</string>
+    <string name="plan_change_removed">Removed: %1$s, %2$s a week</string>
+    <string name="plan_change_sets">%1$d → %2$d sets a week</string>
+    <string name="plan_change_reps">%1$s → %2$s reps</string>
+    <string name="close">Close</string>
+    <string name="plan_use_again">Use this plan again</string>
+    <string name="plan_restored">This is your plan now. The one before it is in the history.</string>
     <string name="plan_locked_title">Only you change this plan</string>
     <string name="plan_locked_text">Weights and reps stay as written, nothing progresses. Tap to change.</string>
     <string name="plan_unlock_title">Let the plan progress?</string>
     <string name="plan_unlock_text">Your days and exercises stay yours. LiftLogic only sets the weight and reps of the next workout from your results, and makes a day lighter when you agree to it.</string>
     <string name="plan_unlock">Turn on progression</string>
     <string name="plan_unlock_keep">Keep it that way</string>
+    <string name="plan_edit_note">The workout you have already started does not change.</string>
+    <string name="plan_edit_note_locked">Only you change the plan, so these numbers are used exactly as written.</string>
+    <string name="plan_weight_auto">Auto</string>
+    <string name="regenerate">Build a new plan</string>
+    <string name="volume_title">This week by muscle</string>
+    <string name="volume_covered">%1$d of %2$d muscles</string>
+    <string name="volume_all_covered">Every muscle gets enough sets</string>
+    <string name="volume_low">Too few sets: %1$s</string>
+    <string name="volume_low_many">Some muscles get too few sets</string>
+    <string name="volume_all_covered_detail">With this plan every muscle reaches its weekly number of sets. The number depends on your goal and experience.</string>
+    <string name="volume_low_detail">Sets a week in this plan, and how many your goal and experience need. A helping muscle counts half.</string>
+    <string name="volume_line">%1$s: %2$s of %3$d</string>
+    <string name="volume_options">What would help. The plan is built again from day one, your history stays.</string>
+    <string name="volume_option_effect">Enough for %1$d of %2$d muscles</string>
+    <plurals name="volume_more_exercises">
+        <item quantity="one">%d more exercise a workout</item>
+        <item quantity="other">%d more exercises a workout</item>
+    </plurals>
+    <string name="volume_more_minutes">%1$d more minutes</string>
+    <string name="volume_more_day">Train on %1$s too</string>
     <string name="plan_minutes">about %1$d min</string>
+    <string name="plan_updated">The plan was updated</string>
 
     <!-- Workout screen -->
     <string name="title_workout">Workout</string>
@@ -154,6 +207,7 @@
     <string name="history_empty">Finished workouts appear here with every set you logged.</string>
     <string name="history_empty_filtered">No workouts for this day and muscle. Try another filter.</string>
     <string name="history_muscle_label">Muscle</string>
+    <string name="plan_exercise_removed">Exercise removed from the plan</string>
     <string name="workout_deleted">Workout deleted</string>
 
     <!-- AI coach -->

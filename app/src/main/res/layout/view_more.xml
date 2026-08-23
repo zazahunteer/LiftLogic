@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The quiet "More" under the few things most people need -->
+<Button xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Button.Ghost.Muted"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/show_more" />

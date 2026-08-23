@@ -33,6 +33,8 @@ final class DataSync {
     private int writes;
     /** The part of {@link #writes} that touched workouts. */
     private int workoutWrites;
+    /** Open screens that edit parts of the plan. The plan is not exchanged under an open dialog. */
+    private int editors;
     /** When the server answered the last time, by the clock that does not jump. */
     private long refreshedAt;
 
@@ -184,6 +186,17 @@ final class DataSync {
         data.gyms().all().addAll(result);
         for (Gym gym : result) {
             stores.users.rememberGym(gym);
+        }
+    }
+
+    void beginEditing() {
+        editors++;
+    }
+
+    void endEditing() {
+        editors--;
+        if (editors == 0) {
+            refreshAgain();
         }
     }
 

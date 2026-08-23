@@ -25,6 +25,8 @@ import com.liftlogic.app.data.RestStore;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -72,6 +74,7 @@ final class TodayHero {
         progress.setVisibility(View.GONE);
         quiet.setVisibility(View.GONE);
         quietToo.setVisibility(View.GONE);
+        PictureStrip.show(pictures, Collections.emptyList());
 
         if (active != null && !active.getSets().isEmpty()
                 && WorkoutCompletion.forgotten(active, System.currentTimeMillis())) {
@@ -115,6 +118,8 @@ final class TodayHero {
         int place = Math.floorMod(profile.getNextPlanIndex(), profile.getPlan().size());
         label.setText(R.string.widget_name);
         title.setText(Formats.dayName(today.requireContext(), place, day.getTitle()));
+        List<Exercise> exercises = new ArrayList<>();
+        PictureStrip.show(pictures, exercises);
         mainAction(R.string.start_workout, true, () -> openWorkout(place));
     }
 

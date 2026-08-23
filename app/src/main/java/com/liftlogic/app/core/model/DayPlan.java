@@ -45,6 +45,10 @@ public class DayPlan {
         return defaultRestSeconds;
     }
 
+    public void setDefaultRestSeconds(Integer value) {
+        defaultRestSeconds = value;
+    }
+
     /** Empty constructor, Firestore needs it to build the object. */
     public DayPlan() {
     }

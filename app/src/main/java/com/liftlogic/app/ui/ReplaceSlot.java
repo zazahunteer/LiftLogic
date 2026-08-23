@@ -118,9 +118,16 @@ final class ReplaceSlot {
         if (lineIndex < 0 || lineIndex >= lines.size() || !current.getId().equals(lines.get(lineIndex).getExerciseId())) {
             return screen.getString(R.string.gx_slot_changed);
         }
+        List<DayPlan> before = data.plans().copy();
         if (!SlotReplacement.inPlan(plan.get(dayIndex), lineIndex, candidate).changed()) {
             return screen.getString(R.string.gx_already_in_day, ExerciseWords.name(screen, candidate));
         }
+        data.plans().saveEdit(before);
+        PlannedExercise original = before.get(dayIndex).getExercises().get(lineIndex);
+        screen.setResult(Activity.RESULT_OK, new Intent()
+                .putExtra(ReplaceExerciseActivity.EXTRA_LINE, lineIndex)
+                .putExtra(ReplaceExerciseActivity.RESULT_NEW, candidate.getId())
+                .putExtra(ReplaceExerciseActivity.RESULT_ORIGINAL, json.toJson(original)));
         return null;
     }
 
@@ -152,8 +159,12 @@ final class ReplaceSlot {
         if (line == null) {
             return false;
         }
+        List<DayPlan> before = AppData.get().plans().copy();
         DayPlan day = AppData.get().getProfile().getPlan().get(line[0]);
         boolean changed = SlotReplacement.inPlan(day, line[1], candidate).changed();
+        if (changed) {
+            AppData.get().plans().saveEdit(before);
+        }
         return changed;
     }
 }

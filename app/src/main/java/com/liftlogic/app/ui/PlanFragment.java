@@ -99,6 +99,7 @@ public class PlanFragment extends Fragment {
         if (label != 0) {
             badge.setText(label);
         }
+        card.setOnClickListener(tapped -> startActivity(PlanDayActivity.intent(context, index)));
         days.addView(card);
     }
 
@@ -109,11 +110,17 @@ public class PlanFragment extends Fragment {
             Rows.add(group, 0, getString(R.string.plan_locked_title), getString(R.string.plan_locked_text), null,
                     this::confirmUnlock);
         }
+        if (profile.hasPlan()) {
+            PlanVolume.addRow((BaseActivity) requireActivity(), group, this::render);
+        }
         Rows.add(group, R.drawable.ic_progress, getString(R.string.gx_records), null, null,
                 () -> startActivity(RecordsActivity.intent(context)));
         Rows.add(group, R.drawable.ic_search, getString(R.string.gx_library), null,
                 Formats.count(context, R.plurals.ux_exercises, ExerciseCatalog.all().size()),
                 () -> startActivity(ExerciseLibraryActivity.browse(context)));
+        Rows.add(group, R.drawable.ic_filter, getString(R.string.plan_settings),
+                getString(R.string.plan_settings_hint), null,
+                () -> startActivity(PlanSettingsActivity.intent(context)));
     }
 
     /** Older versions locked a plan after any edit, so the user may not know that nothing progresses. */

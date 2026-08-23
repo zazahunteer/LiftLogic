@@ -218,6 +218,7 @@ public final class FirstPlanActivity extends BaseActivity {
             ((TextView) card.findViewById(R.id.dayTitle)).setText(Formats.dayName(this, i, day.getTitle()));
             String meta = PlanWords.muscles(this, day) + "\n" + PlanWords.size(this, day);
             ((TextView) card.findViewById(R.id.dayMeta)).setText(meta);
+            PictureStrip.show(card.findViewById(R.id.dayPictures), PictureStrip.exercises(day));
             content.addView(card);
         }
         next.setText(data.finishedWorkouts().isEmpty() ? R.string.first_start : R.string.start_workout);
@@ -225,6 +226,7 @@ public final class FirstPlanActivity extends BaseActivity {
     }
 
     private void save(boolean start) {
+        PlanCompareSheet.save(this, answers, true);
         startActivity(new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         if (start) {

@@ -27,6 +27,7 @@ final class VolumePanel {
     private final View root;
     private final ProgressFilters filters;
     private final BarChartView volumeChart;
+    private final MuscleSets muscles;
     private List<Bucket> buckets = new ArrayList<>();
     private int selected = -1;
     private String shownBarsKey = "";
@@ -47,6 +48,8 @@ final class VolumePanel {
             selected = index;
             showBucket();
         });
+        muscles = new MuscleSets(activity, root.findViewById(R.id.muscleBars), root.findViewById(R.id.muscleEmpty),
+                this::render);
         root.findViewById(R.id.volumeHow).setOnClickListener(view -> explainVolume());
     }
 
@@ -133,6 +136,7 @@ final class VolumePanel {
         note.setVisibility(text == null ? View.GONE : View.VISIBLE);
         note.setText(text);
         boolean weekly = granularity == Granularity.WEEK;
+        muscles.show(bucket.workouts, weekly, ProgressText.range(bucket.from, bucket.to));
         ((TextView) root.findViewById(R.id.muscleHint)).setText(weekly
                 ? R.string.rd_muscle_hint_week : R.string.rd_muscle_hint);
     }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What can be done with an exercise of a plan day -->
+<com.liftlogic.app.ui.views.ButtonRow xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="-12dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <Button
+        android:id="@+id/lineReplace"
+        style="@style/Button.Ghost"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/gx_replace" />
+
+    <Button
+        android:id="@+id/lineHow"
+        style="@style/Button.Ghost.Muted"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/gx_how_to" />
+
+    <Button
+        android:id="@+id/lineRemove"
+        style="@style/Button.Ghost.Danger"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/plan_remove" />
+</com.liftlogic.app.ui.views.ButtonRow>

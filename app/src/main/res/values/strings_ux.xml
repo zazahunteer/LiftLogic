@@ -26,6 +26,7 @@
     <string name="result_all_sets">All sets</string>
     <string name="result_all_sets_note">Every exercise with its numbers</string>
     <string name="set_column">Set</string>
+    <string name="set_change_spoken">change</string>
     <string name="set_delete">Delete set</string>
     <string name="set_more_of">%1$s, more choices</string>
     <string name="set_record">New record</string>
@@ -35,14 +36,46 @@
     <string name="timer_less_spoken">15 seconds less</string>
     <string name="weight_each_column">%1$s each</string>
     <string name="set_weight_name">Weight</string>
+    <string name="show_more">More</string>
     <string name="plan_next">Next</string>
+    <string name="plan_settings">Plan settings</string>
+    <string name="plan_settings_hint">Goal, days, rest and who changes the plan</string>
+    <string name="title_plan_day">Plan day</string>
+    <string name="plan_range">%1$d to %2$d</string>
+    <string name="plan_exact_reps">set the fewest and the most reps</string>
+    <string name="plan_reps_left_hint">How many more could you do at the end of a set?</string>
+    <string name="plan_weight_name">First weight</string>
+    <string name="plan_weight_name_fixed">Weight in the plan</string>
+    <string name="plan_weight_hint">After your first workout the weight follows your results.</string>
+    <string name="plan_weight_fixed_hint">Stays exactly as written until you change it.</string>
+    <string name="plan_results">My results</string>
+    <string name="plan_remove">Remove</string>
+    <string name="plan_day_has_it">Already in this day</string>
     <string name="library_chosen">Chosen</string>
+    <string name="plan_now">Now</string>
+    <string name="plan_after">After</string>
+    <string name="plan_see_changes">See what changes</string>
+    <string name="plan_per_workout">Exercises per workout</string>
+    <string name="plan_experience">Experience</string>
+    <string name="plan_focus_hint">More strength or more muscle in single exercises</string>
+    <string name="plan_focus_note">These exercises are trained for their own goal and come first in a new plan.</string>
+    <string name="plan_never_note">LiftLogic never puts these into a new plan or suggests them.</string>
+    <string name="plan_never_remove">Allow again</string>
+    <string name="plan_rebuild_hint">You see the days now and after before anything changes</string>
+    <string name="list_removed">Removed from the list</string>
     <plurals name="library_add">
         <item quantity="one">Done, %d added</item>
         <item quantity="other">Done, %d added</item>
     </plurals>
+    <plurals name="plan_own_rests">
+        <item quantity="one">%d exercise has its own rest</item>
+        <item quantity="other">%d exercises have their own rest</item>
+    </plurals>
+    <string name="schedule_or_keep">Or save only the answers and keep your days.</string>
+    <string name="plan_exercise_replaced">Exercise replaced</string>
     <string name="replace_this_workout">Replace in this workout</string>
     <string name="replace_plan_too">Replace in the plan too</string>
+    <string name="pictures_more">+%1$d</string>
     <string name="empty_workout">Empty workout</string>
     <string name="forgotten_card">Unfinished workout from %1$s</string>
     <string name="forgotten_save">Finish and save</string>
@@ -94,6 +127,7 @@
         <item quantity="other">%d years ago</item>
     </plurals>
     <string name="week_by_muscle">This week by muscle</string>
+    <string name="week_no_sets">No sets this week yet</string>
     <string name="volume_all_weeks">Weeks and months</string>
     <string name="all_exercises">All exercises</string>
     <string name="all_exercises_note">Everything you have logged, with a search</string>

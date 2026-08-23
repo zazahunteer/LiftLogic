@@ -73,6 +73,11 @@ public class ReplaceExerciseActivity extends BaseActivity {
                 .putExtra(EXTRA_EXERCISE, exerciseId).putExtra(EXTRA_MODE, MODE_WORKOUT);
     }
 
+    public static Intent forPlan(Context context, String exerciseId, int day, int line) {
+        return new Intent(context, ReplaceExerciseActivity.class).putExtra(EXTRA_EXERCISE, exerciseId)
+                .putExtra(EXTRA_MODE, MODE_PLAN).putExtra(EXTRA_DAY, day).putExtra(EXTRA_LINE, line);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
