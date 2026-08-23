@@ -54,11 +54,11 @@ android {
 
 dependencies {
     // Screens and design
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.core:core:1.18.0")
     implementation("androidx.activity:activity:1.13.0")
-    implementation("androidx.fragment:fragment:1.8.9")
+    implementation("androidx.fragment:fragment:1.9.0")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
 
     implementation("com.google.code.gson:gson:2.14.0") // durable local session journal
