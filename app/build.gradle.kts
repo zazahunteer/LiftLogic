@@ -64,7 +64,7 @@ dependencies {
     implementation("com.google.code.gson:gson:2.14.0") // durable local session journal
 
     // Firebase: login and cloud database
-    implementation(platform("com.google.firebase:firebase-bom:34.16.0"))
+    implementation(platform("com.google.firebase:firebase-bom:34.18.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     // Proves to Firebase that a request comes from the real app.
