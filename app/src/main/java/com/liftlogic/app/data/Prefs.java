@@ -2,10 +2,16 @@ package com.liftlogic.app.data;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Log;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonParseException;
+import com.liftlogic.app.core.engine.PauseCalendar;
+import com.liftlogic.app.core.model.TrainingPause;
 import com.liftlogic.app.core.model.UserProfile;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -13,7 +19,12 @@ import java.util.List;
  * The real data (profile, workouts) is in Firestore, not here.
  */
 public class Prefs {
+
+    private static final String TAG = "Prefs";
     private static final String FILE = "liftlogic_settings";
+    private static final String KEY_REMINDERS = "reminders_enabled";
+    private static final String KEY_REMINDER_HOUR = "reminder_hour";
+    private static final String KEY_REMINDER_MINUTE = "reminder_minute";
     private static final String KEY_TRAINING_DAYS = "training_days";
     private static final String KEY_PAUSES = "pauses";
     private static final String KEY_REST_SECONDS = "rest_seconds";
@@ -29,6 +40,41 @@ public class Prefs {
 
     public Prefs(Context context) {
         preferences = context.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
+    }
+
+    public boolean isRemindersEnabled() {
+        return preferences.getBoolean(KEY_REMINDERS, false);
+    }
+
+    public int getReminderHour() {
+        return preferences.getInt(KEY_REMINDER_HOUR, 17);
+    }
+
+    public int getReminderMinute() {
+        return preferences.getInt(KEY_REMINDER_MINUTE, 0);
+    }
+
+    /** Training days of the week, 1 is Monday. A copy of the profile, for the reminder alarm. */
+    public List<Integer> getTrainingDays() {
+        List<Integer> days = new ArrayList<>();
+        String saved = preferences.getString(KEY_TRAINING_DAYS, "");
+        for (String part : saved.split(",")) {
+            if (!part.isEmpty()) {
+                days.add(Integer.parseInt(part));
+            }
+        }
+        return days;
+    }
+
+    /** The days on which no reminder comes. A copy of the profile too. */
+    public PauseCalendar getPauses() {
+        try {
+            TrainingPause[] saved = new Gson().fromJson(preferences.getString(KEY_PAUSES, null), TrainingPause[].class);
+            return PauseCalendar.of(saved == null ? null : Arrays.asList(saved));
+        } catch (JsonParseException damaged) {
+            Log.w(TAG, "The pauses could not be read", damaged);
+            return PauseCalendar.of(null);
+        }
     }
 
     /**

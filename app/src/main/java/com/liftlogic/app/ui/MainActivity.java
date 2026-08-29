@@ -23,6 +23,7 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.background.ReminderScheduler;
 import com.liftlogic.app.core.engine.RestClock;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
@@ -178,6 +179,7 @@ public class MainActivity extends BaseActivity implements HeaderHost {
         showTab(currentTab);
         getOnBackPressedDispatcher().addCallback(this, backToToday);
 
+        ReminderScheduler.follow(this, AppData.get().getProfile());
         if (savedInstanceState == null) {
             openFriendsIfAsked(getIntent());
         }

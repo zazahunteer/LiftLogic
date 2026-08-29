@@ -3,10 +3,16 @@ package com.liftlogic.app.background;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
+import android.content.Intent;
+
+import androidx.core.app.NotificationCompat;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.ui.AppLanguage;
+import com.liftlogic.app.ui.MainActivity;
+import com.liftlogic.app.ui.SplashActivity;
 
 /**
  * Creates the notification channels and shows simple notifications.
@@ -20,6 +26,9 @@ public final class NotificationHelper {
     public static final String CHANNEL_REPORTS = "reports";
 
     public static final int ID_TIMER = 1;
+    public static final int ID_REMINDER = 2;
+
+    public static final int OPEN_TODAY = R.id.nav_today;
 
     private NotificationHelper() {
     }
@@ -56,5 +65,33 @@ public final class NotificationHelper {
     /** False when the user did not allow notifications. */
     public static boolean canNotify(Context context) {
         return context.getSystemService(NotificationManager.class).areNotificationsEnabled();
+    }
+
+    /** False also when the user turned off only this kind of notification. */
+    public static boolean canShow(Context context, String channel) {
+        NotificationChannel settings = context.getSystemService(NotificationManager.class).getNotificationChannel(channel);
+        return canNotify(context) && (settings == null || settings.getImportance() != NotificationManager.IMPORTANCE_NONE);
+    }
+
+    /** Shows a notification that opens the app at one tab when it is tapped. */
+    public static void show(Context context, int id, String channel, String title, String text, int tab) {
+        if (!canShow(context, channel)) {
+            return;
+        }
+        PendingIntent open = PendingIntent.getActivity(context, id,
+                // Always through the start screen: it loads the data when Android has closed the app
+                // and passes the tab on. No second main screen is stacked.
+                new Intent(context, SplashActivity.class).setAction(SplashActivity.ACTION_OPEN_TAB)
+                        .putExtra(MainActivity.EXTRA_TAB, tab).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification notification = new NotificationCompat.Builder(context, channel)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .build();
+        context.getSystemService(NotificationManager.class).notify(id, notification);
     }
 }

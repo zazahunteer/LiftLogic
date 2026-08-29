@@ -8,6 +8,7 @@ import androidx.annotation.StringRes;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.background.ReminderScheduler;
 import com.liftlogic.app.core.engine.PlanAnswers;
 import com.liftlogic.app.core.engine.PlanGenerator;
 import com.liftlogic.app.core.model.DayPlan;
@@ -83,5 +84,6 @@ final class PlanCompareSheet {
         }
         // The reminder alarm works without the cloud, so it needs its own copy of the days.
         new Prefs(context).setSchedule(profile);
+        ReminderScheduler.scheduleNext(context);
     }
 }

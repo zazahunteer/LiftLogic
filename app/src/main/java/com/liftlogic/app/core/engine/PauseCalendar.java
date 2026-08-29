@@ -13,6 +13,8 @@ import java.util.List;
  * not be forgotten in one of them. A pause changes what is expected and never what was done.
  */
 public final class PauseCalendar {
+    public static final int LONGEST_DAYS = 180;
+
     private final List<TrainingPause> pauses;
 
     private PauseCalendar(List<TrainingPause> pauses) {
@@ -85,5 +87,23 @@ public final class PauseCalendar {
             count += trains && !isPaused(day) ? 1 : 0;
         }
         return count;
+    }
+
+    /** A new list with this pause in it. Pauses that touch or overlap become one. */
+    public static List<TrainingPause> with(Collection<TrainingPause> saved, long from, long to) {
+        long first = from;
+        long last = Math.min(to, from + LONGEST_DAYS - 1);
+        List<TrainingPause> result = new ArrayList<>();
+        for (TrainingPause pause : of(saved).pauses) {
+            if (pause.getFromEpochDay() <= last + 1 && pause.getToEpochDay() >= first - 1) {
+                first = Math.min(first, pause.getFromEpochDay());
+                last = Math.max(last, pause.getToEpochDay());
+            } else {
+                result.add(new TrainingPause(pause.getFromEpochDay(), pause.getToEpochDay()));
+            }
+        }
+        result.add(new TrainingPause(first, last));
+        result.sort(Comparator.comparingLong(TrainingPause::getFromEpochDay));
+        return result;
     }
 }

@@ -71,6 +71,8 @@
     <string name="timer_add">+15</string>
     <string name="timer_skip">Skip</string>
     <string name="speech_rest_over">Rest is over.</string>
+    <string name="reminder_title">Workout day</string>
+    <string name="reminder_text">Your plan is ready. Open LiftLogic and start.</string>
 
     <!-- Targets and reasons -->
     <string name="target_reps">%1$s × %2$s</string>
