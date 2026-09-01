@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import com.liftlogic.app.core.TestData;
 import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.Prescription;
 import com.liftlogic.app.core.model.UserProfile;
@@ -50,5 +51,31 @@ public class OwnPlanTest {
         profile.setPlanMode(UserProfile.PlanMode.CUSTOM_ADVISED.name());
         ProfileRules.planEdited(profile);
         assertFalse(profile.planLocked());
+    }
+
+    @Test
+    public void theCoachChangesOnlyTheSetsOfAnOwnPlan() {
+        PlannedExercise bench = new PlannedExercise("bench_press", 3);
+        PlannedExercise fly = new PlannedExercise("cable_fly", 2);
+        PlannedExercise row = new PlannedExercise("barbell_row", 3);
+        List<DayPlan> plan = Arrays.asList(day(bench, row), day(fly));
+
+        assertEquals(2, PlanAdjuster.changeSets(plan, MuscleGroup.CHEST, 2));
+        // The exercise with the fewest sets comes first, so both get one.
+        assertEquals(3, fly.getSets());
+        assertEquals(4, bench.getSets());
+        assertEquals(3, row.getSets());
+
+        assertEquals(-3, PlanAdjuster.changeSets(plan, MuscleGroup.CHEST, -3));
+        assertEquals(4, bench.getSets() + fly.getSets());
+        assertTrue(bench.getSets() >= 1 && fly.getSets() >= 1);
+    }
+
+    @Test
+    public void theCoachDoesNotInventExercises() {
+        List<DayPlan> plan = Collections.singletonList(day(new PlannedExercise("bench_press", 6)));
+        assertEquals(0, PlanAdjuster.changeSets(plan, MuscleGroup.CALVES, 2));
+        assertEquals(0, PlanAdjuster.changeSets(plan, MuscleGroup.CHEST, 2));
+        assertEquals(1, plan.get(0).getExercises().size());
     }
 }

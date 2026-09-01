@@ -168,6 +168,16 @@ public class PlannedExercise {
         return role;
     }
 
+    /** The role, or null for a line without one or with a name this version does not know. */
+    public Role roleValue() {
+        for (Role value : Role.values()) {
+            if (value.name().equals(role)) {
+                return value;
+            }
+        }
+        return null;
+    }
+
     public void setRole(String role) {
         this.role = role;
     }
