@@ -14,6 +14,9 @@ import java.util.List;
  */
 public final class PauseCalendar {
     public static final int LONGEST_DAYS = 180;
+    private static final int WEEK = 7;
+    /** A week with this many paused days is a paused week of a block. */
+    private static final int MOST_OF_A_WEEK = 4;
 
     private final List<TrainingPause> pauses;
 
@@ -87,6 +90,11 @@ public final class PauseCalendar {
             count += trains && !isPaused(day) ? 1 : 0;
         }
         return count;
+    }
+
+    /** Most of the seven days from this one are paused. */
+    boolean isPausedWeek(long firstDay) {
+        return pausedDays(firstDay, firstDay + WEEK - 1) == WEEK;
     }
 
     /** A new list with this pause in it. Pauses that touch or overlap become one. */
