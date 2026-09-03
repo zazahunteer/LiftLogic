@@ -29,6 +29,9 @@ public class Prefs {
     private static final String KEY_PAUSES = "pauses";
     private static final String KEY_REST_SECONDS = "rest_seconds";
     private static final String KEY_VOICE = "voice_enabled";
+    private static final String KEY_LAST_CHECK_DAY = "last_check_day";
+    private static final String KEY_WEEKLY_REPORT = "weekly_report";
+    private static final String KEY_LAST_REPORT_DAY = "last_report_day";
     private static final String KEY_ASKED_NOTIFICATIONS = "asked_notifications";
     private static final String KEY_HAD_ACCOUNT = "had_account";
 
@@ -113,6 +116,29 @@ public class Prefs {
 
     public boolean isVoiceEnabled() {
         return preferences.getBoolean(KEY_VOICE, true);
+    }
+
+    /** The weekly report of the background check. On until the user turns it off. */
+    public boolean isWeeklyReportEnabled() {
+        return preferences.getBoolean(KEY_WEEKLY_REPORT, true);
+    }
+
+    /** The day of the last report that was shown. The next one comes a week later at the earliest. */
+    public long getLastReportDay() {
+        return preferences.getLong(KEY_LAST_REPORT_DAY, 0);
+    }
+
+    public void setLastReportDay(long epochDay) {
+        preferences.edit().putLong(KEY_LAST_REPORT_DAY, epochDay).apply();
+    }
+
+    /** The day the background check last read the cloud, so it reads at most once a day. */
+    public long getLastCheckDay() {
+        return preferences.getLong(KEY_LAST_CHECK_DAY, 0);
+    }
+
+    public void setLastCheckDay(long epochDay) {
+        preferences.edit().putLong(KEY_LAST_CHECK_DAY, epochDay).apply();
     }
 
     public boolean wasAskedForNotifications() {

@@ -27,8 +27,11 @@ public final class NotificationHelper {
 
     public static final int ID_TIMER = 1;
     public static final int ID_REMINDER = 2;
+    public static final int ID_REPORT = 3;
 
     public static final int OPEN_TODAY = R.id.nav_today;
+    public static final int OPEN_PLAN = R.id.nav_plan;
+    public static final int OPEN_PROGRESS = R.id.nav_progress;
 
     private NotificationHelper() {
     }

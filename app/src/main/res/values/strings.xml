@@ -73,6 +73,10 @@
     <string name="speech_rest_over">Rest is over.</string>
     <string name="reminder_title">Workout day</string>
     <string name="reminder_text">Your plan is ready. Open LiftLogic and start.</string>
+    <string name="check_weekly_title">Your week in the gym</string>
+    <string name="check_weekly_balanced">%1$s, %2$s. All muscles got enough work.</string>
+    <string name="check_weekly_below">%1$s, %2$s. Not enough work for: %3$s.</string>
+    <string name="check_neglected_title">%1$s needs attention</string>
 
     <!-- Targets and reasons -->
     <string name="target_reps">%1$s × %2$s</string>
