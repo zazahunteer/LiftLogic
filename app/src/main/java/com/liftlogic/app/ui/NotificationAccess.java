@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.provider.Settings;
+import android.text.TextUtils;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -14,6 +15,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liftlogic.app.R;
 import com.liftlogic.app.background.NotificationHelper;
 import com.liftlogic.app.data.Prefs;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Asks for notifications only when the user meets a feature that needs them:
@@ -41,6 +45,11 @@ public final class NotificationAccess {
                 onAnswer.run();
             }
         });
+    }
+
+    /** The user switched on something that only works through notifications. */
+    void askForReminders(Runnable then) {
+        ask(R.string.notify_why_reminders, true, then);
     }
 
     /** The first rest countdown. Asked once; a "no" is final here. */
@@ -77,6 +86,24 @@ public final class NotificationAccess {
                     }
                 })
                 .show();
+    }
+
+    /** What the settings row says: allowed, off, or which kinds are off. */
+    static String state(Context context) {
+        if (!NotificationHelper.canNotify(context)) {
+            return context.getString(R.string.notify_state_off);
+        }
+        List<String> off = new ArrayList<>();
+        String[] channels = {NotificationHelper.CHANNEL_REMINDERS, NotificationHelper.CHANNEL_TIMER,
+                NotificationHelper.CHANNEL_REPORTS};
+        int[] names = {R.string.channel_reminders, R.string.channel_timer, R.string.channel_reports};
+        for (int i = 0; i < channels.length; i++) {
+            if (!NotificationHelper.canShow(context, channels[i])) {
+                off.add(context.getString(names[i]));
+            }
+        }
+        return off.isEmpty() ? context.getString(R.string.notify_state_on)
+                : context.getString(R.string.notify_state_partly, TextUtils.join(", ", off));
     }
 
     static void openSettings(Context context) {

@@ -49,12 +49,20 @@ public class Prefs {
         return preferences.getBoolean(KEY_REMINDERS, false);
     }
 
+    public void setRemindersEnabled(boolean enabled) {
+        preferences.edit().putBoolean(KEY_REMINDERS, enabled).apply();
+    }
+
     public int getReminderHour() {
         return preferences.getInt(KEY_REMINDER_HOUR, 17);
     }
 
     public int getReminderMinute() {
         return preferences.getInt(KEY_REMINDER_MINUTE, 0);
+    }
+
+    public void setReminderTime(int hour, int minute) {
+        preferences.edit().putInt(KEY_REMINDER_HOUR, hour).putInt(KEY_REMINDER_MINUTE, minute).apply();
     }
 
     /** Training days of the week, 1 is Monday. A copy of the profile, for the reminder alarm. */
@@ -118,9 +126,17 @@ public class Prefs {
         return preferences.getBoolean(KEY_VOICE, true);
     }
 
+    public void setVoiceEnabled(boolean enabled) {
+        preferences.edit().putBoolean(KEY_VOICE, enabled).apply();
+    }
+
     /** The weekly report of the background check. On until the user turns it off. */
     public boolean isWeeklyReportEnabled() {
         return preferences.getBoolean(KEY_WEEKLY_REPORT, true);
+    }
+
+    public void setWeeklyReportEnabled(boolean enabled) {
+        preferences.edit().putBoolean(KEY_WEEKLY_REPORT, enabled).apply();
     }
 
     /** The day of the last report that was shown. The next one comes a week later at the earliest. */

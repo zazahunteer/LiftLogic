@@ -287,10 +287,17 @@
     <!-- Notifications -->
     <string name="notify_title">Turn on notifications?</string>
     <string name="notify_why_rest">LiftLogic shows the rest countdown in a notification, so you see it when the screen is locked or another app is open.</string>
+    <string name="notify_why_reminders">Reminders and reports come as notifications. Without them there is nothing to show you at the chosen time.</string>
     <string name="notify_not_now">Not now</string>
     <string name="notify_continue">Continue</string>
     <string name="notify_open_settings">Open settings</string>
     <string name="notify_still_off">Notifications are off for LiftLogic</string>
+    <string name="notify_row">Notifications on this phone</string>
+    <string name="notify_state_on">Allowed</string>
+    <string name="notify_state_off">Off. Reminders, reports and the rest countdown are not shown.</string>
+    <string name="notify_state_partly">Turned off in the phone settings: %1$s</string>
+    <string name="weekly_report">Weekly report</string>
+    <string name="weekly_report_note">At most one notification a week, never at night, and only when there is something to say.</string>
 
     <!-- Reported pain -->
     <string name="skip_exercise">Skip today</string>
