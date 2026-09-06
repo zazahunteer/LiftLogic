@@ -1,4 +1,7 @@
 <resources>
+    <string name="ux_workout_reminders">Workout reminders</string>
+    <string name="ux_reminder_time">Reminder time</string>
+    <string name="ux_rest_voice_announcements">Rest voice announcements</string>
     <string name="ux_training_goal">Training goal</string>
     <string name="ux_program_rest_seconds_0_means_no_rest">Usual rest · seconds · 0 means no rest</string>
     <string name="ux_exercise_exclusions">Never suggest these</string>

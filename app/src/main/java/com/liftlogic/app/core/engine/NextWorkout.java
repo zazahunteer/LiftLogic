@@ -86,6 +86,11 @@ public final class NextWorkout {
                 : Kind.REST_DAY;
     }
 
+    /** The last day of the pause of this day. Asked only on a paused day. */
+    public long pausedUntil(LocalDate today) {
+        return PauseCalendar.of(pauses).on(today.toEpochDay()).getToEpochDay();
+    }
+
     /** The next training day after today, or null without a schedule or a plan. */
     public LocalDate dateAfter(LocalDate today) {
         if (trainingDays.isEmpty() || nextIndex < 0) {

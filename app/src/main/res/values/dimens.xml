@@ -16,6 +16,7 @@
     <!-- Corners: soft on cards, tighter on filters and selected controls -->
     <dimen name="radius_l">20dp</dimen>
     <dimen name="radius_m">16dp</dimen>
+    <dimen name="widget_radius">@dimen/radius_m</dimen>
     <dimen name="radius_s">10dp</dimen>
 
     <!-- Touch sizes -->

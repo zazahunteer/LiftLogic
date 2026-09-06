@@ -63,6 +63,9 @@ dependencies {
 
     implementation("com.google.code.gson:gson:2.14.0") // durable local session journal
 
+    // Background work once a day
+    implementation("androidx.work:work-runtime:2.11.2")
+
     // Firebase: login and cloud database
     implementation(platform("com.google.firebase:firebase-bom:34.18.0"))
     implementation("com.google.firebase:firebase-auth")

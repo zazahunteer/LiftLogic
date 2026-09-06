@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- Android 16: the running rest stays on top of the lock screen and in the status bar. Granted without a question. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Reminders are set again after the phone restarts. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- A short vibration when the rest is over. -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Keeps the rest countdown exact while the screen is off. Granted without a question. -->
@@ -40,6 +42,7 @@
         android:theme="@style/Theme.LiftLogic"
         tools:targetApi="33">
 
+        <activity android:name=".ui.RemindersActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ReplaceExerciseActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ExerciseLibraryActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.RecordsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
@@ -116,6 +119,36 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Rest timer between sets that the user starts and sees in a notification" />
         </service>
+
+        <!-- Shows the workout reminder when the alarm fires. -->
+        <receiver
+            android:name=".background.ReminderReceiver"
+            android:exported="false" />
+
+        <!-- Sets the reminder again after the phone restarts. -->
+        <receiver
+            android:name=".background.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- The next workout on the home screen. -->
+        <receiver
+            android:name=".background.NextWorkoutWidget"
+            android:exported="false"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_workout" />
+        </receiver>
     </application>
 
 </manifest>

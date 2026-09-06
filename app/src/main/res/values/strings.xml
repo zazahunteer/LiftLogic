@@ -71,6 +71,12 @@
     <string name="timer_add">+15</string>
     <string name="timer_skip">Skip</string>
     <string name="speech_rest_over">Rest is over.</string>
+    <string name="reminder_title">Workout day</string>
+    <string name="reminder_text">Your plan is ready. Open LiftLogic and start.</string>
+    <string name="check_weekly_title">Your week in the gym</string>
+    <string name="check_weekly_balanced">%1$s, %2$s. All muscles got enough work.</string>
+    <string name="check_weekly_below">%1$s, %2$s. Not enough work for: %3$s.</string>
+    <string name="check_neglected_title">%1$s needs attention</string>
 
     <!-- Targets and reasons -->
     <string name="target_reps">%1$s × %2$s</string>
@@ -217,6 +223,7 @@
     <string name="loading_timeout">This is taking longer than usual. Check the internet and try again.</string>
 
     <!-- ===== Redesign: Today ===== -->
+    <string name="up_next">Up next</string>
     <string name="in_progress_label">In progress</string>
     <string name="get_started">Get started</string>
 
@@ -281,10 +288,17 @@
     <!-- Notifications -->
     <string name="notify_title">Turn on notifications?</string>
     <string name="notify_why_rest">LiftLogic shows the rest countdown in a notification, so you see it when the screen is locked or another app is open.</string>
+    <string name="notify_why_reminders">Reminders and reports come as notifications. Without them there is nothing to show you at the chosen time.</string>
     <string name="notify_not_now">Not now</string>
     <string name="notify_continue">Continue</string>
     <string name="notify_open_settings">Open settings</string>
     <string name="notify_still_off">Notifications are off for LiftLogic</string>
+    <string name="notify_row">Notifications on this phone</string>
+    <string name="notify_state_on">Allowed</string>
+    <string name="notify_state_off">Off. Reminders, reports and the rest countdown are not shown.</string>
+    <string name="notify_state_partly">Turned off in the phone settings: %1$s</string>
+    <string name="weekly_report">Weekly report</string>
+    <string name="weekly_report_note">At most one notification a week, never at night, and only when there is something to say.</string>
 
     <!-- Reported pain -->
     <string name="skip_exercise">Skip today</string>
@@ -292,4 +306,7 @@
     <string name="timer_pause">Pause</string>
     <string name="timer_resume">Resume</string>
     <string name="widget_name">Next workout</string>
+    <string name="widget_text">The next workout of your plan</string>
+    <string name="widget_open_app">Open the app to see your next workout</string>
+    <string name="widget_add">Add the widget to the home screen</string>
 </resources>
