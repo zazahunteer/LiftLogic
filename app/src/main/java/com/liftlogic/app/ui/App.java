@@ -7,7 +7,9 @@ import android.os.StrictMode;
 
 import androidx.annotation.NonNull;
 
+import com.liftlogic.app.background.NextWorkoutWidget;
 import com.liftlogic.app.background.NotificationHelper;
+import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.Backend;
 import com.liftlogic.app.data.LocalWorkoutJournal;
 
@@ -25,6 +27,7 @@ public class App extends Application {
         Backend.init(this);
         NotificationHelper.createChannels(this);
         LocalWorkoutJournal.init(this);
+        AppData.get().observe(() -> NextWorkoutWidget.refresh(this));
     }
 
     /** The language was changed in the settings of the phone. */

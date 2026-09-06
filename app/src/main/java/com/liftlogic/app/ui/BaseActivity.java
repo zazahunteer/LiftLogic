@@ -10,6 +10,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.background.NetworkMonitor;
+import com.liftlogic.app.background.NextWorkoutWidget;
 import com.liftlogic.app.data.AppData;
 
 /**
@@ -53,6 +54,8 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
     @Override
     protected void onStop() {
         network.stop();
+        // The home screen may be next: the plan, the language or the account may have changed here.
+        NextWorkoutWidget.refresh(this);
         super.onStop();
     }
 

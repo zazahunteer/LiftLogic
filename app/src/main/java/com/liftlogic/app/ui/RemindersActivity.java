@@ -7,6 +7,7 @@ import com.google.android.material.timepicker.TimeFormat;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.background.DailyCheckWorker;
+import com.liftlogic.app.background.NextWorkoutWidget;
 import com.liftlogic.app.background.ReminderScheduler;
 import com.liftlogic.app.data.Prefs;
 
@@ -48,6 +49,12 @@ public class RemindersActivity extends PageActivity {
         Rows.section(content, getString(R.string.reminders_rest));
         SwitchRow.add(Rows.group(content), getString(R.string.ux_rest_voice_announcements), null,
                 prefs.isVoiceEnabled(), prefs::setVoiceEnabled);
+
+        if (NextWorkoutWidget.canAdd(this)) {
+            Rows.section(content, getString(R.string.reminders_home_screen));
+            Rows.add(Rows.group(content), 0, getString(R.string.widget_name), getString(R.string.widget_add), null,
+                    () -> NextWorkoutWidget.add(this));
+        }
     }
 
     private void askTime(Prefs prefs) {

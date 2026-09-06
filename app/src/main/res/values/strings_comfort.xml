@@ -4,6 +4,7 @@
 
 
     <string name="pause_title">Pause</string>
+    <string name="pause_until_day">Until %1$s</string>
 
 
     <string name="body_no_sets">No sets for this muscle in this time.</string>

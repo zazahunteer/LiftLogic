@@ -223,6 +223,7 @@
     <string name="loading_timeout">This is taking longer than usual. Check the internet and try again.</string>
 
     <!-- ===== Redesign: Today ===== -->
+    <string name="up_next">Up next</string>
     <string name="in_progress_label">In progress</string>
     <string name="get_started">Get started</string>
 
@@ -305,4 +306,7 @@
     <string name="timer_pause">Pause</string>
     <string name="timer_resume">Resume</string>
     <string name="widget_name">Next workout</string>
+    <string name="widget_text">The next workout of your plan</string>
+    <string name="widget_open_app">Open the app to see your next workout</string>
+    <string name="widget_add">Add the widget to the home screen</string>
 </resources>
