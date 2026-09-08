@@ -60,7 +60,7 @@ public final class ReminderScheduler {
             int minute) {
         long today = now.toLocalDate().toEpochDay();
         long day = pauses.nextTraining(trainingDays, today);
-        if (day == today && at(now, 0, hour, minute).isBefore(now)) {
+        if (day == today && !at(now, 0, hour, minute).isAfter(now)) {
             day = pauses.nextTraining(trainingDays, today + 1);
         }
         return day < 0 ? -1 : at(now, day - today, hour, minute).toInstant().toEpochMilli();
