@@ -153,6 +153,13 @@
     <string name="plan_minutes">about %1$d min</string>
     <string name="plan_updated">The plan was updated</string>
 
+    <!-- Group tab -->
+    <string name="group_name_hint">Group name</string>
+    <string name="group_code_hint">Group code</string>
+    <string name="create_group">Create group</string>
+    <string name="error_group_name">Enter the group name</string>
+    <string name="error_group_code">The code has %1$d characters</string>
+
     <!-- Workout screen -->
     <string name="title_workout">Workout</string>
     <string name="workout_empty">No exercises yet. Tap Add exercise.</string>
@@ -229,6 +236,9 @@
 
     <!-- ===== Redesign: Progress ===== -->
     <string name="go_to_today">Go to Today</string>
+
+    <!-- ===== Redesign: Group ===== -->
+    <string name="join_group_short">Join with a code</string>
 
     <!-- ===== Redesign: Profile ===== -->
     <string name="rest_value_min_sec">%1$d min %2$02d s</string>

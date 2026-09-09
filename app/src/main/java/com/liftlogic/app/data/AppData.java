@@ -4,6 +4,7 @@ import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -34,6 +35,7 @@ public final class AppData {
     private final GymStore gyms = new GymStore(this);
     private StrengthRecords strength = new StrengthRecords(null);
     private AuthRepository auth;
+    private GroupRepository groups;
     private Stores stores;
 
     private AppData() {
@@ -71,6 +73,13 @@ public final class AppData {
             auth = new AuthRepository();
         }
         return auth;
+    }
+
+    public GroupRepository groups() {
+        if (groups == null) {
+            groups = new GroupRepository();
+        }
+        return groups;
     }
 
     public PlanStore plans() {
@@ -252,5 +261,11 @@ public final class AppData {
         if (profile == null || profile.getGroupId() == null) {
             return;
         }
+        groups().publish(profile.getGroupId(), groupRow());
+    }
+
+    /** The line of this user in the table of a group. */
+    public GroupMember groupRow() {
+        return GroupMember.of(auth().uid(), profile, workouts, LocalDate.now());
     }
 }
