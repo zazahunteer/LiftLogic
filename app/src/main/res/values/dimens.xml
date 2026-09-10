@@ -42,6 +42,7 @@
 
     <!-- Pictures and charts -->
     <dimen name="avatar">60dp</dimen>
+    <dimen name="avatar_small">36dp</dimen>
     <!-- The account avatar in the header of the main tabs -->
     <dimen name="header_avatar">34dp</dimen>
     <dimen name="chart_height">200dp</dimen>

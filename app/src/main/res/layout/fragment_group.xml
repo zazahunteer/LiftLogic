@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Before the user is in a group. It scrolls with large text or a short screen. -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/groupEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_xxl"
+        android:paddingEnd="@dimen/space_xxl"
+        android:paddingBottom="@dimen/space_xxl">
+
+        <FrameLayout
+            android:layout_width="@dimen/empty_icon"
+            android:layout_height="@dimen/empty_icon"
+            android:background="@drawable/bg_circle_accent">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_group"
+                app:tint="@color/volt" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:gravity="center"
+            android:accessibilityHeading="true"
+            android:text="@string/group_title_empty"
+            android:textAppearance="@style/Text.ScreenTitle"
+            app:lineHeight="36sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:gravity="center"
+            android:text="@string/group_text_empty"
+            android:textAppearance="@style/Text.Secondary" />
+
+        <Button
+            android:id="@+id/createGroup"
+            style="@style/Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xxl"
+            android:text="@string/create_group"
+            app:icon="@drawable/ic_add" />
+
+        <Button
+            android:id="@+id/joinGroup"
+            style="@style/Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/join_group_short" />
+    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- The group exists, but it could not be loaded -->
+    <LinearLayout
+        android:id="@+id/groupProblem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/group_failed"
+            android:textAppearance="@style/Text.Secondary" />
+
+        <Button
+            android:id="@+id/groupRetry"
+            style="@style/Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:text="@string/gx_retry" />
+    </LinearLayout>
+
+    <!-- The group and its weekly table -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/groupContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingTop="@dimen/space_xs"
+            android:paddingEnd="@dimen/screen_margin"
+            android:paddingBottom="@dimen/space_xl">
+
+            <com.google.android.material.card.MaterialCardView style="@style/Card.Hero">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- The group's name is the heading of the screen, so the card starts with its facts. -->
+                    <TextView
+                        android:id="@+id/groupMembers"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/Text.CardTitle"
+            app:lineHeight="24sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_l"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_code"
+                            android:orientation="vertical"
+                            android:paddingStart="14dp"
+                            android:paddingTop="10dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="10dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/group_code_label"
+                                android:textAppearance="@style/Text.Caption" />
+
+                            <TextView
+                                android:id="@+id/groupCode"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:letterSpacing="0.18"
+                                android:textAppearance="@style/Text.CardTitle"
+            app:lineHeight="24sp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/shareCode"
+                            style="@style/Button.Icon.Filled"
+                            android:layout_marginStart="10dp"
+                            android:contentDescription="@string/content_share"
+                            app:icon="@drawable/ic_share" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:layout_marginBottom="@dimen/space_s"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/space_xs"
+                android:paddingEnd="@dimen/space_xs">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/this_week"
+                    android:textAppearance="@style/Text.Section"
+            app:lineHeight="25sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/group_ranked_by"
+                    android:textAppearance="@style/Text.Caption" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView style="@style/Card.Flat">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/leaderboard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never" />
+
+                    <TextView
+                        android:id="@+id/leaderboardEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/card_padding"
+                        android:text="@string/leaderboard_empty"
+                        android:textAppearance="@style/Text.Secondary"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <Button
+                android:id="@+id/leaveGroup"
+                style="@style/Button.Ghost.Danger"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/leave_group" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>
