@@ -22,12 +22,17 @@ public final class Avatars {
 
     public static void bind(Context context, ImageView image, TextView initials, @Nullable String name,
                             @Nullable Bitmap photo) {
+        String letters = name == null ? "" : LeaderboardAdapter.initialsOf(name);
         if (photo != null) {
             image.setScaleType(ImageView.ScaleType.CENTER_CROP);
             image.setPadding(0, 0, 0, 0);
             image.setImageBitmap(photo);
             image.setImageTintList(null);
             initials.setVisibility(View.GONE);
+        } else if (!letters.isEmpty()) {
+            image.setImageDrawable(null);
+            initials.setText(letters);
+            initials.setVisibility(View.VISIBLE);
         } else {
             int width = image.getLayoutParams().width;
             int size = width > 0 ? width : context.getResources().getDimensionPixelSize(R.dimen.avatar);

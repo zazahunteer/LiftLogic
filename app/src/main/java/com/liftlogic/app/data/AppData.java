@@ -159,6 +159,7 @@ public final class AppData {
     public void createProfile(String name, String email) {
         profile = new UserProfile();
         ExerciseCatalog.setCustom(null);
+        profile.setUid(auth().uid());
         profile.setName(name);
         sync.changed();
         stores.users.createProfile(profile);
