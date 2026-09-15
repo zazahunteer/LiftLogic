@@ -34,6 +34,7 @@ public class TodayFragment extends Fragment {
 
     private TodayHero hero;
     private TodayWeek week;
+    private TodayFriends friends;
 
     @Nullable
     @Override
@@ -43,6 +44,7 @@ public class TodayFragment extends Fragment {
         hero = new TodayHero(this, view);
         week = new TodayWeek((BaseActivity) requireActivity(), view.findViewById(R.id.weekSummary),
                 view.findViewById(R.id.weekStrip), this::openHistory);
+        friends = new TodayFriends(this, view.findViewById(R.id.friendsLine));
         return view;
     }
 
@@ -58,6 +60,7 @@ public class TodayFragment extends Fragment {
     @Override
     public void onPause() {
         restHandler.removeCallbacks(restTick);
+        friends.stop();
         super.onPause();
     }
 
@@ -66,7 +69,9 @@ public class TodayFragment extends Fragment {
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
         restHandler.removeCallbacks(restTick);
-        if (isResumed()) {
+        if (hidden) {
+            friends.stop();
+        } else if (isResumed()) {
             refresh();
             restHandler.post(restTick);
         }
@@ -84,6 +89,7 @@ public class TodayFragment extends Fragment {
         }
         hero.render();
         week.render();
+        friends.start();
     }
 
     /** Progress > History at one day. */
