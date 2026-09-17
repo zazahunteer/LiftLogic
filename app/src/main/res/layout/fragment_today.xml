@@ -151,5 +151,14 @@
                 android:paddingStart="@dimen/space_xs"
                 android:paddingEnd="@dimen/space_xs" />
         </LinearLayout>
+
+        <!-- Friends: one quiet line, only for people who are in a group -->
+        <LinearLayout
+            android:id="@+id/friendsLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:orientation="vertical"
+            android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

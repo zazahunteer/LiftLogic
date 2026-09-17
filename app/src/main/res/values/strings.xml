@@ -62,6 +62,7 @@
     <string name="tab_today">Today</string>
     <string name="tab_plan">Plan</string>
     <string name="tab_progress">Progress</string>
+    <string name="tab_group">Friends</string>
 
     <!-- Notifications -->
     <string name="channel_timer">Rest timer</string>
@@ -153,6 +154,26 @@
     <string name="plan_minutes">about %1$d min</string>
     <string name="plan_updated">The plan was updated</string>
 
+    <!-- Group tab -->
+    <string name="group_you">%1$s (you)</string>
+    <string name="group_failed">Your group could not be loaded. Check the internet and try again.</string>
+    <string name="group_not_found">No group with this code</string>
+    <string name="group_name_hint">Group name</string>
+    <string name="group_code_hint">Group code</string>
+    <string name="create_group">Create group</string>
+    <string name="error_group_name">Enter the group name</string>
+    <string name="error_group_code">The code has %1$d characters</string>
+    <string name="group_share_text">Join my group %1$s in LiftLogic. Code: %2$s</string>
+    <string name="share_code">Share</string>
+    <string name="leave_group_title">Leave the group?</string>
+    <string name="leave_group_message">Your results will be removed from the table.</string>
+    <string name="leave_group">Leave group</string>
+    <string name="delete_group">Delete group</string>
+    <string name="delete_group_title">Delete the group?</string>
+    <string name="delete_group_message">You created this group. The table and the invite code disappear for all members. Their workouts stay in their own accounts.</string>
+    <string name="group_gone">This group was deleted</string>
+    <string name="group_not_member">You are not in this group any more. Ask for the code to join again.</string>
+
     <!-- Workout screen -->
     <string name="title_workout">Workout</string>
     <string name="workout_empty">No exercises yet. Tap Add exercise.</string>
@@ -220,6 +241,7 @@
     <string name="accepted">Done</string>
 
     <!-- ===== Redesign: shared ===== -->
+    <string name="content_share">Share the invite code</string>
     <string name="loading_timeout">This is taking longer than usual. Check the internet and try again.</string>
 
     <!-- ===== Redesign: Today ===== -->
@@ -230,18 +252,32 @@
     <!-- ===== Redesign: Progress ===== -->
     <string name="go_to_today">Go to Today</string>
 
+    <!-- ===== Redesign: Group ===== -->
+    <string name="group_title_empty">Train better together</string>
+    <string name="group_text_empty">Create a training group or join your friends with a code. Everyone sees the same weekly table. It updates as members’ workouts sync.</string>
+    <string name="group_ranked_by">Ranked by how much of your own plan you finish, not by weight. The week starts on Monday for everyone.</string>
+    <plurals name="group_members_count">
+        <item quantity="one">%1$d member</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+    <string name="group_code_label">Invite code</string>
+    <string name="join_group_short">Join with a code</string>
+
     <!-- ===== Redesign: Profile ===== -->
     <string name="rest_value_min_sec">%1$d min %2$02d s</string>
     <string name="rest_value_min">%1$d min</string>
     <string name="rest_value_sec">%1$d s</string>
 
     <!-- ===== Redesign: more ===== -->
+    <string name="this_week">This week</string>
     <string name="plan_empty_title">No plan yet</string>
     <string name="plan_empty_text">Set your training days and focus. The plan is built from them; no equipment list is needed.</string>
+    <string name="leaderboard_empty">No results yet this week.</string>
     <string name="login_title">Welcome back</string>
 
     <!-- ===== Version 2: shared ===== -->
     <string name="no_value">–</string>
+    <string name="percent_value">%1$d%%</string>
 
     <!-- ===== Version 2: Today ===== -->
     <string name="resume_workout">Resume workout</string>
@@ -303,6 +339,11 @@
     <!-- Reported pain -->
     <string name="skip_exercise">Skip today</string>
     <string name="exercise_skipped">Exercise skipped</string>
+    <string name="group_no_plan">%1$s · nothing to compare this week</string>
+    <plurals name="group_plan_done">
+        <item quantity="one">%1$d of %2$d workout · %3$s</item>
+        <item quantity="other">%1$d of %2$d workouts · %3$s</item>
+    </plurals>
     <string name="timer_pause">Pause</string>
     <string name="timer_resume">Resume</string>
     <string name="widget_name">Next workout</string>

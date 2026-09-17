@@ -191,6 +191,7 @@ public class MainActivity extends BaseActivity implements HeaderHost {
     private void openFriendsIfAsked(Intent intent) {
         if (intent.getIntExtra(EXTRA_TAB, 0) == R.id.nav_group) {
             intent.removeExtra(EXTRA_TAB);
+            startActivity(new Intent(this, FriendsActivity.class));
         }
     }
 

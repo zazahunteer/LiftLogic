@@ -117,4 +117,5 @@
     <!-- Shell, Plan and Profile refinements -->
     <string name="rd_resume_named">Resume %1$s</string>
     <string name="rd_training_days">Training days</string>
+    <string name="rd_group_sending">Sending…</string>
 </resources>

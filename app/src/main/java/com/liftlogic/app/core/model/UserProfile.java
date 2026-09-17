@@ -9,6 +9,7 @@ import java.util.Map;
  * The user and the training settings. Saved in Firestore at users/{uid}.
  */
 public class UserProfile {
+    private String uid;
     private String name;
     /** Training days of the week: 1 is Monday, 7 is Sunday. */
     private List<Integer> trainingDays = new ArrayList<>();
@@ -141,6 +142,14 @@ public class UserProfile {
     /** True when the plan is the user's own and the app must not change it. */
     public boolean planLocked() {
         return planModeValue() == PlanMode.CUSTOM_LOCKED;
+    }
+
+    public String getUid() {
+        return uid;
+    }
+
+    public void setUid(String uid) {
+        this.uid = uid;
     }
 
     public String getName() {
