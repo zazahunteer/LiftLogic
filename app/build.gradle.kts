@@ -67,7 +67,7 @@ dependencies {
     implementation("androidx.work:work-runtime:2.11.2")
 
     // Firebase: login and cloud database
-    implementation(platform("com.google.firebase:firebase-bom:34.18.0"))
+    implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     // Proves to Firebase that a request comes from the real app.
