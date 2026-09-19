@@ -12,6 +12,7 @@
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
     <string name="friends_place">No. %1$d of %2$d this week</string>
+    <string name="connections_google">Google account</string>
     <string name="reminders_title">Reminders and sound</string>
     <string name="reminders_rest">During rest</string>
     <string name="reminders_home_screen">Home screen</string>
@@ -142,4 +143,6 @@
     <string name="record_from_workout">From a workout</string>
     <string name="record_added">Added by you</string>
     <string name="result_change">%1$s: %2$s</string>
+    <string name="google_link_note">Sign in with Google next time. Your account and history stay the same.</string>
+    <string name="google_only_sign_in">Google only signs you in. It gives LiftLogic no access to your watch, health data or calendar.</string>
 </resources>

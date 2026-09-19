@@ -5,6 +5,11 @@ plugins {
     id("com.google.gms.google-services")
 }
 
+// A debug build often has the same package name and the usual debug key as another copy of the app, and Google accepts such a pair in one
+// project only. A key of its own makes the debug build of this app different.
+// Without the file nothing changes: the usual debug key signs the app.
+val ownDebugKey = File(System.getProperty("user.home"), "keys/liftlogic-debug.keystore")
+
 // Firebase needs the file app/google-services.json (see README.md).
 // Without the file the project still builds, and the app shows a setup message.
 // The qa build always has its own file, src/qa/google-services.json.
@@ -22,6 +27,17 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+    }
+
+    signingConfigs {
+        if (ownDebugKey.exists()) {
+            getByName("debug") {
+                storeFile = ownDebugKey
+                storePassword = "android"
+                keyAlias = "liftlogicdebug"
+                keyPassword = "android"
+            }
+        }
     }
 
     buildTypes {
@@ -60,6 +76,11 @@ dependencies {
     implementation("androidx.activity:activity:1.13.0")
     implementation("androidx.fragment:fragment:1.9.0")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
+
+    // Credential Manager: stable versions documented by Firebase; no legacy GoogleSignIn API.
+    implementation("androidx.credentials:credentials:1.6.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
 
     implementation("com.google.code.gson:gson:2.14.0") // durable local session journal
 

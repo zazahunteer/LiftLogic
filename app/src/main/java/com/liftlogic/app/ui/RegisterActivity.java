@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.lifecycle.Lifecycle;
 
@@ -52,6 +53,20 @@ public class RegisterActivity extends BaseActivity {
         email = findViewById(R.id.email);
         password = findViewById(R.id.password);
         create = findViewById(R.id.create);
+        GoogleAuthFlow googleFlow = new GoogleAuthFlow(this, new GoogleAuthFlow.Ui() {
+            public void busy(boolean value) {
+                setBusy(value);
+            }
+
+            public void notice(int message) {
+                ((TextView) findViewById(R.id.authNotice)).setText(message);
+            }
+        });
+        findViewById(R.id.google).setOnClickListener(v -> {
+            if (!authBusy && canSignIn()) {
+                googleFlow.start(false);
+            }
+        });
 
         password.setOnEditorActionListener((v, action, event) -> {
             if (action == EditorInfo.IME_ACTION_DONE) {

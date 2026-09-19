@@ -1,4 +1,10 @@
 <resources>
+    <string name="ux_sign_in_methods">Sign-in methods</string>
+    <string name="ux_email_password">Email/password</string>
+    <string name="ux_linked">Linked</string>
+    <string name="ux_not_linked">Not linked</string>
+    <string name="ux_google">Google</string>
+    <string name="ux_google_linked">Google linked</string>
     <string name="ux_workout_reminders">Workout reminders</string>
     <string name="ux_reminder_time">Reminder time</string>
     <string name="ux_rest_voice_announcements">Rest voice announcements</string>
