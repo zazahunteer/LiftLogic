@@ -31,6 +31,13 @@ public class AuthRepository {
         return user == null || user.getEmail() == null ? "" : user.getEmail();
     }
 
+    /** True when this account can be opened with the provider: "google.com" or "password". */
+    public boolean isLinked(String provider) {
+        FirebaseUser user = auth.getCurrentUser();
+        return user != null && user.getProviderData().stream()
+                .anyMatch(info -> provider.equals(info.getProviderId()));
+    }
+
     public void login(String email, String password, DataCallback<Void> callback) {
         auth.signInWithEmailAndPassword(email, password)
                 .addOnSuccessListener(result -> callback.onSuccess(null))
