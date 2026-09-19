@@ -13,3 +13,8 @@
 
 # Firebase emulator logs
 *-debug.log
+
+# The key that signs the release. Never publish it.
+*.jks
+*.keystore
+keystore.properties

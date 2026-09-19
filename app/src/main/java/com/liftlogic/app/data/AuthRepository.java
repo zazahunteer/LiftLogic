@@ -1,5 +1,9 @@
 package com.liftlogic.app.data;
 
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -44,5 +48,17 @@ public class AuthRepository {
         auth.sendPasswordResetEmail(email)
                 .addOnSuccessListener(result -> callback.onSuccess(null))
                 .addOnFailureListener(callback::onError);
+    }
+
+    /** Linking requires an already authenticated user and preserves their UID. */
+    public Task<AuthResult> google(
+            AuthCredential credential, boolean link) {
+        FirebaseUser user = auth.getCurrentUser();
+        if (link) {
+            if (user == null) return Tasks.forException(
+                    new IllegalStateException("Sign in before linking Google"));
+            return user.linkWithCredential(credential);
+        }
+        return auth.signInWithCredential(credential);
     }
 }

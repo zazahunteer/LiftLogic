@@ -43,6 +43,7 @@
         <com.google.android.material.button.MaterialButton android:id="@+id/google" style="@style/Button.Google" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/google_continue" app:icon="@drawable/ic_google" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="16dp" android:layout_marginBottom="16dp" android:text="@string/email_divider" android:textAppearance="@style/Text.Secondary" />
         <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/authProgress" android:layout_width="match_parent" android:layout_height="4dp" android:indeterminate="true" android:visibility="invisible" android:layout_marginTop="8dp" app:indicatorColor="@color/volt" />
+        <TextView android:id="@+id/authNotice" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="24dp" android:paddingBottom="@dimen/space_s" android:accessibilityLiveRegion="polite" android:textAppearance="@style/Text.Secondary" />
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/nameLayout"
             style="@style/Input"

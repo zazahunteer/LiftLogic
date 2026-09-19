@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?><resources>
 <string name="google_continue">Continue with Google</string>
 <string name="email_divider">or use email</string>
+<string name="google_config">Google sign-in is not set up in this version yet. Use your email instead.</string>
+<string name="google_unavailable">Google sign-in is unavailable. Add a Google account and update Google Play services, or use email.</string>
+<string name="google_failed">Google sign-in could not complete. Check your connection and try again, or use your email.</string>
+<string name="google_invalid">Google returned an unsupported credential. Update Google Play services and try again.</string>
+<string name="google_linked">Google linked. Your existing account and history are preserved.</string>
 <string name="plan_prescription">%1$s · %2$d–%3$d reps</string>
 <plurals name="logged_sets"><item quantity="one">%d set logged</item><item quantity="other">%d sets logged</item></plurals>
 <plurals name="planned_sets"><item quantity="one">%d set</item><item quantity="other">%d sets</item></plurals>
+<string name="google_collision">This Google credential belongs to another account. Sign in with your existing method. To link Google, sign in first and use Link Google in Profile; accounts cannot be merged here.</string>
 </resources>
