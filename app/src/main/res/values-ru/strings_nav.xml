@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_coach">Тренер</string>
+    <string name="open_account">Открыть аккаунт</string>
+    <string name="progress_empty_strength">Завершите тренировку, чтобы увидеть, как растёт сила.</string>
+    <string name="progress_no_work">Рабочих подходов пока нет</string>
+    <string name="progress_no_work_text">Разминка сохраняется, но здесь считаются только рабочие подходы.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="plan_mode_names">
+        <item>LiftLogic может его менять</item>
+        <item>Только я</item>
+        <item>Тренер может предлагать изменения</item>
+    </string-array>
+    <string-array name="plan_mode_details">
+        <item>LiftLogic составляет дни и назначает следующий вес по вашим результатам.</item>
+        <item>Вес, повторы и подходы остаются такими, как вы записали. Подходит для плана от вашего тренера.</item>
+        <item>Дни ваши. LiftLogic назначает следующий вес и повторы по результатам и меняет число подходов только с вашего согласия.</item>
+    </string-array>
+    <string name="choice_mode_scope">Ваши дни и текущая тренировка не изменятся.</string>
+    <string name="choice_goal_scope">От цели зависят повторы, отдых и упражнения в планах приложения, а также советы тренера.</string>
+    <string name="change_program_mode">Изменить</string>
+    <string-array name="priority_choices">
+        <item>Как моя цель</item>
+        <item>Сила</item>
+        <item>Рост мышц</item>
+    </string-array>
+    <string name="schedule_rebuild_detail">LiftLogic составит новые дни по этим настройкам и начнёт с первого дня. Законченные тренировки и текущая сохранят свои упражнения.</string>
+    <string name="schedule_rebuild_own">Вы меняли эти дни сами. LiftLogic может составить новые по вашим ответам, а ваши останутся в истории планов.</string>
+    <string name="schedule_keep_days">Оставить мои дни</string>
+    <string name="technique_each_side">На схеме показаны мышцы каждой рабочей стороны.</string>
+</resources>
