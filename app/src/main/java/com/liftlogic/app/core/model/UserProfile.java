@@ -315,4 +315,8 @@ public class UserProfile {
     public String getLengthUnits() {
         return lengthUnits;
     }
+
+    public void setLengthUnits(String lengthUnits) {
+        this.lengthUnits = lengthUnits;
+    }
 }

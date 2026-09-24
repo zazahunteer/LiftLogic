@@ -142,6 +142,10 @@ public class Gym {
         return machineStep;
     }
 
+    public void setMachineStep(double machineStep) {
+        this.machineStep = machineStep;
+    }
+
     public List<PlateStack> getPlates() {
         return plates;
     }

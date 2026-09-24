@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_records">Новые рекорды</string>
+    <string name="sum_compared">По сравнению с %1$s</string>
+    <string name="sum_last_time">В прошлый раз: %1$s · %2$s</string>
+    <string name="sum_same">Так же</string>
+    <string name="sum_next">В следующий раз</string>
+    <plurals name="sum_reps_more">
+        <item quantity="one">+%d повтор</item>
+        <item quantity="few">+%d повтора</item>
+        <item quantity="many">+%d повторов</item>
+        <item quantity="other">+%d повтора</item>
+    </plurals>
+    <plurals name="sum_reps_fewer">
+        <item quantity="one">−%d повтор</item>
+        <item quantity="few">−%d повтора</item>
+        <item quantity="many">−%d повторов</item>
+        <item quantity="other">−%d повтора</item>
+    </plurals>
+    <string name="superset_with">Суперсет: вместе с %1$s</string>
+    <string name="superset_link">Суперсет со следующим упражнением</string>
+    <string name="superset_unlink">Убрать из суперсета</string>
+    <string name="superset_what">По одному подходу каждого без отдыха, потом отдых.</string>
+    <string name="why_similar_start">Впервые: осторожный вес, измените, если не подходит</string>
+    <string name="reason_similar_start">Вы ещё не делали это упражнение. Вес — осторожная оценка по упражнению, которое оно заменяет, и он специально ниже. Если первый подход слишком лёгкий, добавьте вес в следующем.</string>
+    <string name="swap_title">Вместо упражнения «%1$s»</string>
+    <string name="swap_text">Похожие упражнения, сначала на другом оборудовании. Только для этой тренировки, записанные подходы останутся.</string>
+    <string name="swap_known">Вы его уже делали: ваш вес</string>
+    <string name="swap_careful">Впервые: осторожный вес</string>
+    <string name="swap_unknown">Впервые: начните с лёгкого</string>
+    <string name="swap_later">Сделать позже</string>
+    <string name="swap_later_text">Перейдёт в конец этой тренировки</string>
+    <string name="swap_moved">%1$s: перенесено в конец</string>
+    <string name="swap_all">Все упражнения</string>
+    <string name="swap_body_weight">Свой вес, считаются повторы</string>
+</resources>

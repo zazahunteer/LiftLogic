@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A note on an exercise, a shorter workout, a pause, the weekly copy and the week on a body. -->
+<resources>
+
+
+    <string name="pause_title">Пауза</string>
+    <string name="pause_until_day">По %1$s</string>
+
+
+    <string name="body_no_sets">За это время подходов на эту мышцу нет.</string>
+</resources>

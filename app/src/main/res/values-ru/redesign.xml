@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="google_continue">Войти через Google</string>
+    <string name="email_divider">или по почте</string>
+    <string name="google_config">Вход через Google в этой версии ещё не настроен. Войдите по почте.</string>
+    <string name="google_unavailable">Вход через Google недоступен. Добавьте аккаунт Google и обновите сервисы Google Play или войдите по почте.</string>
+    <string name="google_failed">Не удалось войти через Google. Проверьте интернет и попробуйте снова или войдите по почте.</string>
+    <string name="google_invalid">Google вернул неподдерживаемые данные входа. Обновите сервисы Google Play и попробуйте снова.</string>
+    <string name="google_linked">Google привязан. Ваш аккаунт и история сохранены.</string>
+    <string name="plan_prescription">%1$s · %2$d–%3$d повт.</string>
+    <plurals name="logged_sets">
+        <item quantity="one">Записано: %d\u00A0подход</item>
+        <item quantity="few">Записано: %d\u00A0подхода</item>
+        <item quantity="many">Записано: %d\u00A0подходов</item>
+        <item quantity="other">Записано: %d\u00A0подхода</item>
+    </plurals>
+    <plurals name="planned_sets">
+        <item quantity="one">%d\u00A0подход</item>
+        <item quantity="few">%d\u00A0подхода</item>
+        <item quantity="many">%d\u00A0подходов</item>
+        <item quantity="other">%d\u00A0подхода</item>
+    </plurals>
+    <string name="google_collision">Этот вход Google принадлежит другому аккаунту. Войдите привычным способом. Чтобы привязать Google, сначала войдите, затем выберите «Привязать Google» в профиле; объединить аккаунты здесь нельзя.</string>
+</resources>

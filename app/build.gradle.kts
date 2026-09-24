@@ -62,6 +62,13 @@ android {
         }
     }
 
+    bundle {
+        language {
+            // Google Play would send only the languages of the phone, but Preferences offers all of them.
+            enableSplit = false
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

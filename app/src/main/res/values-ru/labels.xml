@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_tag">ru-RU</string>
+    <string-array name="label_muscles">
+        <item>Грудь</item>
+        <item>Спина</item>
+        <item>Плечи</item>
+        <item>Бицепс</item>
+        <item>Трицепс</item>
+        <item>Предплечья</item>
+        <item>Квадрицепсы</item>
+        <item>Бицепс бедра</item>
+        <item>Ягодицы</item>
+        <item>Икры</item>
+        <item>Пресс</item>
+    </string-array>
+    <string-array name="label_regions">
+        <item>Грудь</item>
+        <item>Передние дельты</item>
+        <item>Средние дельты</item>
+        <item>Задние дельты</item>
+        <item>Бицепс и сгибатели локтя</item>
+        <item>Трицепс</item>
+        <item>Предплечья и хват</item>
+        <item>Пресс</item>
+        <item>Косые мышцы живота</item>
+        <item>Верх спины и трапеции</item>
+        <item>Широчайшие</item>
+        <item>Поясница</item>
+        <item>Ягодицы</item>
+        <item>Квадрицепсы</item>
+        <item>Внутренняя поверхность бедра</item>
+        <item>Бицепс бедра</item>
+        <item>Икры</item>
+    </string-array>
+    <string-array name="label_patterns">
+        <item>Горизонтальный жим</item>
+        <item>Вертикальный жим</item>
+        <item>Отжимания на брусьях</item>
+        <item>Сведение рук</item>
+        <item>Горизонтальная тяга</item>
+        <item>Вертикальная тяга</item>
+        <item>Тяга прямыми руками</item>
+        <item>Шраги</item>
+        <item>Подъём рук в стороны</item>
+        <item>Тяга на задние дельты</item>
+        <item>Приседание</item>
+        <item>Присед на одной ноге</item>
+        <item>Разгибание колена</item>
+        <item>Наклон в тазобедренном суставе</item>
+        <item>Разгибание бедра</item>
+        <item>Отведение бедра</item>
+        <item>Сгибание колена</item>
+        <item>Подъём на носки</item>
+        <item>Сгибание локтя</item>
+        <item>Разгибание локтя</item>
+        <item>Кисть и хват</item>
+        <item>Сгибание корпуса</item>
+        <item>Стабилизация корпуса</item>
+    </string-array>
+    <string-array name="label_equipment">
+        <item>Штанга и блины</item>
+        <item>Гантели</item>
+        <item>Блочный тренажёр</item>
+        <item>Тренажёры</item>
+        <item>Турник</item>
+        <item>Брусья</item>
+        <item>Без оборудования</item>
+        <item>Гиря</item>
+        <item>Резиновая лента</item>
+    </string-array>
+    <string-array name="label_loads">
+        <item>Общий вес на штанге вместе с грифом</item>
+        <item>Вес одной гантели</item>
+        <item>Вес одной гантели или гири, которую вы держите</item>
+        <item>Вес на тренажёре; тренажёры разные, сравнивайте только на одном и том же</item>
+        <item>Блины на конце грифа; нельзя сравнивать с обычной штангой</item>
+        <item>Вес тела; результат измеряется повторами</item>
+        <item>Натяжение ленты не записывается как вес; результат измеряется повторами</item>
+    </string-array>
+    <string-array name="label_days">
+        <item>Всё тело</item>
+        <item>Верх тела</item>
+        <item>Низ тела</item>
+        <item>Жим</item>
+        <item>Тяга</item>
+        <item>Ноги</item>
+        <item>Руки и пресс</item>
+    </string-array>
+    <string name="fit_same_pattern">То же движение: %1$s</string>
+    <string name="fit_other_pattern">%1$s вместо «%2$s»</string>
+    <string name="fit_same_target">Главная цель: %1$s</string>
+    <string name="fit_helper_only">%1$s только помогает</string>
+    <string name="fit_other_target">Другая целевая мышца</string>
+    <string name="fit_multi_joint">Работает несколько суставов вместо одного</string>
+    <string name="fit_single_joint">Работает один сустав вместо нескольких</string>
+    <string name="fit_other_load">Вес записывается иначе: %1$s</string>
+    <string name="fit_one_side">По одной стороне за раз</string>
+    <string name="fit_both_sides">Обе стороны сразу</string>
+    <string name="fit_uses">Нужно: %1$s</string>
+    <string name="unit_kg">кг</string>
+    <string name="unit_lb">фунт</string>
+    <string name="unit_cm">см</string>
+    <string name="unit_in">дюйм</string>
+    <plurals name="workouts">
+        <item quantity="one">%d\u00A0тренировка</item>
+        <item quantity="few">%d\u00A0тренировки</item>
+        <item quantity="many">%d\u00A0тренировок</item>
+        <item quantity="other">%d\u00A0тренировки</item>
+    </plurals>
+    <plurals name="check_neglected_text">
+        <item quantity="one">Нет нагрузки уже %d\u00A0день. Добавьте её в следующую тренировку.</item>
+        <item quantity="few">Нет нагрузки уже %d\u00A0дня. Добавьте её в следующую тренировку.</item>
+        <item quantity="many">Нет нагрузки уже %d\u00A0дней. Добавьте её в следующую тренировку.</item>
+        <item quantity="other">Нет нагрузки уже %d\u00A0дня. Добавьте её в следующую тренировку.</item>
+    </plurals>
+</resources>
