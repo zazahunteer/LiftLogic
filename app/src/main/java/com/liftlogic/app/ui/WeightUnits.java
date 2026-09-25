@@ -21,7 +21,9 @@ public final class WeightUnits {
     }
 
     public static double fromInput(double input, double originalKg, boolean pounds) {
-        return pounds ? Pounds.toKilograms(input) : input;
+        double originalDisplay =
+                Formats.number(Formats.weight(pounds ? Pounds.fromKilograms(originalKg) : originalKg), originalKg);
+        return Double.compare(input, originalDisplay) == 0 ? originalKg : pounds ? Pounds.toKilograms(input) : input;
     }
 
     public static String unit() {
