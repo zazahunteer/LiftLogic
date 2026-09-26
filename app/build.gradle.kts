@@ -81,7 +81,7 @@ dependencies {
     implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.core:core:1.18.0")
     implementation("androidx.activity:activity:1.13.0")
-    implementation("androidx.fragment:fragment:1.9.0")
+    implementation("androidx.fragment:fragment:1.9.1")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
 
     // Credential Manager: stable versions documented by Firebase; no legacy GoogleSignIn API.
@@ -92,7 +92,7 @@ dependencies {
     implementation("com.google.code.gson:gson:2.14.0") // durable local session journal
 
     // Background work once a day
-    implementation("androidx.work:work-runtime:2.11.2")
+    implementation("androidx.work:work-runtime:2.12.0")
 
     // Firebase: login and cloud database
     implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
