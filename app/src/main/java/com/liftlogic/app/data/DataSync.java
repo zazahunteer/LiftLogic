@@ -7,6 +7,7 @@ import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -20,6 +21,7 @@ import java.util.function.Consumer;
 final class DataSync {
     /** The app opens with these. The older ones follow while it is already in use. */
     static final int FIRST_WORKOUTS = 300;
+    private static final int DAYS_TO_LOAD = 120;
     /** The app came back to the screen after this time: another phone may have been used. */
     private static final long OLD_MILLIS = 30 * 60_000;
 
@@ -105,6 +107,7 @@ final class DataSync {
         private UserProfile profile;
         private List<Gym> gyms;
         private List<Workout> workouts;
+        private List<DayLog> days = Collections.emptyList();
         private int waiting = 4;
         private boolean failed;
 
@@ -117,6 +120,7 @@ final class DataSync {
             stores.users.loadProfile(source, new Part<>(true, result -> profile = result));
             stores.users.loadGyms(source, new Part<>(true, result -> gyms = result));
             stores.workouts.loadRecent(FIRST_WORKOUTS, source, new Part<>(true, result -> workouts = result));
+            stores.days.loadRecent(DAYS_TO_LOAD, source, new Part<>(false, result -> days = result));
         }
 
         private final class Part<T> extends Answer<T> {
@@ -160,6 +164,7 @@ final class DataSync {
             data.getWorkouts().clear();
             data.getWorkouts().addAll(LocalWorkoutJournal.merge(workouts));
             stores.workouts.replayPending();
+            takeDays(days);
             loaded = true;
             whole = workouts.size() < FIRST_WORKOUTS;
             if (onPhone || !whole) {
@@ -186,6 +191,14 @@ final class DataSync {
         data.gyms().all().addAll(result);
         for (Gym gym : result) {
             stores.users.rememberGym(gym);
+        }
+    }
+
+    private void takeDays(List<DayLog> result) {
+        data.days().all().clear();
+        for (DayLog day : result) {
+            data.days().all().put(day.getEpochDay(), day);
+            stores.days.remember(day);
         }
     }
 

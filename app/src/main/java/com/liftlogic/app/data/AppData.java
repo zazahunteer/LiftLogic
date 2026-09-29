@@ -18,7 +18,7 @@ import java.util.Set;
  * so the memory and the cloud always hold the same thing.
  * <p>
  * {@link DataSync} loads the data and brings the changes of other devices. The parts that
- * have their own rules are in {@link PlanStore}, {@link GymStore}, the day store,
+ * have their own rules are in {@link PlanStore}, {@link GymStore}, {@link DayStore},
  * {@link StrengthRecords} and the health memory.
  */
 public final class AppData {
@@ -33,6 +33,7 @@ public final class AppData {
     private final DataSync sync = new DataSync(this);
     private final PlanStore plans = new PlanStore(this);
     private final GymStore gyms = new GymStore(this);
+    private final DayStore days = new DayStore(this);
     private StrengthRecords strength = new StrengthRecords(null);
     private AuthRepository auth;
     private GroupRepository groups;
@@ -90,6 +91,10 @@ public final class AppData {
         return gyms;
     }
 
+    public DayStore days() {
+        return days;
+    }
+
     public StrengthRecords strength() {
         return strength;
     }
@@ -97,6 +102,10 @@ public final class AppData {
     /** The profile and gym documents of the signed-in user, or null when nobody is signed in. */
     UserRepository users() {
         return stores == null ? null : stores.users;
+    }
+
+    DayLogRepository dayRepository() {
+        return stores.days;
     }
 
     /** Something was written, so an answer of the server from before it is too old. */

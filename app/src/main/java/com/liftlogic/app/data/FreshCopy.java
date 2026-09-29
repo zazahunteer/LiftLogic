@@ -2,6 +2,7 @@ package com.liftlogic.app.data;
 
 import com.liftlogic.app.core.engine.FieldChanges;
 import com.liftlogic.app.core.model.Gym;
+import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
 import java.util.List;
@@ -14,6 +15,25 @@ final class FreshCopy {
     FreshCopy(AppData data, Stores stores) {
         this.data = data;
         this.stores = stores;
+    }
+
+    /** Updates the objects in place: an open screen may hold them and must not write into a dead copy. */
+    void apply(UserProfile freshProfile, List<Gym> freshGyms, List<Workout> freshWorkouts,
+            List<DayLog> freshDays) {
+        FieldChanges.update(data.getProfile(), freshProfile);
+        data.setProfile(data.getProfile());
+        applyGyms(freshGyms);
+        applyWorkouts(LocalWorkoutJournal.merge(freshWorkouts));
+        for (DayLog day : freshDays) {
+            DayLog here = data.days().of(day.getEpochDay());
+            if (here == null) {
+                here = day;
+                data.days().all().put(day.getEpochDay(), day);
+            } else {
+                FieldChanges.update(here, day);
+            }
+            stores.days.remember(here);
+        }
     }
 
     private void applyGyms(List<Gym> fresh) {
