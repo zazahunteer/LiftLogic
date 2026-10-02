@@ -11,6 +11,10 @@
 
 
 
+    <!-- Check-in sleep -->
+    <string name="bx_sleep_correct">Correct sleep</string>
+    <string name="bx_sleep_corrected">Your correction is used instead of the device value.</string>
+    <string name="bx_sleep_use_device">Use device value again</string>
 
 
 </resources>

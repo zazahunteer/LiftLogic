@@ -142,6 +142,9 @@
     <string name="gx_energy">Energy</string>
     <string name="gx_fatigue">Fatigue</string>
     <string name="gx_stress">Stress</string>
+    <string name="gx_sleep">Sleep last night</string>
+    <string name="gx_not_recorded">Not recorded</string>
+    <string name="gx_sleep_value">%1$d h %2$02d min</string>
     <string name="gx_answer_yes">Yes</string>
     <string name="gx_answer_no">No</string>
 
@@ -157,12 +160,16 @@
     <string name="gx_fatigue_high">5 worn out</string>
     <string name="gx_stress_low">1 calm</string>
     <string name="gx_stress_high">5 very stressed</string>
+    <string name="gx_clear_answer">Clear</string>
     <string name="gx_scale_word_1">very low</string>
     <string name="gx_scale_word_2">low</string>
     <string name="gx_scale_word_3">medium</string>
     <string name="gx_scale_word_4">high</string>
     <string name="gx_scale_word_5">very high</string>
     <string name="gx_scale_button">%1$s, %2$d of 5</string>
+    <string name="gx_sleep_question">How long did you sleep last night?</string>
+    <string name="gx_less_sleep">15 minutes less</string>
+    <string name="gx_more_sleep">15 minutes more</string>
     <string name="gx_sore_question">Any muscles still sore from training?</string>
     <string name="gx_no_soreness">No soreness</string>
     <string name="gx_upper_body">Upper body</string>

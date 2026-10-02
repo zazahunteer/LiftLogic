@@ -154,6 +154,7 @@
     </style>
 
     <!-- Numbers that line up: weight, reps, time, axis labels -->
+    <style name="Text.Title.Num"><item name="android:fontFeatureSettings">tnum</item></style>
     <style name="Text.Secondary.Num"><item name="android:fontFeatureSettings">tnum</item></style>
     <style name="Text.Caption.Num"><item name="android:fontFeatureSettings">tnum</item></style>
     <!-- The value next to a row title -->

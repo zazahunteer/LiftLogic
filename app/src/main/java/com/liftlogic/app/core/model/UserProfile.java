@@ -19,6 +19,7 @@ public class UserProfile {
     private List<String> excludedExercises = new ArrayList<>();
     /** Extra weekly sets per muscle name, changed when the user accepts a coach suggestion. */
     private Map<String, Integer> extraSets = new HashMap<>();
+    private int sleepNeedMinutes = 480;
     private int exercisesPerSession = 5;
     private String activeGymId;
     private String groupId;
@@ -190,6 +191,14 @@ public class UserProfile {
 
     public void setExtraSets(Map<String, Integer> extraSets) {
         this.extraSets = extraSets == null ? new HashMap<String, Integer>() : extraSets;
+    }
+
+    public int getSleepNeedMinutes() {
+        return sleepNeedMinutes;
+    }
+
+    public void setSleepNeedMinutes(int sleepNeedMinutes) {
+        this.sleepNeedMinutes = sleepNeedMinutes;
     }
 
     public int getExercisesPerSession() {

@@ -128,6 +128,9 @@
     <string name="gx_energy">Энергия</string>
     <string name="gx_fatigue">Усталость</string>
     <string name="gx_stress">Стресс</string>
+    <string name="gx_sleep">Сон прошлой ночью</string>
+    <string name="gx_not_recorded">Не записано</string>
+    <string name="gx_sleep_value">%1$d ч %2$02d мин</string>
     <string name="gx_answer_yes">Да</string>
     <string name="gx_answer_no">Нет</string>
     <string name="gx_check_in_title">Как вы себя чувствуете?</string>
@@ -140,12 +143,16 @@
     <string name="gx_fatigue_high">5 без сил</string>
     <string name="gx_stress_low">1 спокойно</string>
     <string name="gx_stress_high">5 сильный стресс</string>
+    <string name="gx_clear_answer">Сбросить</string>
     <string name="gx_scale_word_1">очень мало</string>
     <string name="gx_scale_word_2">мало</string>
     <string name="gx_scale_word_3">средне</string>
     <string name="gx_scale_word_4">много</string>
     <string name="gx_scale_word_5">очень много</string>
     <string name="gx_scale_button">%1$s, %2$d из 5</string>
+    <string name="gx_sleep_question">Сколько вы спали прошлой ночью?</string>
+    <string name="gx_less_sleep">На 15 минут меньше</string>
+    <string name="gx_more_sleep">На 15 минут больше</string>
     <string name="gx_sore_question">Какие мышцы ещё болят после тренировок?</string>
     <string name="gx_no_soreness">Ничего не болит</string>
     <string name="gx_upper_body">Верх тела</string>

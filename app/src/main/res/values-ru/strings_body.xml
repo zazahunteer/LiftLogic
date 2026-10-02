@@ -2,4 +2,7 @@
 <resources>
     <string name="bx_body">Тело</string>
     <string name="bx_saved">Сохранено</string>
+    <string name="bx_sleep_correct">Исправить сон</string>
+    <string name="bx_sleep_corrected">Вместо данных прибора берётся ваше исправление.</string>
+    <string name="bx_sleep_use_device">Снова брать данные прибора</string>
 </resources>

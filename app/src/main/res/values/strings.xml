@@ -305,7 +305,9 @@
         <item quantity="one">%1$d rep left</item>
         <item quantity="other">%1$d reps left</item>
     </plurals>
+    <string name="hours_short">h</string>
     <!-- A question with its unit: "Height, cm" -->
+    <string name="name_and_unit">%1$s, %2$s</string>
     <string name="number_range">Enter a number from %1$s to %2$s</string>
     <string name="reason_as_written">As written in your plan.</string>
 

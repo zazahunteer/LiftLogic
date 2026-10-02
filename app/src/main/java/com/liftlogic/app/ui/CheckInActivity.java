@@ -57,6 +57,7 @@ public class CheckInActivity extends BaseActivity {
     private MaterialButtonToggleGroup ill;
     private MaterialButtonToggleGroup acute;
     private LinearLayout urgentHolder;
+    private SleepQuestion sleep;
     private boolean saving;
     private String initialState;
 
@@ -80,11 +81,13 @@ public class CheckInActivity extends BaseActivity {
         addFeelings(content, old);
         addSoreness(content, old);
         addHealthChecks(content, old);
+        sleep = new SleepQuestion(this, day);
 
         findViewById(R.id.pageBar).setVisibility(View.VISIBLE);
         MaterialButton save = findViewById(R.id.pageAction);
         save.setText(R.string.feel_done);
         save.setOnClickListener(view -> done(old == null));
+        initialState = state();
         OnBackPressedCallback back = new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -150,6 +153,11 @@ public class CheckInActivity extends BaseActivity {
     /** @param open true when the sleep is what is missing for a score */
     private void addMore(LinearLayout content, boolean open) {
         LinearLayout more = PageUi.column(this);
+        sleep.addTo(more);
+        if (open || sleep.isAnswered()) {
+            content.addView(more);
+            return;
+        }
         View[] button = new View[1];
         button[0] = PageUi.more(content, () -> {
             content.removeView(button[0]);
@@ -212,9 +220,19 @@ public class CheckInActivity extends BaseActivity {
         return muscles;
     }
 
+    private String state() {
+        return answer(energy) + "|" + answer(fatigue) + "|" + answer(stress) + "|" + sleep.minutes() + "|" + soreAnswer()
+                + "|" + noSoreness.isChecked() + "|" + yesNoAnswer(pain) + painAnswer() + "|" + yesNoAnswer(ill) + "|"
+                + yesNoAnswer(acute);
+    }
+
     /** Done is always there. Without a single answer it only closes the page: an empty check-in says nothing. */
     private void done(boolean first) {
-        save();
+        if (first && state().equals(initialState)) {
+            finish();
+        } else {
+            save();
+        }
     }
 
     private void save() {
@@ -254,6 +272,7 @@ public class CheckInActivity extends BaseActivity {
         try {
             DayLog day = AppData.get().days().today();
             day.setCheckIn(checkIn);
+            sleep.saveTo(day);
             // A new check-in asks the adaptation question again, like before.
             day.setAdaptation(null);
             AppData.get().days().save(day);
@@ -270,6 +289,10 @@ public class CheckInActivity extends BaseActivity {
     }
 
     private void leave() {
+        if (saving || state().equals(initialState)) {
+            finish();
+            return;
+        }
         new MaterialAlertDialogBuilder(this).setTitle(R.string.gx_discard_check_in)
                 .setNegativeButton(R.string.gx_keep_editing, null)
                 .setPositiveButton(R.string.gx_discard, (dialog, which) -> finish())
