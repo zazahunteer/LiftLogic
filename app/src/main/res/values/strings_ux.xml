@@ -143,6 +143,7 @@
     <string name="record_from_workout">From a workout</string>
     <string name="record_added">Added by you</string>
     <string name="result_change">%1$s: %2$s</string>
+    <string name="feel_done">Done</string>
     <string name="google_link_note">Sign in with Google next time. Your account and history stay the same.</string>
     <string name="google_only_sign_in">Google only signs you in. It gives LiftLogic no access to your watch, health data or calendar.</string>
 </resources>

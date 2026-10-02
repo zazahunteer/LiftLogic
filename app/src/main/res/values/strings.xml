@@ -337,6 +337,7 @@
     <string name="weekly_report_note">At most one notification a week, never at night, and only when there is something to say.</string>
 
     <!-- Reported pain -->
+    <string name="pain_question">Where does it hurt?</string>
     <string name="skip_exercise">Skip today</string>
     <string name="exercise_skipped">Exercise skipped</string>
     <string name="group_no_plan">%1$s · nothing to compare this week</string>

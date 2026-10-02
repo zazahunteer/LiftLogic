@@ -293,6 +293,7 @@
     <string name="notify_state_partly">Выключено в настройках телефона: %1$s</string>
     <string name="weekly_report">Отчёт за неделю</string>
     <string name="weekly_report_note">Не больше одного уведомления в неделю, не ночью и только когда есть что сказать.</string>
+    <string name="pain_question">Где болит?</string>
     <string name="skip_exercise">Пропустить сегодня</string>
     <string name="exercise_skipped">Упражнение пропущено</string>
     <string name="group_no_plan">%1$s · на этой неделе сравнивать нечего</string>

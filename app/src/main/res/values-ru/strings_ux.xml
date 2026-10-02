@@ -159,6 +159,7 @@
     <string name="record_from_workout">Из тренировки</string>
     <string name="record_added">Добавлено вами</string>
     <string name="result_change">%1$s: %2$s</string>
+    <string name="feel_done">Готово</string>
     <string name="google_link_note">В следующий раз входите через Google. Аккаунт и история останутся прежними.</string>
     <string name="google_only_sign_in">Google нужен только для входа. Он не даёт LiftLogic доступа к часам, здоровью и календарю.</string>
 </resources>

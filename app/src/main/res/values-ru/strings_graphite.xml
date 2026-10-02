@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="gx_saved_on_device">Сохранено на этом телефоне</string>
     <string name="gx_couldnt_save">Не удалось сохранить. Попробуйте снова.</string>
     <string name="gx_retry">Повторить</string>
     <string name="gx_undo">Вернуть</string>
@@ -124,6 +125,38 @@
     <string name="gx_remove_from_workout">Убрать из этой тренировки</string>
     <string name="gx_exercise_removed">Убрано из этой тренировки</string>
     <string name="gx_cant_remove_logged">В нём есть записанные подходы, поэтому оно остаётся. Замените его, чтобы доделать остальное другим упражнением.</string>
+    <string name="gx_energy">Энергия</string>
+    <string name="gx_fatigue">Усталость</string>
+    <string name="gx_stress">Стресс</string>
+    <string name="gx_answer_yes">Да</string>
+    <string name="gx_answer_no">Нет</string>
+    <string name="gx_check_in_title">Как вы себя чувствуете?</string>
+    <string name="gx_q_energy">Сколько у вас энергии?</string>
+    <string name="gx_q_fatigue">Насколько устали мышцы и тело?</string>
+    <string name="gx_q_stress">Насколько сильный у вас стресс?</string>
+    <string name="gx_energy_low">1 нет сил</string>
+    <string name="gx_energy_high">5 полно сил</string>
+    <string name="gx_fatigue_low">1 бодро</string>
+    <string name="gx_fatigue_high">5 без сил</string>
+    <string name="gx_stress_low">1 спокойно</string>
+    <string name="gx_stress_high">5 сильный стресс</string>
+    <string name="gx_scale_word_1">очень мало</string>
+    <string name="gx_scale_word_2">мало</string>
+    <string name="gx_scale_word_3">средне</string>
+    <string name="gx_scale_word_4">много</string>
+    <string name="gx_scale_word_5">очень много</string>
+    <string name="gx_scale_button">%1$s, %2$d из 5</string>
+    <string name="gx_sore_question">Какие мышцы ещё болят после тренировок?</string>
+    <string name="gx_no_soreness">Ничего не болит</string>
+    <string name="gx_upper_body">Верх тела</string>
+    <string name="gx_lower_body">Низ тела</string>
+    <string name="gx_trunk">Корпус</string>
+    <string name="gx_health_checks">Проверка здоровья</string>
+    <string name="gx_q_pain">Новая или необычная боль в суставе либо травма?</string>
+    <string name="gx_q_ill">Вы болеете, например, есть температура?</string>
+    <string name="gx_q_acute">Боль в груди, обморок или трудно дышать прямо сейчас?</string>
+    <string name="gx_check_in_saved">Сохранено</string>
+    <string name="gx_discard_check_in">Не сохранять ответы?</string>
     <string name="gx_expanded">Развёрнуто</string>
     <string name="gx_collapsed">Свёрнуто</string>
     <string name="gx_filters">Фильтры</string>

@@ -3,6 +3,7 @@
      strength records, technique, library, nutrition and recovery. -->
 <resources>
     <!-- Shared feedback -->
+    <string name="gx_saved_on_device">Saved on this device</string>
     <string name="gx_couldnt_save">Couldn’t save. Try again.</string>
     <string name="gx_retry">Retry</string>
     <string name="gx_undo">Undo</string>
@@ -137,8 +138,42 @@
     <string name="gx_cant_remove_logged">It has logged sets, so it stays. Replace it instead to do the rest with another exercise.</string>
 
 
+    <!-- Recovery overview -->
+    <string name="gx_energy">Energy</string>
+    <string name="gx_fatigue">Fatigue</string>
+    <string name="gx_stress">Stress</string>
+    <string name="gx_answer_yes">Yes</string>
+    <string name="gx_answer_no">No</string>
 
 
+    <!-- Daily check-in -->
+    <string name="gx_check_in_title">How do you feel?</string>
+    <string name="gx_q_energy">How much energy do you have?</string>
+    <string name="gx_q_fatigue">How tired are your muscles and body?</string>
+    <string name="gx_q_stress">How stressed do you feel?</string>
+    <string name="gx_energy_low">1 empty</string>
+    <string name="gx_energy_high">5 full of energy</string>
+    <string name="gx_fatigue_low">1 fresh</string>
+    <string name="gx_fatigue_high">5 worn out</string>
+    <string name="gx_stress_low">1 calm</string>
+    <string name="gx_stress_high">5 very stressed</string>
+    <string name="gx_scale_word_1">very low</string>
+    <string name="gx_scale_word_2">low</string>
+    <string name="gx_scale_word_3">medium</string>
+    <string name="gx_scale_word_4">high</string>
+    <string name="gx_scale_word_5">very high</string>
+    <string name="gx_scale_button">%1$s, %2$d of 5</string>
+    <string name="gx_sore_question">Any muscles still sore from training?</string>
+    <string name="gx_no_soreness">No soreness</string>
+    <string name="gx_upper_body">Upper body</string>
+    <string name="gx_lower_body">Lower body</string>
+    <string name="gx_trunk">Trunk</string>
+    <string name="gx_health_checks">Health checks</string>
+    <string name="gx_q_pain">New or unusual pain in a joint, or an injury?</string>
+    <string name="gx_q_ill">Do you feel ill, for example with a fever?</string>
+    <string name="gx_q_acute">Chest pain, fainting or trouble breathing right now?</string>
+    <string name="gx_check_in_saved">Saved</string>
+    <string name="gx_discard_check_in">Discard your answers?</string>
 
     <!-- exercise detail, media stage, muscle panel -->
     <string name="gx_expanded">Expanded</string>
