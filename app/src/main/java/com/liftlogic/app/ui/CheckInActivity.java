@@ -21,6 +21,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.readiness.CheckIn;
+import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DayLog;
 
@@ -82,6 +83,7 @@ public class CheckInActivity extends BaseActivity {
         addSoreness(content, old);
         addHealthChecks(content, old);
         sleep = new SleepQuestion(this, day);
+        addMore(content, old != null && AppData.get().getReadiness().gaps.contains(ReadinessSnapshot.Gap.SLEEP));
 
         findViewById(R.id.pageBar).setVisibility(View.VISIBLE);
         MaterialButton save = findViewById(R.id.pageAction);

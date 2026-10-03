@@ -20,6 +20,7 @@ import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.Prescription;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.core.readiness.TrainingAdvice;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.Prefs;
@@ -95,6 +96,12 @@ final class SessionSetup {
         created.setGymId(Gym.CONVENTION_ID.equals(gym.getId()) ? null : gym.getId());
         created.setGymName(gym.getName());
         created.setGymSnapshot(copyOf(gym));
+
+        // The number is kept only when the rules allowed showing it.
+        ReadinessSnapshot readiness = data.getReadiness();
+        if (readiness.showScore) {
+            created.setReadinessScore(readiness.displayScore());
+        }
         List<DayPlan> plan = data.getProfile().getPlan();
         if (planIndex >= 0 && planIndex < plan.size()) {
             fillFromPlan(created, planIndex, gym, start.getIntExtra(EXTRA_TIME, 0));

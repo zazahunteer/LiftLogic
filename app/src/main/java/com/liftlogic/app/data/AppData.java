@@ -3,6 +3,7 @@ package com.liftlogic.app.data;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ public final class AppData {
     private UserProfile profile;
     /** Newest first. */
     private final List<Workout> workouts = new ArrayList<>();
+    private ReadinessSnapshot readiness = ReadinessSnapshot.empty();
     private final Set<Runnable> observers = new HashSet<>();
     private boolean notifying;
 
@@ -277,5 +279,9 @@ public final class AppData {
     /** The line of this user in the table of a group. */
     public GroupMember groupRow() {
         return GroupMember.of(auth().uid(), profile, workouts, LocalDate.now());
+    }
+
+    public ReadinessSnapshot getReadiness() {
+        return readiness;
     }
 }

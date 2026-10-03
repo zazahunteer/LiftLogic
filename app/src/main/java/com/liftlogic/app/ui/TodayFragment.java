@@ -12,6 +12,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.readiness.ReadinessSnapshot;
+import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.DayLog;
 import com.liftlogic.app.data.ProgressFilters;
 
 /**
@@ -79,7 +82,30 @@ public class TodayFragment extends Fragment {
 
     private void refresh() {
         ((HeaderHost) requireActivity()).setHeader(getString(R.string.tab_today), Formats.today());
+        // Keeps the shown number with the day (saved only when it changed), also after a
+        // check-in made on the full-height check-in screen.
+        saveReadinessOfToday();
         render();
+    }
+
+    /**
+     * Keeps the number of today with the day, so the history shows what the
+     * user really saw, also after the formula changes. Saved only when it changed.
+     */
+    private void saveReadinessOfToday() {
+        AppData data = AppData.get();
+        ReadinessSnapshot snapshot = data.getReadiness();
+        if (!snapshot.showScore) {
+            return;
+        }
+        DayLog day = data.days().today();
+        if (day.getReadinessRaw() == null || Math.abs(day.getReadinessRaw() - snapshot.rawScore) > 0.5) {
+            day.setReadinessRaw(snapshot.rawScore);
+            day.setReadinessCoverage(snapshot.coverage);
+            day.setReadinessAlgorithm(snapshot.algorithm);
+            day.setReadinessAsOf(snapshot.asOfMillis);
+            data.days().save(day);
+        }
     }
 
     /** Draws everything from the data in memory. */
