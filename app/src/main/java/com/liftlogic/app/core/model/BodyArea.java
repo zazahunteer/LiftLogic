@@ -5,7 +5,7 @@ import java.util.List;
 
 /** Where a joint or an injury can hurt. It is not a diagnosis, only the place the user pointed at. */
 public enum BodyArea {
-ANKLE;
+KNEE;
 
     /** Reads saved names. Unknown ones, for example from a newer version, are left out. */
     public static List<BodyArea> fromNames(List<String> names) {
