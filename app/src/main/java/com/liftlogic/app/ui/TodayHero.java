@@ -13,6 +13,7 @@ import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.NextWorkout;
 import com.liftlogic.app.core.engine.ProgressData;
 import com.liftlogic.app.core.engine.RestClock;
+import com.liftlogic.app.core.engine.SessionBuilder;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.engine.WorkoutCompletion;
 import com.liftlogic.app.core.model.DayPlan;
@@ -36,6 +37,7 @@ import java.util.List;
  */
 final class TodayHero {
     private final TodayFragment today;
+    private final SessionBuilder sessionBuilder = new SessionBuilder();
     private final TextView label;
     private final TextView title;
     private final TextView meta;
@@ -119,6 +121,10 @@ final class TodayHero {
         label.setText(R.string.widget_name);
         title.setText(Formats.dayName(today.requireContext(), place, day.getTitle()));
         List<Exercise> exercises = new ArrayList<>();
+        for (SessionBuilder.Item item : sessionBuilder.build(day, data.gyms().forTraining(), profile,
+                data.finishedWorkouts(), data.days().adviceToday())) {
+            exercises.add(item.exercise);
+        }
         PictureStrip.show(pictures, exercises);
         mainAction(R.string.start_workout, true, () -> openWorkout(place));
     }

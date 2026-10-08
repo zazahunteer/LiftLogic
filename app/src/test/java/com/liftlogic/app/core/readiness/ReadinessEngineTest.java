@@ -307,6 +307,22 @@ public class ReadinessEngineTest {
     }
 
     @Test
+    public void symptomsAreKeptApartFromTheScore() {
+        ReadinessEngine.Input in = input();
+        in.days.add(day(0, 8.0, null, null));
+        in.days.add(day(1, 8.0, null, null));
+        in.days.add(day(2, 8.0, null, null));
+        in.days.add(day(3, 8.0, null, null));
+        in.checkIn = checkIn(5, 1, 1, NOW - HOUR);
+        in.checkIn.setAcuteSymptoms(true);
+        ReadinessSnapshot snapshot = engine.compute(in);
+        // The number is high, and still the advice is to get help, not to train.
+        assertEquals(100, snapshot.displayScore());
+        assertTrue(snapshot.has(Reason.ACUTE_SYMPTOMS));
+        assertEquals(TrainingAdvisor.Level.SEEK_HELP, new TrainingAdvisor().suggest(snapshot));
+    }
+
+    @Test
     public void painFromTheMorningStillCountsInTheEvening() {
         ReadinessEngine.Input in = input();
         in.asOfMillis = TODAY_START + 21 * HOUR;
@@ -481,10 +497,52 @@ public class ReadinessEngineTest {
     }
 
     @Test
+    public void manualSleepAndCheckInAloneStayBelowTheCoverageToShow() {
+        ReadinessEngine.Input in = input();
+        DayMetrics today = day(0, 8.0, null, null);
+        today.sleepSourceQuality = ReadinessConfig.SOURCE_MANUAL;
+        today.sleepEndMillis = 0;
+        in.days.add(today);
+        in.checkIn = checkIn(5, 1, 1, NOW - HOUR);
+        ReadinessSnapshot snapshot = engine.compute(in);
+        assertFalse(snapshot.showScore);
+        // The parts are still there for the screen to show.
+        assertNotNull(snapshot.component(Domain.SLEEP).score);
+        assertNotNull(snapshot.component(Domain.WELLBEING).score);
+        assertEquals(TrainingAdvisor.Level.NEED_CHECK_IN, new TrainingAdvisor().suggest(snapshot));
+    }
+
+    @Test
     public void highHrvWithBadFeelingIsShownAsADisagreement() {
         ReadinessEngine.Input in = withBaseline(21, 50, 55);
         in.days.add(day(0, null, 90.0, 55.0));
         in.checkIn = checkIn(1, 5, 5, NOW - HOUR);
         assertTrue(engine.compute(in).has(Reason.SIGNALS_DISAGREE));
+    }
+
+    @Test
+    public void borderlineScoreNeedsConfirmedFatigueBeforeVolumeIsCut() {
+        TrainingAdvisor advisor = new TrainingAdvisor();
+        ReadinessSnapshot snapshot = aggregate(part(Domain.SLEEP, 60.0, 1), part(Domain.WELLBEING, 70.0, 1));
+        assertEquals(TrainingAdvisor.Level.WARM_UP_AND_SEE, advisor.suggest(snapshot));
+        snapshot.reasons.add(Reason.HIGH_FATIGUE);
+        assertEquals(TrainingAdvisor.Level.REDUCE_VOLUME, advisor.suggest(snapshot));
+    }
+
+    @Test
+    public void lowScoreWithSeveralBadSignalsSuggestsALightSession() {
+        ReadinessSnapshot snapshot = aggregate(part(Domain.SLEEP, 40.0, 1), part(Domain.WELLBEING, 40.0, 1));
+        snapshot.reasons.add(Reason.SLEEP_BELOW_TARGET);
+        snapshot.reasons.add(Reason.LOW_ENERGY);
+        assertEquals(TrainingAdvisor.Level.LIGHT_OR_MOVE, new TrainingAdvisor().suggest(snapshot));
+    }
+
+    @Test
+    public void normalScoreChangesNothing() {
+        TrainingAdvisor advisor = new TrainingAdvisor();
+        ReadinessSnapshot snapshot = aggregate(part(Domain.SLEEP, 90.0, 1), part(Domain.WELLBEING, 90.0, 1));
+        assertEquals(TrainingAdvisor.Level.AS_PLANNED, advisor.suggest(snapshot));
+        assertNull(advisor.adviceFor(TrainingAdvisor.Level.AS_PLANNED));
+        assertNull(advisor.adviceFor(TrainingAdvisor.Level.NEED_CHECK_IN));
     }
 }

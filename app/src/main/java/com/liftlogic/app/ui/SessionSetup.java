@@ -69,9 +69,9 @@ final class SessionSetup {
         return new Gson().fromJson(new Gson().toJson(gym), Gym.class);
     }
 
-    /** Nothing changes the targets of a day yet. */
+    /** Only what the user chose: a block with its easy week, or a lighter day. Readiness alone changes nothing. */
     private static TrainingAdvice advice() {
-        return null;
+        return AppData.get().days().adviceToday();
     }
 
     /** Replacements for the exercises of this workout, with the first weight for each. */
