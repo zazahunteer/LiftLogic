@@ -13,11 +13,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.engine.WorkoutCompletion;
+import com.liftlogic.app.core.model.BodyArea;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.OpenSetStore;
+import com.liftlogic.app.data.health.ReadinessLoader;
 import com.liftlogic.app.ui.views.WorkoutBar;
 
 import java.util.ArrayList;
@@ -343,6 +346,18 @@ public class WorkoutActivity extends BaseActivity {
         rows.addAll(setup.rows(workout, gym, new ArrayList<>()));
         orderShown = new ArrayList<>(workout.getExerciseOrder());
         findViewById(R.id.emptyText).setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    /**
+     * Shows the line about today's check-in above the list.
+     * @return the places that hurt, empty when nothing does
+     */
+    private List<BodyArea> showPain() {
+        ReadinessSnapshot readiness = ReadinessLoader.compute(AppData.get(), System.currentTimeMillis());
+        List<BodyArea> painful = new ArrayList<>(readiness.painAreas);
+        TextView notice = findViewById(R.id.painNotice);
+        notice.setVisibility(readiness.has(ReadinessSnapshot.Reason.PAIN) ? View.VISIBLE : View.GONE);
+        return painful;
     }
 
     /** Called after the list of exercises changed: new targets, new cards, save. */

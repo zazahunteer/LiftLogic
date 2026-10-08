@@ -24,6 +24,7 @@ import com.liftlogic.app.core.readiness.CheckIn;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DayLog;
+import com.liftlogic.app.data.health.ReadinessLoader;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -278,6 +279,7 @@ public class CheckInActivity extends BaseActivity {
             // A new check-in asks the adaptation question again, like before.
             day.setAdaptation(null);
             AppData.get().days().save(day);
+            ReadinessLoader.compute(AppData.get(), System.currentTimeMillis());
         } catch (RuntimeException failure) {
             saving = false;
             findViewById(R.id.pageAction).setEnabled(true);

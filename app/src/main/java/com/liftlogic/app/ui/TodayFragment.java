@@ -16,6 +16,7 @@ import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DayLog;
 import com.liftlogic.app.data.ProgressFilters;
+import com.liftlogic.app.data.health.ReadinessLoader;
 
 /**
  * The first tab. It answers one question first: what is the next step and how
@@ -82,6 +83,8 @@ public class TodayFragment extends Fragment {
 
     private void refresh() {
         ((HeaderHost) requireActivity()).setHeader(getString(R.string.tab_today), Formats.today());
+        // First the answer from what is already in memory, then again when the watch data arrives.
+        ReadinessLoader.compute(AppData.get(), System.currentTimeMillis());
         // Keeps the shown number with the day (saved only when it changed), also after a
         // check-in made on the full-height check-in screen.
         saveReadinessOfToday();

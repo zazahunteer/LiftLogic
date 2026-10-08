@@ -284,4 +284,8 @@ public final class AppData {
     public ReadinessSnapshot getReadiness() {
         return readiness;
     }
+
+    public void setReadiness(ReadinessSnapshot readiness) {
+        this.readiness = readiness;
+    }
 }
