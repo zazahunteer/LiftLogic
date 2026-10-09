@@ -139,15 +139,42 @@
 
 
     <!-- Recovery overview -->
+    <string name="gx_recovery">Recovery</string>
+    <string name="gx_today_date">Today · %1$s</string>
+    <string name="gx_check_in">Answer how you feel</string>
+    <string name="gx_edit_check_in">Change my answers</string>
+    <string name="gx_no_check_in_today">Not answered today</string>
+    <string name="gx_no_check_in_body">Answer a few optional questions to see how today looks. Nothing is filled in for you.</string>
+    <string name="gx_score_of">/ 100</string>
+    <string name="gx_how_calculated">How it’s calculated</string>
+    <string name="gx_how_calculated_intro">The score combines the parts below, each with its weight and how much data it had. A part without data is left out, never counted as zero.</string>
+    <string name="gx_score_parts">Parts of the score</string>
+    <string name="gx_measurements">Measurements</string>
+    <string name="gx_recorded_inputs">Today’s answers</string>
+    <string name="gx_last_check_in_old">You last answered on %1$s. How do you feel today?</string>
+    <string name="gx_checked_in_at">Checked in at %1$s</string>
     <string name="gx_energy">Energy</string>
     <string name="gx_fatigue">Fatigue</string>
     <string name="gx_stress">Stress</string>
     <string name="gx_sleep">Sleep last night</string>
+    <string name="gx_soreness">Soreness</string>
+    <string name="gx_scale_value">%1$d of 5 · %2$s</string>
+    <string name="gx_not_answered">Not answered</string>
     <string name="gx_not_recorded">Not recorded</string>
+    <string name="gx_none_reported">None reported</string>
     <string name="gx_sleep_value">%1$d h %2$02d min</string>
+    <string name="gx_sleep_self">%1$s, entered by you</string>
     <string name="gx_answer_yes">Yes</string>
     <string name="gx_answer_no">No</string>
+    <string name="gx_self_report_note">Energy, fatigue, stress and soreness are your own answers. Sleep, heart rate and HRV come from a connected device when there is one. This isn’t a medical assessment or clearance to train.</string>
 
+    <!-- Health exceptions -->
+    <string name="gx_urgent_title">Get urgent help now</string>
+    <string name="gx_urgent_body">You said you have chest pain, fainting or trouble breathing. These can be signs of an emergency. Don’t train. Call your local emergency number or have someone take you to emergency care.</string>
+    <string name="gx_urgent_call">Open the phone dialer</string>
+    <string name="gx_urgent_signs">Emergency warning signs (MedlinePlus)</string>
+    <string name="gx_urgent_review_note">This wording follows MedlinePlus emergency guidance but hasn’t been reviewed by a clinician for LiftLogic. LiftLogic doesn’t know your local emergency number.</string>
+    <string name="gx_ill_title">You said you feel ill</string>
 
     <!-- Daily check-in -->
     <string name="gx_check_in_title">How do you feel?</string>

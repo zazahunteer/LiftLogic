@@ -43,6 +43,14 @@
         <item name="android:letterSpacing">-0.01</item>
     </style>
 
+    <!-- The unit next to a hero number: smaller and receding -->
+    <style name="Text.HeroUnit">
+        <item name="android:fontFamily">@font/geist_medium</item>
+        <item name="fontFamily">@font/geist_medium</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
     <!-- One big number: a logged energy value, a timer, a central chart result -->
     <style name="Text.Hero">
         <item name="android:fontFeatureSettings">tnum</item>
