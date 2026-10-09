@@ -23,6 +23,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * Every screen and every service calls {@link #use} before it shows something.
  */
 public final class AppLanguage {
+    private static final char LEFT_TO_RIGHT = '\u2066';
+    private static final char END = '\u2069';
+
     private static volatile AppLanguage now = new AppLanguage(Locale.US, "kg", "lb", "cm", "in");
     private static volatile Locale region = Locale.US;
 
@@ -80,6 +83,11 @@ public final class AppLanguage {
     static String number(String pattern, double value) {
         return now.numbers.computeIfAbsent(pattern,
                 text -> new DecimalFormat(text, DecimalFormatSymbols.getInstance(now.locale))).format(value);
+    }
+
+    /** "+0.6" and "8–12" keep their order inside a line that is read from right to left. */
+    static String leftToRight(String numbers) {
+        return rightToLeft() ? LEFT_TO_RIGHT + numbers + END : numbers;
     }
 
     /** The sign in front of a number that has its unit already: "+" and "2.5 kg". */

@@ -196,6 +196,9 @@ public class CheckInActivity extends BaseActivity {
 
     private void renderUrgent() {
         urgentHolder.removeAllViews();
+        if (Boolean.TRUE.equals(yesNoAnswer(acute))) {
+            urgentHolder.addView(HealthNotices.urgent(this));
+        }
     }
 
     private void soreGroup(LinearLayout content, int title, MuscleGroup[] muscles, List<String> sore) {

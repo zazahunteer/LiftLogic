@@ -115,6 +115,12 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false" />
 
+        <!-- Readiness details, the food of the day, and where the health data comes from. -->
+        <activity
+            android:name=".ui.ReadinessActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:exported="false" />
+
         <!-- Rest timer between sets. Runs as a foreground service with a notification. -->
         <service
             android:name=".background.RestTimerService"
