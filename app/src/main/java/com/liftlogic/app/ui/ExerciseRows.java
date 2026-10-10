@@ -136,4 +136,12 @@ public final class ExerciseRows {
                 return context.getString(R.string.gx_situational);
         }
     }
+
+    /** "Strong match · Same knee-dominant squat pattern", the label with its first reason or difference. */
+    public static String candidateLine(Context context, ExerciseFit.Candidate candidate) {
+        ExerciseFit.Note reason = !candidate.reasons.isEmpty() ? candidate.reasons.get(0)
+                : !candidate.differences.isEmpty() ? candidate.differences.get(0) : null;
+        String label = label(context, candidate.label);
+        return reason == null ? label : context.getString(R.string.gx_rating_line, label, Labels.of(context, reason));
+    }
 }

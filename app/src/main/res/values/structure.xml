@@ -52,6 +52,7 @@
     <plurals name="ux_completed_workouts"><item quantity="one">%d completed workout</item><item quantity="other">%d completed workouts</item></plurals>
     <string name="ux_prescription_details">Why this target</string>
     <string name="ux_already_saved">This set is already saved. Open the recorded set to edit it.</string>
+    <string name="ux_sleep_target">Sleep target</string>
     <string name="ux_completed_today">Completed today</string>
     <string name="ux_view_summary">View summary</string>
     <string name="ux_goal_muscle">Muscle gain</string>

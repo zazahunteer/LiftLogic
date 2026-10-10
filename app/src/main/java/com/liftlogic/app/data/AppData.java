@@ -1,8 +1,11 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.ExerciseCatalog;
+import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,7 +21,7 @@ import java.util.Set;
  * so the memory and the cloud always hold the same thing.
  * <p>
  * {@link DataSync} loads the data and brings the changes of other devices. The parts that
- * have their own rules are in {@link PlanStore}, {@link GymStore}, the day store,
+ * have their own rules are in {@link PlanStore}, {@link GymStore}, {@link DayStore},
  * {@link StrengthRecords} and the health memory.
  */
 public final class AppData {
@@ -27,12 +30,14 @@ public final class AppData {
     private UserProfile profile;
     /** Newest first. */
     private final List<Workout> workouts = new ArrayList<>();
+    private ReadinessSnapshot readiness = ReadinessSnapshot.empty();
     private final Set<Runnable> observers = new HashSet<>();
     private boolean notifying;
 
     private final DataSync sync = new DataSync(this);
     private final PlanStore plans = new PlanStore(this);
     private final GymStore gyms = new GymStore(this);
+    private final DayStore days = new DayStore(this);
     private StrengthRecords strength = new StrengthRecords(null);
     private AuthRepository auth;
     private GroupRepository groups;
@@ -90,6 +95,10 @@ public final class AppData {
         return gyms;
     }
 
+    public DayStore days() {
+        return days;
+    }
+
     public StrengthRecords strength() {
         return strength;
     }
@@ -97,6 +106,10 @@ public final class AppData {
     /** The profile and gym documents of the signed-in user, or null when nobody is signed in. */
     UserRepository users() {
         return stores == null ? null : stores.users;
+    }
+
+    DayLogRepository dayRepository() {
+        return stores.days;
     }
 
     /** Something was written, so an answer of the server from before it is too old. */
@@ -201,6 +214,22 @@ public final class AppData {
         return null;
     }
 
+    /** The exercises of the open workout, or of the next plan day when none is open. */
+    public List<String> exercisesOfToday() {
+        Workout active = activeWorkout();
+        if (active != null) {
+            return new ArrayList<>(active.getExerciseOrder());
+        }
+        List<String> ids = new ArrayList<>();
+        DayPlan next = profile == null ? null : profile.nextDay();
+        if (next != null) {
+            for (PlannedExercise planned : next.getExercises()) {
+                ids.add(planned.getExerciseId());
+            }
+        }
+        return ids;
+    }
+
     public String newWorkoutId() {
         return stores.workouts.newId();
     }
@@ -268,5 +297,13 @@ public final class AppData {
     /** The line of this user in the table of a group. */
     public GroupMember groupRow() {
         return GroupMember.of(auth().uid(), profile, workouts, LocalDate.now());
+    }
+
+    public ReadinessSnapshot getReadiness() {
+        return readiness;
+    }
+
+    public void setReadiness(ReadinessSnapshot readiness) {
+        this.readiness = readiness;
     }
 }

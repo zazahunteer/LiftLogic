@@ -31,6 +31,20 @@
         android:layout_marginEnd="@dimen/screen_margin"
         android:layout_marginBottom="@dimen/space_m" />
 
+    <!-- Reported pain: stays above the list for the whole workout -->
+    <TextView
+        android:id="@+id/painNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:layout_marginBottom="@dimen/space_s"
+        android:background="@drawable/bg_group"
+        android:padding="@dimen/space_m"
+        android:textAppearance="@style/Text.Secondary"
+        android:textColor="@color/text"
+        android:visibility="gone" />
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

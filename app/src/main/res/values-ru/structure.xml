@@ -63,6 +63,7 @@
     </plurals>
     <string name="ux_prescription_details">Почему такая цель</string>
     <string name="ux_already_saved">Этот подход уже сохранён. Откройте записанный подход, чтобы изменить его.</string>
+    <string name="ux_sleep_target">Цель по сну</string>
     <string name="ux_completed_today">Сделано сегодня</string>
     <string name="ux_view_summary">Посмотреть итоги</string>
     <string name="ux_goal_muscle">Рост мышц</string>

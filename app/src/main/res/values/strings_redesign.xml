@@ -12,6 +12,8 @@
     <string name="rd_rest_day">Rest day</string>
     <string name="rd_next_session">Next: %1$s · %2$s</string>
     <string name="rd_train_anyway">Train anyway</string>
+    <string name="rd_recovery_score">%1$d · %2$s</string>
+    <string name="rd_recovery_manual">Checked in</string>
     <string name="rd_this_week">This week</string>
     <string name="rd_week_none">No workouts yet</string>
 

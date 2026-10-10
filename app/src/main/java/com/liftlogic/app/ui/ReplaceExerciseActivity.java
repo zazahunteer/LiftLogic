@@ -67,6 +67,7 @@ public class ReplaceExerciseActivity extends BaseActivity {
     private EditText search;
     private ChipGroup equipmentGroup;
     private boolean showAllClosest;
+    private boolean showOthers;
 
     public static Intent forWorkout(Context context, String exerciseId) {
         return new Intent(context, ReplaceExerciseActivity.class)
@@ -209,6 +210,9 @@ public class ReplaceExerciseActivity extends BaseActivity {
             Rows.section(results, getString(R.string.gx_closest));
             LinearLayout group = Rows.group(results);
             int shown = showAllClosest ? closest.size() : Math.min(CLOSEST_SHOWN, closest.size());
+            for (int i = 0; i < shown; i++) {
+                addCandidate(group, closest.get(i));
+            }
             if (shown < closest.size()) {
                 Rows.add(group, 0, getString(R.string.gx_show_more, closest.size() - shown), null, null, () -> {
                     showAllClosest = true;
@@ -219,9 +223,16 @@ public class ReplaceExerciseActivity extends BaseActivity {
         if (!others.isEmpty()) {
             Rows.section(results, getString(R.string.gx_other_options));
             LinearLayout group = Rows.group(results);
-            Rows.add(group, 0, getString(R.string.gx_show_more, others.size()), null, null, () -> {
+            if (showOthers) {
+                for (ExerciseFit.Candidate candidate : others) {
+                    addCandidate(group, candidate);
+                }
+            } else {
+                Rows.add(group, 0, getString(R.string.gx_show_more, others.size()), null, null, () -> {
+                    showOthers = true;
                     renderResults();
-            });
+                });
+            }
         }
     }
 
@@ -229,8 +240,17 @@ public class ReplaceExerciseActivity extends BaseActivity {
     private List<ExerciseFit.Candidate> withoutPainFirst(List<ExerciseFit.Candidate> ranked) {
         List<ExerciseFit.Candidate> free = new ArrayList<>();
         List<ExerciseFit.Candidate> marked = new ArrayList<>();
+        for (ExerciseFit.Candidate candidate : ranked) {
+            (painMark(candidate.exercise) == null ? free : marked).add(candidate);
+        }
         free.addAll(marked);
         return free;
+    }
+
+    /** Only for a workout: a plan is written for weeks, not for today's pain. */
+    private String painMark(Exercise exercise) {
+        return MODE_WORKOUT.equals(mode)
+                ? PainText.mark(this, exercise, AppData.get().getReadiness().painAreas) : null;
     }
 
     private void renderSearch(String query, List<ExerciseFit.Candidate> ranked, Set<String> blocked,
@@ -240,6 +260,7 @@ public class ReplaceExerciseActivity extends BaseActivity {
         Set<String> listed = new HashSet<>();
         for (ExerciseFit.Candidate candidate : ranked) {
             if (ExerciseWords.matches(this, candidate.exercise, query)) {
+                addCandidate(group, candidate);
                 listed.add(candidate.exercise.getId());
                 count++;
             }
@@ -269,5 +290,12 @@ public class ReplaceExerciseActivity extends BaseActivity {
             search.setText("");
             ((CompoundButton) equipmentGroup.getChildAt(0)).setChecked(true);
         }));
+    }
+
+    private void addCandidate(LinearLayout group, ExerciseFit.Candidate candidate) {
+        String pain = painMark(candidate.exercise);
+        group.addView(ExerciseRows.create(group, candidate.exercise,
+                pain != null ? pain : ExerciseRows.candidateLine(this, candidate),
+                () -> ReplacePreview.show(this, slot, candidate.exercise, candidate)));
     }
 }

@@ -54,6 +54,7 @@
         <activity android:name=".ui.LoggedExercisesActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
         <activity android:name=".ui.PlanHistoryActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
         <activity android:name=".ui.StrengthRecordActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.CheckInActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <!-- No screen is built again when the phone turns: an open set keeps the numbers that were typed. -->
         <!-- First screen: decides where to go (login, setup or main). -->
         <activity
@@ -111,6 +112,12 @@
             android:exported="false" />
         <activity
             android:name=".ui.ExerciseDetailActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:exported="false" />
+
+        <!-- Readiness details, the food of the day, and where the health data comes from. -->
+        <activity
+            android:name=".ui.ReadinessActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false" />
 

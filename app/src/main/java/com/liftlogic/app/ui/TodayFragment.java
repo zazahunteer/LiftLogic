@@ -6,13 +6,18 @@ import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.readiness.ReadinessSnapshot;
+import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.DayLog;
 import com.liftlogic.app.data.ProgressFilters;
+import com.liftlogic.app.data.health.ReadinessLoader;
 
 /**
  * The first tab. It answers one question first: what is the next step and how
@@ -33,7 +38,9 @@ public class TodayFragment extends Fragment {
     };
 
     private TodayHero hero;
+    private TodayAdvice advice;
     private TodayWeek week;
+    private TodayRows rows;
     private TodayFriends friends;
 
     @Nullable
@@ -42,8 +49,10 @@ public class TodayFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_today, container, false);
         hero = new TodayHero(this, view);
+        advice = new TodayAdvice(this, view);
         week = new TodayWeek((BaseActivity) requireActivity(), view.findViewById(R.id.weekSummary),
                 view.findViewById(R.id.weekStrip), this::openHistory);
+        rows = new TodayRows(this, view.findViewById(R.id.dailyGroup));
         friends = new TodayFriends(this, view.findViewById(R.id.friendsLine));
         return view;
     }
@@ -79,7 +88,32 @@ public class TodayFragment extends Fragment {
 
     private void refresh() {
         ((HeaderHost) requireActivity()).setHeader(getString(R.string.tab_today), Formats.today());
+        // First the answer from what is already in memory, then again when the watch data arrives.
+        ReadinessLoader.compute(AppData.get(), System.currentTimeMillis());
+        // Keeps the shown number with the day (saved only when it changed), also after a
+        // check-in made on the full-height check-in screen.
+        saveReadinessOfToday();
         render();
+    }
+
+    /**
+     * Keeps the number of today with the day, so the history shows what the
+     * user really saw, also after the formula changes. Saved only when it changed.
+     */
+    private void saveReadinessOfToday() {
+        AppData data = AppData.get();
+        ReadinessSnapshot snapshot = data.getReadiness();
+        if (!snapshot.showScore) {
+            return;
+        }
+        DayLog day = data.days().today();
+        if (day.getReadinessRaw() == null || Math.abs(day.getReadinessRaw() - snapshot.rawScore) > 0.5) {
+            day.setReadinessRaw(snapshot.rawScore);
+            day.setReadinessCoverage(snapshot.coverage);
+            day.setReadinessAlgorithm(snapshot.algorithm);
+            day.setReadinessAsOf(snapshot.asOfMillis);
+            data.days().save(day);
+        }
     }
 
     /** Draws everything from the data in memory. */
@@ -88,8 +122,23 @@ public class TodayFragment extends Fragment {
             return;
         }
         hero.render();
+        // One piece of advice at most: how you feel today comes before what the app noticed.
+        boolean advised = advice.render(AppData.get().getReadiness());
+        renderInsight(!advised);
         week.render();
+        rows.render();
         friends.start();
+    }
+
+    /** At most one insight, below the training action. It stays for the day and then rests if ignored. */
+    private void renderInsight(boolean free) {
+        LinearLayout holder = getView().findViewById(R.id.insightLink);
+        holder.removeAllViews();
+        if (!free || AppData.get().activeWorkout() != null) {
+            holder.setVisibility(View.GONE); // during a workout the Resume action needs the space
+            return;
+        }
+        holder.setVisibility(View.VISIBLE);
     }
 
     /** Progress > History at one day. */

@@ -4,9 +4,11 @@ package com.liftlogic.app.data;
 final class Stores {
     final UserRepository users;
     final WorkoutRepository workouts;
+    final DayLogRepository days;
 
     Stores(String uid) {
         users = new UserRepository(uid);
         workouts = new WorkoutRepository(uid);
+        days = new DayLogRepository(uid);
     }
 }

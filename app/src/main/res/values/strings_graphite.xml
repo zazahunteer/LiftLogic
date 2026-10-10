@@ -3,6 +3,7 @@
      strength records, technique, library, nutrition and recovery. -->
 <resources>
     <!-- Shared feedback -->
+    <string name="gx_saved_on_device">Saved on this device</string>
     <string name="gx_couldnt_save">Couldn’t save. Try again.</string>
     <string name="gx_retry">Retry</string>
     <string name="gx_undo">Undo</string>
@@ -18,6 +19,7 @@
     <!-- Exercise content: technique, muscles, evidence -->
     <string name="gx_how_to">How to do it</string>
     <string name="gx_muscles">Muscles</string>
+    <string name="gx_close">Close</string>
     <string name="gx_pattern">Movement</string>
     <string name="gx_equipment">Equipment</string>
     <string name="gx_load_logged">Load you log</string>
@@ -137,8 +139,78 @@
     <string name="gx_cant_remove_logged">It has logged sets, so it stays. Replace it instead to do the rest with another exercise.</string>
 
 
+    <!-- Recovery overview -->
+    <string name="gx_recovery">Recovery</string>
+    <string name="gx_today_date">Today · %1$s</string>
+    <string name="gx_check_in">Answer how you feel</string>
+    <string name="gx_edit_check_in">Change my answers</string>
+    <string name="gx_no_check_in_today">Not answered today</string>
+    <string name="gx_no_check_in_body">Answer a few optional questions to see how today looks. Nothing is filled in for you.</string>
+    <string name="gx_score_of">/ 100</string>
+    <string name="gx_how_calculated">How it’s calculated</string>
+    <string name="gx_how_calculated_intro">The score combines the parts below, each with its weight and how much data it had. A part without data is left out, never counted as zero.</string>
+    <string name="gx_score_parts">Parts of the score</string>
+    <string name="gx_measurements">Measurements</string>
+    <string name="gx_recorded_inputs">Today’s answers</string>
+    <string name="gx_last_check_in_old">You last answered on %1$s. How do you feel today?</string>
+    <string name="gx_checked_in_at">Checked in at %1$s</string>
+    <string name="gx_energy">Energy</string>
+    <string name="gx_fatigue">Fatigue</string>
+    <string name="gx_stress">Stress</string>
+    <string name="gx_sleep">Sleep last night</string>
+    <string name="gx_soreness">Soreness</string>
+    <string name="gx_scale_value">%1$d of 5 · %2$s</string>
+    <string name="gx_not_answered">Not answered</string>
+    <string name="gx_not_recorded">Not recorded</string>
+    <string name="gx_none_reported">None reported</string>
+    <string name="gx_sleep_value">%1$d h %2$02d min</string>
+    <string name="gx_sleep_self">%1$s, entered by you</string>
+    <string name="gx_answer_yes">Yes</string>
+    <string name="gx_answer_no">No</string>
+    <string name="gx_self_report_note">Energy, fatigue, stress and soreness are your own answers. Sleep, heart rate and HRV come from a connected device when there is one. This isn’t a medical assessment or clearance to train.</string>
 
+    <!-- Health exceptions -->
+    <string name="gx_urgent_title">Get urgent help now</string>
+    <string name="gx_urgent_body">You said you have chest pain, fainting or trouble breathing. These can be signs of an emergency. Don’t train. Call your local emergency number or have someone take you to emergency care.</string>
+    <string name="gx_urgent_call">Open the phone dialer</string>
+    <string name="gx_urgent_signs">Emergency warning signs (MedlinePlus)</string>
+    <string name="gx_urgent_review_note">This wording follows MedlinePlus emergency guidance but hasn’t been reviewed by a clinician for LiftLogic. LiftLogic doesn’t know your local emergency number.</string>
+    <string name="gx_ill_title">You said you feel ill</string>
+    <string name="gx_pain_title">You reported new or unusual pain</string>
+    <string name="gx_pain_body">Don’t train through it. Pain in a joint or an injury is different from usual muscle soreness.</string>
 
+    <!-- Daily check-in -->
+    <string name="gx_check_in_title">How do you feel?</string>
+    <string name="gx_q_energy">How much energy do you have?</string>
+    <string name="gx_q_fatigue">How tired are your muscles and body?</string>
+    <string name="gx_q_stress">How stressed do you feel?</string>
+    <string name="gx_energy_low">1 empty</string>
+    <string name="gx_energy_high">5 full of energy</string>
+    <string name="gx_fatigue_low">1 fresh</string>
+    <string name="gx_fatigue_high">5 worn out</string>
+    <string name="gx_stress_low">1 calm</string>
+    <string name="gx_stress_high">5 very stressed</string>
+    <string name="gx_clear_answer">Clear</string>
+    <string name="gx_scale_word_1">very low</string>
+    <string name="gx_scale_word_2">low</string>
+    <string name="gx_scale_word_3">medium</string>
+    <string name="gx_scale_word_4">high</string>
+    <string name="gx_scale_word_5">very high</string>
+    <string name="gx_scale_button">%1$s, %2$d of 5</string>
+    <string name="gx_sleep_question">How long did you sleep last night?</string>
+    <string name="gx_less_sleep">15 minutes less</string>
+    <string name="gx_more_sleep">15 minutes more</string>
+    <string name="gx_sore_question">Any muscles still sore from training?</string>
+    <string name="gx_no_soreness">No soreness</string>
+    <string name="gx_upper_body">Upper body</string>
+    <string name="gx_lower_body">Lower body</string>
+    <string name="gx_trunk">Trunk</string>
+    <string name="gx_health_checks">Health checks</string>
+    <string name="gx_q_pain">New or unusual pain in a joint, or an injury?</string>
+    <string name="gx_q_ill">Do you feel ill, for example with a fever?</string>
+    <string name="gx_q_acute">Chest pain, fainting or trouble breathing right now?</string>
+    <string name="gx_check_in_saved">Saved</string>
+    <string name="gx_discard_check_in">Discard your answers?</string>
 
     <!-- exercise detail, media stage, muscle panel -->
     <string name="gx_expanded">Expanded</string>

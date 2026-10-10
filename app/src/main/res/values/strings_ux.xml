@@ -82,6 +82,7 @@
     <string name="replace_plan_too">Replace in the plan too</string>
     <string name="pictures_more">+%1$d</string>
     <string name="empty_workout">Empty workout</string>
+    <string name="feel_seconds">20 sec</string>
     <string name="forgotten_card">Unfinished workout from %1$s</string>
     <string name="forgotten_save">Finish and save</string>
     <string name="no_plan_meta">Three short questions, then your plan is ready</string>
@@ -143,6 +144,7 @@
     <string name="record_from_workout">From a workout</string>
     <string name="record_added">Added by you</string>
     <string name="result_change">%1$s: %2$s</string>
+    <string name="feel_done">Done</string>
     <string name="google_link_note">Sign in with Google next time. Your account and history stay the same.</string>
     <string name="google_only_sign_in">Google only signs you in. It gives LiftLogic no access to your watch, health data or calendar.</string>
 </resources>

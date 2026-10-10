@@ -107,6 +107,57 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- A suggestion for today's workout. Nothing changes until the user agrees. -->
+        <LinearLayout
+            android:id="@+id/adviceBlock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:background="@drawable/bg_group"
+            android:orientation="vertical"
+            android:padding="@dimen/card_padding"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/adviceText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/Text.Secondary"
+                android:textColor="@color/text" />
+
+            <LinearLayout
+                android:id="@+id/adviceActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:layout_marginBottom="-8dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/adviceApply"
+                    style="@style/Button.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-12dp"
+                    android:text="@string/advice_apply" />
+
+                <Button
+                    android:id="@+id/adviceKeep"
+                    style="@style/Button.Ghost.Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/advice_keep" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- One understated personal insight below the training action; filled in code. -->
+        <LinearLayout
+            android:id="@+id/insightLink"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:orientation="vertical"
+            android:visibility="gone" />
 
         <!-- This week. A tap on a day opens Progress > History at that day. -->
         <LinearLayout
@@ -151,6 +202,14 @@
                 android:paddingStart="@dimen/space_xs"
                 android:paddingEnd="@dimen/space_xs" />
         </LinearLayout>
+
+        <!-- Food, how you feel and the body weight, one row each, added from code -->
+        <LinearLayout
+            android:id="@+id/dailyGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:orientation="vertical" />
 
         <!-- Friends: one quiet line, only for people who are in a group -->
         <LinearLayout

@@ -5,9 +5,11 @@ import android.widget.LinearLayout;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.Gson;
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.PainGuide;
 import com.liftlogic.app.core.engine.QuickReplacement;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.Prescription;
 import com.liftlogic.app.core.model.Workout;
@@ -79,6 +81,11 @@ final class QuickReplaceSheet {
     private static Set<String> blocked(Workout workout, Exercise current) {
         Set<String> blocked = new HashSet<>(AppData.get().getProfile().getExcludedExercises());
         blocked.addAll(workout.getExerciseOrder());
+        for (Exercise exercise : ExerciseCatalog.all()) {
+            if (!PainGuide.loaded(exercise, AppData.get().getReadiness().painAreas).isEmpty()) {
+                blocked.add(exercise.getId());
+            }
+        }
         blocked.remove(current.getId());
         return blocked;
     }

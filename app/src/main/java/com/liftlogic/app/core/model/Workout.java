@@ -291,6 +291,10 @@ public class Workout {
         return readinessScore;
     }
 
+    public void setReadinessScore(int readinessScore) {
+        this.readinessScore = readinessScore;
+    }
+
     public List<SetEntry> getSets() {
         return sets;
     }
