@@ -313,6 +313,9 @@
     <string name="name_and_unit">%1$s, %2$s</string>
     <string name="number_range">Enter a number from %1$s to %2$s</string>
     <string name="reason_as_written">As written in your plan.</string>
+    <string name="advice_apply">Apply to today</string>
+    <string name="advice_keep">Keep the plan</string>
+    <string name="advice_undo">Undo</string>
 
     <!-- ===== Version 2: check-in ===== -->
     <string name="check_in_ill">I feel ill</string>
@@ -404,6 +407,12 @@
     <plurals name="gap_days">
         <item quantity="one">Keep rating your workouts. The score can appear in about %1$d day.</item>
         <item quantity="other">Keep rating your workouts. The score can appear in about %1$d days.</item>
+    </plurals>
+    <string name="gap_today_sleep">Checked in · add your sleep</string>
+    <string name="gap_today_rate">Checked in · rate your last workout</string>
+    <plurals name="gap_today_days">
+        <item quantity="one">Checked in · score in about %1$d day</item>
+        <item quantity="other">Checked in · score in about %1$d days</item>
     </plurals>
 
     <!-- Notifications -->

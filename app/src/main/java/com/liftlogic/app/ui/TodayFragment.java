@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,7 +38,9 @@ public class TodayFragment extends Fragment {
     };
 
     private TodayHero hero;
+    private TodayAdvice advice;
     private TodayWeek week;
+    private TodayRows rows;
     private TodayFriends friends;
 
     @Nullable
@@ -46,8 +49,10 @@ public class TodayFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_today, container, false);
         hero = new TodayHero(this, view);
+        advice = new TodayAdvice(this, view);
         week = new TodayWeek((BaseActivity) requireActivity(), view.findViewById(R.id.weekSummary),
                 view.findViewById(R.id.weekStrip), this::openHistory);
+        rows = new TodayRows(this, view.findViewById(R.id.dailyGroup));
         friends = new TodayFriends(this, view.findViewById(R.id.friendsLine));
         return view;
     }
@@ -117,8 +122,23 @@ public class TodayFragment extends Fragment {
             return;
         }
         hero.render();
+        // One piece of advice at most: how you feel today comes before what the app noticed.
+        boolean advised = advice.render(AppData.get().getReadiness());
+        renderInsight(!advised);
         week.render();
+        rows.render();
         friends.start();
+    }
+
+    /** At most one insight, below the training action. It stays for the day and then rests if ignored. */
+    private void renderInsight(boolean free) {
+        LinearLayout holder = getView().findViewById(R.id.insightLink);
+        holder.removeAllViews();
+        if (!free || AppData.get().activeWorkout() != null) {
+            holder.setVisibility(View.GONE); // during a workout the Resume action needs the space
+            return;
+        }
+        holder.setVisibility(View.VISIBLE);
     }
 
     /** Progress > History at one day. */

@@ -275,6 +275,9 @@
     <string name="name_and_unit">%1$s, %2$s</string>
     <string name="number_range">Введите число от %1$s до %2$s</string>
     <string name="reason_as_written">Как записано в вашем плане.</string>
+    <string name="advice_apply">Применить сегодня</string>
+    <string name="advice_keep">Оставить план</string>
+    <string name="advice_undo">Вернуть</string>
     <string name="check_in_ill">Я плохо себя чувствую, болею</string>
     <string name="check_in_acute">Боль в груди, обморок или трудно дышать</string>
     <string name="readiness_title_symptoms">Сначала обратитесь к врачу</string>
@@ -360,6 +363,14 @@
         <item quantity="few">Продолжайте оценивать тренировки. Оценка может появиться примерно через %1$d\u00A0дня.</item>
         <item quantity="many">Продолжайте оценивать тренировки. Оценка может появиться примерно через %1$d\u00A0дней.</item>
         <item quantity="other">Продолжайте оценивать тренировки. Оценка может появиться примерно через %1$d\u00A0дня.</item>
+    </plurals>
+    <string name="gap_today_sleep">Ответ записан · добавьте сон</string>
+    <string name="gap_today_rate">Ответ записан · оцените прошлую тренировку</string>
+    <plurals name="gap_today_days">
+        <item quantity="one">Ответ записан · оценка примерно через %1$d\u00A0день</item>
+        <item quantity="few">Ответ записан · оценка примерно через %1$d\u00A0дня</item>
+        <item quantity="many">Ответ записан · оценка примерно через %1$d\u00A0дней</item>
+        <item quantity="other">Ответ записан · оценка примерно через %1$d\u00A0дня</item>
     </plurals>
     <string name="notify_title">Включить уведомления?</string>
     <string name="notify_why_rest">LiftLogic показывает отсчёт отдыха в уведомлении: его видно на заблокированном экране и в других приложениях.</string>
