@@ -153,7 +153,8 @@ final class SessionSetup {
                 note = screen.getString(R.string.gx_replaced_from,
                         replaced == null ? workout.getSubstitutions().get(id) : ExerciseWords.name(screen, replaced));
             }
-            rows.add(new WorkoutRow(exercise, target, TargetBasis.of(exercise, target, history), note, null));
+            rows.add(new WorkoutRow(exercise, target, TargetBasis.of(exercise, target, history), note,
+                    PainText.mark(screen, exercise, painful)));
             SessionTargets.remember(workout, target);
         }
         return rows;

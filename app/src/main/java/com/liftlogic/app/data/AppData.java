@@ -1,6 +1,8 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.ExerciseCatalog;
+import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot;
@@ -210,6 +212,22 @@ public final class AppData {
             }
         }
         return null;
+    }
+
+    /** The exercises of the open workout, or of the next plan day when none is open. */
+    public List<String> exercisesOfToday() {
+        Workout active = activeWorkout();
+        if (active != null) {
+            return new ArrayList<>(active.getExerciseOrder());
+        }
+        List<String> ids = new ArrayList<>();
+        DayPlan next = profile == null ? null : profile.nextDay();
+        if (next != null) {
+            for (PlannedExercise planned : next.getExercises()) {
+                ids.add(planned.getExerciseId());
+            }
+        }
+        return ids;
     }
 
     public String newWorkoutId() {

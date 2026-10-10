@@ -176,6 +176,8 @@
     <string name="gx_urgent_signs">Emergency warning signs (MedlinePlus)</string>
     <string name="gx_urgent_review_note">This wording follows MedlinePlus emergency guidance but hasn’t been reviewed by a clinician for LiftLogic. LiftLogic doesn’t know your local emergency number.</string>
     <string name="gx_ill_title">You said you feel ill</string>
+    <string name="gx_pain_title">You reported new or unusual pain</string>
+    <string name="gx_pain_body">Don’t train through it. Pain in a joint or an injury is different from usual muscle soreness.</string>
 
     <!-- Daily check-in -->
     <string name="gx_check_in_title">How do you feel?</string>

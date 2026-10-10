@@ -19,6 +19,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.model.BodyArea;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.readiness.CheckIn;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot;
@@ -140,6 +141,10 @@ public class CheckInActivity extends BaseActivity {
         painPlace = PageUi.column(this);
         painPlace.addView(PageUi.text(this, getString(R.string.pain_question), R.style.Text_Caption));
         painAreas = new ChipGroup(this);
+        for (BodyArea area : BodyArea.values()) {
+            Chips.add(painAreas, PainText.area(this, area), area.name(),
+                    old != null && old.getPainAreas().contains(area.name()));
+        }
         painPlace.addView(painAreas);
         content.addView(painPlace);
         pain.addOnButtonCheckedListener((group, id, checked) -> renderPainPlace());

@@ -316,8 +316,11 @@
     <string name="advice_apply">Apply to today</string>
     <string name="advice_keep">Keep the plan</string>
     <string name="advice_undo">Undo</string>
+    <string name="advice_applied">Applied to the workout of today.</string>
+    <string name="advice_locked">Only you change your plan, so the app leaves it as it is.</string>
 
     <!-- ===== Version 2: check-in ===== -->
+    <string name="check_in_pain">New or unusual pain</string>
     <string name="check_in_ill">I feel ill</string>
     <string name="check_in_acute">Chest pain, fainting or trouble breathing</string>
 
@@ -432,6 +435,21 @@
 
     <!-- Reported pain -->
     <string name="pain_question">Where does it hurt?</string>
+    <string name="area_neck">Neck</string>
+    <string name="area_shoulder">Shoulder</string>
+    <string name="area_elbow">Elbow</string>
+    <string name="area_wrist">Wrist or hand</string>
+    <string name="area_lower_back">Lower back</string>
+    <string name="area_hip">Hip</string>
+    <string name="area_knee">Knee</string>
+    <string name="area_ankle">Ankle or foot</string>
+    <string name="pain_marked">You reported pain: %1$s. These exercises load it: %2$s. Swap or skip them today.</string>
+    <string name="pain_nothing_marked">You reported pain: %1$s. Nothing planned here clearly loads it, but stop any exercise that hurts.</string>
+    <string name="pain_no_place">You reported pain. Leave out everything that loads the sore place. Add the place in “How do you feel?” to see which exercises that is.</string>
+    <string name="pain_doctor">If the pain is strong or does not go away, see a doctor.</string>
+    <string name="pain_exercise">Loads the place that hurts: %1$s</string>
+    <string name="pain_workout">You reported pain: %1$s. Exercises that load it are marked. Swap or skip them, and stop if anything hurts.</string>
+    <string name="pain_workout_no_place">You reported pain. Swap or skip everything that loads the sore place, and stop if anything hurts.</string>
     <string name="skip_exercise">Skip today</string>
     <string name="exercise_skipped">Exercise skipped</string>
     <string name="group_no_plan">%1$s · nothing to compare this week</string>

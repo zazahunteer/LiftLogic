@@ -342,8 +342,9 @@ public class WorkoutActivity extends BaseActivity {
     }
 
     private void buildRows() {
+        List<BodyArea> painful = showPain();
         rows.clear();
-        rows.addAll(setup.rows(workout, gym, new ArrayList<>()));
+        rows.addAll(setup.rows(workout, gym, painful));
         orderShown = new ArrayList<>(workout.getExerciseOrder());
         findViewById(R.id.emptyText).setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
     }
@@ -357,6 +358,8 @@ public class WorkoutActivity extends BaseActivity {
         List<BodyArea> painful = new ArrayList<>(readiness.painAreas);
         TextView notice = findViewById(R.id.painNotice);
         notice.setVisibility(readiness.has(ReadinessSnapshot.Reason.PAIN) ? View.VISIBLE : View.GONE);
+        notice.setText(painful.isEmpty() ? getString(R.string.pain_workout_no_place)
+                : getString(R.string.pain_workout, PainText.areas(this, painful)));
         return painful;
     }
 

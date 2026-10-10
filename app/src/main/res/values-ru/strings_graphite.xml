@@ -160,6 +160,8 @@
     <string name="gx_urgent_signs">Признаки неотложного состояния (MedlinePlus)</string>
     <string name="gx_urgent_review_note">Текст основан на рекомендациях MedlinePlus, но врач его для LiftLogic не проверял. LiftLogic не знает местный номер скорой помощи.</string>
     <string name="gx_ill_title">Вы отметили, что болеете</string>
+    <string name="gx_pain_title">Вы отметили новую или необычную боль</string>
+    <string name="gx_pain_body">Не тренируйтесь через неё. Боль в суставе или травма отличается от обычной боли в мышцах.</string>
     <string name="gx_check_in_title">Как вы себя чувствуете?</string>
     <string name="gx_q_energy">Сколько у вас энергии?</string>
     <string name="gx_q_fatigue">Насколько устали мышцы и тело?</string>

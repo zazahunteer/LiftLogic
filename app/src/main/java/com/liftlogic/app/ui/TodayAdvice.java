@@ -60,6 +60,15 @@ final class TodayAdvice {
         boolean changesWorkout = advisor.adviceFor(level) != null;
         boolean locked = data.getProfile().planLocked();
         boolean applied = log != null && level.name().equals(log.getAdaptation());
+        String text = !pain ? ReadinessText.advice(today.requireContext(), level)
+                : PainText.advice(today.requireContext(), snapshot, data.exercisesOfToday())
+                        + (changesWorkout ? "\n\n" + ReadinessText.advice(today.requireContext(), level) : "");
+        if (changesWorkout && locked) {
+            text += " " + today.getString(R.string.advice_locked);
+        } else if (applied) {
+            text += " " + today.getString(R.string.advice_applied);
+        }
+        adviceText.setText(text);
         if (urgent) {
             showUrgentAction();
             return true;

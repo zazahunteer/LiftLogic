@@ -9,6 +9,7 @@ import android.widget.TextView;
 import androidx.core.view.ViewCompat;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.model.BodyArea;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.core.readiness.CheckIn;
@@ -79,6 +80,11 @@ public class ReadinessActivity extends BaseActivity {
             if (snapshot.has(Reason.ILLNESS)) {
                 content.addView(HealthNotices.warning(this, getString(R.string.gx_ill_title),
                         getString(R.string.advice_skip_heavy)));
+            }
+            if (snapshot.has(Reason.PAIN)) {
+                content.addView(HealthNotices.warning(this, getString(R.string.gx_pain_title),
+                        getString(R.string.gx_pain_body) + "\n\n"
+                                + PainText.advice(this, snapshot, AppData.get().exercisesOfToday())));
             }
         }
 
@@ -175,6 +181,9 @@ public class ReadinessActivity extends BaseActivity {
                 null);
         Rows.add(group, 0, getString(R.string.gx_soreness), null, soreText(checkIn), null);
         if (checkIn != null) {
+            List<BodyArea> areas = BodyArea.fromNames(checkIn.getPainAreas());
+            Rows.add(group, 0, getString(R.string.check_in_pain), areas.isEmpty() ? null : PainText.areas(this, areas),
+                    check(checkIn.answer(CheckIn.CHECK_PAIN, checkIn.isPain())), null);
             Rows.add(group, 0, getString(R.string.check_in_ill), null,
                     check(checkIn.answer(CheckIn.CHECK_ILL, checkIn.isIll())), null);
             Rows.add(group, 0, getString(R.string.check_in_acute), null,
