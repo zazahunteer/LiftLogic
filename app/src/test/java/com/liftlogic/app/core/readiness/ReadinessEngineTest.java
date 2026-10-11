@@ -265,6 +265,13 @@ public class ReadinessEngineTest {
     }
 
     @Test
+    public void zeroHrvIsNotData() {
+        ReadinessEngine.Input in = withBaseline(21, 50, 55);
+        in.days.add(day(0, null, 0.0, null));
+        assertNull(engine.compute(in).hrvScore);
+    }
+
+    @Test
     public void illDaysAreNotPartOfTheNorm() {
         ReadinessEngine.Input in = withBaseline(7, 50, 55);
         in.days.get(0).excludedFromBaseline = true;

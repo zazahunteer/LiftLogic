@@ -51,7 +51,7 @@ public class DayMetrics {
 
     /** A zero or impossible HRV is not data. */
     public boolean hasValidHrv() {
-        return hrvMs != null && hrvMs <= ReadinessConfig.HRV_MAX_MS;
+        return hrvMs != null && hrvMs > 0 && hrvMs <= ReadinessConfig.HRV_MAX_MS;
     }
 
     public boolean hasValidRestingHr() {
