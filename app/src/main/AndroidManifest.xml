@@ -28,6 +28,8 @@
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
+        <!-- Only to show the name of an app that wrote a reading ("Samsung Health") and to open it. -->
+        <package android:name="com.google.android.apps.healthdata" />
     </queries>
 
     <application
@@ -120,6 +122,22 @@
             android:name=".ui.ReadinessActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false" />
+
+        <!-- Explains why the app reads health data. Android opens it from the permission screen. -->
+        <activity
+            android:name=".ui.PermissionsRationaleActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:exported="false" />
+        <activity-alias
+            android:name="ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".ui.PermissionsRationaleActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
 
         <!-- Rest timer between sets. Runs as a foreground service with a notification. -->
         <service

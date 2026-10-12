@@ -243,6 +243,10 @@
     <!-- AI coach -->
     <string name="accepted">Done</string>
 
+    <!-- Health permissions screen -->
+    <string name="health_title">Why LiftLogic uses health data</string>
+    <string name="health_text">LiftLogic reads sleep, resting heart rate and heart rate variability from Health Connect, and the weight of a scale app and the day totals of a food app when you choose one. If you allow it on its own switch, it also reads your heart rate during a workout, to show the average and the highest value, and runs and other activities, to list them in History.\n\nLiftLogic writes only one thing, and only after you turn on “Share my workouts”: the name, start and end of the workouts you finish.\n\nThe app uses them for your recovery score, your weight and the food of the day. The numbers that are read stay on your phone. Only the recovery score of the day, which is worked out from them, is saved with your account. Nothing is sent to your group.\n\nNothing that is read from Health Connect is sent to an AI service, and neither is the recovery score. The AI coach can get only what you entered in LiftLogic yourself, and only the kinds of data you allow in Coach.\n\nYou can take the permission back at any time in the phone settings. The app keeps working without it.</string>
+
     <!-- ===== Redesign: shared ===== -->
     <string name="content_share">Share the invite code</string>
     <string name="loading_timeout">This is taking longer than usual. Check the internet and try again.</string>

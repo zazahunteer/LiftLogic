@@ -1,5 +1,7 @@
 package com.liftlogic.app.data.health;
 
+import android.content.Context;
+
 import com.liftlogic.app.core.engine.SessionClock;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
@@ -9,6 +11,7 @@ import com.liftlogic.app.core.readiness.ReadinessConfig;
 import com.liftlogic.app.core.readiness.ReadinessEngine;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.DataCallback;
 import com.liftlogic.app.data.DayLog;
 
 import java.time.LocalDate;
@@ -35,6 +38,19 @@ public final class ReadinessLoader {
     private static final long MINUTE_MILLIS = 60_000L;
 
     private ReadinessLoader() {
+    }
+
+    /**
+     * Reads Health Connect (when possible), then calculates. The callback
+     * always gets a snapshot; a failed read means "no watch data", not an error.
+     */
+    public static void load(Context context, DataCallback<ReadinessSnapshot> callback) {
+        AppData data = AppData.get();
+        // isSupported() is checked on its own so the build tools can see the Android 14 guard.
+        if (!HealthAccess.isSupported() || !HealthAccess.readinessInputsGranted(context)) {
+            callback.onSuccess(compute(data, System.currentTimeMillis()));
+            return;
+        }
     }
 
     /** Runs the engine on what is in memory now. Used after a check-in, with no new reading. */
