@@ -150,6 +150,7 @@
     <string name="gx_not_recorded">Не записано</string>
     <string name="gx_none_reported">Не отмечена</string>
     <string name="gx_sleep_value">%1$d ч %2$02d мин</string>
+    <string name="gx_sleep_device">%1$s ч, с прибора</string>
     <string name="gx_sleep_self">%1$s, введено вами</string>
     <string name="gx_answer_yes">Да</string>
     <string name="gx_answer_no">Нет</string>

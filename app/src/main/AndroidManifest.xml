@@ -19,6 +19,10 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Keeps the rest countdown exact while the screen is off. Granted without a question. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Health Connect (Android 14+): data of the fitness band for the readiness score. -->
+    <uses-permission android:name="android.permission.health.READ_SLEEP" />
+    <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE_VARIABILITY" />
 
     <!-- Other apps this app talks to: text to speech, speech recognition, camera. -->
     <queries>

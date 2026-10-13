@@ -13,6 +13,7 @@ import com.liftlogic.app.core.model.BodyArea;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.core.readiness.CheckIn;
+import com.liftlogic.app.core.readiness.DayMetrics;
 import com.liftlogic.app.core.readiness.ReadinessConfig;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot.Component;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot.Reason;
@@ -211,6 +212,13 @@ public class ReadinessActivity extends BaseActivity {
     }
 
     private String sleepText(DayLog log) {
+        long today = LocalDate.now().toEpochDay();
+        for (DayMetrics day : AppData.get().health().getDays()) {
+            if (day.epochDay == today && day.hasValidSleep() && day.sleepSourceQuality >= ReadinessConfig.SOURCE_DEVICE
+                    && day.sleepMinutes != null) {
+                return getString(R.string.gx_sleep_device, AppLanguage.number("0.0", day.sleepMinutes / 60.0));
+            }
+        }
         if (log != null && log.getManualSleepMinutes() != null) {
             int minutes = log.getManualSleepMinutes();
             return getString(R.string.gx_sleep_self, getString(R.string.gx_sleep_value, minutes / 60, minutes % 60));

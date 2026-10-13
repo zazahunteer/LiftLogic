@@ -48,6 +48,10 @@ public final class ReadinessLoader {
         AppData data = AppData.get();
         // isSupported() is checked on its own so the build tools can see the Android 14 guard.
         if (!HealthAccess.isSupported() || !HealthAccess.readinessInputsGranted(context)) {
+            // Disconnected is not "failed": nothing imported is shown.
+            data.health().setDays(null);
+            data.health().setResult(null);
+            data.health().setFailed(false);
             callback.onSuccess(compute(data, System.currentTimeMillis()));
             return;
         }
@@ -101,6 +105,9 @@ public final class ReadinessLoader {
      */
     private static List<DayMetrics> mergeDays(AppData data, long today) {
         Map<Long, DayMetrics> days = new HashMap<>();
+        for (DayMetrics day : data.health().getDays()) {
+            days.put(day.epochDay, copyOf(day));
+        }
         for (DayLog log : data.days().all().values()) {
             if (today - log.getEpochDay() > DAYS_TO_READ || log.getEpochDay() > today) {
                 continue;

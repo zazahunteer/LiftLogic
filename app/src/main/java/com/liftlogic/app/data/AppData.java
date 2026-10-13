@@ -22,7 +22,7 @@ import java.util.Set;
  * <p>
  * {@link DataSync} loads the data and brings the changes of other devices. The parts that
  * have their own rules are in {@link PlanStore}, {@link GymStore}, {@link DayStore},
- * {@link StrengthRecords} and the health memory.
+ * {@link StrengthRecords} and {@link HealthMemory}.
  */
 public final class AppData {
     private static final AppData INSTANCE = new AppData();
@@ -38,6 +38,7 @@ public final class AppData {
     private final PlanStore plans = new PlanStore(this);
     private final GymStore gyms = new GymStore(this);
     private final DayStore days = new DayStore(this);
+    private final HealthMemory health = new HealthMemory();
     private StrengthRecords strength = new StrengthRecords(null);
     private AuthRepository auth;
     private GroupRepository groups;
@@ -101,6 +102,10 @@ public final class AppData {
 
     public StrengthRecords strength() {
         return strength;
+    }
+
+    public HealthMemory health() {
+        return health;
     }
 
     /** The profile and gym documents of the signed-in user, or null when nobody is signed in. */
