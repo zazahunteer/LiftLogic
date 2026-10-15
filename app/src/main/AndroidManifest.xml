@@ -34,6 +34,15 @@
         </intent>
         <!-- Only to show the name of an app that wrote a reading ("Samsung Health") and to open it. -->
         <package android:name="com.google.android.apps.healthdata" />
+        <package android:name="com.sec.android.app.shealth" />
+        <package android:name="com.withings.wiscale2" />
+        <package android:name="com.fitbit.FitbitMobile" />
+        <package android:name="com.garmin.android.apps.connectmobile" />
+        <package android:name="com.ouraring.oura" />
+        <package android:name="fi.polar.polarflow" />
+        <package android:name="com.whoop.android" />
+        <package android:name="com.huami.watch.hmwatchmanager" />
+        <package android:name="com.google.android.apps.fitness" />
     </queries>
 
     <application
@@ -52,6 +61,7 @@
 
         <activity android:name=".ui.FriendsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.RemindersActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.WatchActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.SignInMethodsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ReplaceExerciseActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ExerciseLibraryActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />

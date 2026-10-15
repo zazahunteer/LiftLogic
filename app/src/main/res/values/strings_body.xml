@@ -9,7 +9,16 @@
     <!-- Entry sheet -->
     <string name="bx_saved">Saved</string>
 
-
+    <!-- Connections -->
+    <string name="bx_status_unavailable">Health Connect isn’t available on this phone. Manual entry works.</string>
+    <string name="bx_status_needs_android">Health Connect is installed, but this version of LiftLogic reads it on Android 14 or newer. Manual entry works.</string>
+    <string name="bx_status_reading">Reading…</string>
+    <string name="bx_status_error">Couldn’t read just now · showing the copy from %1$s</string>
+    <string name="bx_status_error_none">Couldn’t read just now · nothing saved yet</string>
+    <string name="bx_sleep_source_auto">The app with the most nights</string>
+    <string name="bx_kind_sleep">Sleep</string>
+    <string name="bx_kind_rhr">Resting heart rate</string>
+    <string name="bx_kind_hrv">HRV (RMSSD)</string>
 
     <!-- Check-in sleep -->
     <string name="bx_sleep_correct">Correct sleep</string>

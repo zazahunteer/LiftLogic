@@ -74,6 +74,10 @@ public final class Feedback {
     private Feedback() {
     }
 
+    public static void show(Activity activity, Kind kind, @StringRes int text) {
+        show(activity, anchorOf(activity), kind, activity.getString(text), 0, null);
+    }
+
     /**
      * Shows the message at the bottom of the screen, in front of an open sheet.
      *
