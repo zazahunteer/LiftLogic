@@ -65,6 +65,10 @@ public final class SystemBars {
         apply(view, false, true, true);
     }
 
+    public static void padTopAndBottom(View view) {
+        apply(view, true, true, false);
+    }
+
     /**
      * For a scrolling screen with text fields: status bar on top, navigation bar or keyboard below.
      * The keyboard makes the view shorter and does not pad it: a scroll view brings the focused

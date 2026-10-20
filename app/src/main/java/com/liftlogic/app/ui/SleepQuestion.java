@@ -11,8 +11,12 @@ import androidx.annotation.Nullable;
 import com.google.android.material.button.MaterialButton;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.core.readiness.DayMetrics;
+import com.liftlogic.app.core.readiness.ReadinessConfig;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DayLog;
+
+import java.time.LocalDate;
 
 /**
  * Last night in "How do you feel?": the user's own answer, or the night of a watch that can be corrected,
@@ -42,6 +46,8 @@ final class SleepQuestion {
 
     void addTo(LinearLayout content) {
         Rows.section(content, screen.getString(R.string.gx_sleep));
+        DayMetrics device = deviceSleepToday();
+        deviceSleep = device != null;
         Integer typed = day == null ? null : day.getManualSleepMinutes();
         if (!deviceSleep) {
             minutes = typed == null ? -1 : typed;
@@ -175,5 +181,17 @@ final class SleepQuestion {
         clearButton.setVisibility(minutes < 0 ? View.GONE : View.VISIBLE);
         value.setText(minutes < 0 ? screen.getString(R.string.gx_not_recorded)
                 : screen.getString(R.string.gx_sleep_value, minutes / 60, minutes % 60));
+    }
+
+    /** Today's night from a device, or null. */
+    private DayMetrics deviceSleepToday() {
+        long today = LocalDate.now().toEpochDay();
+        for (DayMetrics night : AppData.get().health().getDays()) {
+            if (night.epochDay == today && night.hasValidSleep()
+                    && night.sleepSourceQuality >= ReadinessConfig.SOURCE_DEVICE && night.sleepOrigin != null) {
+                return night;
+            }
+        }
+        return null;
     }
 }

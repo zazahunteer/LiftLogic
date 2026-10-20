@@ -1,3 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-<application android:networkSecurityConfig="@xml/qa_network_security"><profileable android:shell="true" tools:targetApi="29" /></application></manifest>
+<!-- Debug only: lets HealthSeedActivity write synthetic test records into Health Connect. -->
+<uses-permission android:name="android.permission.health.WRITE_WEIGHT" />
+<uses-permission android:name="android.permission.health.WRITE_BODY_FAT" />
+<uses-permission android:name="android.permission.health.WRITE_SLEEP" />
+<uses-permission android:name="android.permission.health.WRITE_NUTRITION" />
+<application android:networkSecurityConfig="@xml/qa_network_security"><profileable android:shell="true" tools:targetApi="29" /><activity android:name=".ui.HealthSeedActivity" tools:targetApi="34" android:exported="true" /></application></manifest>

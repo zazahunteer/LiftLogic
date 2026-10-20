@@ -164,6 +164,7 @@
     <string name="gx_not_recorded">Not recorded</string>
     <string name="gx_none_reported">None reported</string>
     <string name="gx_sleep_value">%1$d h %2$02d min</string>
+    <string name="gx_sleep_device">%1$s h, from your device</string>
     <string name="gx_sleep_self">%1$s, entered by you</string>
     <string name="gx_answer_yes">Yes</string>
     <string name="gx_answer_no">No</string>
