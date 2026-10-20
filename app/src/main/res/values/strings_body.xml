@@ -10,11 +10,18 @@
     <string name="bx_saved">Saved</string>
 
     <!-- Connections -->
+    <string name="bx_connections">Connections</string>
     <string name="bx_status_unavailable">Health Connect isn’t available on this phone. Manual entry works.</string>
     <string name="bx_status_needs_android">Health Connect is installed, but this version of LiftLogic reads it on Android 14 or newer. Manual entry works.</string>
     <string name="bx_status_reading">Reading…</string>
     <string name="bx_status_error">Couldn’t read just now · showing the copy from %1$s</string>
     <string name="bx_status_error_none">Couldn’t read just now · nothing saved yet</string>
+    <string name="bx_last_refresh">Last successful refresh: %1$s</string>
+    <string name="bx_never">never</string>
+    <string name="bx_sync_now">Sync now</string>
+    <string name="bx_manage_access">Manage access in Health Connect</string>
+    <string name="bx_privacy">Privacy</string>
+    <string name="bx_privacy_note">Health Connect data stays on this phone and is not sent to an AI provider. Only the recovery score of the day, which is worked out from it, is saved with your account. What Coach may use from your own entries is a separate choice in Coach.</string>
     <string name="bx_sleep_source_auto">The app with the most nights</string>
     <string name="bx_kind_sleep">Sleep</string>
     <string name="bx_kind_rhr">Resting heart rate</string>

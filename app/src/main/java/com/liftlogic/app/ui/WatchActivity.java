@@ -68,6 +68,10 @@ public class WatchActivity extends SourceActivity {
         }
         addWorkouts(content);
         LinearLayout more = Rows.nextGroup(content);
+        Rows.add(more, 0, getString(R.string.bx_sync_now), refreshed(), null, () -> {
+            read();
+            redraw();
+        });
         if (state == ConnectionState.WORKING) {
             addAppRow(more);
         }
@@ -168,6 +172,12 @@ public class WatchActivity extends SourceActivity {
         List<String> origins = new ArrayList<>(result.sleepDaysBySource.keySet());
         String[] names = new String[origins.size() + 1];
         names[0] = getString(R.string.bx_sleep_source_auto);
+    }
+
+    private String refreshed() {
+        HealthReadResult result = AppData.get().health().getResult();
+        return getString(R.string.bx_last_refresh, result == null || result.cached ? getString(R.string.bx_never)
+                : ConnectionWords.when(this, result.readAtMillis));
     }
 
     /** Two more kinds, each with its own switch and its own question of Android. */

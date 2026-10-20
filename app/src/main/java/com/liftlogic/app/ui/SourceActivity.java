@@ -3,6 +3,7 @@ package com.liftlogic.app.ui;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.health.ConnectionState;
@@ -66,6 +67,9 @@ abstract class SourceActivity extends PageActivity {
 
     /** The state in words, read aloud when it changes. */
     final void addState(LinearLayout content, ConnectionState state, long newest) {
+        TextView view = PageUi.text(this, ConnectionWords.state(this, state, newest), R.style.Text_Section);
+        view.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        content.addView(view);
         if (state == ConnectionState.NEEDS_ANDROID_14) {
             boolean installed = HealthAccess.availability(this) == HealthAccess.Availability.NEEDS_NEWER_ANDROID;
             addNote(content, getString(installed ? R.string.bx_status_needs_android : R.string.bx_status_unavailable));

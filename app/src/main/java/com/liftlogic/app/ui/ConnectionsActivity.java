@@ -1,0 +1,108 @@
+package com.liftlogic.app.ui;
+
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.health.connect.HealthConnectManager;
+import android.widget.LinearLayout;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
+import com.liftlogic.app.R;
+import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.health.HealthAccess;
+
+/**
+ * Account > Connections: the Google account, the watch and the scale, the food app and the calendar, each with one
+ * state. Signing in is not a consent to read anything: every source is allowed on its own page and after a tap.
+ */
+public class ConnectionsActivity extends SourceActivity {
+    /** The first page of Health Connect. The SDK has no name for it. */
+    private static final String HEALTH_CONNECT_HOME = "android.health.connect.action.HEALTH_HOME_SETTINGS";
+
+    private final ActivityResultLauncher<String> sharing =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), allowed -> {
+                showMessage(R.string.share_not_allowed);
+                redraw();
+            });
+    private boolean moreOpen;
+
+    @Override
+    int title() {
+        return R.string.bx_connections;
+    }
+
+    @Override
+    void draw(LinearLayout content) {
+        addNote(content, getString(R.string.conn_intro));
+
+        Rows.section(content, getString(R.string.connections_google));
+        boolean google = AppData.get().auth().isLinked("google.com");
+        Rows.add(Rows.group(content), 0, google ? AppData.get().auth().email() : getString(R.string.conn_google_row), null,
+                getString(google ? R.string.conn_on : R.string.conn_off),
+                () -> startActivity(new Intent(this, SignInMethodsActivity.class)));
+
+        Rows.section(content, getString(R.string.conn_watch_and_scale));
+        LinearLayout devices = Rows.group(content);
+        addSharing(devices);
+
+        Rows.section(content, getString(R.string.conn_food_app));
+
+        Rows.section(content, getString(R.string.conn_calendar));
+        Rows.add(Rows.group(content), R.drawable.ic_calendar, getString(R.string.calendar_add),
+                getString(R.string.calendar_note), null, () -> CalendarEvent.open(this));
+
+        Rows.add(Rows.nextGroup(content), 0, getString(R.string.other_services),
+                getString(R.string.other_services_row), null, () -> OtherServices.show(this));
+        if (moreOpen) {
+            addMore(content);
+        } else {
+            PageUi.more(content, () -> {
+                moreOpen = true;
+                redraw();
+            });
+        }
+    }
+
+    private void addSharing(LinearLayout group) {
+        if (!HealthAccess.isSupported()) {
+            Rows.add(group, 0, getString(R.string.share_title), getString(R.string.conn_needs_android), null, null);
+            return;
+        }
+    }
+
+    private void share(boolean on) {
+        if (!on) {
+            redraw();
+        } else {
+            sharing.launch(HealthAccess.WRITE_EXERCISE);
+        }
+    }
+
+    private void addMore(LinearLayout content) {
+        Rows.section(content, getString(R.string.bx_privacy));
+        addNote(content, getString(R.string.bx_privacy_note));
+        LinearLayout group = Rows.group(content);
+        if (HealthAccess.isSupported()) {
+            Rows.add(group, 0, getString(R.string.bx_manage_access), null, null, this::openAndroidSettings);
+        }
+    }
+
+    /** The page of this app. Some phones keep it for the system only: then the first page of Health Connect opens. */
+    private void openAndroidSettings() {
+        Intent ofThisApp = new Intent(HealthConnectManager.ACTION_MANAGE_HEALTH_PERMISSIONS)
+                .putExtra(Intent.EXTRA_PACKAGE_NAME, getPackageName());
+        if (!opens(ofThisApp) && !opens(new Intent(HEALTH_CONNECT_HOME))) {
+            showMessage(R.string.bx_status_unavailable);
+        }
+    }
+
+    private boolean opens(Intent intent) {
+        try {
+            startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException | SecurityException refused) {
+            return false;
+        }
+    }
+}
