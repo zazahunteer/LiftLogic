@@ -112,7 +112,8 @@ public final class SleepNights {
             if (session.endMillis <= session.startMillis || !seen.add(session.origin + "|" + session.id)) {
                 continue;
             }
-            long day = Instant.ofEpochMilli(session.endMillis).atZone(phoneZone).toLocalDate().toEpochDay();
+            ZoneId zone = session.endOffset != null ? session.endOffset : phoneZone;
+            long day = Instant.ofEpochMilli(session.endMillis).atZone(zone).toLocalDate().toEpochDay();
             Map<Long, List<Session>> days = byOrigin.get(session.origin);
             if (days == null) {
                 days = new TreeMap<>();
