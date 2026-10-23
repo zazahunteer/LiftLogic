@@ -1,5 +1,6 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.readiness.TrainingAdvice;
 import com.liftlogic.app.core.readiness.TrainingAdvisor;
 
@@ -45,6 +46,29 @@ public final class DayStore {
         data.changed();
         dayLogs.put(day.getEpochDay(), day);
         data.dayRepository().save(day);
+    }
+
+    /**
+     * The food of a day from the source the user chose: the chosen Health
+     * Connect app, or the numbers typed by hand. The two are never added up.
+     */
+    public NutritionDay nutritionOf(long epochDay) {
+        DayLog day = dayLogs.get(epochDay);
+        NutritionDay manual = day == null ? null : day.getNutrition();
+        if (data.getProfile().getNutritionSource() == null) {
+            return manual;
+        }
+        if (manual != null && manual.isOverride() && manual.hasAnything()) {
+            // The user typed this day instead of the imported total: the typed day is the day.
+            return manual;
+        }
+        NutritionDay imported = data.health().getNutrition().get(epochDay);
+        if (imported == null) {
+            return null;
+        }
+        // "The day is complete" is the user's own statement, so it is kept with the day document.
+        imported.setComplete(manual != null && manual.isComplete());
+        return imported;
     }
 
     /**

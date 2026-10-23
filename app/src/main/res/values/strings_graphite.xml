@@ -138,6 +138,29 @@
     <string name="gx_exercise_removed">Removed from this workout</string>
     <string name="gx_cant_remove_logged">It has logged sets, so it stays. Replace it instead to do the rest with another exercise.</string>
 
+    <!-- Nutrition -->
+    <string name="gx_previous_day">Previous day</string>
+    <string name="gx_next_day">Next day</string>
+    <string name="gx_today">Today</string>
+    <string name="gx_kcal_logged">kcal logged</string>
+    <string name="gx_not_logged">Not logged</string>
+    <string name="gx_nothing_logged">Nothing logged yet</string>
+    <string name="gx_nothing_logged_body">Enter the day’s totals when you know them. Unknown values stay empty; they never count as zero.</string>
+    <string name="gx_target_kcal">of %1$s kcal target</string>
+    <string name="gx_target_kcal_range">target %1$s–%2$s kcal</string>
+    <string name="gx_no_target">No energy target set</string>
+    <string name="gx_kcal_left">%1$s kcal left</string>
+    <string name="gx_kcal_over">%1$s kcal above target</string>
+    <string name="gx_energy_not_logged">Energy not logged; nutrients below</string>
+    <string name="gx_protein">Protein</string>
+    <string name="gx_carbs">Carbs</string>
+    <string name="gx_fat">Fat</string>
+    <string name="gx_grams">%1$s g</string>
+    <string name="gx_of_grams">of %1$s g</string>
+    <string name="gx_no_macro_target">no target</string>
+    <string name="gx_macro_description">%1$s: %2$s</string>
+    <string name="gx_targets">Targets</string>
+    <string name="gx_macros_disagree">The nutrients add up to more energy than the logged kcal. Check the numbers.</string>
 
     <!-- Recovery overview -->
     <string name="gx_recovery">Recovery</string>

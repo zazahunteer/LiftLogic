@@ -393,6 +393,20 @@
     <string name="detail_coverage">Data coverage</string>
     <string name="detail_coverage_hint">How much of the full picture was available. It does not say how right the score is.</string>
 
+    <!-- ===== Version 2: food ===== -->
+    <string name="food_source_manual">typed by hand</string>
+    <string name="food_nothing">Nothing logged yet</string>
+    <string name="food_nothing_hint">Type the day total, or choose a food app as the source.</string>
+    <string name="food_kcal">%1$d kcal</string>
+    <string name="food_kcal_of">%1$d / about %2$d kcal</string>
+    <string name="food_kcal_unknown">kcal unknown</string>
+    <string name="food_protein">protein %1$d g</string>
+    <string name="food_protein_of">protein %1$d / %2$d g</string>
+    <string name="food_protein_unknown">protein unknown</string>
+    <string name="food_day_open">The day is still open.</string>
+    <string name="food_day_complete">The day is complete.</string>
+    <string name="food_day_complete_score">The day is complete · %1$d of 100 for your targets</string>
+
     <!-- How hard the whole workout was -->
     <string name="effort_question">How hard was it?</string>
     <string name="effort_optional">Optional. 1 is very easy, 10 is all you had.</string>

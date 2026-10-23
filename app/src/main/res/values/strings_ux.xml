@@ -82,6 +82,7 @@
     <string name="replace_plan_too">Replace in the plan too</string>
     <string name="pictures_more">+%1$d</string>
     <string name="empty_workout">Empty workout</string>
+    <string name="food">Food</string>
     <string name="feel_seconds">20 sec</string>
     <string name="forgotten_card">Unfinished workout from %1$s</string>
     <string name="forgotten_save">Finish and save</string>
@@ -175,6 +176,10 @@
     <string name="watch_arrived">What arrived</string>
     <string name="watch_nothing_yet">Nothing yet</string>
     <string name="watch_missing_note">Not every watch app shares everything. What is missing stays empty and never counts as zero.</string>
+    <plurals name="watch_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
     <string name="watch_workouts">Workouts</string>
     <string name="watch_pulse">Heart rate in workouts</string>
     <string name="watch_pulse_note">Average and highest heart rate in the result of a workout, when the watch measured it.</string>

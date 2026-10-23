@@ -62,6 +62,11 @@
     <color name="blue_container">#1E2A35</color>
     <color name="on_blue_container">#D9E7F2</color>
 
+    <!-- Category tints: small pictograms and chart accents only, always with text -->
+    <color name="tint_protein">#E4A09E</color>
+    <color name="tint_carbs">#E0BE86</color>
+    <color name="tint_fat">#C0AFD9</color>
+
     <!-- The tile behind every exercise picture; the import script paints the pictures on it -->
     <color name="media_tile">#2F343B</color>
 

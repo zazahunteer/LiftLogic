@@ -9,6 +9,9 @@
     <string name="rd_rest_day">День отдыха</string>
     <string name="rd_next_session">Дальше: %1$s · %2$s</string>
     <string name="rd_train_anyway">Всё равно тренироваться</string>
+    <string name="rd_food_no_energy">Калории не записаны</string>
+    <string name="rd_kcal">%1$s ккал</string>
+    <string name="rd_kcal_of">%1$s / %2$s ккал</string>
     <string name="rd_recovery_score">%1$d · %2$s</string>
     <string name="rd_recovery_manual">Ответ записан</string>
     <string name="rd_this_week">Эта неделя</string>

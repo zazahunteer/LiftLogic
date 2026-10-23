@@ -64,6 +64,8 @@ public class UserProfile {
     private int manualProteinG;
     /** True turns off automatic deficits and number scores for food (health conditions, pregnancy, under 18). */
     private boolean gentleNutrition;
+    /** The Health Connect app the user chose for food data, or null for manual entry. */
+    private String nutritionSource;
     /** True after the user agreed that questions and training data go to the AI model. */
     private boolean aiConsent;
     /** KG or LB, for showing weights. Inside the app everything is kilograms. */
@@ -367,6 +369,10 @@ public class UserProfile {
 
     public boolean isGentleNutrition() {
         return gentleNutrition;
+    }
+
+    public String getNutritionSource() {
+        return nutritionSource;
     }
 
     public boolean isAiConsent() {
