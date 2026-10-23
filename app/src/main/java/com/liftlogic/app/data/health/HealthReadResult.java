@@ -1,6 +1,7 @@
 package com.liftlogic.app.data.health;
 
 import com.liftlogic.app.core.insight.SleepNights;
+import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.readiness.DayMetrics;
 
 import java.util.ArrayList;
@@ -15,6 +16,8 @@ import java.util.Map;
 public class HealthReadResult {
     /** One entry per day that has any body data, oldest first. */
     public final List<DayMetrics> days = new ArrayList<>();
+    /** Food totals per day, per app that wrote them. */
+    public final Map<String, Map<Long, NutritionDay>> nutritionBySource = new HashMap<>();
     /** How many days of each kind every app gave, for the Connections screen. */
     public final Map<String, Integer> sleepDaysBySource = new HashMap<>();
     public final Map<String, Integer> hrvDaysBySource = new HashMap<>();
@@ -44,6 +47,11 @@ public class HealthReadResult {
     /** When the newest food total of any app was written, or 0. */
     public long newestFood() {
         long newest = 0;
+        for (Map<Long, NutritionDay> byDay : nutritionBySource.values()) {
+            for (NutritionDay day : byDay.values()) {
+                newest = Math.max(newest, day.getUpdatedAt());
+            }
+        }
         return newest;
     }
 }

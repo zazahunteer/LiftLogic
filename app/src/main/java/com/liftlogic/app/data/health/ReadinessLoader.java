@@ -50,6 +50,7 @@ public final class ReadinessLoader {
         if (!HealthAccess.isSupported() || !HealthAccess.readinessInputsGranted(context)) {
             // Disconnected is not "failed": nothing imported is shown.
             data.health().setDays(null);
+            data.health().getNutrition().clear();
             data.health().setResult(null);
             data.health().setFailed(false);
             callback.onSuccess(compute(data, System.currentTimeMillis()));

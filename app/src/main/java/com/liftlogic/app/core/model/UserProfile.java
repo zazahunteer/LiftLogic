@@ -44,6 +44,26 @@ public class UserProfile {
     private long planStartEpochDay;
     /** Exercises the user added, for example from an imported program. */
     private List<CustomExercise> customExercises = new ArrayList<>();
+    /** Year of birth, 0 when the user did not say. */
+    private int birthYear;
+    /** Height in centimeters, 0 when unknown. */
+    private double heightCm;
+    /** Body weight in kilograms, 0 when unknown. */
+    private double weightKg;
+    /** When the body weight was entered. */
+    private long weightUpdatedAt;
+    /** Which constant of the Mifflin-St Jeor equation to use: "PLUS_5", "MINUS_161", or null to show a range. */
+    private String energyEquation;
+    /** Daily activity outside the gym: SEDENTARY, LIGHT, MODERATE or HIGH. */
+    private String activityLevel = "LIGHT";
+    /** MAINTAIN, GAIN or LOSE. */
+    private String nutritionGoal = "MAINTAIN";
+    /** A calorie target set by hand, 0 to use the estimate. */
+    private int manualKcal;
+    /** A protein target set by hand, 0 to use the estimate. */
+    private int manualProteinG;
+    /** True turns off automatic deficits and number scores for food (health conditions, pregnancy, under 18). */
+    private boolean gentleNutrition;
     /** True after the user agreed that questions and training data go to the AI model. */
     private boolean aiConsent;
     /** KG or LB, for showing weights. Inside the app everything is kilograms. */
@@ -307,6 +327,46 @@ public class UserProfile {
 
     public List<CustomExercise> getCustomExercises() {
         return customExercises;
+    }
+
+    public int getBirthYear() {
+        return birthYear;
+    }
+
+    public double getHeightCm() {
+        return heightCm;
+    }
+
+    public double getWeightKg() {
+        return weightKg;
+    }
+
+    public long getWeightUpdatedAt() {
+        return weightUpdatedAt;
+    }
+
+    public String getEnergyEquation() {
+        return energyEquation;
+    }
+
+    public String getActivityLevel() {
+        return activityLevel;
+    }
+
+    public String getNutritionGoal() {
+        return nutritionGoal;
+    }
+
+    public int getManualKcal() {
+        return manualKcal;
+    }
+
+    public int getManualProteinG() {
+        return manualProteinG;
+    }
+
+    public boolean isGentleNutrition() {
+        return gentleNutrition;
     }
 
     public boolean isAiConsent() {
