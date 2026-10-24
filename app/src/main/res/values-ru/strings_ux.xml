@@ -162,6 +162,8 @@
     <string name="record_added">Добавлено вами</string>
     <string name="result_change">%1$s: %2$s</string>
     <string name="feel_done">Готово</string>
+    <string name="food_log">Записать</string>
+    <string name="food_change">Изменить</string>
     <string name="conn_intro">Вход через Google не даёт доступа к часам, данным о здоровье и календарю. Каждый доступ вы разрешаете здесь сами, и всё работает и вручную.</string>
     <string name="conn_google_row">Вход одним нажатием</string>
     <string name="conn_on">Подключено</string>

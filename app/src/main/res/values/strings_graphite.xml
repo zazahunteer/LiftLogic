@@ -162,6 +162,18 @@
     <string name="gx_targets">Targets</string>
     <string name="gx_macros_disagree">The nutrients add up to more energy than the logged kcal. Check the numbers.</string>
 
+    <!-- Daily totals editor -->
+    <string name="gx_totals_title">Daily totals</string>
+    <string name="gx_totals_for">For %1$s. Leave a field empty if you don’t know it; 0 means you had none.</string>
+    <string name="gx_field_kcal">Energy (kcal)</string>
+    <string name="gx_field_protein">Protein (g)</string>
+    <string name="gx_field_carbs">Carbs (g)</string>
+    <string name="gx_field_fat">Fat (g)</string>
+    <string name="gx_field_range">Enter a number from 0 to %1$s</string>
+    <string name="gx_save_totals">Save totals</string>
+    <string name="gx_totals_saved">Food totals saved</string>
+    <string name="gx_discard_changes">Discard your changes?</string>
+
     <!-- Recovery overview -->
     <string name="gx_recovery">Recovery</string>
     <string name="gx_today_date">Today · %1$s</string>

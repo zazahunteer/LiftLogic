@@ -148,6 +148,16 @@
     <string name="gx_macro_description">%1$s: %2$s</string>
     <string name="gx_targets">Цели</string>
     <string name="gx_macros_disagree">В питательных веществах больше калорий, чем записано. Проверьте числа.</string>
+    <string name="gx_totals_title">Итоги дня</string>
+    <string name="gx_totals_for">За %1$s. Оставьте поле пустым, если не знаете; 0 значит, что этого не было.</string>
+    <string name="gx_field_kcal">Калории (ккал)</string>
+    <string name="gx_field_protein">Белок (г)</string>
+    <string name="gx_field_carbs">Углеводы (г)</string>
+    <string name="gx_field_fat">Жиры (г)</string>
+    <string name="gx_field_range">Введите число от 0 до %1$s</string>
+    <string name="gx_save_totals">Сохранить итоги</string>
+    <string name="gx_totals_saved">Итоги питания сохранены</string>
+    <string name="gx_discard_changes">Не сохранять изменения?</string>
     <string name="gx_recovery">Восстановление</string>
     <string name="gx_today_date">Сегодня · %1$s</string>
     <string name="gx_check_in">Ответить о самочувствии</string>

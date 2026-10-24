@@ -9,6 +9,7 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.google.android.material.button.MaterialButton;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.nutrition.NutritionTargets;
@@ -31,6 +32,7 @@ public class NutritionActivity extends BaseActivity {
 
     private long epochDay;
     private LinearLayout content;
+    private final NutritionEditor editor = new NutritionEditor(this, this::render);
     private boolean moreOpen;
 
     @Override
@@ -69,6 +71,11 @@ public class NutritionActivity extends BaseActivity {
 
         renderDateBar();
         new FoodNumbers(this).addTo(content, day, targets);
+        boolean any = day != null && day.hasAnything();
+        MaterialButton log = PageUi.action(this, getString(any ? R.string.food_change : R.string.food_log), true,
+                () -> editor.open(epochDay, day));
+        log.setIconResource(any ? R.drawable.ic_edit : R.drawable.ic_add);
+        content.addView(log);
         if (!moreOpen) {
             PageUi.more(content, () -> {
                 moreOpen = true;

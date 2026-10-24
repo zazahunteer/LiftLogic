@@ -146,6 +146,8 @@
     <string name="record_added">Added by you</string>
     <string name="result_change">%1$s: %2$s</string>
     <string name="feel_done">Done</string>
+    <string name="food_log">Log</string>
+    <string name="food_change">Change</string>
     <string name="conn_intro">Signing in with Google gives no access to your watch, health data or calendar. You allow each one here, and everything also works by hand.</string>
     <string name="conn_google_row">Sign in with one tap</string>
     <string name="conn_on">Connected</string>

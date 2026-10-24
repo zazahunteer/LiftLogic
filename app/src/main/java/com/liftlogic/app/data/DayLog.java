@@ -74,6 +74,10 @@ public class DayLog {
         return nutrition;
     }
 
+    public void setNutrition(NutritionDay nutrition) {
+        this.nutrition = nutrition;
+    }
+
     public Double getReadinessRaw() {
         return readinessRaw;
     }
