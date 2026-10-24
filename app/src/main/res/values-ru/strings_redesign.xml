@@ -19,6 +19,7 @@
     <string name="rd_not_set">Не задано</string>
     <string name="history_limited">На телефоне пока не все тренировки. Старые появятся, когда приложение свяжется с аккаунтом.</string>
     <string name="rd_records_limited">На телефоне пока не все тренировки, поэтому старые результаты не сравниваются.</string>
+    <string name="rd_email">Почта</string>
     <string name="rd_day_title">День %1$d · %2$s</string>
     <plurals name="rd_plan_days">
         <item quantity="one">Цикл: %d\u00A0день</item>

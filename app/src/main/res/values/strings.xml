@@ -177,6 +177,13 @@
     <string name="group_gone">This group was deleted</string>
     <string name="group_not_member">You are not in this group any more. Ask for the code to join again.</string>
 
+    <!-- Profile tab -->
+    <string name="photo_camera">Take a photo</string>
+    <string name="photo_gallery">Choose from gallery</string>
+    <string name="photo_title">Profile photo</string>
+    <string name="error_no_app">No app on this phone can do this</string>
+    <string name="error_photo">Could not save the photo</string>
+
     <!-- Workout screen -->
     <string name="title_workout">Workout</string>
     <string name="workout_empty">No exercises yet. Tap Add exercise.</string>

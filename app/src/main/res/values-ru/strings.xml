@@ -159,6 +159,11 @@
     <string name="delete_group_message">Вы создали эту группу. Таблица и код приглашения исчезнут у всех участников. Их тренировки останутся в их аккаунтах.</string>
     <string name="group_gone">Группу удалили</string>
     <string name="group_not_member">Вас больше нет в этой группе. Попросите код, чтобы вступить снова.</string>
+    <string name="photo_camera">Сделать фото</string>
+    <string name="photo_gallery">Выбрать из галереи</string>
+    <string name="photo_title">Фото профиля</string>
+    <string name="error_no_app">На телефоне нет подходящего приложения</string>
+    <string name="error_photo">Не удалось сохранить фото</string>
     <string name="title_workout">Тренировка</string>
     <string name="workout_empty">Упражнений пока нет. Нажмите «Добавить упражнение».</string>
     <string name="add_exercise">Ещё упражнение</string>

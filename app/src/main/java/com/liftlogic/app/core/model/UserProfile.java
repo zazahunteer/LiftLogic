@@ -11,6 +11,7 @@ import java.util.Map;
 public class UserProfile {
     private String uid;
     private String name;
+    private String email;
     /** Training days of the week: 1 is Monday, 7 is Sunday. */
     private List<Integer> trainingDays = new ArrayList<>();
     /** Names of the {@link MuscleGroup} values the user wants to grow first. */
@@ -183,6 +184,14 @@ public class UserProfile {
         this.name = name;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public List<Integer> getTrainingDays() {
         return trainingDays;
     }
@@ -335,6 +344,10 @@ public class UserProfile {
         return birthYear;
     }
 
+    public void setBirthYear(int birthYear) {
+        this.birthYear = birthYear;
+    }
+
     public double getHeightCm() {
         return heightCm;
     }
@@ -343,16 +356,32 @@ public class UserProfile {
         return weightKg;
     }
 
+    public void setWeightKg(double weightKg) {
+        this.weightKg = weightKg;
+    }
+
     public long getWeightUpdatedAt() {
         return weightUpdatedAt;
+    }
+
+    public void setWeightUpdatedAt(long weightUpdatedAt) {
+        this.weightUpdatedAt = weightUpdatedAt;
     }
 
     public String getEnergyEquation() {
         return energyEquation;
     }
 
+    public void setEnergyEquation(String energyEquation) {
+        this.energyEquation = energyEquation;
+    }
+
     public String getActivityLevel() {
         return activityLevel;
+    }
+
+    public void setActivityLevel(String activityLevel) {
+        this.activityLevel = activityLevel;
     }
 
     public String getNutritionGoal() {

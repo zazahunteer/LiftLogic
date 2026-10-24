@@ -236,4 +236,7 @@
     <string name="google_only_sign_in">Google нужен только для входа. Он не даёт LiftLogic доступа к часам, здоровью и календарю.</string>
     <string name="watch_step_turn_on_any">2. Включите в нём Health Connect</string>
     <string name="share_not_allowed">Доступ не разрешён, ничего не передаётся. Тренировки по-прежнему сохраняются в LiftLogic.</string>
+    <string name="personal_for_food">Для цели питания</string>
+    <string name="photo_saved">Фото сохранено</string>
+    <string name="equation_note">Две обычные формулы отличаются на 166 ккал в день. Выберите ту, что вам подходит, или оставьте середину.</string>
 </resources>

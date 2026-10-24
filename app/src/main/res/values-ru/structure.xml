@@ -19,6 +19,11 @@
     <string name="ux_rir">Запас повторов</string>
     <string name="ux_not_prescribed">Не задано</string>
     <string name="ux_use_inherited_rest">Обычный отдых</string>
+    <string name="ux_personal_details">Личные данные</string>
+    <string name="ux_name">Имя</string>
+    <string name="ux_birth_year">Год рождения</string>
+    <string name="ux_energy_equation">Формула калорий</string>
+    <string name="ux_activity_level">Активность</string>
     <string name="ux_log_exercise">Записать подход · %1$s</string>
     <string name="ux_current_rest">Отдых сейчас</string>
     <string name="ux_current_rest_scope">Эти кнопки меняют только текущий отдых.</string>
@@ -62,6 +67,8 @@
         <item quantity="other">%d\u00A0законченные тренировки</item>
     </plurals>
     <string name="ux_prescription_details">Почему такая цель</string>
+    <string name="ux_photo">Фото</string>
+    <string name="ux_change_photo">Сменить фото</string>
     <string name="ux_already_saved">Этот подход уже сохранён. Откройте записанный подход, чтобы изменить его.</string>
     <string name="ux_sleep_target">Цель по сну</string>
     <string name="ux_completed_today">Сделано сегодня</string>

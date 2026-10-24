@@ -18,6 +18,11 @@
     <string name="ux_rir">Reps left</string>
     <string name="ux_not_prescribed">Not set</string>
     <string name="ux_use_inherited_rest">Use the usual rest</string>
+    <string name="ux_personal_details">Personal details</string>
+    <string name="ux_name">Name</string>
+    <string name="ux_birth_year">Birth year</string>
+    <string name="ux_energy_equation">Calorie formula</string>
+    <string name="ux_activity_level">Activity level</string>
     <string name="ux_log_exercise">Log set · %1$s</string>
     <string name="ux_current_rest">Rest now</string>
     <string name="ux_current_rest_scope">These buttons change only this rest.</string>
@@ -51,6 +56,8 @@
     <plurals name="ux_exercises"><item quantity="one">%d exercise</item><item quantity="other">%d exercises</item></plurals>
     <plurals name="ux_completed_workouts"><item quantity="one">%d completed workout</item><item quantity="other">%d completed workouts</item></plurals>
     <string name="ux_prescription_details">Why this target</string>
+    <string name="ux_photo">Photo</string>
+    <string name="ux_change_photo">Change photo</string>
     <string name="ux_already_saved">This set is already saved. Open the recorded set to edit it.</string>
     <string name="ux_sleep_target">Sleep target</string>
     <string name="ux_completed_today">Completed today</string>

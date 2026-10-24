@@ -63,6 +63,7 @@
         <activity android:name=".ui.RemindersActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.WatchActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.SignInMethodsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.PersonalDetailsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ReplaceExerciseActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ExerciseLibraryActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.RecordsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />

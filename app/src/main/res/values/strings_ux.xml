@@ -218,4 +218,7 @@
     <string name="google_only_sign_in">Google only signs you in. It gives LiftLogic no access to your watch, health data or calendar.</string>
     <string name="watch_step_turn_on_any">2. Turn on Health Connect in that app</string>
     <string name="share_not_allowed">Not allowed, so nothing is shared. Your workouts are still saved in LiftLogic.</string>
+    <string name="personal_for_food">For your food target</string>
+    <string name="photo_saved">Photo saved</string>
+    <string name="equation_note">Two standard formulas differ by 166 kcal a day. Choose the one that fits your body, or stay in the middle.</string>
 </resources>
