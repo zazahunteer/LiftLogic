@@ -322,7 +322,12 @@
     <string name="hours_short">h</string>
     <!-- A question with its unit: "Height, cm" -->
     <string name="name_and_unit">%1$s, %2$s</string>
+    <string name="target_estimated">Estimated</string>
     <string name="number_range">Enter a number from %1$s to %2$s</string>
+    <string name="target_energy">Daily energy</string>
+    <string name="target_protein">Daily protein</string>
+    <string name="kcal_short">kcal</string>
+    <string name="gram_short">g</string>
     <string name="reason_as_written">As written in your plan.</string>
     <string name="advice_apply">Apply to today</string>
     <string name="advice_keep">Keep the plan</string>
@@ -413,6 +418,14 @@
     <string name="food_day_open">The day is still open.</string>
     <string name="food_day_complete">The day is complete.</string>
     <string name="food_day_complete_score">The day is complete · %1$d of 100 for your targets</string>
+    <string name="limit_need_body">Add your year of birth, height and weight to get an energy estimate.</string>
+    <string name="limit_equation">You did not choose a calorie formula, so the middle of the two is used.</string>
+    <string name="limit_under_18">Under 18 the app gives no automatic calorie target and no score for the day. Ask a parent or a doctor about food targets.</string>
+    <string name="limit_gentle">Gentle mode is on: no automatic deficit or surplus and no score for the day.</string>
+    <string name="limit_protein_high">The protein target does not fit into the energy target, so fat and carbs are not split.</string>
+    <string name="limit_weight_old">Your body weight was entered more than 90 days ago. A new weigh-in makes the estimate better.</string>
+    <string name="set_gentle">Gentle mode</string>
+    <string name="set_score">Score for a complete day</string>
 
     <!-- How hard the whole workout was -->
     <string name="effort_question">How hard was it?</string>

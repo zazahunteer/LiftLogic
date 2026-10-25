@@ -147,6 +147,15 @@
     <string name="gx_no_macro_target">нет цели</string>
     <string name="gx_macro_description">%1$s: %2$s</string>
     <string name="gx_targets">Цели</string>
+    <string name="gx_edit_targets">Изменить цели</string>
+    <string name="gx_target_energy">Калории</string>
+    <string name="gx_target_own">Ваша</string>
+    <string name="gx_target_estimate">Оценка</string>
+    <string name="gx_target_unset">Не задана</string>
+    <string name="gx_target_value_kcal">%1$s ккал</string>
+    <string name="gx_target_value_range">%1$s–%2$s ккал</string>
+    <string name="gx_targets_today_note">Цели берутся из сегодняшних настроек, даже если вы смотрите прошлый день.</string>
+    <string name="gx_personal_details">Личные данные</string>
     <string name="gx_macros_disagree">В питательных веществах больше калорий, чем записано. Проверьте числа.</string>
     <string name="gx_totals_title">Итоги дня</string>
     <string name="gx_totals_for">За %1$s. Оставьте поле пустым, если не знаете; 0 значит, что этого не было.</string>

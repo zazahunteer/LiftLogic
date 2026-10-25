@@ -280,7 +280,12 @@
     </plurals>
     <string name="hours_short">ч</string>
     <string name="name_and_unit">%1$s, %2$s</string>
+    <string name="target_estimated">Оценка</string>
     <string name="number_range">Введите число от %1$s до %2$s</string>
+    <string name="target_energy">Калории за день</string>
+    <string name="target_protein">Белок за день</string>
+    <string name="kcal_short">ккал</string>
+    <string name="gram_short">г</string>
     <string name="reason_as_written">Как записано в вашем плане.</string>
     <string name="advice_apply">Применить сегодня</string>
     <string name="advice_keep">Оставить план</string>
@@ -365,6 +370,14 @@
     <string name="food_day_open">День ещё не закончен.</string>
     <string name="food_day_complete">День записан полностью.</string>
     <string name="food_day_complete_score">День записан полностью · %1$d из 100 по вашим целям</string>
+    <string name="limit_need_body">Укажите год рождения, рост и вес, чтобы получить оценку калорий.</string>
+    <string name="limit_equation">Формула калорий не выбрана, поэтому взята середина между двумя.</string>
+    <string name="limit_under_18">До 18 лет приложение не назначает цель по калориям и не ставит оценку дня. О питании спросите родителей или врача.</string>
+    <string name="limit_gentle">Включён бережный режим: без автоматического дефицита, избытка и оценки дня.</string>
+    <string name="limit_protein_high">Цель по белку не помещается в цель по калориям, поэтому жиры и углеводы не разделены.</string>
+    <string name="limit_weight_old">Вес тела введён больше 90 дней назад. С новым взвешиванием оценка будет точнее.</string>
+    <string name="set_gentle">Бережный режим</string>
+    <string name="set_score">Оценка полного дня</string>
     <string name="effort_question">Насколько было тяжело?</string>
     <string name="effort_optional">Не обязательно. 1: очень легко, 10: на пределе.</string>
     <string name="effort_1">Очень легко</string>

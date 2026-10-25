@@ -18,6 +18,7 @@
         <item>Higher, usual for men</item>
         <item>Lower, usual for women</item>
     </string-array>
+    <string-array name="energy_choices"><item>Maintain weight</item><item>Lose weight</item><item>Gain weight</item></string-array>
     <string-array name="priority_choices">
         <item>Like my goal</item>
         <item>Strength</item>

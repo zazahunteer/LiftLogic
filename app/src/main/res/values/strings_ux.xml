@@ -221,4 +221,6 @@
     <string name="personal_for_food">For your food target</string>
     <string name="photo_saved">Photo saved</string>
     <string name="equation_note">Two standard formulas differ by 166 kcal a day. Choose the one that fits your body, or stay in the middle.</string>
+    <string name="set_gentle_note">No automatic deficit or surplus and no score for the day</string>
+    <string name="set_score_note">Shows how close a finished day was to your targets</string>
 </resources>

@@ -65,6 +65,8 @@ public class UserProfile {
     private int manualProteinG;
     /** True turns off automatic deficits and number scores for food (health conditions, pregnancy, under 18). */
     private boolean gentleNutrition;
+    /** False hides the daily number for food. */
+    private boolean nutritionScoreEnabled = true;
     /** The Health Connect app the user chose for food data, or null for manual entry. */
     private String nutritionSource;
     /** True after the user agreed that questions and training data go to the AI model. */
@@ -388,16 +390,40 @@ public class UserProfile {
         return nutritionGoal;
     }
 
+    public void setNutritionGoal(String nutritionGoal) {
+        this.nutritionGoal = nutritionGoal;
+    }
+
     public int getManualKcal() {
         return manualKcal;
+    }
+
+    public void setManualKcal(int manualKcal) {
+        this.manualKcal = manualKcal;
     }
 
     public int getManualProteinG() {
         return manualProteinG;
     }
 
+    public void setManualProteinG(int manualProteinG) {
+        this.manualProteinG = manualProteinG;
+    }
+
     public boolean isGentleNutrition() {
         return gentleNutrition;
+    }
+
+    public void setGentleNutrition(boolean gentleNutrition) {
+        this.gentleNutrition = gentleNutrition;
+    }
+
+    public boolean isNutritionScoreEnabled() {
+        return nutritionScoreEnabled;
+    }
+
+    public void setNutritionScoreEnabled(boolean nutritionScoreEnabled) {
+        this.nutritionScoreEnabled = nutritionScoreEnabled;
     }
 
     public String getNutritionSource() {

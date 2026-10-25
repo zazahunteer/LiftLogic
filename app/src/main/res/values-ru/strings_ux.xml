@@ -239,4 +239,6 @@
     <string name="personal_for_food">Для цели питания</string>
     <string name="photo_saved">Фото сохранено</string>
     <string name="equation_note">Две обычные формулы отличаются на 166 ккал в день. Выберите ту, что вам подходит, или оставьте середину.</string>
+    <string name="set_gentle_note">Без автоматического дефицита, профицита и оценки дня</string>
+    <string name="set_score_note">Показывает, насколько законченный день близок к целям</string>
 </resources>

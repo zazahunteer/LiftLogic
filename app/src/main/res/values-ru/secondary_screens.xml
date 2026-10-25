@@ -24,6 +24,11 @@
         <item>Выше, обычно для мужчин</item>
         <item>Ниже, обычно для женщин</item>
     </string-array>
+    <string-array name="energy_choices">
+        <item>Удерживать вес</item>
+        <item>Снизить вес</item>
+        <item>Набрать вес</item>
+    </string-array>
     <string-array name="priority_choices">
         <item>Как моя цель</item>
         <item>Сила</item>

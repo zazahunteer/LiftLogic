@@ -94,6 +94,7 @@ public class NutritionActivity extends BaseActivity {
     public boolean onCreateOptionsMenu(Menu menu) {
         menu.add(R.string.gx_targets).setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_ALWAYS)
                 .setOnMenuItemClickListener(item -> {
+                    new NutritionTargetsPanel(this).open(targets(), epochDay == LocalDate.now().toEpochDay());
                     return true;
                 });
         return true;

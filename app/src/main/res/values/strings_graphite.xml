@@ -160,6 +160,15 @@
     <string name="gx_no_macro_target">no target</string>
     <string name="gx_macro_description">%1$s: %2$s</string>
     <string name="gx_targets">Targets</string>
+    <string name="gx_edit_targets">Edit targets</string>
+    <string name="gx_target_energy">Energy</string>
+    <string name="gx_target_own">Your own</string>
+    <string name="gx_target_estimate">Estimate</string>
+    <string name="gx_target_unset">Not set</string>
+    <string name="gx_target_value_kcal">%1$s kcal</string>
+    <string name="gx_target_value_range">%1$s–%2$s kcal</string>
+    <string name="gx_targets_today_note">Targets are today’s settings, also when you look at an earlier day.</string>
+    <string name="gx_personal_details">Personal details</string>
     <string name="gx_macros_disagree">The nutrients add up to more energy than the logged kcal. Check the numbers.</string>
 
     <!-- Daily totals editor -->
