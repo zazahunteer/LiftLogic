@@ -12,6 +12,7 @@ import android.os.Build;
 
 import androidx.annotation.RequiresApi;
 
+import com.liftlogic.app.core.insight.FoodReconciler;
 import com.liftlogic.app.core.insight.SleepNights;
 import com.liftlogic.app.core.readiness.DayMetrics;
 import com.liftlogic.app.core.readiness.ReadinessConfig;
@@ -29,14 +30,22 @@ import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 /**
- * Reads sleep, resting pulse, heart rate variability and food from Health Connect. The watch does
- * not talk to this app. The watch sends its data to its own app (Samsung Health, Fitbit / Google
- * Health, ...), that app may write it to Health Connect (a storage on the phone), and this class
- * reads it from there. What really arrives depends on the watch app, so the records are counted
- * per app and the Connections screen shows these counts instead of promising data that is not
- * there. Each run reads the whole recent window again, so an edit or a deletion in the source app
- * is reflected at the next read. Works on Android 14 and newer. Check {@link
- * HealthAccess#isSupported()} first.
+ * Reads sleep, resting pulse, heart rate variability and food from Health Connect.
+ *
+ * The watch does not talk to this app. The watch sends its data to its own
+ * app (Samsung Health, Fitbit / Google Health, ...), that app may write it to
+ * Health Connect (a storage on the phone), and this class reads it from there.
+ * What really arrives depends on the watch app, so the records are counted
+ * per app and the Connections screen shows these counts instead of promising
+ * data that is not there.
+ *
+ * Each run reads the whole recent window again, so an edit or a deletion in
+ * the source app is reflected at the next read. The nights and the food days
+ * are built by tested rules in core ({@link SleepNights}, {@link FoodReconciler}):
+ * one app per kind of data, the wake-up day for a night, naps apart, and a
+ * nutrient a record does not carry stays unknown.
+ *
+ * Works on Android 14 and newer. Check {@link HealthAccess#isSupported()} first.
  */
 @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 public class HealthConnectReader {
@@ -146,6 +155,16 @@ public class HealthConnectReader {
             return;
         }
         read(NutritionRecord.class, state, records -> {
+            for (NutritionRecord record : records) {
+                state.meals.add(new FoodReconciler.Entry(packageOf(record), record.getMetadata().getId(),
+                        record.getStartTime().toEpochMilli(), record.getStartZoneOffset(),
+                        // Health Connect gives small calories; the app works in kilocalories.
+                        record.getEnergy() == null ? null : record.getEnergy().getInCalories() / CALORIES_IN_KCAL,
+                        record.getProtein() == null ? null : record.getProtein().getInGrams(),
+                        record.getTotalCarbohydrate() == null ? null : record.getTotalCarbohydrate().getInGrams(),
+                        record.getTotalFat() == null ? null : record.getTotalFat().getInGrams(),
+                        record.getMetadata().getLastModifiedTime().toEpochMilli()));
+            }
             state.finish(preferredSleepOrigin);
         });
     }
@@ -216,6 +235,7 @@ public class HealthConnectReader {
         final Callback callback;
         final HealthReadResult result = new HealthReadResult();
         final List<SleepNights.Session> sessions = new ArrayList<>();
+        final List<FoodReconciler.Entry> meals = new ArrayList<>();
         final Sources pulse = new Sources();
         final Sources hrv = new Sources();
 
@@ -241,6 +261,7 @@ public class HealthConnectReader {
             result.sleepDaysBySource.putAll(sleep.nightsByOrigin);
             result.pulseSource = pulse.dominant(result.pulseDaysBySource);
             result.hrvSource = hrv.dominant(result.hrvDaysBySource);
+            result.nutritionBySource.putAll(FoodReconciler.totals(meals, zone));
 
             Map<Long, DayMetrics> days = new TreeMap<>();
             for (SleepNights.Night night : sleep.nights) {
