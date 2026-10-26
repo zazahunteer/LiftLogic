@@ -430,6 +430,10 @@ public class UserProfile {
         return nutritionSource;
     }
 
+    public void setNutritionSource(String nutritionSource) {
+        this.nutritionSource = nutritionSource;
+    }
+
     public boolean isAiConsent() {
         return aiConsent;
     }

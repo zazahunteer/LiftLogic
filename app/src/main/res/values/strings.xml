@@ -291,6 +291,7 @@
 
     <!-- ===== Version 2: shared ===== -->
     <string name="no_value">–</string>
+    <string name="selected">Selected</string>
     <string name="percent_value">%1$d%%</string>
 
     <!-- ===== Version 2: Today ===== -->
@@ -407,6 +408,12 @@
 
     <!-- ===== Version 2: food ===== -->
     <string name="food_source_manual">typed by hand</string>
+    <string name="food_source_manual_title">Typed by hand</string>
+    <string name="food_source_manual_text">You type the day total on the Food screen.</string>
+    <string name="food_source_days">Days: %1$d · %2$s</string>
+    <string name="food_fields_ok">calories and protein</string>
+    <string name="food_fields_no_protein">calories, no protein</string>
+    <string name="food_fields_no_energy">no calories</string>
     <string name="food_nothing">Nothing logged yet</string>
     <string name="food_nothing_hint">Type the day total, or choose a food app as the source.</string>
     <string name="food_kcal">%1$d kcal</string>

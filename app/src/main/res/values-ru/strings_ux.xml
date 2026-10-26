@@ -176,6 +176,7 @@
     <string name="conn_watch_and_scale">Часы и весы</string>
     <string name="conn_watch">Часы</string>
     <string name="conn_food_app">Приложение для еды</string>
+    <string name="conn_food">Дневник питания</string>
     <string name="conn_calendar">Календарь</string>
     <string name="conn_allow">Разрешить</string>
     <string name="conn_not_allowed">Доступ не разрешён. Всё можно вводить вручную.</string>

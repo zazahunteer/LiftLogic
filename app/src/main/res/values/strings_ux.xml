@@ -160,6 +160,7 @@
     <string name="conn_watch_and_scale">Watch and scale</string>
     <string name="conn_watch">Watch</string>
     <string name="conn_food_app">Food app</string>
+    <string name="conn_food">Food diary</string>
     <string name="conn_calendar">Calendar</string>
     <string name="conn_allow">Allow</string>
     <string name="conn_not_allowed">Not allowed. You can still type everything by hand.</string>

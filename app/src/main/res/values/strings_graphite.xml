@@ -159,6 +159,9 @@
     <string name="gx_of_grams">of %1$s g</string>
     <string name="gx_no_macro_target">no target</string>
     <string name="gx_macro_description">%1$s: %2$s</string>
+    <string name="gx_source_line">Source: %1$s</string>
+    <string name="gx_source_updated">Source: %1$s · updated %2$s</string>
+    <string name="gx_imported_missing">%1$s has no data for this day.</string>
     <string name="gx_targets">Targets</string>
     <string name="gx_edit_targets">Edit targets</string>
     <string name="gx_target_energy">Energy</string>
@@ -169,6 +172,15 @@
     <string name="gx_target_value_range">%1$s–%2$s kcal</string>
     <string name="gx_targets_today_note">Targets are today’s settings, also when you look at an earlier day.</string>
     <string name="gx_personal_details">Personal details</string>
+    <string name="gx_completion">Day status</string>
+    <string name="gx_mark_complete">Mark day complete</string>
+    <string name="gx_reopen_day">Reopen day</string>
+    <string name="gx_day_open">Open: you can still add to this day</string>
+    <string name="gx_day_complete">Complete</string>
+    <string name="gx_day_complete_score">Complete · alignment %1$d / 100</string>
+    <string name="gx_complete_needs_data">Log at least one value before marking the day complete.</string>
+    <string name="gx_day_marked_complete">Day marked complete</string>
+    <string name="gx_day_reopened">Day reopened</string>
     <string name="gx_macros_disagree">The nutrients add up to more energy than the logged kcal. Check the numbers.</string>
 
     <!-- Daily totals editor -->
@@ -256,6 +268,7 @@
     <string name="gx_q_acute">Chest pain, fainting or trouble breathing right now?</string>
     <string name="gx_check_in_saved">Saved</string>
     <string name="gx_discard_check_in">Discard your answers?</string>
+    <string name="gx_source_title">Source</string>
 
     <!-- exercise detail, media stage, muscle panel -->
     <string name="gx_expanded">Expanded</string>

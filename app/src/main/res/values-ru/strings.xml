@@ -252,6 +252,7 @@
     <string name="leaderboard_empty">На этой неделе результатов пока нет.</string>
     <string name="login_title">С возвращением</string>
     <string name="no_value">–</string>
+    <string name="selected">Выбрано</string>
     <string name="percent_value">%1$d%%</string>
     <string name="resume_workout">Продолжить тренировку</string>
     <string name="discard_workout">Удалить</string>
@@ -359,6 +360,12 @@
     <string name="detail_coverage">Полнота данных</string>
     <string name="detail_coverage_hint">Какая часть полной картины была доступна. Это не говорит о точности оценки.</string>
     <string name="food_source_manual">введено вручную</string>
+    <string name="food_source_manual_title">Введено вручную</string>
+    <string name="food_source_manual_text">Вы вводите итог дня на экране «Питание».</string>
+    <string name="food_source_days">%1$d дн. · %2$s</string>
+    <string name="food_fields_ok">калории и белок</string>
+    <string name="food_fields_no_protein">калории без белка</string>
+    <string name="food_fields_no_energy">без калорий</string>
     <string name="food_nothing">Пока ничего не записано</string>
     <string name="food_nothing_hint">Введите итог дня или выберите приложение питания как источник.</string>
     <string name="food_kcal">%1$d ккал</string>

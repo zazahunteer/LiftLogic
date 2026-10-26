@@ -83,6 +83,7 @@ public class NutritionActivity extends BaseActivity {
             });
             return;
         }
+        new FoodMore(this, epochDay, this::render).addTo(content, day, targets);
     }
 
     /** The targets belong to today, whatever day is open. */
