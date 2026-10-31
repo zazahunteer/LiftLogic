@@ -383,6 +383,7 @@
     <string name="limit_gentle">Включён бережный режим: без автоматического дефицита, избытка и оценки дня.</string>
     <string name="limit_protein_high">Цель по белку не помещается в цель по калориям, поэтому жиры и углеводы не разделены.</string>
     <string name="limit_weight_old">Вес тела введён больше 90 дней назад. С новым взвешиванием оценка будет точнее.</string>
+    <string name="weight_apply">Поставить цель %1$d ккал</string>
     <string name="set_gentle">Бережный режим</string>
     <string name="set_score">Оценка полного дня</string>
     <string name="effort_question">Насколько было тяжело?</string>

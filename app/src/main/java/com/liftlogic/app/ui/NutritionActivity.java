@@ -13,6 +13,7 @@ import com.google.android.material.button.MaterialButton;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.nutrition.NutritionTargets;
+import com.liftlogic.app.core.nutrition.WeightTrend;
 import com.liftlogic.app.data.AppData;
 
 import java.time.LocalDate;
@@ -24,7 +25,7 @@ import java.time.LocalDate;
  * One selected source, never a sum: the totals typed by the user, or the chosen Health Connect app
  * (see AppData.nutritionOf). A missing value is "Not logged" and is never shown as zero, an explicitly typed 0
  * stays 0, and saving totals never completes a day. Targets, the trend and the offer to correct them come from
- * {@link NutritionTargets} and the weight trend; nothing is estimated here.
+ * {@link NutritionTargets} and {@link WeightTrend}; nothing is estimated here.
  */
 public class NutritionActivity extends BaseActivity {
     private static final int DAYS_BACK = 60;
@@ -68,6 +69,7 @@ public class NutritionActivity extends BaseActivity {
         content.removeAllViews();
         NutritionTargets.Result targets = targets();
         NutritionDay day = AppData.get().days().nutritionOf(epochDay);
+        boolean today = epochDay == LocalDate.now().toEpochDay();
 
         renderDateBar();
         new FoodNumbers(this).addTo(content, day, targets);
@@ -76,6 +78,10 @@ public class NutritionActivity extends BaseActivity {
                 () -> editor.open(epochDay, day));
         log.setIconResource(any ? R.drawable.ic_edit : R.drawable.ic_add);
         content.addView(log);
+        NutritionWeightPanel weight = new NutritionWeightPanel(this, this::render);
+        if (today) {
+            weight.offer(content, targets);
+        }
         if (!moreOpen) {
             PageUi.more(content, () -> {
                 moreOpen = true;
@@ -84,6 +90,9 @@ public class NutritionActivity extends BaseActivity {
             return;
         }
         new FoodMore(this, epochDay, this::render).addTo(content, day, targets);
+        if (today) {
+            weight.show(content);
+        }
     }
 
     /** The targets belong to today, whatever day is open. */

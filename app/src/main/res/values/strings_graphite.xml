@@ -181,6 +181,7 @@
     <string name="gx_complete_needs_data">Log at least one value before marking the day complete.</string>
     <string name="gx_day_marked_complete">Day marked complete</string>
     <string name="gx_day_reopened">Day reopened</string>
+    <string name="gx_body_weight">Body weight</string>
     <string name="gx_macros_disagree">The nutrients add up to more energy than the logged kcal. Check the numbers.</string>
 
     <!-- Daily totals editor -->

@@ -25,6 +25,7 @@ public class FoodTargetsActivity extends ProfilePage {
         ProfileRows.choice(this, targets, R.string.ux_energy_goal, 0, R.array.energy_choices,
                 new String[]{"MAINTAIN", "LOSE", "GAIN"}, profile.getNutritionGoal(), goal -> {
                     profile.setNutritionGoal(goal);
+                    profile.setNutritionTargetsChangedAt(System.currentTimeMillis());
                 });
         own(targets, R.string.target_energy, R.string.ux_daily_energy_kcal_0_uses_estimate, R.string.kcal_short,
                 profile.getManualKcal(), HIGHEST_KCAL, profile::setManualKcal);

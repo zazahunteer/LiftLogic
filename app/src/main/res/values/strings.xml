@@ -431,6 +431,7 @@
     <string name="limit_gentle">Gentle mode is on: no automatic deficit or surplus and no score for the day.</string>
     <string name="limit_protein_high">The protein target does not fit into the energy target, so fat and carbs are not split.</string>
     <string name="limit_weight_old">Your body weight was entered more than 90 days ago. A new weigh-in makes the estimate better.</string>
+    <string name="weight_apply">Set the target to %1$d kcal</string>
     <string name="set_gentle">Gentle mode</string>
     <string name="set_score">Score for a complete day</string>
 

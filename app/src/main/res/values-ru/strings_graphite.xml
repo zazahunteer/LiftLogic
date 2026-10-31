@@ -168,6 +168,7 @@
     <string name="gx_complete_needs_data">Запишите хотя бы одно значение, прежде чем отмечать день полным.</string>
     <string name="gx_day_marked_complete">День отмечен полным</string>
     <string name="gx_day_reopened">День снова открыт</string>
+    <string name="gx_body_weight">Вес тела</string>
     <string name="gx_macros_disagree">В питательных веществах больше калорий, чем записано. Проверьте числа.</string>
     <string name="gx_totals_title">Итоги дня</string>
     <string name="gx_totals_for">За %1$s. Оставьте поле пустым, если не знаете; 0 значит, что этого не было.</string>

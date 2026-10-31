@@ -69,6 +69,8 @@ public class UserProfile {
     private boolean nutritionScoreEnabled = true;
     /** The Health Connect app the user chose for food data, or null for manual entry. */
     private String nutritionSource;
+    /** When the food targets were last changed. */
+    private long nutritionTargetsChangedAt;
     /** True after the user agreed that questions and training data go to the AI model. */
     private boolean aiConsent;
     /** KG or LB, for showing weights. Inside the app everything is kilograms. */
@@ -354,6 +356,10 @@ public class UserProfile {
         return heightCm;
     }
 
+    public void setHeightCm(double heightCm) {
+        this.heightCm = heightCm;
+    }
+
     public double getWeightKg() {
         return weightKg;
     }
@@ -432,6 +438,14 @@ public class UserProfile {
 
     public void setNutritionSource(String nutritionSource) {
         this.nutritionSource = nutritionSource;
+    }
+
+    public long getNutritionTargetsChangedAt() {
+        return nutritionTargetsChangedAt;
+    }
+
+    public void setNutritionTargetsChangedAt(long nutritionTargetsChangedAt) {
+        this.nutritionTargetsChangedAt = nutritionTargetsChangedAt;
     }
 
     public boolean isAiConsent() {
