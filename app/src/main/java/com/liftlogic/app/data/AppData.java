@@ -179,6 +179,7 @@ public final class AppData {
         ExerciseCatalog.setCustom(null);
         profile.setUid(auth().uid());
         profile.setName(name);
+        profile.setEmail(email);
         sync.changed();
         stores.users.createProfile(profile);
     }

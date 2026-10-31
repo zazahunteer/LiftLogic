@@ -14,6 +14,11 @@ public final class ProfileRules {
                 && UserProfile.Goal.STRENGTH.name().equals(profile.getLiftGoals().get(id));
     }
 
+    /** Age in full years, or 0 when the year of birth is unknown. */
+    public static int ageIn(UserProfile profile, int currentYear) {
+        return profile.getBirthYear() <= 0 ? 0 : Math.max(0, currentYear - profile.getBirthYear());
+    }
+
     /**
      * The user changed a day by hand, so the plan is theirs now. It still progresses: only an
      * explicit choice of the user locks a plan.

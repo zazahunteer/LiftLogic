@@ -1,15 +1,20 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.readiness.DayMetrics;
 import com.liftlogic.app.data.health.HealthReadResult;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** What was read from Health Connect. It is kept only in memory and never sent to the cloud. */
 public final class HealthMemory {
     /** The last days: sleep, resting heart rate and heart rate variability. */
     private List<DayMetrics> days = new ArrayList<>();
+    /** Food totals by day. */
+    private final Map<Long, NutritionDay> nutrition = new HashMap<>();
     private boolean failed;
     private HealthReadResult result;
     private long newestActivityMillis;
@@ -43,5 +48,9 @@ public final class HealthMemory {
     /** When another app last stored a run or another activity, or 0. */
     public long getNewestActivityMillis() {
         return newestActivityMillis;
+    }
+
+    public Map<Long, NutritionDay> getNutrition() {
+        return nutrition;
     }
 }

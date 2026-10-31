@@ -10,6 +10,7 @@
     <string name="ux_reminder_time">Время напоминания</string>
     <string name="ux_rest_voice_announcements">Голос на отдыхе</string>
     <string name="ux_training_goal">Цель тренировок</string>
+    <string name="ux_nutrition_targets">Цели питания</string>
     <string name="ux_program_rest_seconds_0_means_no_rest">Обычный отдых · секунды · 0 значит без отдыха</string>
     <string name="ux_exercise_exclusions">Никогда не предлагать</string>
     <string name="ux_day_rest_seconds_0_means_no_rest">Отдых в этот день · секунды · 0 значит без отдыха</string>
@@ -19,6 +20,14 @@
     <string name="ux_rir">Запас повторов</string>
     <string name="ux_not_prescribed">Не задано</string>
     <string name="ux_use_inherited_rest">Обычный отдых</string>
+    <string name="ux_personal_details">Личные данные</string>
+    <string name="ux_name">Имя</string>
+    <string name="ux_birth_year">Год рождения</string>
+    <string name="ux_energy_equation">Формула калорий</string>
+    <string name="ux_activity_level">Активность</string>
+    <string name="ux_energy_goal">Цель по весу</string>
+    <string name="ux_daily_energy_kcal_0_uses_estimate">Калории в день, ккал (0, чтобы брать оценку)</string>
+    <string name="ux_daily_protein_g_0_uses_estimate">Белок в день, г (0, чтобы брать оценку)</string>
     <string name="ux_log_exercise">Записать подход · %1$s</string>
     <string name="ux_current_rest">Отдых сейчас</string>
     <string name="ux_current_rest_scope">Эти кнопки меняют только текущий отдых.</string>
@@ -62,6 +71,8 @@
         <item quantity="other">%d\u00A0законченные тренировки</item>
     </plurals>
     <string name="ux_prescription_details">Почему такая цель</string>
+    <string name="ux_photo">Фото</string>
+    <string name="ux_change_photo">Сменить фото</string>
     <string name="ux_already_saved">Этот подход уже сохранён. Откройте записанный подход, чтобы изменить его.</string>
     <string name="ux_sleep_target">Цель по сну</string>
     <string name="ux_completed_today">Сделано сегодня</string>

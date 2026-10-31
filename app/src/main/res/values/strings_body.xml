@@ -11,6 +11,7 @@
 
     <!-- Connections -->
     <string name="bx_connections">Connections</string>
+    <string name="bx_conn_food_gives">Calories, protein, carbohydrate and fat of your food diary, for the selected day.</string>
     <string name="bx_status_unavailable">Health Connect isn’t available on this phone. Manual entry works.</string>
     <string name="bx_status_needs_android">Health Connect is installed, but this version of LiftLogic reads it on Android 14 or newer. Manual entry works.</string>
     <string name="bx_status_reading">Reading…</string>
@@ -20,12 +21,25 @@
     <string name="bx_never">never</string>
     <string name="bx_sync_now">Sync now</string>
     <string name="bx_manage_access">Manage access in Health Connect</string>
+    <string name="bx_food_howto">In your food app turn on writing to Health Connect (Cronometer: Settings → Health Connect). Then the app appears in this list.</string>
     <string name="bx_privacy">Privacy</string>
     <string name="bx_privacy_note">Health Connect data stays on this phone and is not sent to an AI provider. Only the recovery score of the day, which is worked out from it, is saved with your account. What Coach may use from your own entries is a separate choice in Coach.</string>
     <string name="bx_sleep_source_auto">The app with the most nights</string>
     <string name="bx_kind_sleep">Sleep</string>
     <string name="bx_kind_rhr">Resting heart rate</string>
     <string name="bx_kind_hrv">HRV (RMSSD)</string>
+
+    <!-- Food -->
+    <string name="bx_food_partial">Partial day · fields present: %1$s</string>
+    <string name="bx_food_override_badge">Your totals for this day · imported total set aside</string>
+    <string name="bx_food_use_imported">Use imported total</string>
+    <string name="bx_food_using_imported">Using the imported total again</string>
+    <string name="bx_fields_none">none</string>
+    <string name="bx_field_kcal">energy</string>
+    <string name="bx_field_protein">protein</string>
+    <string name="bx_field_carbs">carbs</string>
+    <string name="bx_field_fat">fat</string>
+    <string name="bx_food_cached">Copy from %1$s · couldn’t refresh</string>
 
     <!-- Check-in sleep -->
     <string name="bx_sleep_correct">Correct sleep</string>

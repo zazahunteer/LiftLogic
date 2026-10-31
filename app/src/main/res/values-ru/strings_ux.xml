@@ -88,6 +88,7 @@
     <string name="replace_plan_too">Заменить и в плане</string>
     <string name="pictures_more">+%1$d</string>
     <string name="empty_workout">Пустая тренировка</string>
+    <string name="food">Еда</string>
     <string name="feel_seconds">20 сек</string>
     <string name="forgotten_card">Незаконченная тренировка от %1$s</string>
     <string name="forgotten_save">Завершить и сохранить</string>
@@ -161,6 +162,8 @@
     <string name="record_added">Добавлено вами</string>
     <string name="result_change">%1$s: %2$s</string>
     <string name="feel_done">Готово</string>
+    <string name="food_log">Записать</string>
+    <string name="food_change">Изменить</string>
     <string name="conn_intro">Вход через Google не даёт доступа к часам, данным о здоровье и календарю. Каждый доступ вы разрешаете здесь сами, и всё работает и вручную.</string>
     <string name="conn_google_row">Вход одним нажатием</string>
     <string name="conn_on">Подключено</string>
@@ -173,6 +176,7 @@
     <string name="conn_watch_and_scale">Часы и весы</string>
     <string name="conn_watch">Часы</string>
     <string name="conn_food_app">Приложение для еды</string>
+    <string name="conn_food">Дневник питания</string>
     <string name="conn_calendar">Календарь</string>
     <string name="conn_allow">Разрешить</string>
     <string name="conn_not_allowed">Доступ не разрешён. Всё можно вводить вручную.</string>
@@ -191,6 +195,12 @@
     <string name="watch_arrived">Что пришло</string>
     <string name="watch_nothing_yet">Пока ничего</string>
     <string name="watch_missing_note">Не каждое приложение часов передаёт всё. Чего нет, то остаётся пустым и не считается нулём.</string>
+    <plurals name="watch_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
     <string name="watch_workouts">Тренировки</string>
     <string name="watch_pulse">Пульс на тренировке</string>
     <string name="watch_pulse_note">Средний и самый высокий пульс в итоге тренировки, если часы его измерили.</string>
@@ -227,4 +237,9 @@
     <string name="google_only_sign_in">Google нужен только для входа. Он не даёт LiftLogic доступа к часам, здоровью и календарю.</string>
     <string name="watch_step_turn_on_any">2. Включите в нём Health Connect</string>
     <string name="share_not_allowed">Доступ не разрешён, ничего не передаётся. Тренировки по-прежнему сохраняются в LiftLogic.</string>
+    <string name="personal_for_food">Для цели питания</string>
+    <string name="photo_saved">Фото сохранено</string>
+    <string name="equation_note">Две обычные формулы отличаются на 166 ккал в день. Выберите ту, что вам подходит, или оставьте середину.</string>
+    <string name="set_gentle_note">Без автоматического дефицита, профицита и оценки дня</string>
+    <string name="set_score_note">Показывает, насколько законченный день близок к целям</string>
 </resources>

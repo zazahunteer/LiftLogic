@@ -165,6 +165,9 @@ public class WatchActivity extends SourceActivity {
             Rows.add(group, 0, getString(name), null, getString(R.string.conn_allow), () -> ask(permission));
         } else if (source == null || days == null || days.get(source) == null) {
             Rows.add(group, 0, getString(name), null, getString(R.string.watch_nothing_yet), null);
+        } else {
+            Rows.add(group, 0, getString(name), NutritionText.source(this, source),
+                    Formats.count(this, R.plurals.watch_days, days.get(source)), null);
         }
     }
 
@@ -172,6 +175,10 @@ public class WatchActivity extends SourceActivity {
         List<String> origins = new ArrayList<>(result.sleepDaysBySource.keySet());
         String[] names = new String[origins.size() + 1];
         names[0] = getString(R.string.bx_sleep_source_auto);
+        for (int i = 0; i < origins.size(); i++) {
+            names[i + 1] = NutritionText.source(this, origins.get(i)) + " · "
+                    + Formats.count(this, R.plurals.bx_nights_from, result.sleepDaysBySource.get(origins.get(i)));
+        }
     }
 
     private String refreshed() {

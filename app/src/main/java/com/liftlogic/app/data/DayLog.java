@@ -1,5 +1,6 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.readiness.CheckIn;
 
 /**
@@ -20,6 +21,7 @@ public class DayLog {
      *. The device value stays in Health Connect; the typed one wins.
      */
     private boolean sleepOverride;
+    private NutritionDay nutrition;
     /** The readiness number shown that day, kept so the history does not change with new formulas. */
     private Double readinessRaw;
     private Double readinessCoverage;
@@ -66,6 +68,14 @@ public class DayLog {
 
     public void setSleepOverride(boolean sleepOverride) {
         this.sleepOverride = sleepOverride;
+    }
+
+    public NutritionDay getNutrition() {
+        return nutrition;
+    }
+
+    public void setNutrition(NutritionDay nutrition) {
+        this.nutrition = nutrition;
     }
 
     public Double getReadinessRaw() {

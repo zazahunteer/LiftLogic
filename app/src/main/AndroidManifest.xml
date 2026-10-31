@@ -23,6 +23,8 @@
     <uses-permission android:name="android.permission.health.READ_SLEEP" />
     <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
     <uses-permission android:name="android.permission.health.READ_HEART_RATE_VARIABILITY" />
+    <!-- Health Connect: day totals of a food app, only when the user chooses one on the Connections screen. -->
+    <uses-permission android:name="android.permission.health.READ_NUTRITION" />
 
     <!-- Other apps this app talks to: text to speech, speech recognition, camera. -->
     <queries>
@@ -36,6 +38,8 @@
         <package android:name="com.google.android.apps.healthdata" />
         <package android:name="com.sec.android.app.shealth" />
         <package android:name="com.withings.wiscale2" />
+        <package android:name="com.cronometer.android" />
+        <package android:name="com.cronometer.android.gold" />
         <package android:name="com.fitbit.FitbitMobile" />
         <package android:name="com.garmin.android.apps.connectmobile" />
         <package android:name="com.ouraring.oura" />
@@ -62,7 +66,10 @@
         <activity android:name=".ui.FriendsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.RemindersActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.WatchActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.FoodSourceActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.SignInMethodsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.PersonalDetailsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.FoodTargetsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ReplaceExerciseActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ExerciseLibraryActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.RecordsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" />
@@ -134,6 +141,10 @@
         <!-- Readiness details, the food of the day, and where the health data comes from. -->
         <activity
             android:name=".ui.ReadinessActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:exported="false" />
+        <activity
+            android:name=".ui.NutritionActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false" />
         <activity

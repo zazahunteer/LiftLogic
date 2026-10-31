@@ -177,6 +177,13 @@
     <string name="group_gone">This group was deleted</string>
     <string name="group_not_member">You are not in this group any more. Ask for the code to join again.</string>
 
+    <!-- Profile tab -->
+    <string name="photo_camera">Take a photo</string>
+    <string name="photo_gallery">Choose from gallery</string>
+    <string name="photo_title">Profile photo</string>
+    <string name="error_no_app">No app on this phone can do this</string>
+    <string name="error_photo">Could not save the photo</string>
+
     <!-- Workout screen -->
     <string name="title_workout">Workout</string>
     <string name="workout_empty">No exercises yet. Tap Add exercise.</string>
@@ -284,6 +291,7 @@
 
     <!-- ===== Version 2: shared ===== -->
     <string name="no_value">–</string>
+    <string name="selected">Selected</string>
     <string name="percent_value">%1$d%%</string>
 
     <!-- ===== Version 2: Today ===== -->
@@ -315,7 +323,12 @@
     <string name="hours_short">h</string>
     <!-- A question with its unit: "Height, cm" -->
     <string name="name_and_unit">%1$s, %2$s</string>
+    <string name="target_estimated">Estimated</string>
     <string name="number_range">Enter a number from %1$s to %2$s</string>
+    <string name="target_energy">Daily energy</string>
+    <string name="target_protein">Daily protein</string>
+    <string name="kcal_short">kcal</string>
+    <string name="gram_short">g</string>
     <string name="reason_as_written">As written in your plan.</string>
     <string name="advice_apply">Apply to today</string>
     <string name="advice_keep">Keep the plan</string>
@@ -392,6 +405,35 @@
     <string name="detail_load_days">Days behind your usual load: %1$d, needed: %2$d</string>
     <string name="detail_coverage">Data coverage</string>
     <string name="detail_coverage_hint">How much of the full picture was available. It does not say how right the score is.</string>
+
+    <!-- ===== Version 2: food ===== -->
+    <string name="food_source_manual">typed by hand</string>
+    <string name="food_source_manual_title">Typed by hand</string>
+    <string name="food_source_manual_text">You type the day total on the Food screen.</string>
+    <string name="food_source_days">Days: %1$d · %2$s</string>
+    <string name="food_fields_ok">calories and protein</string>
+    <string name="food_fields_no_protein">calories, no protein</string>
+    <string name="food_fields_no_energy">no calories</string>
+    <string name="food_nothing">Nothing logged yet</string>
+    <string name="food_nothing_hint">Type the day total, or choose a food app as the source.</string>
+    <string name="food_kcal">%1$d kcal</string>
+    <string name="food_kcal_of">%1$d / about %2$d kcal</string>
+    <string name="food_kcal_unknown">kcal unknown</string>
+    <string name="food_protein">protein %1$d g</string>
+    <string name="food_protein_of">protein %1$d / %2$d g</string>
+    <string name="food_protein_unknown">protein unknown</string>
+    <string name="food_day_open">The day is still open.</string>
+    <string name="food_day_complete">The day is complete.</string>
+    <string name="food_day_complete_score">The day is complete · %1$d of 100 for your targets</string>
+    <string name="limit_need_body">Add your year of birth, height and weight to get an energy estimate.</string>
+    <string name="limit_equation">You did not choose a calorie formula, so the middle of the two is used.</string>
+    <string name="limit_under_18">Under 18 the app gives no automatic calorie target and no score for the day. Ask a parent or a doctor about food targets.</string>
+    <string name="limit_gentle">Gentle mode is on: no automatic deficit or surplus and no score for the day.</string>
+    <string name="limit_protein_high">The protein target does not fit into the energy target, so fat and carbs are not split.</string>
+    <string name="limit_weight_old">Your body weight was entered more than 90 days ago. A new weigh-in makes the estimate better.</string>
+    <string name="weight_apply">Set the target to %1$d kcal</string>
+    <string name="set_gentle">Gentle mode</string>
+    <string name="set_score">Score for a complete day</string>
 
     <!-- How hard the whole workout was -->
     <string name="effort_question">How hard was it?</string>

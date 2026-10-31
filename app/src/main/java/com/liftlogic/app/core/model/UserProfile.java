@@ -11,6 +11,7 @@ import java.util.Map;
 public class UserProfile {
     private String uid;
     private String name;
+    private String email;
     /** Training days of the week: 1 is Monday, 7 is Sunday. */
     private List<Integer> trainingDays = new ArrayList<>();
     /** Names of the {@link MuscleGroup} values the user wants to grow first. */
@@ -44,6 +45,32 @@ public class UserProfile {
     private long planStartEpochDay;
     /** Exercises the user added, for example from an imported program. */
     private List<CustomExercise> customExercises = new ArrayList<>();
+    /** Year of birth, 0 when the user did not say. */
+    private int birthYear;
+    /** Height in centimeters, 0 when unknown. */
+    private double heightCm;
+    /** Body weight in kilograms, 0 when unknown. */
+    private double weightKg;
+    /** When the body weight was entered. */
+    private long weightUpdatedAt;
+    /** Which constant of the Mifflin-St Jeor equation to use: "PLUS_5", "MINUS_161", or null to show a range. */
+    private String energyEquation;
+    /** Daily activity outside the gym: SEDENTARY, LIGHT, MODERATE or HIGH. */
+    private String activityLevel = "LIGHT";
+    /** MAINTAIN, GAIN or LOSE. */
+    private String nutritionGoal = "MAINTAIN";
+    /** A calorie target set by hand, 0 to use the estimate. */
+    private int manualKcal;
+    /** A protein target set by hand, 0 to use the estimate. */
+    private int manualProteinG;
+    /** True turns off automatic deficits and number scores for food (health conditions, pregnancy, under 18). */
+    private boolean gentleNutrition;
+    /** False hides the daily number for food. */
+    private boolean nutritionScoreEnabled = true;
+    /** The Health Connect app the user chose for food data, or null for manual entry. */
+    private String nutritionSource;
+    /** When the food targets were last changed. */
+    private long nutritionTargetsChangedAt;
     /** True after the user agreed that questions and training data go to the AI model. */
     private boolean aiConsent;
     /** KG or LB, for showing weights. Inside the app everything is kilograms. */
@@ -159,6 +186,14 @@ public class UserProfile {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public List<Integer> getTrainingDays() {
@@ -307,6 +342,110 @@ public class UserProfile {
 
     public List<CustomExercise> getCustomExercises() {
         return customExercises;
+    }
+
+    public int getBirthYear() {
+        return birthYear;
+    }
+
+    public void setBirthYear(int birthYear) {
+        this.birthYear = birthYear;
+    }
+
+    public double getHeightCm() {
+        return heightCm;
+    }
+
+    public void setHeightCm(double heightCm) {
+        this.heightCm = heightCm;
+    }
+
+    public double getWeightKg() {
+        return weightKg;
+    }
+
+    public void setWeightKg(double weightKg) {
+        this.weightKg = weightKg;
+    }
+
+    public long getWeightUpdatedAt() {
+        return weightUpdatedAt;
+    }
+
+    public void setWeightUpdatedAt(long weightUpdatedAt) {
+        this.weightUpdatedAt = weightUpdatedAt;
+    }
+
+    public String getEnergyEquation() {
+        return energyEquation;
+    }
+
+    public void setEnergyEquation(String energyEquation) {
+        this.energyEquation = energyEquation;
+    }
+
+    public String getActivityLevel() {
+        return activityLevel;
+    }
+
+    public void setActivityLevel(String activityLevel) {
+        this.activityLevel = activityLevel;
+    }
+
+    public String getNutritionGoal() {
+        return nutritionGoal;
+    }
+
+    public void setNutritionGoal(String nutritionGoal) {
+        this.nutritionGoal = nutritionGoal;
+    }
+
+    public int getManualKcal() {
+        return manualKcal;
+    }
+
+    public void setManualKcal(int manualKcal) {
+        this.manualKcal = manualKcal;
+    }
+
+    public int getManualProteinG() {
+        return manualProteinG;
+    }
+
+    public void setManualProteinG(int manualProteinG) {
+        this.manualProteinG = manualProteinG;
+    }
+
+    public boolean isGentleNutrition() {
+        return gentleNutrition;
+    }
+
+    public void setGentleNutrition(boolean gentleNutrition) {
+        this.gentleNutrition = gentleNutrition;
+    }
+
+    public boolean isNutritionScoreEnabled() {
+        return nutritionScoreEnabled;
+    }
+
+    public void setNutritionScoreEnabled(boolean nutritionScoreEnabled) {
+        this.nutritionScoreEnabled = nutritionScoreEnabled;
+    }
+
+    public String getNutritionSource() {
+        return nutritionSource;
+    }
+
+    public void setNutritionSource(String nutritionSource) {
+        this.nutritionSource = nutritionSource;
+    }
+
+    public long getNutritionTargetsChangedAt() {
+        return nutritionTargetsChangedAt;
+    }
+
+    public void setNutritionTargetsChangedAt(long nutritionTargetsChangedAt) {
+        this.nutritionTargetsChangedAt = nutritionTargetsChangedAt;
     }
 
     public boolean isAiConsent() {

@@ -9,6 +9,7 @@
     <string name="ux_reminder_time">Reminder time</string>
     <string name="ux_rest_voice_announcements">Rest voice announcements</string>
     <string name="ux_training_goal">Training goal</string>
+    <string name="ux_nutrition_targets">Nutrition targets</string>
     <string name="ux_program_rest_seconds_0_means_no_rest">Usual rest · seconds · 0 means no rest</string>
     <string name="ux_exercise_exclusions">Never suggest these</string>
     <string name="ux_day_rest_seconds_0_means_no_rest">Day rest · seconds · 0 means no rest</string>
@@ -18,6 +19,14 @@
     <string name="ux_rir">Reps left</string>
     <string name="ux_not_prescribed">Not set</string>
     <string name="ux_use_inherited_rest">Use the usual rest</string>
+    <string name="ux_personal_details">Personal details</string>
+    <string name="ux_name">Name</string>
+    <string name="ux_birth_year">Birth year</string>
+    <string name="ux_energy_equation">Calorie formula</string>
+    <string name="ux_activity_level">Activity level</string>
+    <string name="ux_energy_goal">Energy goal</string>
+    <string name="ux_daily_energy_kcal_0_uses_estimate">Daily energy, kcal (0 to use the estimate)</string>
+    <string name="ux_daily_protein_g_0_uses_estimate">Daily protein, g (0 to use the estimate)</string>
     <string name="ux_log_exercise">Log set · %1$s</string>
     <string name="ux_current_rest">Rest now</string>
     <string name="ux_current_rest_scope">These buttons change only this rest.</string>
@@ -51,6 +60,8 @@
     <plurals name="ux_exercises"><item quantity="one">%d exercise</item><item quantity="other">%d exercises</item></plurals>
     <plurals name="ux_completed_workouts"><item quantity="one">%d completed workout</item><item quantity="other">%d completed workouts</item></plurals>
     <string name="ux_prescription_details">Why this target</string>
+    <string name="ux_photo">Photo</string>
+    <string name="ux_change_photo">Change photo</string>
     <string name="ux_already_saved">This set is already saved. Open the recorded set to edit it.</string>
     <string name="ux_sleep_target">Sleep target</string>
     <string name="ux_completed_today">Completed today</string>

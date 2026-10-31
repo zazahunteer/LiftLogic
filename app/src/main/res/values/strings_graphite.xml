@@ -138,6 +138,63 @@
     <string name="gx_exercise_removed">Removed from this workout</string>
     <string name="gx_cant_remove_logged">It has logged sets, so it stays. Replace it instead to do the rest with another exercise.</string>
 
+    <!-- Nutrition -->
+    <string name="gx_previous_day">Previous day</string>
+    <string name="gx_next_day">Next day</string>
+    <string name="gx_today">Today</string>
+    <string name="gx_kcal_logged">kcal logged</string>
+    <string name="gx_not_logged">Not logged</string>
+    <string name="gx_nothing_logged">Nothing logged yet</string>
+    <string name="gx_nothing_logged_body">Enter the day’s totals when you know them. Unknown values stay empty; they never count as zero.</string>
+    <string name="gx_target_kcal">of %1$s kcal target</string>
+    <string name="gx_target_kcal_range">target %1$s–%2$s kcal</string>
+    <string name="gx_no_target">No energy target set</string>
+    <string name="gx_kcal_left">%1$s kcal left</string>
+    <string name="gx_kcal_over">%1$s kcal above target</string>
+    <string name="gx_energy_not_logged">Energy not logged; nutrients below</string>
+    <string name="gx_protein">Protein</string>
+    <string name="gx_carbs">Carbs</string>
+    <string name="gx_fat">Fat</string>
+    <string name="gx_grams">%1$s g</string>
+    <string name="gx_of_grams">of %1$s g</string>
+    <string name="gx_no_macro_target">no target</string>
+    <string name="gx_macro_description">%1$s: %2$s</string>
+    <string name="gx_source_line">Source: %1$s</string>
+    <string name="gx_source_updated">Source: %1$s · updated %2$s</string>
+    <string name="gx_imported_missing">%1$s has no data for this day.</string>
+    <string name="gx_targets">Targets</string>
+    <string name="gx_edit_targets">Edit targets</string>
+    <string name="gx_target_energy">Energy</string>
+    <string name="gx_target_own">Your own</string>
+    <string name="gx_target_estimate">Estimate</string>
+    <string name="gx_target_unset">Not set</string>
+    <string name="gx_target_value_kcal">%1$s kcal</string>
+    <string name="gx_target_value_range">%1$s–%2$s kcal</string>
+    <string name="gx_targets_today_note">Targets are today’s settings, also when you look at an earlier day.</string>
+    <string name="gx_personal_details">Personal details</string>
+    <string name="gx_completion">Day status</string>
+    <string name="gx_mark_complete">Mark day complete</string>
+    <string name="gx_reopen_day">Reopen day</string>
+    <string name="gx_day_open">Open: you can still add to this day</string>
+    <string name="gx_day_complete">Complete</string>
+    <string name="gx_day_complete_score">Complete · alignment %1$d / 100</string>
+    <string name="gx_complete_needs_data">Log at least one value before marking the day complete.</string>
+    <string name="gx_day_marked_complete">Day marked complete</string>
+    <string name="gx_day_reopened">Day reopened</string>
+    <string name="gx_body_weight">Body weight</string>
+    <string name="gx_macros_disagree">The nutrients add up to more energy than the logged kcal. Check the numbers.</string>
+
+    <!-- Daily totals editor -->
+    <string name="gx_totals_title">Daily totals</string>
+    <string name="gx_totals_for">For %1$s. Leave a field empty if you don’t know it; 0 means you had none.</string>
+    <string name="gx_field_kcal">Energy (kcal)</string>
+    <string name="gx_field_protein">Protein (g)</string>
+    <string name="gx_field_carbs">Carbs (g)</string>
+    <string name="gx_field_fat">Fat (g)</string>
+    <string name="gx_field_range">Enter a number from 0 to %1$s</string>
+    <string name="gx_save_totals">Save totals</string>
+    <string name="gx_totals_saved">Food totals saved</string>
+    <string name="gx_discard_changes">Discard your changes?</string>
 
     <!-- Recovery overview -->
     <string name="gx_recovery">Recovery</string>
@@ -212,6 +269,7 @@
     <string name="gx_q_acute">Chest pain, fainting or trouble breathing right now?</string>
     <string name="gx_check_in_saved">Saved</string>
     <string name="gx_discard_check_in">Discard your answers?</string>
+    <string name="gx_source_title">Source</string>
 
     <!-- exercise detail, media stage, muscle panel -->
     <string name="gx_expanded">Expanded</string>

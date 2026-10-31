@@ -13,6 +13,22 @@
     <string name="choice_mode_scope">Ваши дни и текущая тренировка не изменятся.</string>
     <string name="choice_goal_scope">От цели зависят повторы, отдых и упражнения в планах приложения, а также советы тренера.</string>
     <string name="change_program_mode">Изменить</string>
+    <string-array name="activity_choices">
+        <item>Сидячий образ жизни</item>
+        <item>Немного движения</item>
+        <item>Средняя активность</item>
+        <item>Высокая активность</item>
+    </string-array>
+    <string-array name="equation_choices">
+        <item>Посередине</item>
+        <item>Выше, обычно для мужчин</item>
+        <item>Ниже, обычно для женщин</item>
+    </string-array>
+    <string-array name="energy_choices">
+        <item>Удерживать вес</item>
+        <item>Снизить вес</item>
+        <item>Набрать вес</item>
+    </string-array>
     <string-array name="priority_choices">
         <item>Как моя цель</item>
         <item>Сила</item>
