@@ -279,6 +279,7 @@
         <item quantity="many">запас %1$d\u00A0повторов</item>
         <item quantity="other">запас %1$d\u00A0повтора</item>
     </plurals>
+    <string name="personal_weight">Вес тела</string>
     <string name="hours_short">ч</string>
     <string name="name_and_unit">%1$s, %2$s</string>
     <string name="target_estimated">Оценка</string>
