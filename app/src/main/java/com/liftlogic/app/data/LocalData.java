@@ -3,6 +3,7 @@ package com.liftlogic.app.data;
 import android.content.Context;
 
 import com.liftlogic.app.data.ai.UserScope;
+import com.liftlogic.app.data.body.BodyRepository;
 
 import java.io.File;
 
@@ -16,6 +17,7 @@ final class LocalData {
     static void erase(Context context, String uid) {
         String scope = UserScope.of(uid);
         String local = Backend.localScope();
+        BodyRepository.signOut();
         context.deleteDatabase("body_" + local + scope + ".db");
         for (String file : new String[]{
                 "progress_" + local + uid,

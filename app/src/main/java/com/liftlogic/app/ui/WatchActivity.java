@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.health.ConnectionState;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.body.BodyRepository;
 import com.liftlogic.app.data.health.HealthAccess;
 import com.liftlogic.app.data.health.HealthReadResult;
 
@@ -172,13 +173,25 @@ public class WatchActivity extends SourceActivity {
     }
 
     private void addSleepSource(LinearLayout group, HealthReadResult result) {
+        BodyRepository repository = BodyRepository.get(this);
+        if (repository == null) {
+            return;
+        }
         List<String> origins = new ArrayList<>(result.sleepDaysBySource.keySet());
+        String chosen = repository.sleepSource();
         String[] names = new String[origins.size() + 1];
         names[0] = getString(R.string.bx_sleep_source_auto);
         for (int i = 0; i < origins.size(); i++) {
             names[i + 1] = NutritionText.source(this, origins.get(i)) + " · "
                     + Formats.count(this, R.plurals.bx_nights_from, result.sleepDaysBySource.get(origins.get(i)));
         }
+        Rows.add(group, 0, getString(R.string.bx_sleep_source), null,
+                chosen == null ? names[0] : NutritionText.source(this, chosen),
+                () -> ChoiceSheet.show(this, getString(R.string.bx_sleep_source), null, names, null,
+                        chosen == null ? 0 : origins.indexOf(chosen) + 1, 0, which -> {
+                            repository.setSleepSource(which == 0 ? null : origins.get(which - 1));
+                            read();
+                        }));
     }
 
     private String refreshed() {

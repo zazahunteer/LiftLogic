@@ -15,12 +15,17 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.body.BodyMetric;
+import com.liftlogic.app.core.body.Measurement;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.DataCallback;
 import com.liftlogic.app.data.ProfilePhotoStore;
+import com.liftlogic.app.data.body.BodyRepository;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.UUID;
 import java.util.function.DoubleConsumer;
 
 /** Account > Personal details: who this is, and the numbers the food and recovery estimates need. */
@@ -131,6 +136,22 @@ public class PersonalDetailsActivity extends ProfilePage {
         long now = System.currentTimeMillis();
         profile.setWeightKg(kg);
         profile.setWeightUpdatedAt(now);
+        BodyRepository body = BodyRepository.get(this);
+        if (body == null || !BodyMetric.WEIGHT.valid(kg)) {
+            return;
+        }
+        body.saveManual(Measurement.manual(UUID.randomUUID().toString(), BodyMetric.WEIGHT, null, kg, now,
+                ZoneId.systemDefault()), new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void saved) {
+                // The row already shows the new weight.
+            }
+
+            @Override
+            public void onError(Exception error) {
+                showMessage(R.string.gx_couldnt_save);
+            }
+        });
     }
 
     private void choosePhoto() {

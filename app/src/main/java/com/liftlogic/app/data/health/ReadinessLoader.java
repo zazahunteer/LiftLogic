@@ -5,6 +5,7 @@ import android.content.Context;
 import com.liftlogic.app.core.engine.SessionClock;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.readiness.DayMetrics;
 import com.liftlogic.app.core.readiness.LoadSession;
 import com.liftlogic.app.core.readiness.ReadinessConfig;
@@ -13,6 +14,7 @@ import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DataCallback;
 import com.liftlogic.app.data.DayLog;
+import com.liftlogic.app.data.body.BodyRepository;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -20,6 +22,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Collects everything the readiness engine needs and runs it:
@@ -46,6 +49,7 @@ public final class ReadinessLoader {
      */
     public static void load(Context context, DataCallback<ReadinessSnapshot> callback) {
         AppData data = AppData.get();
+        final String requestingUid = data.auth().uid();
         // isSupported() is checked on its own so the build tools can see the Android 14 guard.
         if (!HealthAccess.isSupported() || !HealthAccess.readinessInputsGranted(context)) {
             // Disconnected is not "failed": nothing imported is shown.
@@ -55,6 +59,45 @@ public final class ReadinessLoader {
             data.health().setFailed(false);
             callback.onSuccess(compute(data, System.currentTimeMillis()));
             return;
+        }
+        BodyRepository body = BodyRepository.get(context);
+        String sleepSource = body == null ? null : body.sleepSource();
+        new HealthConnectReader(context, sleepSource).loadLastDays(DAYS_TO_READ, new HealthConnectReader.Callback() {
+            @Override
+            public void onLoaded(HealthReadResult result) {
+                if (!Objects.equals(requestingUid, data.auth().uid()) || data.getProfile() == null) {
+                    return; // signed out or another account while reading: the result is dropped
+                }
+                apply(data, result);
+                data.health().setFailed(false);
+                callback.onSuccess(compute(data, System.currentTimeMillis()));
+            }
+
+            @Override
+            public void onError(Exception error) {
+                if (!Objects.equals(requestingUid, data.auth().uid()) || data.getProfile() == null) {
+                    return;
+                }
+                // A failed read never erases a day: the last complete read stays, marked with its date.
+                data.health().setFailed(true);
+                if (data.health().getResult() != null || body == null) {
+                    if (data.health().getResult() != null) {
+                        data.health().getResult().cached = true;
+                    }
+                    callback.onSuccess(compute(data, System.currentTimeMillis()));
+                    return;
+                }
+            }
+        });
+    }
+
+    private static void apply(AppData data, HealthReadResult result) {
+        data.health().setDays(result.days);
+        data.health().setResult(result);
+        data.health().getNutrition().clear();
+        Map<Long, NutritionDay> chosen = result.nutritionBySource.get(data.getProfile().getNutritionSource());
+        if (chosen != null) {
+            data.health().getNutrition().putAll(chosen);
         }
     }
 

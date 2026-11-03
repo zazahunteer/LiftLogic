@@ -13,9 +13,14 @@
     <string name="bx_never">никогда</string>
     <string name="bx_sync_now">Обновить сейчас</string>
     <string name="bx_manage_access">Доступ в Health Connect</string>
+    <string name="bx_remove_imported">Удалить загруженную историю</string>
+    <string name="bx_remove_imported_title">Удалить загруженную историю?</string>
+    <string name="bx_remove_imported_text">Удалит данные весов, питания и сна, которые LiftLogic скопировал из Health Connect на этот телефон, и остановит загрузку с весов. Ваши собственные записи останутся. Данные в Health Connect и других приложениях не изменятся. Чтобы закрыть доступ, откройте «Доступ в Health Connect».</string>
+    <string name="bx_removed">Загруженная история удалена</string>
     <string name="bx_food_howto">В приложении для еды включите запись в Health Connect (Cronometer: Settings → Health Connect). После этого оно появится в этом списке.</string>
     <string name="bx_privacy">Приватность</string>
     <string name="bx_privacy_note">Данные Health Connect остаются на телефоне и не отправляются AI-сервису. В аккаунте сохраняется только оценка восстановления за день, посчитанная по ним. Что из ваших собственных записей доступно тренеру, выбирается отдельно в разделе «Тренер».</string>
+    <string name="bx_sleep_source">Источник сна</string>
     <string name="bx_sleep_source_auto">Приложение, где больше всего ночей</string>
     <string name="bx_kind_sleep">Сон</string>
     <string name="bx_kind_rhr">Пульс в покое</string>

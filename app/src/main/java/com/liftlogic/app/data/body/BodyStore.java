@@ -17,13 +17,20 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The on-device database of one account: body measurements (typed and imported), the import
- * cursors of Health Connect, the user's preferred daily readings and a dated copy of the last good
- * food and sleep read. One file per account ("body_{scope}.db"), so two people on one phone never
- * share a row, and an import that finishes after an account switch can only write into the account
- * that started it. Imported health data stays in this file: it is not uploaded to the app's
- * server. Android backup is off for the app (allowBackup="false"). Changes that belong together
- * run in one transaction: an import cursor is saved only together with the rows it read.
+ * The on-device database of one account: body measurements (typed and
+ * imported), the import cursors of Health Connect, the user's preferred
+ * daily readings and a dated copy of the last good food and sleep read.
+ *
+ * One file per account ("body_{scope}.db"), so two people on one phone never
+ * share a row, and an import that finishes after an account switch can only
+ * write into the account that started it.
+ *
+ * Imported health data stays in this file: it is not uploaded to the app's
+ * server. Android backup is off for the app (allowBackup="false").
+ *
+ * Every method runs on the caller's thread; {@link BodyRepository} calls them
+ * on its background thread only. Changes that belong together run in one
+ * transaction: an import cursor is saved only together with the rows it read.
  */
 public class BodyStore extends SQLiteOpenHelper {
     /** The first version. Later versions add steps in {@link #onUpgrade}. */
