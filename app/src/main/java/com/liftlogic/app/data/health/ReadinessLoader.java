@@ -70,6 +70,9 @@ public final class ReadinessLoader {
                 }
                 apply(data, result);
                 data.health().setFailed(false);
+                if (body != null && body.isCurrent()) {
+                    HealthCache.save(body, result);
+                }
                 callback.onSuccess(compute(data, System.currentTimeMillis()));
             }
 
@@ -87,6 +90,15 @@ public final class ReadinessLoader {
                     callback.onSuccess(compute(data, System.currentTimeMillis()));
                     return;
                 }
+                HealthCache.load(body, sleepSource, cached -> {
+                    if (!Objects.equals(requestingUid, data.auth().uid()) || data.getProfile() == null) {
+                        return;
+                    }
+                    if (cached != null) {
+                        apply(data, cached);
+                    }
+                    callback.onSuccess(compute(data, System.currentTimeMillis()));
+                });
             }
         });
     }
