@@ -15,6 +15,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.body.BodyMetric;
+import com.liftlogic.app.core.body.BodyUnits;
 import com.liftlogic.app.core.body.Measurement;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.data.AppData;
@@ -79,8 +80,12 @@ public class PersonalDetailsActivity extends ProfilePage {
         Rows.add(person, 0, getString(R.string.rd_email), profile.getEmail(), null, null);
 
         LinearLayout body = Rows.nextGroup(content);
+        double lengthUnit = BodyText.inches() ? BodyUnits.CM_PER_IN : 1;
         measured(body, R.string.personal_weight, profile.getWeightKg(), WeightUnits.kg(1), WeightUnits.unit(),
                 BodyMetric.WEIGHT.min, BodyMetric.WEIGHT.max, kg -> setWeight(profile, kg));
+        measured(body, R.string.personal_height, profile.getHeightCm(), lengthUnit,
+                AppLanguage.unit(BodyText.inches() ? "in" : "cm"), LOWEST_HEIGHT_CM, HIGHEST_HEIGHT_CM,
+                profile::setHeightCm);
         measured(body, R.string.ux_birth_year, profile.getBirthYear(), 1, "", FIRST_BIRTH_YEAR,
                 LocalDate.now().getYear(), year -> profile.setBirthYear((int) year));
         measured(body, R.string.ux_sleep_target, profile.getSleepNeedMinutes(), HOUR, getString(R.string.hours_short),

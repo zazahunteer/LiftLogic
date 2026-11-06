@@ -85,6 +85,15 @@ public final class ProgressFilters {
         return day;
     }
 
+    /** The series shown in the body chart, for example "WEIGHT" or "CALF:L". */
+    public String bodySeries() {
+        return p.getString("bodySeries", "WEIGHT");
+    }
+
+    public void bodySeries(String value) {
+        p.edit().putString("bodySeries", value).apply();
+    }
+
     public boolean tonnageMode() {
         return p.getBoolean("tonnage", false);
     }

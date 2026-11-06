@@ -35,7 +35,15 @@ final class NutritionWeightPanel {
         for (BodyLedger.DayValue value : daily()) {
             weighed = value.day == today ? Double.valueOf(value.value) : weighed;
         }
+        WeightTrend.Result trend = trend(today);
         Rows.section(content, activity.getString(R.string.gx_body_weight));
+        LinearLayout group = Rows.group(content);
+        boolean unknown = trend.kgPerWeek == null;
+        Rows.add(group, 0, activity.getString(R.string.weight_trend),
+                unknown ? activity.getString(R.string.weight_trend_need, WeightTrend.MIN_WEIGH_INS,
+                        WeightTrend.MIN_SPAN_DAYS, trend.weighIns) : verdictText(trend, completeFoodDays(today)),
+                unknown ? activity.getString(R.string.no_value) : BodyText.weightPerWeek(activity, trend.kgPerWeek),
+                null);
     }
 
     private List<BodyLedger.DayValue> daily() {
@@ -80,5 +88,18 @@ final class NutritionWeightPanel {
             AppData.get().saveProfile();
             changed.run();
         }));
+    }
+
+    private String verdictText(WeightTrend.Result trend, int completeFoodDays) {
+        switch (trend.verdict) {
+            case ON_TRACK:
+                return activity.getString(R.string.weight_on_track);
+            case SUGGEST_LESS:
+                return activity.getString(R.string.weight_suggest_less, WeightTrend.KCAL_STEP);
+            case SUGGEST_MORE:
+                return activity.getString(R.string.weight_suggest_more, WeightTrend.KCAL_STEP);
+            default:
+                return activity.getString(R.string.weight_need_food_days, WeightTrend.MIN_COMPLETE_FOOD_DAYS, completeFoodDays);
+        }
     }
 }

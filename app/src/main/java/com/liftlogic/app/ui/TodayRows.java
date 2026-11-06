@@ -4,11 +4,14 @@ import android.content.Intent;
 import android.widget.LinearLayout;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.body.BodyLedger;
+import com.liftlogic.app.core.body.Measurement;
 import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.nutrition.NutritionTargets;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DayLog;
+import com.liftlogic.app.data.body.BodyRepository;
 
 import java.time.LocalDate;
 
@@ -16,6 +19,8 @@ import java.time.LocalDate;
 final class TodayRows {
     private final TodayFragment today;
     private final LinearLayout group;
+    /** What the rows say now. They are drawn again only when it changes, so TalkBack keeps its place. */
+    private String shown = "";
 
     TodayRows(TodayFragment today, LinearLayout holder) {
         this.today = today;
@@ -28,6 +33,14 @@ final class TodayRows {
         String score = readiness.showScore ? today.getString(R.string.rd_recovery_score, readiness.displayScore(),
                 ReadinessText.title(today.requireContext(), readiness)) : null;
         String missing = score == null && checkedIn() ? missing(readiness) : null;
+        BodyRepository body = BodyRepository.get(today.requireContext());
+        boolean showsWeight = body != null && body.weightOnToday();
+        String weight = showsWeight ? weight(body) : null;
+        String next = food + "\n" + score + missing + "\n" + showsWeight + weight;
+        if (next.equals(shown)) {
+            return;
+        }
+        shown = next;
         group.removeAllViews();
         Rows.add(group, R.drawable.ic_cat_nutrition, today.getString(R.string.food), null, food,
                 () -> today.startActivity(new Intent(today.requireContext(), NutritionActivity.class)));
@@ -76,5 +89,12 @@ final class TodayRows {
             return Formats.count(today.requireContext(), R.plurals.gap_today_days, snapshot.loadDaysLeft);
         }
         return today.getString(R.string.rd_recovery_manual);
+    }
+
+    private String weight(BodyRepository body) {
+        Measurement latest = BodyLedger.latest(body.all(), "WEIGHT");
+        return latest == null ? today.getString(R.string.gx_not_logged)
+                : BodyText.value(today.requireContext(), latest.metric, latest.value) + " · "
+                        + BodyText.when(today.requireContext(), latest);
     }
 }

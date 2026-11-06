@@ -467,4 +467,9 @@ public class UserProfile {
     public void setLengthUnits(String lengthUnits) {
         this.lengthUnits = lengthUnits;
     }
+
+    /** True when tape measurements are shown in inches. */
+    public boolean inches() {
+        return lengthUnits == null ? "lb".equalsIgnoreCase(units) : "IN".equalsIgnoreCase(lengthUnits);
+    }
 }

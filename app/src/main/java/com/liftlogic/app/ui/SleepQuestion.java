@@ -55,6 +55,15 @@ final class SleepQuestion {
             addGoal(content);
             return;
         }
+        // The device's night is shown with its method and app; the feeling questions stay the user's own.
+        String method = screen.getString(
+                SleepNightsText.asleep(device) ? R.string.bx_sleep_asleep : R.string.bx_sleep_session);
+        String line = screen.getString(R.string.bx_sleep_device, BodyText.duration(screen, device.sleepMinutes), method,
+                NutritionText.source(screen, device.sleepOrigin));
+        if (device.napMinutes != null) {
+            line += " · " + screen.getString(R.string.bx_sleep_naps, BodyText.duration(screen, device.napMinutes));
+        }
+        content.addView(PageUi.text(screen, line, R.style.Text_Secondary));
         addCorrection(content, typed != null && day.isSleepOverride() ? typed : -1);
         addGoal(content);
     }

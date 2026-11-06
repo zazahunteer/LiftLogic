@@ -321,6 +321,7 @@
         <item quantity="other">%1$d reps left</item>
     </plurals>
     <string name="personal_weight">Body weight</string>
+    <string name="personal_height">Height</string>
     <string name="hours_short">h</string>
     <!-- A question with its unit: "Height, cm" -->
     <string name="name_and_unit">%1$s, %2$s</string>
@@ -432,6 +433,13 @@
     <string name="limit_gentle">Gentle mode is on: no automatic deficit or surplus and no score for the day.</string>
     <string name="limit_protein_high">The protein target does not fit into the energy target, so fat and carbs are not split.</string>
     <string name="limit_weight_old">Your body weight was entered more than 90 days ago. A new weigh-in makes the estimate better.</string>
+    <string name="weight_trend">Trend over 4 weeks</string>
+    <string name="weight_trend_value">%1$s %2$s a week</string>
+    <string name="weight_trend_need">Needs %1$d weigh-ins over %2$d days. So far: %3$d.</string>
+    <string name="weight_need_food_days">Mark %1$d food days as complete to compare the trend with the calories. So far: %2$d.</string>
+    <string name="weight_on_track">The weight moves the way your goal asks.</string>
+    <string name="weight_suggest_less">The weight is not going down. About %1$d kcal a day less may help.</string>
+    <string name="weight_suggest_more">The weight is not going up. About %1$d kcal a day more may help.</string>
     <string name="weight_apply">Set the target to %1$d kcal</string>
     <string name="set_gentle">Gentle mode</string>
     <string name="set_score">Score for a complete day</string>

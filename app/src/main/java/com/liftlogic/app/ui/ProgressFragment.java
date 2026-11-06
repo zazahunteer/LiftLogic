@@ -30,6 +30,7 @@ public class ProgressFragment extends Fragment {
     private ProgressFilters filters;
     private SegmentedView placeSelector;
     private StrengthPanel strengthPanel;
+    private BodyPanel bodyPanel;
     private HistoryPanel historyPanel;
     private BodyRepository observedBody;
     private final Runnable bodyChanged = () -> {
@@ -53,6 +54,7 @@ public class ProgressFragment extends Fragment {
             ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
         });
         strengthPanel = new StrengthPanel(activity, root, filters);
+        bodyPanel = new BodyPanel(activity, root.findViewById(R.id.bodySection), filters);
         historyPanel = new HistoryPanel(activity, root.findViewById(R.id.historySection));
         return root;
     }
@@ -120,6 +122,8 @@ public class ProgressFragment extends Fragment {
             observedBody = repository;
             repository.observe(bodyChanged);
         }
+        bodyPanel.render();
+        bodyPanel.onShown();
     }
 
     private void renderHistory() {

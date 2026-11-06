@@ -1,0 +1,172 @@
+package com.liftlogic.app.ui;
+
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import com.liftlogic.app.R;
+import com.liftlogic.app.core.body.BodyLedger;
+import com.liftlogic.app.core.body.BodyMetric;
+import com.liftlogic.app.core.body.Measurement;
+import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.ProgressFilters;
+import com.liftlogic.app.data.body.BodyRepository;
+import com.liftlogic.app.data.health.HealthAccess;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Progress > Body: the latest reading as a large number, its chart, one button to log the next one and the
+ * history. What is measured and how waits under More. Typed, imported and older readings are labelled apart.
+ * A gain or a loss is never colored as good or bad.
+ */
+public final class BodyPanel {
+    private static final int HISTORY_ROWS = 8;
+    /** Opening Body syncs at most once a minute; "Sync now" in Connections is always immediate. */
+    private static final long SYNC_EVERY_MILLIS = 60_000L;
+
+    private final BaseActivity activity;
+    private final LinearLayout root;
+    private final ProgressFilters filters;
+    private boolean allHistory;
+    private boolean syncStarted;
+    private long lastSyncMillis;
+
+    public BodyPanel(BaseActivity activity, LinearLayout root, ProgressFilters filters) {
+        this.activity = activity;
+        this.root = root;
+        this.filters = filters;
+    }
+
+    /** Foreground sync of scale readings when Body opens; the screen redraws when rows arrive. */
+    public void onShown() {
+        BodyRepository repository = BodyRepository.get(activity);
+        long now = SystemClock.elapsedRealtime();
+        if (repository == null || syncStarted || !HealthAccess.isSupported() || !repository.scaleImportEnabled()
+                || (lastSyncMillis > 0 && now - lastSyncMillis < SYNC_EVERY_MILLIS)) {
+            return;
+        }
+        syncStarted = true;
+        lastSyncMillis = now;
+    }
+
+    public void render() {
+        root.removeAllViews();
+        BodyRepository repository = BodyRepository.get(activity);
+        if (repository == null || AppData.get().getProfile() == null) {
+            return;
+        }
+        List<String> all = seriesNames(repository);
+        // A series that is not followed any more and has no reading falls back to the weight.
+        String series = all.contains(filters.bodySeries()) ? filters.bodySeries() : "WEIGHT";
+        BodyMetric metric = metricOf(series);
+        List<Measurement> readings = repository.series(series);
+        Measurement latest = readings.isEmpty() ? null : BodyLedger.latest(readings, series);
+
+        LinearLayout card = PageUi.column(activity);
+        card.setBackgroundResource(R.drawable.bg_group);
+        int pad = activity.getResources().getDimensionPixelSize(R.dimen.card_padding);
+        card.setPadding(pad, pad, pad, pad);
+        root.addView(card);
+        head(card, all, series, latest);
+        if (latest == null) {
+            card.addView(PageUi.text(activity, activity.getString(R.string.bx_empty_text), R.style.Text_Secondary));
+        } else {
+            chart(card, repository, series, metric, readings.size());
+        }
+        if (latest != null) {
+            history(readings, repository);
+        }
+    }
+
+    /** What the user follows, and everything that has a reading. */
+    private static List<String> seriesNames(BodyRepository repository) {
+        List<String> keys = new ArrayList<>();
+        for (BodyMetric followed : repository.followed()) {
+            if (followed.sided) {
+                keys.add(followed.name() + ":L");
+                keys.add(followed.name() + ":R");
+            } else {
+                keys.add(followed.name());
+            }
+        }
+        for (Measurement reading : repository.all()) {
+            if (!keys.contains(reading.seriesKey())) {
+                keys.add(reading.seriesKey());
+            }
+        }
+        if (!keys.contains("WEIGHT")) {
+            keys.add(0, "WEIGHT");
+        }
+        return keys;
+    }
+
+    private static BodyMetric metricOf(String series) {
+        BodyMetric metric = BodyMetric.parse(series.split(":")[0]);
+        return metric == null ? BodyMetric.WEIGHT : metric;
+    }
+
+    private String label(String series) {
+        String[] parts = series.split(":");
+        BodyMetric metric = BodyMetric.parse(parts[0]);
+        return metric == null ? series : BodyText.name(activity, metric, parts.length > 1 ? parts[1] : null);
+    }
+
+    /** The name and the large number. With more than one measurement a tap chooses another. */
+    private void head(LinearLayout card, List<String> all, String series, Measurement latest) {
+        View head = activity.getLayoutInflater().inflate(R.layout.view_body_head, card, false);
+        ((TextView) head.findViewById(R.id.bodyName)).setText(label(series));
+        ((TextView) head.findViewById(R.id.bodyValue)).setText(latest == null ? activity.getString(R.string.rd_no_value)
+                : BodyText.value(activity, latest.metric, latest.value));
+        head.findViewById(R.id.bodyChoose).setVisibility(all.size() > 1 ? View.VISIBLE : View.GONE);
+        if (all.size() > 1) {
+            head.setBackgroundResource(PageUi.ripple(activity));
+            head.setOnClickListener(tapped -> choose(all, series));
+        }
+        card.addView(head);
+        if (latest != null) {
+            card.addView(line(BodyText.when(activity, latest) + " · " + BodyText.source(activity, latest),
+                    R.style.Text_Secondary));
+        }
+    }
+
+    private void choose(List<String> all, String series) {
+        String[] names = new String[all.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = label(all.get(i));
+        }
+        ChoiceSheet.show(activity, activity.getString(R.string.bx_measurements), null, names, null, all.indexOf(series), 0,
+                which -> {
+                    filters.bodySeries(all.get(which));
+                    render();
+                });
+    }
+
+    private TextView line(CharSequence text, int style) {
+        TextView line = PageUi.text(activity, text, style);
+        line.setPadding(0, PageUi.dp(activity, 2), 0, 0);
+        return line;
+    }
+
+    private void chart(LinearLayout card, BodyRepository repository, String series, BodyMetric metric, int readings) {
+        View buttons = activity.getLayoutInflater().inflate(R.layout.view_body_chart_buttons, card, false);
+        card.addView(buttons);
+    }
+
+    private void history(List<Measurement> readings, BodyRepository repository) {
+        Rows.section(root, activity.getString(R.string.bx_history));
+        LinearLayout group = Rows.group(root);
+        List<Measurement> newestFirst = new ArrayList<>(readings);
+        Collections.reverse(newestFirst);
+        int shown = allHistory ? newestFirst.size() : Math.min(HISTORY_ROWS, newestFirst.size());
+        if (shown < newestFirst.size()) {
+            Rows.add(group, 0, activity.getString(R.string.bx_show_more, newestFirst.size()), null, null, () -> {
+                allHistory = true;
+                render();
+            });
+        }
+    }
+}

@@ -3,8 +3,34 @@
 <resources>
     <!-- Progress: Training / Body -->
     <string name="bx_body">Body</string>
+    <string name="bx_measurements">Measurements</string>
 
+    <!-- Metric names -->
+    <string name="bx_m_weight">Body weight</string>
+    <string name="bx_m_waist">Waist</string>
+    <string name="bx_m_hips">Hips</string>
+    <string name="bx_m_chest">Chest</string>
+    <string name="bx_m_neck">Neck</string>
+    <string name="bx_m_upper_arm">Upper arm</string>
+    <string name="bx_m_forearm">Forearm</string>
+    <string name="bx_m_thigh">Thigh</string>
+    <string name="bx_m_calf">Calf</string>
+    <string name="bx_m_body_fat">Body fat</string>
+    <string name="bx_m_lean_mass">Lean body mass</string>
+    <string name="bx_left">Left</string>
+    <string name="bx_right">Right</string>
+    <string name="bx_metric_side">%1$s · %2$s</string>
 
+    <!-- Body screen -->
+    <string name="bx_value_unit">%1$s %2$s</string>
+    <string name="bx_source_manual">Typed in LiftLogic</string>
+    <string name="bx_source_legacy">Earlier weigh-in · date only</string>
+    <string name="bx_source_app">%1$s via Health Connect</string>
+    <string name="bx_device_estimate">device estimate</string>
+    <string name="bx_measured_at">%1$s · %2$s</string>
+    <string name="bx_empty_text">Log a weigh-in or a tape measurement by hand, or import readings that a scale app writes to Health Connect.</string>
+    <string name="bx_history">History</string>
+    <string name="bx_show_more">Show all %1$d</string>
 
     <!-- Entry sheet -->
     <string name="bx_saved">Saved</string>
@@ -47,9 +73,12 @@
     <string name="bx_food_cached">Copy from %1$s · couldn’t refresh</string>
 
     <!-- Check-in sleep -->
+    <string name="bx_sleep_device">Last night: %1$s · %2$s · %3$s</string>
+    <string name="bx_sleep_asleep">time asleep</string>
+    <string name="bx_sleep_session">sleep session (in bed or asleep, as the app recorded it)</string>
+    <string name="bx_sleep_naps">plus naps %1$s</string>
     <string name="bx_sleep_correct">Correct sleep</string>
     <string name="bx_sleep_corrected">Your correction is used instead of the device value.</string>
     <string name="bx_sleep_use_device">Use device value again</string>
-
-
+    <string name="bx_hours_minutes">%1$d h %2$02d min</string>
 </resources>
