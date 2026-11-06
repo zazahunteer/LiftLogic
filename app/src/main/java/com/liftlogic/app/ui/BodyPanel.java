@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.google.android.material.button.MaterialButton;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.body.BodyLedger;
 import com.liftlogic.app.core.body.BodyMetric;
@@ -17,6 +18,7 @@ import com.liftlogic.app.data.health.HealthAccess;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Progress > Body: the latest reading as a large number, its chart, one button to log the next one and the
@@ -77,6 +79,12 @@ public final class BodyPanel {
         } else {
             chart(card, repository, series, metric, readings.size());
         }
+        MaterialButton log = PageUi.action(activity, activity.getString(metric == BodyMetric.WEIGHT
+                ? R.string.body_log_weight : R.string.bx_log_measurement), true,
+                () -> MeasurementSheet.open(activity, metric, this::render));
+        log.setIconResource(R.drawable.ic_add);
+        ((LinearLayout.LayoutParams) log.getLayoutParams()).topMargin = PageUi.dp(activity, 12);
+        root.addView(log);
         if (latest != null) {
             history(readings, repository);
         }
@@ -161,7 +169,15 @@ public final class BodyPanel {
         LinearLayout group = Rows.group(root);
         List<Measurement> newestFirst = new ArrayList<>(readings);
         Collections.reverse(newestFirst);
+        Map<Long, String> preferred = repository.preferredFor(newestFirst.get(0).seriesKey());
         int shown = allHistory ? newestFirst.size() : Math.min(HISTORY_ROWS, newestFirst.size());
+        for (Measurement reading : newestFirst.subList(0, shown)) {
+            String details = BodyText.when(activity, reading) + " · " + BodyText.source(activity, reading)
+                    + (reading.id.equals(preferred.get(reading.localDay))
+                    ? " · " + activity.getString(R.string.bx_preferred) : "");
+            Rows.add(group, 0, BodyText.value(activity, reading.metric, reading.value), details, null,
+                    () -> MeasurementSheet.edit(activity, reading, this::render));
+        }
         if (shown < newestFirst.size()) {
             Rows.add(group, 0, activity.getString(R.string.bx_show_more, newestFirst.size()), null, null, () -> {
                 allHistory = true;

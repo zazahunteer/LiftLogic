@@ -46,6 +46,10 @@ final class TodayRows {
                 () -> today.startActivity(new Intent(today.requireContext(), NutritionActivity.class)));
         Rows.add(group, R.drawable.ic_cat_recovery, today.getString(R.string.gx_check_in_title), missing,
                 missing != null || score != null ? score : today.getString(R.string.feel_seconds), this::openFeeling);
+        if (showsWeight) {
+            Rows.add(group, R.drawable.ic_add, today.getString(R.string.gx_body_weight), null, weight,
+                    () -> MeasurementSheet.open((BaseActivity) today.requireActivity(), this::render));
+        }
     }
 
     private String food() {

@@ -4,6 +4,7 @@ import android.widget.LinearLayout;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.body.BodyLedger;
+import com.liftlogic.app.core.body.BodyMetric;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.nutrition.NutritionTargets;
@@ -38,6 +39,10 @@ final class NutritionWeightPanel {
         WeightTrend.Result trend = trend(today);
         Rows.section(content, activity.getString(R.string.gx_body_weight));
         LinearLayout group = Rows.group(content);
+        Rows.add(group, 0, activity.getString(R.string.weight_today), null,
+                weighed == null ? activity.getString(R.string.weight_add)
+                        : BodyText.value(activity, BodyMetric.WEIGHT, weighed),
+                () -> MeasurementSheet.open(activity, changed));
         boolean unknown = trend.kgPerWeek == null;
         Rows.add(group, 0, activity.getString(R.string.weight_trend),
                 unknown ? activity.getString(R.string.weight_trend_need, WeightTrend.MIN_WEIGH_INS,
