@@ -385,6 +385,8 @@
     <string name="limit_gentle">Включён бережный режим: без автоматического дефицита, избытка и оценки дня.</string>
     <string name="limit_protein_high">Цель по белку не помещается в цель по калориям, поэтому жиры и углеводы не разделены.</string>
     <string name="limit_weight_old">Вес тела введён больше 90 дней назад. С новым взвешиванием оценка будет точнее.</string>
+    <string name="weight_today">Взвешивание сегодня</string>
+    <string name="weight_add">Добавить</string>
     <string name="weight_trend">Тренд за 4 недели</string>
     <string name="weight_trend_value">%1$s %2$s в неделю</string>
     <string name="weight_trend_need">Нужно взвешиваний: %1$d, дней: %2$d. Пока есть: %3$d.</string>

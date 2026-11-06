@@ -114,6 +114,12 @@
         <item quantity="many">Нет нагрузки уже %d\u00A0дней. Добавьте её в следующую тренировку.</item>
         <item quantity="other">Нет нагрузки уже %d\u00A0дня. Добавьте её в следующую тренировку.</item>
     </plurals>
+    <plurals name="bx_saved_count">
+        <item quantity="one">Сохранено %d\u00A0измерение</item>
+        <item quantity="few">Сохранено %d\u00A0измерения</item>
+        <item quantity="many">Сохранено %d\u00A0измерений</item>
+        <item quantity="other">Сохранено %d\u00A0измерения</item>
+    </plurals>
     <plurals name="bx_nights_from">
         <item quantity="one">%d\u00A0ночь</item>
         <item quantity="few">%d\u00A0ночи</item>

@@ -28,12 +28,28 @@
     <string name="bx_source_app">%1$s via Health Connect</string>
     <string name="bx_device_estimate">device estimate</string>
     <string name="bx_measured_at">%1$s · %2$s</string>
+    <string name="bx_log_measurement">Log measurement</string>
     <string name="bx_empty_text">Log a weigh-in or a tape measurement by hand, or import readings that a scale app writes to Health Connect.</string>
     <string name="bx_history">History</string>
     <string name="bx_show_more">Show all %1$d</string>
 
     <!-- Entry sheet -->
+    <string name="bx_sheet_title">Log measurement</string>
+    <string name="bx_sheet_edit">Edit measurement</string>
+    <string name="bx_when">When</string>
+    <string name="bx_more">More measurements</string>
+    <string name="bx_fewer">Fewer measurements</string>
+    <string name="bx_note">Note (stays on this phone)</string>
+    <string name="bx_save">Save</string>
     <string name="bx_saved">Saved</string>
+    <string name="bx_nothing_to_save">Enter at least one value</string>
+    <string name="bx_range">Enter %1$s–%2$s %3$s</string>
+    <string name="bx_not_number">Enter a number, for example 82.4</string>
+    <string name="bx_guide">How to measure</string>
+    <string name="bx_guide_text">Same time of day, same spot, relaxed and not after a meal. Waist: at the navel, after a normal breath out. Hips: widest point. Chest: at nipple height. Neck: below the larynx. Upper arm: midway between shoulder and elbow, arm relaxed. Forearm: widest point. Thigh: midway between hip and knee. Calf: widest point. The tape lies flat without pressing.</string>
+    <string name="bx_body_fat_hint">Body fat %% (from a device or test)</string>
+    <string name="bx_preferred">Preferred for this day</string>
+    <string name="bx_change_time">Change date or time</string>
 
     <!-- Connections -->
     <string name="bx_connections">Connections</string>

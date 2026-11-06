@@ -161,6 +161,7 @@
     <string name="record_from_workout">Из тренировки</string>
     <string name="record_added">Добавлено вами</string>
     <string name="result_change">%1$s: %2$s</string>
+    <string name="body_log_weight">Записать вес</string>
     <string name="feel_done">Готово</string>
     <string name="food_log">Записать</string>
     <string name="food_change">Изменить</string>

@@ -433,6 +433,8 @@
     <string name="limit_gentle">Gentle mode is on: no automatic deficit or surplus and no score for the day.</string>
     <string name="limit_protein_high">The protein target does not fit into the energy target, so fat and carbs are not split.</string>
     <string name="limit_weight_old">Your body weight was entered more than 90 days ago. A new weigh-in makes the estimate better.</string>
+    <string name="weight_today">Weigh-in today</string>
+    <string name="weight_add">Add</string>
     <string name="weight_trend">Trend over 4 weeks</string>
     <string name="weight_trend_value">%1$s %2$s a week</string>
     <string name="weight_trend_need">Needs %1$d weigh-ins over %2$d days. So far: %3$d.</string>
