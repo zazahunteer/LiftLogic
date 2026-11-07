@@ -14,6 +14,7 @@ import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.ProgressFilters;
 import com.liftlogic.app.data.body.BodyRepository;
 import com.liftlogic.app.data.health.HealthAccess;
+import com.liftlogic.app.data.body.ScaleImporter;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -55,6 +56,7 @@ public final class BodyPanel {
         }
         syncStarted = true;
         lastSyncMillis = now;
+        ScaleImporter.sync(activity, repository, (outcome, count) -> syncStarted = false);
     }
 
     public void render() {
