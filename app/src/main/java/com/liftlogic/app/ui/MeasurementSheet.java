@@ -70,6 +70,8 @@ public final class MeasurementSheet {
     private final BodyRepository repository;
     private final Measurement editing;
     private final Runnable onSaved;
+    /** What can be done with the reading that is already there. */
+    private final SavedReading saved;
     private final List<Field> fields = new ArrayList<>();
     private LocalDateTime when;
     private ZoneId zone = ZoneId.systemDefault();
@@ -83,6 +85,7 @@ public final class MeasurementSheet {
         this.repository = repository;
         this.editing = editing;
         this.onSaved = onSaved;
+        saved = editing == null ? null : new SavedReading(activity, repository, editing, () -> dialog.dismiss(), onSaved);
     }
 
     /** A new body weight. */
@@ -115,6 +118,7 @@ public final class MeasurementSheet {
         form.addView(title);
 
         if (editing != null && editing.isImported()) {
+            saved.addImported(form);
             dialog = Sheets.show(activity, form, null);
             return;
         }
@@ -139,6 +143,12 @@ public final class MeasurementSheet {
             addMore(form, first);
         }
         addNote(form);
+        if (editing != null) {
+            MaterialButton delete = PageUi.action(activity, activity.getString(R.string.bx_delete), false,
+                    saved::confirmDelete);
+            delete.setTextColor(activity.getColor(R.color.danger));
+            form.addView(delete);
+        }
 
         dialog = Sheets.show(activity, form, null);
         SystemBars.padBottom(form);

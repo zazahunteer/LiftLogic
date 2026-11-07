@@ -30,8 +30,18 @@
     <string name="bx_measured_at">%1$s · %2$s</string>
     <string name="bx_log_measurement">Log measurement</string>
     <string name="bx_empty_text">Log a weigh-in or a tape measurement by hand, or import readings that a scale app writes to Health Connect.</string>
+    <string name="bx_profile_undated">date unknown</string>
+    <string name="bx_profile_dated">set %1$s</string>
+    <string name="bx_use_for_estimates">Use %1$s for estimates</string>
+    <string name="bx_use_for_estimates_text">Your energy estimate uses the profile weight %1$s. Use the latest weigh-in, %2$s, instead? Custom targets you saved stay as they are.</string>
+    <string name="bx_profile_updated">Profile weight updated</string>
     <string name="bx_history">History</string>
     <string name="bx_show_more">Show all %1$d</string>
+    <string name="bx_follow">Choose measurements</string>
+    <string name="bx_follow_title">Measurements to follow</string>
+    <string name="bx_show_on_today">Show “Log weight” on Today</string>
+    <string name="bx_on">On</string>
+    <string name="bx_off">Off</string>
 
     <!-- Entry sheet -->
     <string name="bx_sheet_title">Log measurement</string>
@@ -48,7 +58,18 @@
     <string name="bx_guide">How to measure</string>
     <string name="bx_guide_text">Same time of day, same spot, relaxed and not after a meal. Waist: at the navel, after a normal breath out. Hips: widest point. Chest: at nipple height. Neck: below the larynx. Upper arm: midway between shoulder and elbow, arm relaxed. Forearm: widest point. Thigh: midway between hip and knee. Calf: widest point. The tape lies flat without pressing.</string>
     <string name="bx_body_fat_hint">Body fat %% (from a device or test)</string>
+    <string name="bx_delete">Delete</string>
+    <string name="bx_delete_title">Delete this measurement?</string>
+    <string name="bx_delete_text">%1$s from %2$s. Other measurements of that day stay.</string>
+    <string name="bx_hide_imported_title">Hide this imported reading?</string>
+    <string name="bx_hide_imported_text">It stays in %1$s and in Health Connect. LiftLogic stops using it on this phone.</string>
+    <string name="bx_hide">Hide</string>
+    <string name="bx_deleted">Measurement deleted</string>
+    <string name="bx_hidden">Reading hidden</string>
+    <string name="bx_prefer">Use for this day</string>
     <string name="bx_preferred">Preferred for this day</string>
+    <string name="bx_imported_readonly">Imported readings are corrected in the app that recorded them. You can hide this one here or choose another reading for the day.</string>
+    <string name="bx_units_row">Units</string>
     <string name="bx_change_time">Change date or time</string>
 
     <!-- Connections -->

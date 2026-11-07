@@ -33,6 +33,7 @@ public final class BodyPanel {
     private final BaseActivity activity;
     private final LinearLayout root;
     private final ProgressFilters filters;
+    private final BodySettings settings;
     private boolean allHistory;
     private boolean syncStarted;
     private long lastSyncMillis;
@@ -41,6 +42,7 @@ public final class BodyPanel {
         this.activity = activity;
         this.root = root;
         this.filters = filters;
+        settings = new BodySettings(activity, this::render);
     }
 
     /** Foreground sync of scale readings when Body opens; the screen redraws when rows arrive. */
@@ -88,6 +90,7 @@ public final class BodyPanel {
         if (latest != null) {
             history(readings, repository);
         }
+        settings.add(root, repository, metric == BodyMetric.WEIGHT ? latest : null);
     }
 
     /** What the user follows, and everything that has a reading. */
