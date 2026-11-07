@@ -85,6 +85,15 @@ public final class ProgressFilters {
         return day;
     }
 
+    /** The period of the body chart, in days (28, 84, 365, or 0 for all). */
+    public int bodyDays() {
+        return p.getInt("bodyDays", 84);
+    }
+
+    public void bodyDays(int value) {
+        p.edit().putInt("bodyDays", value).apply();
+    }
+
     /** The series shown in the body chart, for example "WEIGHT" or "CALF:L". */
     public String bodySeries() {
         return p.getString("bodySeries", "WEIGHT");

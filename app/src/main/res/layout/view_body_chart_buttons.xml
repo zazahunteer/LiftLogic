@@ -8,6 +8,14 @@
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
+    <Button
+        android:id="@+id/bodyPeriod"
+        style="@style/Button.Secondary.Small"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:icon="@drawable/ic_expand_more"
+        app:iconGravity="textEnd" />
+
     <View
         android:layout_width="0dp"
         android:layout_height="1dp"

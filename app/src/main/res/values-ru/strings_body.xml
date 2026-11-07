@@ -29,6 +29,12 @@
     <string name="bx_use_for_estimates">Взять %1$s для оценки</string>
     <string name="bx_use_for_estimates_text">Калории сейчас считаются по весу из профиля, %1$s. Взять последнее взвешивание, %2$s? Ваши собственные цели останутся прежними.</string>
     <string name="bx_profile_updated">Вес в профиле обновлён</string>
+    <string name="bx_chart_a11y">%1$s, измерено дней: %2$d, с %3$s по %4$s. Последнее: %5$s.</string>
+    <string name="bx_point_detail">%1$s · %2$s</string>
+    <string name="bx_point_readings">Измерений в этот день: %1$d · показано %2$s</string>
+    <string name="bx_rule_preferred">ваше главное измерение</string>
+    <string name="bx_rule_source">первое из основного источника</string>
+    <string name="bx_rule_first">первое за день</string>
     <string name="bx_history">История</string>
     <string name="bx_show_more">Показать все: %1$d</string>
     <string name="bx_follow">Выбрать измерения</string>

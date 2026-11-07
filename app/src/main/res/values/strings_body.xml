@@ -35,6 +35,12 @@
     <string name="bx_use_for_estimates">Use %1$s for estimates</string>
     <string name="bx_use_for_estimates_text">Your energy estimate uses the profile weight %1$s. Use the latest weigh-in, %2$s, instead? Custom targets you saved stay as they are.</string>
     <string name="bx_profile_updated">Profile weight updated</string>
+    <string name="bx_chart_a11y">%1$s. Days measured: %2$d, from %3$s to %4$s. Latest %5$s.</string>
+    <string name="bx_point_detail">%1$s · %2$s</string>
+    <string name="bx_point_readings">%1$d readings that day · showing %2$s</string>
+    <string name="bx_rule_preferred">your preferred reading</string>
+    <string name="bx_rule_source">the first reading from your preferred source</string>
+    <string name="bx_rule_first">the first reading of the day</string>
     <string name="bx_history">History</string>
     <string name="bx_show_more">Show all %1$d</string>
     <string name="bx_follow">Choose measurements</string>

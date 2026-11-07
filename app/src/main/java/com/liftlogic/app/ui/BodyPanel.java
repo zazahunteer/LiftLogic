@@ -163,7 +163,13 @@ public final class BodyPanel {
     }
 
     private void chart(LinearLayout card, BodyRepository repository, String series, BodyMetric metric, int readings) {
+        List<BodyLedger.DayValue> daily = repository.daily(series);
+        BodyChart.add(activity, card, daily, metric, filters.bodyDays());
         View buttons = activity.getLayoutInflater().inflate(R.layout.view_body_chart_buttons, card, false);
+        PeriodChoice.bind(buttons.findViewById(R.id.bodyPeriod), BodyChart.period(filters.bodyDays()), period -> {
+            filters.bodyDays(period.days);
+            render();
+        });
         card.addView(buttons);
     }
 
