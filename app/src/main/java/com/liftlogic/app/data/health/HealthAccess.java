@@ -34,6 +34,9 @@ public final class HealthAccess {
     public static final String READ_RESTING_HR = "android.permission.health.READ_RESTING_HEART_RATE";
     public static final String READ_HRV = "android.permission.health.READ_HEART_RATE_VARIABILITY";
     public static final String READ_NUTRITION = "android.permission.health.READ_NUTRITION";
+    public static final String READ_WEIGHT = "android.permission.health.READ_WEIGHT";
+    public static final String READ_BODY_FAT = "android.permission.health.READ_BODY_FAT";
+    public static final String READ_LEAN_BODY_MASS = "android.permission.health.READ_LEAN_BODY_MASS";
 
     public static final String READ_HEART_RATE = "android.permission.health.READ_HEART_RATE";
     public static final String READ_EXERCISE = "android.permission.health.READ_EXERCISE";
@@ -52,6 +55,12 @@ public final class HealthAccess {
 
     /** For the food screen. */
     public static final String[] NUTRITION_PERMISSIONS = {READ_NUTRITION};
+
+    /** "Import scale readings": weight only, the minimum. */
+    public static final String[] SCALE_PERMISSIONS = {READ_WEIGHT};
+
+    /** Optional, asked separately: body fat and lean mass, shown as device estimates. */
+    public static final String[] COMPOSITION_PERMISSIONS = {READ_BODY_FAT, READ_LEAN_BODY_MASS};
 
     /** Where the phone stands, for the Connections screen. */
     public enum Availability {

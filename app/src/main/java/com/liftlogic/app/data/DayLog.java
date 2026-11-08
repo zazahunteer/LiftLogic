@@ -13,6 +13,7 @@ import com.liftlogic.app.core.readiness.CheckIn;
 public class DayLog {
     /** Days since 1970-01-01 in the time zone the phone had on that day. */
     private long epochDay;
+    private String zoneId;
     private CheckIn checkIn;
     /** Sleep typed by the user in minutes, or null. Device sleep is read from Health Connect, not stored here. */
     private Integer manualSleepMinutes;
@@ -22,6 +23,12 @@ public class DayLog {
      */
     private boolean sleepOverride;
     private NutritionDay nutrition;
+    /**
+     * Body weight measured that day in kilograms, or null. Older versions wrote it here; now
+     * new readings are body measurements with their own time and source, and this
+     * value is shown as an "earlier weigh-in" with a date but no time.
+     */
+    private Double weightKg;
     /** The readiness number shown that day, kept so the history does not change with new formulas. */
     private Double readinessRaw;
     private Double readinessCoverage;
@@ -36,6 +43,7 @@ public class DayLog {
 
     public DayLog(long epochDay, String zoneId) {
         this.epochDay = epochDay;
+        this.zoneId = zoneId;
     }
 
     public long getEpochDay() {
@@ -44,6 +52,14 @@ public class DayLog {
 
     public void setEpochDay(long epochDay) {
         this.epochDay = epochDay;
+    }
+
+    public String getZoneId() {
+        return zoneId;
+    }
+
+    public void setZoneId(String zoneId) {
+        this.zoneId = zoneId;
     }
 
     public CheckIn getCheckIn() {
@@ -76,6 +92,14 @@ public class DayLog {
 
     public void setNutrition(NutritionDay nutrition) {
         this.nutrition = nutrition;
+    }
+
+    public Double getWeightKg() {
+        return weightKg;
+    }
+
+    public void setWeightKg(Double weightKg) {
+        this.weightKg = weightKg;
     }
 
     public Double getReadinessRaw() {

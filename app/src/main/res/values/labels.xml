@@ -113,6 +113,10 @@
         <item quantity="one">No training for %d day. Add it to the next workout.</item>
         <item quantity="other">No training for %d days. Add it to the next workout.</item>
     </plurals>
+    <plurals name="bx_saved_count">
+        <item quantity="one">%d measurement saved</item>
+        <item quantity="other">%d measurements saved</item>
+    </plurals>
     <plurals name="bx_nights_from">
         <item quantity="one">%d night</item>
         <item quantity="other">%d nights</item>

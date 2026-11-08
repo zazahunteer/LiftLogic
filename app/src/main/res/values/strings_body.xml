@@ -3,15 +3,86 @@
 <resources>
     <!-- Progress: Training / Body -->
     <string name="bx_body">Body</string>
+    <string name="bx_measurements">Measurements</string>
 
+    <!-- Metric names -->
+    <string name="bx_m_weight">Body weight</string>
+    <string name="bx_m_waist">Waist</string>
+    <string name="bx_m_hips">Hips</string>
+    <string name="bx_m_chest">Chest</string>
+    <string name="bx_m_neck">Neck</string>
+    <string name="bx_m_upper_arm">Upper arm</string>
+    <string name="bx_m_forearm">Forearm</string>
+    <string name="bx_m_thigh">Thigh</string>
+    <string name="bx_m_calf">Calf</string>
+    <string name="bx_m_body_fat">Body fat</string>
+    <string name="bx_m_lean_mass">Lean body mass</string>
+    <string name="bx_left">Left</string>
+    <string name="bx_right">Right</string>
+    <string name="bx_metric_side">%1$s · %2$s</string>
 
+    <!-- Body screen -->
+    <string name="bx_value_unit">%1$s %2$s</string>
+    <string name="bx_source_manual">Typed in LiftLogic</string>
+    <string name="bx_source_legacy">Earlier weigh-in · date only</string>
+    <string name="bx_source_app">%1$s via Health Connect</string>
+    <string name="bx_device_estimate">device estimate</string>
+    <string name="bx_measured_at">%1$s · %2$s</string>
+    <string name="bx_import_scale">Import from a scale</string>
+    <string name="bx_log_measurement">Log measurement</string>
+    <string name="bx_empty_text">Log a weigh-in or a tape measurement by hand, or import readings that a scale app writes to Health Connect.</string>
+    <string name="bx_profile_undated">date unknown</string>
+    <string name="bx_profile_dated">set %1$s</string>
+    <string name="bx_use_for_estimates">Use %1$s for estimates</string>
+    <string name="bx_use_for_estimates_text">Your energy estimate uses the profile weight %1$s. Use the latest weigh-in, %2$s, instead? Custom targets you saved stay as they are.</string>
+    <string name="bx_profile_updated">Profile weight updated</string>
+    <string name="bx_chart_a11y">%1$s. Days measured: %2$d, from %3$s to %4$s. Latest %5$s.</string>
+    <string name="bx_point_detail">%1$s · %2$s</string>
+    <string name="bx_point_readings">%1$d readings that day · showing %2$s</string>
+    <string name="bx_rule_preferred">your preferred reading</string>
+    <string name="bx_rule_source">the first reading from your preferred source</string>
+    <string name="bx_rule_first">the first reading of the day</string>
+    <string name="bx_history">History</string>
+    <string name="bx_show_more">Show all %1$d</string>
+    <string name="bx_follow">Choose measurements</string>
+    <string name="bx_follow_title">Measurements to follow</string>
+    <string name="bx_show_on_today">Show “Log weight” on Today</string>
+    <string name="bx_on">On</string>
+    <string name="bx_off">Off</string>
 
     <!-- Entry sheet -->
+    <string name="bx_sheet_title">Log measurement</string>
+    <string name="bx_sheet_edit">Edit measurement</string>
+    <string name="bx_when">When</string>
+    <string name="bx_more">More measurements</string>
+    <string name="bx_fewer">Fewer measurements</string>
+    <string name="bx_note">Note (stays on this phone)</string>
+    <string name="bx_save">Save</string>
     <string name="bx_saved">Saved</string>
+    <string name="bx_nothing_to_save">Enter at least one value</string>
+    <string name="bx_range">Enter %1$s–%2$s %3$s</string>
+    <string name="bx_not_number">Enter a number, for example 82.4</string>
+    <string name="bx_guide">How to measure</string>
+    <string name="bx_guide_text">Same time of day, same spot, relaxed and not after a meal. Waist: at the navel, after a normal breath out. Hips: widest point. Chest: at nipple height. Neck: below the larynx. Upper arm: midway between shoulder and elbow, arm relaxed. Forearm: widest point. Thigh: midway between hip and knee. Calf: widest point. The tape lies flat without pressing.</string>
+    <string name="bx_body_fat_hint">Body fat %% (from a device or test)</string>
+    <string name="bx_delete">Delete</string>
+    <string name="bx_delete_title">Delete this measurement?</string>
+    <string name="bx_delete_text">%1$s from %2$s. Other measurements of that day stay.</string>
+    <string name="bx_hide_imported_title">Hide this imported reading?</string>
+    <string name="bx_hide_imported_text">It stays in %1$s and in Health Connect. LiftLogic stops using it on this phone.</string>
+    <string name="bx_hide">Hide</string>
+    <string name="bx_deleted">Measurement deleted</string>
+    <string name="bx_hidden">Reading hidden</string>
+    <string name="bx_prefer">Use for this day</string>
+    <string name="bx_preferred">Preferred for this day</string>
+    <string name="bx_imported_readonly">Imported readings are corrected in the app that recorded them. You can hide this one here or choose another reading for the day.</string>
+    <string name="bx_units_row">Units</string>
+    <string name="bx_change_time">Change date or time</string>
 
     <!-- Connections -->
     <string name="bx_connections">Connections</string>
     <string name="bx_conn_food_gives">Calories, protein, carbohydrate and fat of your food diary, for the selected day.</string>
+    <string name="bx_conn_scale_gives">Weigh-ins with their date and app; body fat and lean mass only if you also allow them, shown as device estimates.</string>
     <string name="bx_status_unavailable">Health Connect isn’t available on this phone. Manual entry works.</string>
     <string name="bx_status_needs_android">Health Connect is installed, but this version of LiftLogic reads it on Android 14 or newer. Manual entry works.</string>
     <string name="bx_status_reading">Reading…</string>
@@ -19,11 +90,18 @@
     <string name="bx_status_error_none">Couldn’t read just now · nothing saved yet</string>
     <string name="bx_last_refresh">Last successful refresh: %1$s</string>
     <string name="bx_never">never</string>
+    <string name="bx_also_composition">Also import body fat and lean mass</string>
     <string name="bx_sync_now">Sync now</string>
     <string name="bx_manage_access">Manage access in Health Connect</string>
+    <string name="bx_remove_imported">Remove imported history</string>
+    <string name="bx_remove_imported_title">Remove imported history?</string>
+    <string name="bx_remove_imported_text">Deletes the scale readings, food and sleep that LiftLogic copied from Health Connect on this phone, and pauses scale import. Your own entries stay. Data in Health Connect and in other apps isn’t touched. To stop access, use Manage access.</string>
+    <string name="bx_removed">Imported history removed</string>
+    <string name="bx_scale_howto">In the app of your scale turn on Health Connect for weight, then weigh yourself once.</string>
     <string name="bx_food_howto">In your food app turn on writing to Health Connect (Cronometer: Settings → Health Connect). Then the app appears in this list.</string>
     <string name="bx_privacy">Privacy</string>
     <string name="bx_privacy_note">Health Connect data stays on this phone and is not sent to an AI provider. Only the recovery score of the day, which is worked out from it, is saved with your account. What Coach may use from your own entries is a separate choice in Coach.</string>
+    <string name="bx_sleep_source">Sleep source</string>
     <string name="bx_sleep_source_auto">The app with the most nights</string>
     <string name="bx_kind_sleep">Sleep</string>
     <string name="bx_kind_rhr">Resting heart rate</string>
@@ -42,9 +120,12 @@
     <string name="bx_food_cached">Copy from %1$s · couldn’t refresh</string>
 
     <!-- Check-in sleep -->
+    <string name="bx_sleep_device">Last night: %1$s · %2$s · %3$s</string>
+    <string name="bx_sleep_asleep">time asleep</string>
+    <string name="bx_sleep_session">sleep session (in bed or asleep, as the app recorded it)</string>
+    <string name="bx_sleep_naps">plus naps %1$s</string>
     <string name="bx_sleep_correct">Correct sleep</string>
     <string name="bx_sleep_corrected">Your correction is used instead of the device value.</string>
     <string name="bx_sleep_use_device">Use device value again</string>
-
-
+    <string name="bx_hours_minutes">%1$d h %2$02d min</string>
 </resources>

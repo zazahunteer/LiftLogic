@@ -17,6 +17,7 @@ import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DayLog;
 import com.liftlogic.app.data.ProgressFilters;
+import com.liftlogic.app.data.body.BodyRepository;
 import com.liftlogic.app.data.health.ReadinessLoader;
 
 /**
@@ -42,6 +43,13 @@ public class TodayFragment extends Fragment {
     private TodayWeek week;
     private TodayRows rows;
     private TodayFriends friends;
+    private BodyRepository observedBody;
+    /** Body readings load in the background; the rows are drawn again when they arrive. */
+    private final Runnable bodyChanged = () -> {
+        if (getView() != null && !isHidden()) {
+            rows.render();
+        }
+    };
 
     @Nullable
     @Override
@@ -60,6 +68,10 @@ public class TodayFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        observedBody = BodyRepository.get(requireContext());
+        if (observedBody != null) {
+            observedBody.observe(bodyChanged);
+        }
         if (!isHidden()) {
             refresh();
             restHandler.post(restTick);
@@ -70,6 +82,10 @@ public class TodayFragment extends Fragment {
     public void onPause() {
         restHandler.removeCallbacks(restTick);
         friends.stop();
+        if (observedBody != null) {
+            observedBody.unobserve(bodyChanged);
+            observedBody = null;
+        }
         super.onPause();
     }
 

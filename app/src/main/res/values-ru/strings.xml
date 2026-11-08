@@ -279,6 +279,8 @@
         <item quantity="many">запас %1$d\u00A0повторов</item>
         <item quantity="other">запас %1$d\u00A0повтора</item>
     </plurals>
+    <string name="personal_weight">Вес тела</string>
+    <string name="personal_height">Рост</string>
     <string name="hours_short">ч</string>
     <string name="name_and_unit">%1$s, %2$s</string>
     <string name="target_estimated">Оценка</string>
@@ -383,6 +385,15 @@
     <string name="limit_gentle">Включён бережный режим: без автоматического дефицита, избытка и оценки дня.</string>
     <string name="limit_protein_high">Цель по белку не помещается в цель по калориям, поэтому жиры и углеводы не разделены.</string>
     <string name="limit_weight_old">Вес тела введён больше 90 дней назад. С новым взвешиванием оценка будет точнее.</string>
+    <string name="weight_today">Взвешивание сегодня</string>
+    <string name="weight_add">Добавить</string>
+    <string name="weight_trend">Тренд за 4 недели</string>
+    <string name="weight_trend_value">%1$s %2$s в неделю</string>
+    <string name="weight_trend_need">Нужно взвешиваний: %1$d, дней: %2$d. Пока есть: %3$d.</string>
+    <string name="weight_need_food_days">Отметьте полными дни питания: %1$d, чтобы сравнить тренд с калориями. Пока есть: %2$d.</string>
+    <string name="weight_on_track">Вес меняется так, как просит ваша цель.</string>
+    <string name="weight_suggest_less">Вес не снижается. Может помочь примерно на %1$d ккал в день меньше.</string>
+    <string name="weight_suggest_more">Вес не растёт. Может помочь примерно на %1$d ккал в день больше.</string>
     <string name="weight_apply">Поставить цель %1$d ккал</string>
     <string name="set_gentle">Бережный режим</string>
     <string name="set_score">Оценка полного дня</string>

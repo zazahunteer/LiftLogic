@@ -17,6 +17,7 @@ import com.liftlogic.app.core.engine.ProgressAnalytics;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.ProgressFilters;
+import com.liftlogic.app.data.body.BodyRepository;
 import com.liftlogic.app.ui.views.SegmentedView;
 
 import java.time.ZoneId;
@@ -29,7 +30,14 @@ public class ProgressFragment extends Fragment {
     private ProgressFilters filters;
     private SegmentedView placeSelector;
     private StrengthPanel strengthPanel;
+    private BodyPanel bodyPanel;
     private HistoryPanel historyPanel;
+    private BodyRepository observedBody;
+    private final Runnable bodyChanged = () -> {
+        if (root != null && isAdded() && !isHidden() && filters.place() == ProgressFilters.PLACE_BODY) {
+            render();
+        }
+    };
 
     @Nullable
     @Override
@@ -46,6 +54,7 @@ public class ProgressFragment extends Fragment {
             ((NestedScrollView) root.findViewById(R.id.progressScroll)).scrollTo(0, 0);
         });
         strengthPanel = new StrengthPanel(activity, root, filters);
+        bodyPanel = new BodyPanel(activity, root.findViewById(R.id.bodySection), filters);
         historyPanel = new HistoryPanel(activity, root.findViewById(R.id.historySection));
         return root;
     }
@@ -69,6 +78,10 @@ public class ProgressFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
+        if (observedBody != null) {
+            observedBody.unobserve(bodyChanged);
+            observedBody = null;
+        }
     }
 
     private void render() {
@@ -83,7 +96,9 @@ public class ProgressFragment extends Fragment {
         show(R.id.strengthSection, false);
         show(R.id.emptyCard, false);
         show(R.id.syncNote, false);
-        if (place == ProgressFilters.PLACE_HISTORY) {
+        if (place == ProgressFilters.PLACE_BODY) {
+            renderBody();
+        } else if (place == ProgressFilters.PLACE_HISTORY) {
             renderHistory();
         } else {
             renderSyncNote();
@@ -96,6 +111,19 @@ public class ProgressFragment extends Fragment {
 
     private void show(int id, boolean visible) {
         root.findViewById(id).setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
+    private void renderBody() {
+        BodyRepository repository = BodyRepository.get(requireContext());
+        if (repository != null && repository != observedBody) {
+            if (observedBody != null) {
+                observedBody.unobserve(bodyChanged);
+            }
+            observedBody = repository;
+            repository.observe(bodyChanged);
+        }
+        bodyPanel.render();
+        bodyPanel.onShown();
     }
 
     private void renderHistory() {

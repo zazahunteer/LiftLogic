@@ -110,6 +110,8 @@ public class ReadinessActivity extends BaseActivity {
         if (!urgent && snapshot.showScore) {
             actions.addView(PageUi.action(this, getString(R.string.gx_how_calculated), false, () -> explain(snapshot)));
         }
+        actions.addView(PageUi.action(this, getString(R.string.gx_manage_health_source), false, () ->
+                startActivity(SourceActivity.of(this, "watch"))));
         content.addView(PageUi.text(this, getString(R.string.gx_self_report_note), R.style.Text_Caption));
     }
 
