@@ -1,5 +1,7 @@
 package com.liftlogic.app.ui;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -20,6 +22,13 @@ import com.liftlogic.app.data.health.ReadinessLoader;
  */
 abstract class SourceActivity extends PageActivity {
     private boolean reading;
+
+    /** Opens the page of a source: "watch", "scale" or "food". */
+    static Intent of(Activity from, String source) {
+        Class<?> page = "scale".equals(source) ? ScaleActivity.class
+                : "food".equals(source) ? FoodSourceActivity.class : WatchActivity.class;
+        return new Intent(from, page);
+    }
 
     @Override
     protected void onCreate(Bundle state) {

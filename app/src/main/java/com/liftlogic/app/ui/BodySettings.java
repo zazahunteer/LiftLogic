@@ -49,6 +49,9 @@ final class BodySettings {
         Rows.add(group, 0, activity.getString(R.string.bx_units_row), null,
                 BodyText.unit(BodyMetric.WEIGHT) + " · " + BodyText.unit(BodyMetric.WAIST),
                 () -> chooseUnits(activity, changed));
+        Rows.add(group, 0, activity.getString(R.string.bx_import_scale), null,
+                repository.scaleImportEnabled() ? activity.getString(R.string.bx_on) : null, () -> activity.startActivity(
+                        SourceActivity.of(activity, "scale")));
     }
 
     /** The weight behind the food targets is a setting, not a reading, so it never becomes a point of the chart. */

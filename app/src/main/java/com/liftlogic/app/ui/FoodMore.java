@@ -35,6 +35,8 @@ final class FoodMore {
         Rows.section(content, screen.getString(R.string.gx_source_title));
         String name = NutritionText.source(screen, profile.getNutritionSource());
         LinearLayout group = Rows.group(content);
+        Rows.add(group, 0, Formats.heading(name), screen.getString(R.string.food_source_change), null, () -> screen.startActivity(
+                SourceActivity.of(screen, "food")));
         if (profile.getNutritionSource() == null) {
             return;
         }

@@ -225,6 +225,7 @@
     <string name="gx_sleep_self">%1$s, entered by you</string>
     <string name="gx_answer_yes">Yes</string>
     <string name="gx_answer_no">No</string>
+    <string name="gx_manage_health_source">Manage health data</string>
     <string name="gx_self_report_note">Energy, fatigue, stress and soreness are your own answers. Sleep, heart rate and HRV come from a connected device when there is one. This isn’t a medical assessment or clearance to train.</string>
 
     <!-- Health exceptions -->

@@ -22,6 +22,7 @@
     <string name="bx_source_app">%1$s через Health Connect</string>
     <string name="bx_device_estimate">оценка прибора</string>
     <string name="bx_measured_at">%1$s · %2$s</string>
+    <string name="bx_import_scale">Загрузить с весов</string>
     <string name="bx_log_measurement">Записать измерение</string>
     <string name="bx_empty_text">Запишите взвешивание или обхват вручную или загрузите данные, которые приложение весов пишет в Health Connect.</string>
     <string name="bx_profile_undated">дата неизвестна</string>
@@ -71,6 +72,7 @@
     <string name="bx_change_time">Изменить дату или время</string>
     <string name="bx_connections">Подключения</string>
     <string name="bx_conn_food_gives">Калории, белки, углеводы и жиры из дневника питания за выбранный день.</string>
+    <string name="bx_conn_scale_gives">Взвешивания с датой и приложением; жир и масса без жира только если вы разрешите и их, с пометкой «оценка прибора».</string>
     <string name="bx_status_unavailable">Health Connect на этом телефоне недоступен. Ручной ввод работает.</string>
     <string name="bx_status_needs_android">Health Connect установлен, но эта версия LiftLogic читает его на Android 14 и новее. Ручной ввод работает.</string>
     <string name="bx_status_reading">Читаем…</string>
@@ -78,12 +80,14 @@
     <string name="bx_status_error_none">Сейчас прочитать не удалось · сохранённого пока нет</string>
     <string name="bx_last_refresh">Последнее успешное обновление: %1$s</string>
     <string name="bx_never">никогда</string>
+    <string name="bx_also_composition">Загружать также жир и массу без жира</string>
     <string name="bx_sync_now">Обновить сейчас</string>
     <string name="bx_manage_access">Доступ в Health Connect</string>
     <string name="bx_remove_imported">Удалить загруженную историю</string>
     <string name="bx_remove_imported_title">Удалить загруженную историю?</string>
     <string name="bx_remove_imported_text">Удалит данные весов, питания и сна, которые LiftLogic скопировал из Health Connect на этот телефон, и остановит загрузку с весов. Ваши собственные записи останутся. Данные в Health Connect и других приложениях не изменятся. Чтобы закрыть доступ, откройте «Доступ в Health Connect».</string>
     <string name="bx_removed">Загруженная история удалена</string>
+    <string name="bx_scale_howto">В приложении весов включите Health Connect для веса и один раз взвесьтесь.</string>
     <string name="bx_food_howto">В приложении для еды включите запись в Health Connect (Cronometer: Settings → Health Connect). После этого оно появится в этом списке.</string>
     <string name="bx_privacy">Приватность</string>
     <string name="bx_privacy_note">Данные Health Connect остаются на телефоне и не отправляются AI-сервису. В аккаунте сохраняется только оценка восстановления за день, посчитанная по ним. Что из ваших собственных записей доступно тренеру, выбирается отдельно в разделе «Тренер».</string>

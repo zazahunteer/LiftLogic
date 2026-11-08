@@ -56,6 +56,12 @@ public final class HealthAccess {
     /** For the food screen. */
     public static final String[] NUTRITION_PERMISSIONS = {READ_NUTRITION};
 
+    /** "Import scale readings": weight only, the minimum. */
+    public static final String[] SCALE_PERMISSIONS = {READ_WEIGHT};
+
+    /** Optional, asked separately: body fat and lean mass, shown as device estimates. */
+    public static final String[] COMPOSITION_PERMISSIONS = {READ_BODY_FAT, READ_LEAN_BODY_MASS};
+
     /** Where the phone stands, for the Connections screen. */
     public enum Availability {
         /** Android 14 or newer: Health Connect is part of the system. */

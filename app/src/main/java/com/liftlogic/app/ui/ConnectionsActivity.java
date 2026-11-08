@@ -10,6 +10,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.health.ConnectionState;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.body.BodyRepository;
 import com.liftlogic.app.data.health.HealthAccess;
@@ -47,9 +48,13 @@ public class ConnectionsActivity extends SourceActivity {
 
         Rows.section(content, getString(R.string.conn_watch_and_scale));
         LinearLayout devices = Rows.group(content);
+        addSource(devices, R.string.conn_watch, "watch", WatchActivity.state(this), WatchActivity.newest());
+        addSource(devices, R.string.conn_scale, "scale", ScaleActivity.state(this), ScaleActivity.newest(this));
         addSharing(devices);
 
         Rows.section(content, getString(R.string.conn_food_app));
+        addSource(Rows.group(content), R.string.conn_food, "food", FoodSourceActivity.state(this),
+                FoodSourceActivity.newest());
 
         Rows.section(content, getString(R.string.conn_calendar));
         Rows.add(Rows.group(content), R.drawable.ic_calendar, getString(R.string.calendar_add),
@@ -65,6 +70,11 @@ public class ConnectionsActivity extends SourceActivity {
                 redraw();
             });
         }
+    }
+
+    private void addSource(LinearLayout group, int name, String source, ConnectionState state, long newest) {
+        Rows.add(group, 0, getString(name), ConnectionWords.state(this, state, newest), null,
+                () -> startActivity(SourceActivity.of(this, source)));
     }
 
     private void addSharing(LinearLayout group) {

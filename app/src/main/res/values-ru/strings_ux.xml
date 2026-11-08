@@ -166,6 +166,7 @@
     <string name="feel_done">Готово</string>
     <string name="food_log">Записать</string>
     <string name="food_change">Изменить</string>
+    <string name="food_source_change">Нажмите, чтобы выбрать другой источник</string>
     <string name="conn_intro">Вход через Google не даёт доступа к часам, данным о здоровье и календарю. Каждый доступ вы разрешаете здесь сами, и всё работает и вручную.</string>
     <string name="conn_google_row">Вход одним нажатием</string>
     <string name="conn_on">Подключено</string>
@@ -177,6 +178,7 @@
     <string name="conn_yesterday_at">вчера %1$s</string>
     <string name="conn_watch_and_scale">Часы и весы</string>
     <string name="conn_watch">Часы</string>
+    <string name="conn_scale">Весы</string>
     <string name="conn_food_app">Приложение для еды</string>
     <string name="conn_food">Дневник питания</string>
     <string name="conn_calendar">Календарь</string>
@@ -203,6 +205,13 @@
         <item quantity="many">%1$d дней</item>
         <item quantity="other">%1$d дня</item>
     </plurals>
+    <plurals name="scale_readings">
+        <item quantity="one">%1$d замер</item>
+        <item quantity="few">%1$d замера</item>
+        <item quantity="many">%1$d замеров</item>
+        <item quantity="other">%1$d замера</item>
+    </plurals>
+    <string name="scale_composition_note">Показывается как оценка прибора. Android спросит отдельно.</string>
     <string name="watch_workouts">Тренировки</string>
     <string name="watch_pulse">Пульс на тренировке</string>
     <string name="watch_pulse_note">Средний и самый высокий пульс в итоге тренировки, если часы его измерили.</string>

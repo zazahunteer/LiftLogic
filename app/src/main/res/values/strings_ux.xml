@@ -150,6 +150,7 @@
     <string name="feel_done">Done</string>
     <string name="food_log">Log</string>
     <string name="food_change">Change</string>
+    <string name="food_source_change">Tap to choose another source</string>
     <string name="conn_intro">Signing in with Google gives no access to your watch, health data or calendar. You allow each one here, and everything also works by hand.</string>
     <string name="conn_google_row">Sign in with one tap</string>
     <string name="conn_on">Connected</string>
@@ -161,6 +162,7 @@
     <string name="conn_yesterday_at">yesterday %1$s</string>
     <string name="conn_watch_and_scale">Watch and scale</string>
     <string name="conn_watch">Watch</string>
+    <string name="conn_scale">Scale</string>
     <string name="conn_food_app">Food app</string>
     <string name="conn_food">Food diary</string>
     <string name="conn_calendar">Calendar</string>
@@ -185,6 +187,11 @@
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
     </plurals>
+    <plurals name="scale_readings">
+        <item quantity="one">%1$d reading</item>
+        <item quantity="other">%1$d readings</item>
+    </plurals>
+    <string name="scale_composition_note">Shown as an estimate of the device. Android asks separately.</string>
     <string name="watch_workouts">Workouts</string>
     <string name="watch_pulse">Heart rate in workouts</string>
     <string name="watch_pulse_note">Average and highest heart rate in the result of a workout, when the watch measured it.</string>
