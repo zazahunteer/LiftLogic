@@ -124,6 +124,20 @@ public class BodyRulesTest {
     }
 
     @Test
+    public void unitsRoundTripWithoutDrift() {
+        // 82.4 kg and 84.5 cm, shown in lb / in and saved unchanged, stay exactly the same.
+        double lb = BodyUnits.shown(BodyMetric.WEIGHT, 82.4, true, false);
+        assertEquals(181.7, lb, 0);
+        assertEquals(82.4, BodyUnits.fromInput(BodyMetric.WEIGHT, 181.7, 82.4, true, false), 0);
+        double in = BodyUnits.shown(BodyMetric.WAIST, 84.5, false, true);
+        assertEquals(33.3, in, 0);
+        assertEquals(84.5, BodyUnits.fromInput(BodyMetric.WAIST, 33.3, 84.5, false, true), 0);
+        // A changed number is converted once, at internal precision.
+        assertEquals(82.554, BodyUnits.fromInput(BodyMetric.WEIGHT, 182.0, 82.4, true, false), 1e-9);
+        assertEquals(82.4, BodyUnits.shown(BodyMetric.WEIGHT, 82.4, false, false), 0);
+    }
+
+    @Test
     public void decimalInputAcceptsCommaAndDot() {
         assertEquals(82.4, BodyUnits.parse("82,4"), 0);
         assertEquals(82.4, BodyUnits.parse(" 82.4 "), 0);

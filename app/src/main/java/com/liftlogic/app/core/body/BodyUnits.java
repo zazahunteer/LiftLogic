@@ -76,6 +76,12 @@ public final class BodyUnits {
      * @param original the stored value, or null for a new reading
      */
     public static double fromInput(BodyMetric metric, double typed, Double original, boolean pounds, boolean inches) {
+        if (original != null) {
+            double shown = shown(metric, original, pounds, inches);
+            if (Double.compare(shown, round(typed, 1)) == 0) {
+                return original;
+            }
+        }
         return toInternal(metric, typed, pounds, inches);
     }
 
