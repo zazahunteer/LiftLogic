@@ -89,7 +89,7 @@ dependencies {
     implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
 
-    implementation("com.google.code.gson:gson:2.14.0") // durable local session journal
+    implementation("com.google.code.gson:gson:2.15.0") // durable local session journal
 
     // Background work once a day
     implementation("androidx.work:work-runtime:2.12.0")
