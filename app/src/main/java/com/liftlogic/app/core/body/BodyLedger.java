@@ -1,5 +1,7 @@
 package com.liftlogic.app.core.body;
 
+import com.liftlogic.app.core.insight.InsightRules;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -19,7 +21,7 @@ import java.util.TreeMap;
  * <li>the first valid reading of the local day from the preferred source, else</li>
  * <li>the first valid reading of the local day from any source.</li>
  * </ol>
- * The weekly rule (see the insight rules) compares the mean of the daily
+ * The weekly rule (see {@link InsightRules}) compares the mean of the daily
  * representatives in two adjacent, non-overlapping 7-day windows, each with at
  * least 3 measured days. Pure Java, tested on the computer.
  */
@@ -142,6 +144,28 @@ public final class BodyLedger {
         return result;
     }
 
+    /** The window that ends on {@code toDay}. Each day counts once. */
+    public static Window window(List<DayValue> daily, long toDay) {
+        long fromDay = toDay - InsightRules.WEIGHT_WINDOW_DAYS + 1;
+        double sum = 0;
+        int days = 0;
+        for (DayValue value : daily) {
+            if (value.day >= fromDay && value.day <= toDay) {
+                sum += value.value;
+                days++;
+            }
+        }
+        Double mean = days >= InsightRules.WEIGHT_MIN_DAYS_PER_WINDOW ? sum / days : null;
+        return new Window(fromDay, toDay, days, mean);
+    }
+
+    /** This week (ending on {@code asOfDay}) against the 7 days before it. */
+    public static Comparison compareWeeks(List<DayValue> daily, long asOfDay) {
+        Window later = window(daily, asOfDay);
+        Window earlier = window(daily, asOfDay - InsightRules.WEIGHT_WINDOW_DAYS);
+        return new Comparison(earlier, later);
+    }
+
     /**
      * The labelled trend for the chart: one mean per 7-day window back from
      * {@code asOfDay}, only for windows that qualify. Missing windows stay
@@ -152,6 +176,10 @@ public final class BodyLedger {
      */
     public static List<Window> weeklyTrend(List<DayValue> daily, long firstDay, long asOfDay) {
         List<Window> windows = new ArrayList<>();
+        for (long end = asOfDay; end - InsightRules.WEIGHT_WINDOW_DAYS + 1 >= firstDay;
+             end -= InsightRules.WEIGHT_WINDOW_DAYS) {
+            windows.add(0, window(daily, end));
+        }
         return windows;
     }
 

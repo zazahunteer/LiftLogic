@@ -2,6 +2,7 @@ package com.liftlogic.app.core.body;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -43,6 +44,41 @@ public class BodyRulesTest {
 
     private static List<BodyLedger.DayValue> daily(List<Measurement> all) {
         return BodyLedger.daily(all, "WEIGHT", Collections.<Long, String>emptyMap(), null);
+    }
+
+    @Test
+    public void deterministicWeeklyTrend() {
+        BodyLedger.Comparison weeks = BodyLedger.compareWeeks(daily(twoWeeks()), TODAY);
+        assertEquals(80.2, weeks.earlier.mean, 1e-9);
+        assertEquals(80.8, weeks.later.mean, 1e-9);
+        assertEquals(0.6, weeks.change, 1e-9);
+        assertEquals(3, weeks.earlier.measuredDays);
+        assertEquals(3, weeks.later.measuredDays);
+        assertEquals(7, weeks.later.lengthDays());
+        assertEquals(TODAY - 13, weeks.earlier.fromDay);
+        assertEquals(TODAY - 7, weeks.earlier.toDay);
+    }
+
+    @Test
+    public void extraReadingsOnOneDayDoNotGainVotes() {
+        List<Measurement> all = twoWeeks();
+        all.add(weigh(TODAY - 1, 9, 90.0));
+        all.add(weigh(TODAY - 1, 21, 95.0));
+        BodyLedger.Comparison weeks = BodyLedger.compareWeeks(daily(all), TODAY);
+        // The first reading of the day (81.0 at 07:00) stands for the day.
+        assertEquals(80.8, weeks.later.mean, 1e-9);
+        assertEquals(3, weeks.later.measuredDays);
+    }
+
+    @Test
+    public void removingAQualifyingDayMakesTheComparisonUnavailable() {
+        List<Measurement> all = twoWeeks();
+        all.remove(5);
+        BodyLedger.Comparison weeks = BodyLedger.compareWeeks(daily(all), TODAY);
+        assertNull(weeks.later.mean);
+        assertEquals(2, weeks.later.measuredDays);
+        assertNull(weeks.change);
+        assertNotNull(weeks.earlier.mean);
     }
 
     @Test
@@ -165,5 +201,20 @@ public class BodyRulesTest {
         List<BodyLedger.DayValue> days = daily(twoWeeks());
         assertEquals(80.2, BodyLedger.applicableOn(days, TODAY - 9).value, 1e-9);
         assertNull(BodyLedger.applicableOn(days, TODAY - 20));
+    }
+
+    @Test
+    public void trendLeavesGapsAsGaps() {
+        List<Measurement> all = twoWeeks();
+        all.add(weigh(TODAY - 40, 7, 79.0));
+        List<BodyLedger.Window> windows = BodyLedger.weeklyTrend(daily(all), TODAY - 55, TODAY);
+        int qualifying = 0;
+        for (BodyLedger.Window window : windows) {
+            if (window.qualifies()) {
+                qualifying++;
+            }
+        }
+        assertEquals(2, qualifying);
+        assertEquals(TODAY, windows.get(windows.size() - 1).toDay);
     }
 }

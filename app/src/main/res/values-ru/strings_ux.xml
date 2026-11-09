@@ -162,6 +162,9 @@
     <string name="record_added">Добавлено вами</string>
     <string name="result_change">%1$s: %2$s</string>
     <string name="body_log_weight">Записать вес</string>
+    <string name="body_week_more">На %1$s больше, чем неделей раньше</string>
+    <string name="body_week_less">На %1$s меньше, чем неделей раньше</string>
+    <string name="body_week_same">Столько же, сколько неделей раньше</string>
     <string name="body_food_weight">Вес для расчёта еды</string>
     <string name="feel_done">Готово</string>
     <string name="food_log">Записать</string>

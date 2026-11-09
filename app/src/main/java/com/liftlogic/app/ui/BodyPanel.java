@@ -10,12 +10,14 @@ import com.liftlogic.app.R;
 import com.liftlogic.app.core.body.BodyLedger;
 import com.liftlogic.app.core.body.BodyMetric;
 import com.liftlogic.app.core.body.Measurement;
+import com.liftlogic.app.core.insight.InsightRules;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.ProgressFilters;
 import com.liftlogic.app.data.body.BodyRepository;
 import com.liftlogic.app.data.health.HealthAccess;
 import com.liftlogic.app.data.body.ScaleImporter;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -166,13 +168,30 @@ public final class BodyPanel {
 
     private void chart(LinearLayout card, BodyRepository repository, String series, BodyMetric metric, int readings) {
         List<BodyLedger.DayValue> daily = repository.daily(series);
+        boolean comparable = metric == BodyMetric.WEIGHT || metric.dimension == BodyMetric.Dimension.LENGTH;
+        BodyLedger.Comparison weeks = comparable
+                ? BodyLedger.compareWeeks(daily, LocalDate.now().toEpochDay()) : null;
+        if (weeks != null && weeks.change != null) {
+            card.addView(line(changeInWords(metric, weeks.change), R.style.Text_Body), 1);
+        }
         BodyChart.add(activity, card, daily, metric, filters.bodyDays());
+        if (readings == 1) {
+            card.addView(line(activity.getString(R.string.bx_one_point, InsightRules.WEIGHT_MIN_DAYS_PER_WINDOW),
+                    R.style.Text_Caption));
+        }
         View buttons = activity.getLayoutInflater().inflate(R.layout.view_body_chart_buttons, card, false);
         PeriodChoice.bind(buttons.findViewById(R.id.bodyPeriod), BodyChart.period(filters.bodyDays()), period -> {
             filters.bodyDays(period.days);
             render();
         });
         card.addView(buttons);
+    }
+
+    /** "0.4 kg less than the week before", from the means of the two weeks. */
+    private String changeInWords(BodyMetric metric, double change) {
+        String size = BodyText.value(activity, metric, Math.abs(change));
+        return size.equals(BodyText.value(activity, metric, 0)) ? activity.getString(R.string.body_week_same)
+                : activity.getString(change > 0 ? R.string.body_week_more : R.string.body_week_less, size);
     }
 
     private void history(List<Measurement> readings, BodyRepository repository) {

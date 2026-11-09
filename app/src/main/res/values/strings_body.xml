@@ -42,6 +42,7 @@
     <string name="bx_rule_preferred">your preferred reading</string>
     <string name="bx_rule_source">the first reading from your preferred source</string>
     <string name="bx_rule_first">the first reading of the day</string>
+    <string name="bx_one_point">One measurement so far. A trend appears with %1$d measured days in each of two weeks.</string>
     <string name="bx_history">History</string>
     <string name="bx_show_more">Show all %1$d</string>
     <string name="bx_follow">Choose measurements</string>

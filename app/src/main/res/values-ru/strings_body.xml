@@ -36,6 +36,7 @@
     <string name="bx_rule_preferred">ваше главное измерение</string>
     <string name="bx_rule_source">первое из основного источника</string>
     <string name="bx_rule_first">первое за день</string>
+    <string name="bx_one_point">Пока одно измерение. Тренд появится, когда в каждой из двух недель будет измерено дней: %1$d.</string>
     <string name="bx_history">История</string>
     <string name="bx_show_more">Показать все: %1$d</string>
     <string name="bx_follow">Выбрать измерения</string>
