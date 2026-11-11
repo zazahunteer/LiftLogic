@@ -89,6 +89,11 @@ public final class SleepNights {
             this.napMinutes = napMinutes;
             this.naps = naps;
         }
+
+        /** The source and method together: a baseline only compares like with like. */
+        public String methodKey() {
+            return origin + "|" + method;
+        }
     }
 
     /** The result: the nights of the chosen app, and how many nights each app had. */
