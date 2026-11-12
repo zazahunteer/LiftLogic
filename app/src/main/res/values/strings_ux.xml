@@ -16,6 +16,12 @@
     <string name="reminders_title">Reminders and sound</string>
     <string name="reminders_rest">During rest</string>
     <string name="reminders_home_screen">Home screen</string>
+    <string name="tips_title">Tips</string>
+    <string name="tips_all_on">All on</string>
+    <plurals name="tips_hidden">
+        <item quantity="one">%1$d topic hidden</item>
+        <item quantity="other">%1$d topics hidden</item>
+    </plurals>
     <string name="history_title">History</string>
     <string name="history_older">Show older</string>
     <string name="add_set">Add set</string>
@@ -146,6 +152,9 @@
     <string name="record_added">Added by you</string>
     <string name="result_change">%1$s: %2$s</string>
     <string name="body_log_weight">Log weight</string>
+    <string name="body_week_more">%1$s more than the week before</string>
+    <string name="body_week_less">%1$s less than the week before</string>
+    <string name="body_week_same">The same as the week before</string>
     <string name="body_food_weight">Weight for food targets</string>
     <string name="feel_done">Done</string>
     <string name="food_log">Log</string>

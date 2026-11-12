@@ -289,6 +289,10 @@ public final class BodyRepository {
         putSetting(KEY_FOLLOWED, String.join(",", names));
     }
 
+    public void setPreferredSource(String source) {
+        putSetting(KEY_SCALE_SOURCE, source);
+    }
+
     /** The app the user chose for sleep, or null for "the one with the most nights". */
     public String sleepSource() {
         return setting(KEY_SLEEP_SOURCE);

@@ -4,6 +4,7 @@
     <!-- Progress: Training / Body -->
     <string name="bx_body">Body</string>
     <string name="bx_measurements">Measurements</string>
+    <string name="bx_preferred_source">Preferred source</string>
 
     <!-- Metric names -->
     <string name="bx_m_weight">Body weight</string>
@@ -36,12 +37,17 @@
     <string name="bx_use_for_estimates">Use %1$s for estimates</string>
     <string name="bx_use_for_estimates_text">Your energy estimate uses the profile weight %1$s. Use the latest weigh-in, %2$s, instead? Custom targets you saved stay as they are.</string>
     <string name="bx_profile_updated">Profile weight updated</string>
+    <string name="bx_chart_details_text">Dots are your measurements, one per day. If a day has several readings, the one you marked as preferred stands for the day; otherwise the first valid reading of the local day from %1$s. The line is the mean of each 7-day window with at least %2$d measured days; windows with fewer are left empty, so gaps stay gaps.</string>
+    <string name="bx_any_source">any source</string>
     <string name="bx_chart_a11y">%1$s. Days measured: %2$d, from %3$s to %4$s. Latest %5$s.</string>
     <string name="bx_point_detail">%1$s · %2$s</string>
     <string name="bx_point_readings">%1$d readings that day · showing %2$s</string>
     <string name="bx_rule_preferred">your preferred reading</string>
     <string name="bx_rule_source">the first reading from your preferred source</string>
     <string name="bx_rule_first">the first reading of the day</string>
+    <string name="bx_one_point">One measurement so far. A trend appears with %1$d measured days in each of two weeks.</string>
+    <string name="bx_week_compare">This week %1$s (%2$d of %3$d days) · previous week %4$s (%5$d of %6$d days) · change %7$s</string>
+    <string name="bx_week_unavailable">Weekly comparison needs %1$d measured days in each of the last two weeks (now %2$d and %3$d).</string>
     <string name="bx_history">History</string>
     <string name="bx_show_more">Show all %1$d</string>
     <string name="bx_follow">Choose measurements</string>
@@ -113,6 +119,8 @@
     <string name="bx_food_use_imported">Use imported total</string>
     <string name="bx_food_using_imported">Using the imported total again</string>
     <string name="bx_fields_none">none</string>
+    <string name="bx_label_protein">Protein</string>
+    <string name="bx_label_energy">Energy</string>
     <string name="bx_field_kcal">energy</string>
     <string name="bx_field_protein">protein</string>
     <string name="bx_field_carbs">carbs</string>
@@ -128,4 +136,48 @@
     <string name="bx_sleep_corrected">Your correction is used instead of the device value.</string>
     <string name="bx_sleep_use_device">Use device value again</string>
     <string name="bx_hours_minutes">%1$d h %2$02d min</string>
+
+    <!-- Insights -->
+    <string name="bx_why">Why am I seeing this?</string>
+    <string name="bx_useful">Useful</string>
+    <string name="bx_less_like_this">Less like this</string>
+    <string name="bx_hide_topic">Hide this topic</string>
+    <string name="bx_dismiss">Dismiss</string>
+    <string name="bx_insight_period">Period: %1$s – %2$s</string>
+    <string name="bx_insight_coverage">Data: %1$d of %2$d days</string>
+    <string name="bx_insight_source">Source: %1$s</string>
+    <string name="bx_insight_rule">Rule: %1$s</string>
+    <string name="bx_insight_dismissed">Dismissed for a week. The measurements stay as they are.</string>
+    <string name="bx_insight_hidden">Hidden. Turn it back on in Account → Insights.</string>
+    <string name="bx_insight_thanks">Thanks, noted</string>
+    <string name="bx_rule_weekly">Body weight: the average of the last 7 days against the 7 days before. Each week needs at least 3 measured days. It says nothing about your health.</string>
+    <string name="bx_rule_median">Sleep: your usual night is the middle one of at least 7 nights from the same app in the last 28 days, without last night.</string>
+    <string name="bx_rule_short">Each of the last 3 nights was shorter than 85%% of your usual, which is the median of comparable nights in the previous 28 days.</string>
+    <string name="bx_rule_self_report">You reported low energy while the device shows a usual night. Your own experience comes first.</string>
+    <string name="bx_rule_food">Food: the average of the days you marked complete, at least 4 in the last 7 days, against the target you saved.</string>
+    <string name="bx_rule_food_needs">Food was logged on several days, but fewer than 4 are marked complete, so no weekly average is shown.</string>
+    <string name="bx_in_weight_title">Body weight this week: %1$s</string>
+    <string name="bx_in_weight_text">Mean of %2$d measured days, against %3$s the week before (%4$d days): %1$s.</string>
+    <string name="bx_in_sleep_title">Last night %1$s · usual %2$s</string>
+    <string name="bx_in_sleep_text">Your usual is the median of %1$d comparable nights from %2$s. How do you feel today?</string>
+    <string name="bx_in_short_text">Each was under 85%% of your usual %1$s (%2$d comparable nights). How you feel matters more than the number.</string>
+    <string name="bx_in_low_energy_title">Low energy after a usual night</string>
+    <string name="bx_in_low_energy_text">You rated energy %1$d of 5. Your device shows %2$s, close to your usual %3$s. Your experience comes first: take a longer warm-up and note how the first sets feel.</string>
+    <string name="bx_in_food_title">%1$s: %2$s a day on complete days</string>
+    <string name="bx_in_food_text">Average of %1$d complete days, against your saved target of %2$s.</string>
+    <string name="bx_in_food_needs_title">Mark finished food days as complete</string>
+    <string name="bx_in_food_needs_text">Complete days in the last 7: %1$d, partial: %2$d. A weekly average needs 4 complete days.</string>
+    <string name="bx_action_body">Open Body</string>
+    <string name="bx_action_food">Open Food</string>
+    <string name="bx_action_check_in">How do you feel?</string>
+    <string name="bx_insights_reset">Forget my choices</string>
+    <string name="insights_intro">Tips are short notes about your own data on Today, Progress and Coach. A topic you hide is listed here, so you can bring it back.</string>
+    <string name="insights_how">How they are calculated</string>
+    <string name="bx_insights_reset_done">Your choices are cleared</string>
+    <string name="bx_topic_body_weight">Body weight</string>
+    <string name="bx_topic_sleep">Sleep</string>
+    <string name="bx_topic_recovery">Recovery</string>
+    <string name="bx_topic_food">Food</string>
+    <string name="bx_topic_training">Training</string>
+    <string name="bx_show_topic">Show %1$s again</string>
 </resources>

@@ -6,16 +6,19 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.body.BodyLedger;
 import com.liftlogic.app.core.body.BodyMetric;
 import com.liftlogic.app.core.body.Measurement;
+import com.liftlogic.app.core.insight.InsightRules;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.ProgressFilters;
 import com.liftlogic.app.data.body.BodyRepository;
 import com.liftlogic.app.data.health.HealthAccess;
 import com.liftlogic.app.data.body.ScaleImporter;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -166,13 +169,49 @@ public final class BodyPanel {
 
     private void chart(LinearLayout card, BodyRepository repository, String series, BodyMetric metric, int readings) {
         List<BodyLedger.DayValue> daily = repository.daily(series);
+        boolean comparable = metric == BodyMetric.WEIGHT || metric.dimension == BodyMetric.Dimension.LENGTH;
+        BodyLedger.Comparison weeks = comparable
+                ? BodyLedger.compareWeeks(daily, LocalDate.now().toEpochDay()) : null;
+        if (weeks != null && weeks.change != null) {
+            card.addView(line(changeInWords(metric, weeks.change), R.style.Text_Body), 1);
+        }
         BodyChart.add(activity, card, daily, metric, filters.bodyDays());
+        if (readings == 1) {
+            card.addView(line(activity.getString(R.string.bx_one_point, InsightRules.WEIGHT_MIN_DAYS_PER_WINDOW),
+                    R.style.Text_Caption));
+        }
         View buttons = activity.getLayoutInflater().inflate(R.layout.view_body_chart_buttons, card, false);
         PeriodChoice.bind(buttons.findViewById(R.id.bodyPeriod), BodyChart.period(filters.bodyDays()), period -> {
             filters.bodyDays(period.days);
             render();
         });
+        buttons.findViewById(R.id.bodyHow).setOnClickListener(view -> new MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.rd_how_calculated)
+                .setMessage(explanation(repository, metric, weeks))
+                .setPositiveButton(R.string.ok, null).show());
         card.addView(buttons);
+    }
+
+    /** "0.4 kg less than the week before", from the means of the two weeks. */
+    private String changeInWords(BodyMetric metric, double change) {
+        String size = BodyText.value(activity, metric, Math.abs(change));
+        return size.equals(BodyText.value(activity, metric, 0)) ? activity.getString(R.string.body_week_same)
+                : activity.getString(change > 0 ? R.string.body_week_more : R.string.body_week_less, size);
+    }
+
+    /** What the dots and the line are, and the two weeks behind the sentence under the number. */
+    private String explanation(BodyRepository repository, BodyMetric metric, BodyLedger.Comparison weeks) {
+        String text = activity.getString(R.string.bx_chart_details_text,
+                InsightViews.source(activity, repository.preferredSource()), InsightRules.WEIGHT_MIN_DAYS_PER_WINDOW);
+        if (weeks == null) {
+            return text;
+        }
+        return text + "\n\n" + (weeks.change == null
+                ? activity.getString(R.string.bx_week_unavailable, InsightRules.WEIGHT_MIN_DAYS_PER_WINDOW,
+                weeks.later.measuredDays, weeks.earlier.measuredDays)
+                : activity.getString(R.string.bx_week_compare, BodyText.value(activity, metric, weeks.later.mean),
+                weeks.later.measuredDays, weeks.later.lengthDays(), BodyText.value(activity, metric, weeks.earlier.mean),
+                weeks.earlier.measuredDays, weeks.earlier.lengthDays(), BodyText.change(activity, metric, weeks.change)));
     }
 
     private void history(List<Measurement> readings, BodyRepository repository) {

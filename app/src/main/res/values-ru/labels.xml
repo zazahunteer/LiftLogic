@@ -126,4 +126,10 @@
         <item quantity="many">%d\u00A0ночей</item>
         <item quantity="other">%d\u00A0ночи</item>
     </plurals>
+    <plurals name="bx_in_short_title">
+        <item quantity="one">%d\u00A0короткая ночь</item>
+        <item quantity="few">%d\u00A0короткие ночи подряд</item>
+        <item quantity="many">%d\u00A0коротких ночей подряд</item>
+        <item quantity="other">%d\u00A0короткие ночи подряд</item>
+    </plurals>
 </resources>

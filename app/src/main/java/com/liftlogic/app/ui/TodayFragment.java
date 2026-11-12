@@ -13,11 +13,16 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.insight.Insight;
+import com.liftlogic.app.core.insight.InsightEngine;
+import com.liftlogic.app.core.insight.InsightPrefs;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot;
 import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.DayLog;
 import com.liftlogic.app.data.ProgressFilters;
 import com.liftlogic.app.data.body.BodyRepository;
+import com.liftlogic.app.data.body.InsightPrefsStore;
+import com.liftlogic.app.data.body.Insights;
 import com.liftlogic.app.data.health.ReadinessLoader;
 
 /**
@@ -154,7 +159,18 @@ public class TodayFragment extends Fragment {
             holder.setVisibility(View.GONE); // during a workout the Resume action needs the space
             return;
         }
+        BaseActivity activity = (BaseActivity) requireActivity();
+        InsightPrefs prefs = InsightPrefsStore.load(activity);
+        Insight insight = InsightEngine.forToday(
+                Insights.input(activity,
+                        InsightEngine.Screen.TODAY), prefs);
+        InsightPrefsStore.save(activity, prefs);
+        if (insight == null) {
+            holder.setVisibility(View.GONE);
+            return;
+        }
         holder.setVisibility(View.VISIBLE);
+        holder.addView(InsightViews.card(activity, insight, this::render));
     }
 
     /** Progress > History at one day. */
