@@ -21,6 +21,7 @@ import java.time.ZoneId;
 public final class BodyText {
 
     private static final String TIME = "HH:mm";
+    private static final String SIGNED = "+0.0;-0.0";
     private static final String SIGNED_EXACT = "+0.00;-0.00";
 
     private BodyText() {
@@ -82,6 +83,12 @@ public final class BodyText {
 
     public static String number(BodyMetric metric, double internal) {
         return AppLanguage.number("0.0", BodyUnits.shown(metric, internal, pounds(), inches()));
+    }
+
+    /** A signed change: "+0.6 kg". */
+    public static String change(Context c, BodyMetric metric, double internalChange) {
+        double shown = BodyUnits.toDisplay(metric, internalChange, pounds(), inches());
+        return AppLanguage.leftToRight(AppLanguage.number(SIGNED, shown)) + " " + unit(metric);
     }
 
     /** The speed of a change: "+0.25 kg a week". */

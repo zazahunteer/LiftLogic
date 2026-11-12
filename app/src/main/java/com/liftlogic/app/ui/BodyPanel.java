@@ -6,6 +6,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.body.BodyLedger;
 import com.liftlogic.app.core.body.BodyMetric;
@@ -184,6 +185,10 @@ public final class BodyPanel {
             filters.bodyDays(period.days);
             render();
         });
+        buttons.findViewById(R.id.bodyHow).setOnClickListener(view -> new MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.rd_how_calculated)
+                .setMessage(explanation(repository, metric, weeks))
+                .setPositiveButton(R.string.ok, null).show());
         card.addView(buttons);
     }
 
@@ -192,6 +197,21 @@ public final class BodyPanel {
         String size = BodyText.value(activity, metric, Math.abs(change));
         return size.equals(BodyText.value(activity, metric, 0)) ? activity.getString(R.string.body_week_same)
                 : activity.getString(change > 0 ? R.string.body_week_more : R.string.body_week_less, size);
+    }
+
+    /** What the dots and the line are, and the two weeks behind the sentence under the number. */
+    private String explanation(BodyRepository repository, BodyMetric metric, BodyLedger.Comparison weeks) {
+        String text = activity.getString(R.string.bx_chart_details_text,
+                InsightViews.source(activity, repository.preferredSource()), InsightRules.WEIGHT_MIN_DAYS_PER_WINDOW);
+        if (weeks == null) {
+            return text;
+        }
+        return text + "\n\n" + (weeks.change == null
+                ? activity.getString(R.string.bx_week_unavailable, InsightRules.WEIGHT_MIN_DAYS_PER_WINDOW,
+                weeks.later.measuredDays, weeks.earlier.measuredDays)
+                : activity.getString(R.string.bx_week_compare, BodyText.value(activity, metric, weeks.later.mean),
+                weeks.later.measuredDays, weeks.later.lengthDays(), BodyText.value(activity, metric, weeks.earlier.mean),
+                weeks.earlier.measuredDays, weeks.earlier.lengthDays(), BodyText.change(activity, metric, weeks.change)));
     }
 
     private void history(List<Measurement> readings, BodyRepository repository) {

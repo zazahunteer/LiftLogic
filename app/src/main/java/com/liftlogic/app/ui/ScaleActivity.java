@@ -131,6 +131,17 @@ public class ScaleActivity extends SourceActivity {
         keys.add(null);
         keys.add("manual");
         keys.addAll(byApp.keySet());
+        String[] names = new String[keys.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = InsightViews.source(this, keys.get(i));
+        }
+        String chosen = repository.preferredSource();
+        Rows.add(group, 0, getString(R.string.bx_preferred_source), null, InsightViews.source(this, chosen),
+                () -> ChoiceSheet.show(this, getString(R.string.bx_preferred_source), null, names, null,
+                        Math.max(0, keys.indexOf(chosen)), 0, which -> {
+                            repository.setPreferredSource(keys.get(which));
+                            redraw();
+                        }));
     }
 
     private void connect() {

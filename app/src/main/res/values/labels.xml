@@ -121,4 +121,8 @@
         <item quantity="one">%d night</item>
         <item quantity="other">%d nights</item>
     </plurals>
+    <plurals name="bx_in_short_title">
+        <item quantity="one">%d shorter night</item>
+        <item quantity="other">%d shorter nights in a row</item>
+    </plurals>
 </resources>

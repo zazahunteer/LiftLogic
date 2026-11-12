@@ -2,6 +2,7 @@
 <resources>
     <string name="bx_body">Тело</string>
     <string name="bx_measurements">Измерения</string>
+    <string name="bx_preferred_source">Основной источник</string>
     <string name="bx_m_weight">Вес тела</string>
     <string name="bx_m_waist">Талия</string>
     <string name="bx_m_hips">Бёдра</string>
@@ -30,6 +31,8 @@
     <string name="bx_use_for_estimates">Взять %1$s для оценки</string>
     <string name="bx_use_for_estimates_text">Калории сейчас считаются по весу из профиля, %1$s. Взять последнее взвешивание, %2$s? Ваши собственные цели останутся прежними.</string>
     <string name="bx_profile_updated">Вес в профиле обновлён</string>
+    <string name="bx_chart_details_text">Точки: ваши измерения, одно на день. Если в дне их несколько, берётся то, которое вы отметили главным; иначе первое верное за день из источника: %1$s. Линия: среднее каждого 7-дневного окна, где измерений хотя бы %2$d; окна, где их меньше, остаются пустыми, поэтому пропуски видны.</string>
+    <string name="bx_any_source">любой</string>
     <string name="bx_chart_a11y">%1$s, измерено дней: %2$d, с %3$s по %4$s. Последнее: %5$s.</string>
     <string name="bx_point_detail">%1$s · %2$s</string>
     <string name="bx_point_readings">Измерений в этот день: %1$d · показано %2$s</string>
@@ -37,6 +40,8 @@
     <string name="bx_rule_source">первое из основного источника</string>
     <string name="bx_rule_first">первое за день</string>
     <string name="bx_one_point">Пока одно измерение. Тренд появится, когда в каждой из двух недель будет измерено дней: %1$d.</string>
+    <string name="bx_week_compare">Эта неделя %1$s (%2$d из %3$d дн.) · прошлая %4$s (%5$d из %6$d дн.) · изменение %7$s</string>
+    <string name="bx_week_unavailable">Для сравнения недель нужно измеренных дней: %1$d в каждой из двух последних (сейчас %2$d и %3$d).</string>
     <string name="bx_history">История</string>
     <string name="bx_show_more">Показать все: %1$d</string>
     <string name="bx_follow">Выбрать измерения</string>
@@ -102,6 +107,8 @@
     <string name="bx_food_use_imported">Взять загруженный итог</string>
     <string name="bx_food_using_imported">Снова используется загруженный итог</string>
     <string name="bx_fields_none">нет</string>
+    <string name="bx_label_protein">Белок</string>
+    <string name="bx_label_energy">Калории</string>
     <string name="bx_field_kcal">калории</string>
     <string name="bx_field_protein">белок</string>
     <string name="bx_field_carbs">углеводы</string>
@@ -115,4 +122,41 @@
     <string name="bx_sleep_corrected">Вместо данных прибора берётся ваше исправление.</string>
     <string name="bx_sleep_use_device">Снова брать данные прибора</string>
     <string name="bx_hours_minutes">%1$d ч %2$02d мин</string>
+    <string name="bx_why">Почему я это вижу?</string>
+    <string name="bx_useful">Полезно</string>
+    <string name="bx_less_like_this">Реже такое</string>
+    <string name="bx_hide_topic">Скрыть эту тему</string>
+    <string name="bx_dismiss">Убрать</string>
+    <string name="bx_insight_period">Период: %1$s – %2$s</string>
+    <string name="bx_insight_coverage">Данные: %1$d из %2$d дн.</string>
+    <string name="bx_insight_source">Источник: %1$s</string>
+    <string name="bx_insight_rule">Правило: %1$s</string>
+    <string name="bx_insight_dismissed">Убрано на неделю. Измерения остались как есть.</string>
+    <string name="bx_insight_hidden">Скрыто. Вернуть можно в «Аккаунт → Наблюдения».</string>
+    <string name="bx_insight_thanks">Спасибо, учтено</string>
+    <string name="bx_rule_weekly">Вес тела: среднее за последние 7 дней против 7 дней до них. В каждой неделе нужно хотя бы 3 измеренных дня. О здоровье это ничего не говорит.</string>
+    <string name="bx_rule_median">Сон: за обычную ночь берётся средняя по порядку из не менее чем 7 ночей одного приложения за последние 28 дней, без прошлой ночи.</string>
+    <string name="bx_rule_short">Каждая из последних 3 ночей была короче 85%% обычной: это медиана похожих ночей за предыдущие 28 дней.</string>
+    <string name="bx_rule_self_report">Вы отметили, что мало энергии, а прибор показывает обычную ночь. Ваши ощущения важнее.</string>
+    <string name="bx_rule_food">Питание: среднее по дням, отмеченным полными (хотя бы 4 из последних 7), против вашей сохранённой цели.</string>
+    <string name="bx_rule_food_needs">Питание записано за несколько дней, но полными отмечено меньше 4, поэтому среднего за неделю нет.</string>
+    <string name="bx_in_weight_title">Вес тела на этой неделе: %1$s</string>
+    <string name="bx_in_weight_text">Среднее по %2$d измеренным дням против %3$s неделей раньше (%4$d дн.): %1$s.</string>
+    <string name="bx_in_sleep_title">Прошлая ночь %1$s · обычно %2$s</string>
+    <string name="bx_in_sleep_text">Обычное значение: медиана похожих ночей (%1$d), источник: %2$s. Как вы себя чувствуете сегодня?</string>
+    <string name="bx_in_short_text">Каждая короче 85%% вашей обычной, %1$s (похожих ночей: %2$d). Самочувствие важнее числа.</string>
+    <string name="bx_in_low_energy_title">Мало энергии после обычной ночи</string>
+    <string name="bx_in_low_energy_text">Вы оценили энергию на %1$d из 5. Прибор показывает %2$s, это близко к обычным %3$s. Ваши ощущения важнее: разомнитесь дольше и посмотрите, как пойдут первые подходы.</string>
+    <string name="bx_in_food_title">%1$s: %2$s в день в полные дни</string>
+    <string name="bx_in_food_text">Среднее по полным дням (%1$d) против вашей цели %2$s.</string>
+    <string name="bx_in_food_needs_title">Отмечайте законченные дни питания полными</string>
+    <string name="bx_in_food_needs_text">За последние 7 дней полных: %1$d, неполных: %2$d. Для среднего за неделю нужно 4 полных дня.</string>
+    <string name="bx_action_body">Открыть «Тело»</string>
+    <string name="bx_action_food">Открыть «Питание»</string>
+    <string name="bx_action_check_in">Как вы себя чувствуете?</string>
+    <string name="bx_topic_body_weight">Вес тела</string>
+    <string name="bx_topic_sleep">Сон</string>
+    <string name="bx_topic_recovery">Восстановление</string>
+    <string name="bx_topic_food">Питание</string>
+    <string name="bx_topic_training">Тренировки</string>
 </resources>
