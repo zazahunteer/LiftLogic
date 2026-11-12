@@ -16,6 +16,14 @@
     <string name="reminders_title">Напоминания и звук</string>
     <string name="reminders_rest">Во время отдыха</string>
     <string name="reminders_home_screen">Главный экран телефона</string>
+    <string name="tips_title">Советы</string>
+    <string name="tips_all_on">Все включены</string>
+    <plurals name="tips_hidden">
+        <item quantity="one">%1$d тема скрыта</item>
+        <item quantity="few">%1$d темы скрыты</item>
+        <item quantity="many">%1$d тем скрыто</item>
+        <item quantity="other">%1$d темы скрыто</item>
+    </plurals>
     <string name="history_title">История</string>
     <string name="history_older">Показать старые</string>
     <string name="add_set">Добавить подход</string>

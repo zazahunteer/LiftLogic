@@ -170,10 +170,14 @@
     <string name="bx_action_body">Open Body</string>
     <string name="bx_action_food">Open Food</string>
     <string name="bx_action_check_in">How do you feel?</string>
+    <string name="bx_insights_reset">Forget my choices</string>
+    <string name="insights_intro">Tips are short notes about your own data on Today, Progress and Coach. A topic you hide is listed here, so you can bring it back.</string>
+    <string name="insights_how">How they are calculated</string>
+    <string name="bx_insights_reset_done">Your choices are cleared</string>
     <string name="bx_topic_body_weight">Body weight</string>
     <string name="bx_topic_sleep">Sleep</string>
     <string name="bx_topic_recovery">Recovery</string>
     <string name="bx_topic_food">Food</string>
     <string name="bx_topic_training">Training</string>
-
+    <string name="bx_show_topic">Show %1$s again</string>
 </resources>

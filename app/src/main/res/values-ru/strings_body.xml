@@ -154,9 +154,14 @@
     <string name="bx_action_body">Открыть «Тело»</string>
     <string name="bx_action_food">Открыть «Питание»</string>
     <string name="bx_action_check_in">Как вы себя чувствуете?</string>
+    <string name="bx_insights_reset">Сбросить мой выбор</string>
+    <string name="insights_intro">Советы: короткие заметки о ваших данных на экранах «Сегодня», «Прогресс» и «Тренер». Скрытые темы перечислены ниже, их можно вернуть.</string>
+    <string name="insights_how">Как они считаются</string>
+    <string name="bx_insights_reset_done">Выбор сброшен</string>
     <string name="bx_topic_body_weight">Вес тела</string>
     <string name="bx_topic_sleep">Сон</string>
     <string name="bx_topic_recovery">Восстановление</string>
     <string name="bx_topic_food">Питание</string>
     <string name="bx_topic_training">Тренировки</string>
+    <string name="bx_show_topic">Снова показывать: %1$s</string>
 </resources>
