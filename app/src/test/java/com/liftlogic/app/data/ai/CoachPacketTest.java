@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -276,6 +277,15 @@ public class CoachPacketTest {
         CoachPacket.Result compact = CoachPacket.build(data, QuestionTopics.weeklyReview(), CoachPacket.Mode.REVIEW,
                 null, EnumSet.of(SharePolicy.Category.TRAINING), true);
         assertTrue(compact.text().length() <= full.text().length());
+    }
+
+    /** A review has no question the model could take the language from. */
+    @Test
+    public void theReviewIsAskedForInTheLanguageOfTheApp() {
+        String russian = CoachPrompts.weeklyReport("{}", Locale.forLanguageTag("ru-RU")).turns.get(0).text;
+        String hebrew = CoachPrompts.weeklyReport("{}", Locale.forLanguageTag("he-IL")).turns.get(0).text;
+        assertTrue(russian.contains("in Russian"));
+        assertTrue(hebrew.contains("in Hebrew"));
     }
 
     @Test
