@@ -120,6 +120,10 @@ public class CheckIn {
         return painNote;
     }
 
+    public void setPainNote(String painNote) {
+        this.painNote = painNote;
+    }
+
     public boolean isIll() {
         return ill;
     }

@@ -22,8 +22,12 @@ import java.util.Set;
 import java.util.function.LongFunction;
 
 /**
- * The user's data as the Coach code reads it, in one read-only object. This class keeps the data
- * holder and the helpers both use. Pure Java, tested on the computer.
+ * The user's data as the Coach code reads it, in one read-only object.
+ *
+ * The text sent to a model is built by {@link CoachPacket}
+ * (a versioned JSON packet with eligibility enforced in code). This class
+ * keeps the data holder and the helpers both use. Pure Java, tested on the
+ * computer.
  */
 public final class CoachContext {
 

@@ -110,4 +110,6 @@ dependencies {
 
     // Tests of the algorithms, they run on the computer
     testImplementation("junit:junit:4.13.2")
+    // Android's org.json is only a stub in computer tests; the AI adapters' JSON code needs the real one.
+    testImplementation("org.json:json:20240303")
 }
