@@ -270,6 +270,21 @@ public class CoachPacketTest {
     }
 
     @Test
+    public void unknownEvidenceIdsAndUnsupportedNumbersAreCaught() {
+        CoachPacket.Result packet = chat(QUESTION, EnumSet.of(SharePolicy.Category.TRAINING));
+        EvidenceCheck.Result good = EvidenceCheck.check("Your best logged five-rep set on flat barbell bench rose from "
+                + "80 to 82.5 kg between 9 and 23 November [lift-1]. That is 2.5 kg more for the same five reps.",
+                packet.evidence);
+        assertTrue(good.unsupportedNumbers.toString(), good.clean());
+        assertEquals(Arrays.asList("lift-1"), good.citedIds);
+        EvidenceCheck.Result bad = EvidenceCheck.check("Your weight fell 1.4 kg [body-7] and bench is 182 lb [lift-1].",
+                packet.evidence);
+        assertEquals(Arrays.asList("body-7"), bad.unknownIds);
+        assertFalse(bad.text.contains("body-7"));
+        assertEquals(Arrays.asList("1.4 kg"), bad.unsupportedNumbers);
+    }
+
+    @Test
     public void reducedPacketIsSmaller() {
         data.workouts.add(bench(LocalDate.of(2026, 11, 16), 81));
         CoachPacket.Result full = CoachPacket.build(data, QuestionTopics.weeklyReview(), CoachPacket.Mode.REVIEW,
