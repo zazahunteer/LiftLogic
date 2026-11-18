@@ -270,6 +270,22 @@ public class CoachPacketTest {
     }
 
     @Test
+    public void productionPromptCarriesTheCoachRules() {
+        String prompt = CoachPrompts.SYSTEM_PROMPT;
+        assertTrue(prompt.startsWith("You are LiftLogic Coach, a strength-training companion."));
+        assertTrue(prompt.contains("A field that is absent is unknown."));
+        assertTrue(prompt.contains("ask at most one focused question"));
+        assertTrue(prompt.contains("Never label an increase or decrease in body weight a success or failure"));
+        assertTrue(prompt.contains("Reference only evidence identifiers provided by the application"));
+        assertTrue(prompt.contains("Never imply you have access to a device or service"));
+        assertTrue(prompt.contains("safetyGuidanceActive"));
+        AiRequest request = CoachPrompts.chat("{\"schemaVersion\":1}", new ArrayList<ChatMessage>(), QUESTION, false,
+                false);
+        assertEquals(CoachPrompts.SYSTEM_PROMPT, request.system);
+        assertTrue(request.turns.get(0).text.startsWith("<context_packet"));
+    }
+
+    @Test
     public void unknownEvidenceIdsAndUnsupportedNumbersAreCaught() {
         CoachPacket.Result packet = chat(QUESTION, EnumSet.of(SharePolicy.Category.TRAINING));
         EvidenceCheck.Result good = EvidenceCheck.check("Your best logged five-rep set on flat barbell bench rose from "
