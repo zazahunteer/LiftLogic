@@ -270,6 +270,49 @@ public class CoachPacketTest {
     }
 
     @Test
+    public void aNewProviderStartsWithNothingApproved() {
+        AiState state = new AiState();
+        state.mode = AiState.Mode.OWN;
+        state.provider = AiProviderType.OPENAI;
+        String openAi = state.activeRecipient();
+        state.decide(openAi, EnumSet.of(SharePolicy.Category.TRAINING), 1000);
+        assertTrue(state.allowed(openAi).contains(SharePolicy.Category.TRAINING));
+        state.provider = AiProviderType.ANTHROPIC;
+        assertFalse(state.sharingDecided(state.activeRecipient()));
+        assertTrue(state.allowed(state.activeRecipient()).isEmpty());
+        state.provider = AiProviderType.CUSTOM;
+        state.baseUrl = "https://a.example/v1";
+        String a = state.activeRecipient();
+        state.baseUrl = "https://b.example/v1";
+        assertFalse(a.equals(state.activeRecipient()));
+        // The choices survive a restart of the app.
+        AiState copy = AiState.fromJson(state.toJson());
+        assertTrue(copy.allowed(openAi).contains(SharePolicy.Category.TRAINING));
+        assertEquals(1000, copy.sharingSince(openAi));
+    }
+
+    @Test
+    public void withdrawnSharingIsNeverResentFromAnOlderConversation() {
+        AiState state = new AiState();
+        String recipient = state.activeRecipient();
+        state.decide(recipient, EnumSet.allOf(SharePolicy.Category.class), 1_000);
+        List<ChatMessage> history = new ArrayList<>();
+        history.add(ChatMessage.user(1, "How did I sleep?", 2_000));
+        history.add(new ChatMessage(2, ChatMessage.Role.ASSISTANT, "Your watch says 5.2 h.",
+                ChatMessage.Status.COMPLETE, "x", "m", false, 2_100));
+        state.withdraw(recipient, 3_000);
+        AiRequest request = CoachPrompts.chat(chat(QUESTION, state.allowed(recipient)).text(), history, QUESTION,
+                false, false, state.sharingSince(recipient));
+        assertEquals(1, request.turns.size());
+        for (AiRequest.Turn turn : request.turns) {
+            assertFalse(turn.text.contains("5.2 h"));
+            assertFalse(turn.text.contains("How did I sleep"));
+        }
+        // Without the boundary the same history would have been sent.
+        assertEquals(3, CoachPrompts.chat("{}", history, QUESTION, false, false, 0).turns.size());
+    }
+
+    @Test
     public void productionPromptCarriesTheCoachRules() {
         String prompt = CoachPrompts.SYSTEM_PROMPT;
         assertTrue(prompt.startsWith("You are LiftLogic Coach, a strength-training companion."));

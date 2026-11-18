@@ -41,9 +41,13 @@ import java.util.concurrent.Executor;
 import java.util.function.BooleanSupplier;
 
 /**
- * LiftLogic's built-in free AI: Gemini through Firebase AI Logic. The Gemini key of the app stays
- * on Firebase's servers; the phone holds no secret. The answer arrives in one piece (not
- * streamed); "Stop" drops it. Calls follow the official guide: firebase.google.com/docs/ai-logic
+ * LiftLogic's built-in free AI: Gemini through Firebase AI Logic.
+ *
+ * The Gemini key of the app stays on Firebase's servers; the phone holds no
+ * secret. The answer arrives in one piece (not streamed); "Stop" drops it.
+ * Its limits are honest: Firebase's project quota is shared by all users, and
+ * the app adds its own daily limit per user ({@link AiState#BUILT_IN_DAILY_LIMIT}).
+ * Calls follow the official guide: firebase.google.com/docs/ai-logic
  */
 public class BuiltInAiProvider implements AiProvider {
 
