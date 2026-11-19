@@ -33,6 +33,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 
 /**
@@ -310,6 +311,31 @@ public class CoachPacketTest {
         }
         // Without the boundary the same history would have been sent.
         assertEquals(3, CoachPrompts.chat("{}", history, QUESTION, false, false, 0).turns.size());
+    }
+
+    @Test
+    public void fallbackGetsARequestBuiltForItsOwnRecipient() {
+        AiState state = new AiState();
+        state.mode = AiState.Mode.OWN;
+        state.provider = AiProviderType.ANTHROPIC;
+        state.model = "claude-opus-5-5";
+        state.status = AiState.Status.CONNECTED;
+        state.fallbackEnabled = true;
+        state.fallbackConsented = true;
+        CoachRouterTest.FakeProvider own = new CoachRouterTest.FakeProvider(AiProviderType.ANTHROPIC)
+                .fails(new AiError(AiError.Kind.QUOTA, "quota"));
+        CoachRouterTest.FakeProvider builtIn = new CoachRouterTest.FakeProvider(AiProviderType.BUILT_IN)
+                .answers("ok", 1, 1);
+        CoachRouter router = new CoachRouter(state, () -> { }, own, builtIn, new CoachRouterTest.FakePoster(),
+                () -> 0L, ZONE, new Random(1));
+        List<String> recipients = new ArrayList<>();
+        router.send((recipient, reduced) -> {
+            recipients.add(recipient);
+            return new AiRequest("s", Collections.singletonList(new AiRequest.Turn(true, recipient)),
+                    10, false);
+        }, new CoachRouterTest.Recorder());
+        assertEquals(Arrays.asList("ANTHROPIC", "BUILT_IN"), recipients);
+        assertEquals("BUILT_IN", builtIn.requests.get(0).turns.get(0).text);
     }
 
     @Test
