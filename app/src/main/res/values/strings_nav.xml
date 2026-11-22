@@ -5,7 +5,19 @@
 
 
 
+    <string name="coach_signed_out">The coach is available after you sign in.</string>
+    <string name="coach_starters_title">Try asking</string>
+    <string name="coach_starter_week">How did my training go this week?</string>
+    <string name="coach_starter_stuck">Which exercise is not growing, and why?</string>
+    <string name="coach_starter_next">What should I focus on in my next workout?</string>
+    <string name="coach_first_weight">How do I choose the weight for my first workout?</string>
+    <string name="coach_first_reserve">What does “2 reps left” mean?</string>
+    <string name="coach_first_warm_up">How should I warm up?</string>
+    <string name="coach_send_unavailable">Send, unavailable until the AI can answer</string>
+
     <string name="progress_empty_strength">Finish a workout to see your strength over time.</string>
     <string name="progress_no_work">No working sets yet</string>
     <string name="progress_no_work_text">Warm-up sets are saved, but only working sets count here.</string>
+    <string name="coach_you">You</string>
+    <string name="coach_author">Coach</string>
 </resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coach_stop">Стоп</string>
+    <string name="coach_meta">%1$s · %2$s</string>
+    <string name="coach_meta_fallback">Запасной · %1$s · %2$s</string>
+    <string name="coach_partial">Прервано: связь оборвалась до конца ответа.</string>
+    <string name="coach_stopped">Остановлено.</string>
+    <string name="coach_truncated">Ответ дошёл до предела длины. Если нужно, попросите продолжить.</string>
+    <string name="coach_retry">Повторить</string>
+    <string name="coach_unanswered">Ответа ещё нет.</string>
+</resources>

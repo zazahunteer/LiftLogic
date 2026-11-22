@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One chat message: who wrote it (provider and model), the bubble, and its state (interrupted, stopped, retry). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/chatRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_s"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/chatMeta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginBottom="2dp"
+        android:textAppearance="@style/Text.Caption"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/chatText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="300dp"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp"
+        android:textAppearance="@style/Text.Body"
+        android:textIsSelectable="true" />
+
+    <TextView
+        android:id="@+id/chatStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="2dp"
+        android:maxWidth="300dp"
+        android:textAppearance="@style/Text.Caption"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/chatRetry"
+        style="@style/Button.Ghost"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/coach_retry"
+        android:visibility="gone" />
+</LinearLayout>

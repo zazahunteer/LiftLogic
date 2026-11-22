@@ -362,6 +362,12 @@
         <item name="iconTint">@color/text</item>
     </style>
 
+    <style name="Button.Icon.Accent">
+        <item name="backgroundTint">@color/button_primary_bg</item>
+        <item name="iconTint">@color/button_primary_text</item>
+        <item name="rippleColor">#33000000</item>
+    </style>
+
     <!-- The minus and plus of a stepper -->
     <style name="Button.Step" parent="Widget.Material3.Button.IconButton">
         <item name="android:layout_width">@dimen/step_button</item>

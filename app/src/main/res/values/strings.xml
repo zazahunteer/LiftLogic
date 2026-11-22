@@ -248,7 +248,11 @@
     <string name="workout_deleted">Workout deleted</string>
 
     <!-- AI coach -->
+    <string name="coach_week_label">Your week</string>
     <string name="accepted">Done</string>
+    <string name="coach_refresh">New review</string>
+    <string name="coach_hint">Ask about your training</string>
+    <string name="coach_disclaimer">The text is written by an AI model and can have mistakes. It is not medical advice.</string>
 
     <!-- Health permissions screen -->
     <string name="health_title">Why LiftLogic uses health data</string>

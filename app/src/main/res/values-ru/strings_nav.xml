@@ -2,7 +2,18 @@
 <resources>
     <string name="tab_coach">Тренер</string>
     <string name="open_account">Открыть аккаунт</string>
+    <string name="coach_signed_out">Тренер доступен после входа.</string>
+    <string name="coach_starters_title">Попробуйте спросить</string>
+    <string name="coach_starter_week">Как прошли мои тренировки на этой неделе?</string>
+    <string name="coach_starter_stuck">Какое упражнение не растёт и почему?</string>
+    <string name="coach_starter_next">На чём сосредоточиться в следующей тренировке?</string>
+    <string name="coach_first_weight">Как выбрать вес для первой тренировки?</string>
+    <string name="coach_first_reserve">Что значит «запас 2 повтора»?</string>
+    <string name="coach_first_warm_up">Как мне разминаться?</string>
+    <string name="coach_send_unavailable">Отправить, недоступно, пока AI не может ответить</string>
     <string name="progress_empty_strength">Завершите тренировку, чтобы увидеть, как растёт сила.</string>
     <string name="progress_no_work">Рабочих подходов пока нет</string>
     <string name="progress_no_work_text">Разминка сохраняется, но здесь считаются только рабочие подходы.</string>
+    <string name="coach_you">Вы</string>
+    <string name="coach_author">Тренер</string>
 </resources>
