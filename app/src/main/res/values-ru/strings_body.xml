@@ -164,4 +164,14 @@
     <string name="bx_topic_food">Питание</string>
     <string name="bx_topic_training">Тренировки</string>
     <string name="bx_show_topic">Снова показывать: %1$s</string>
+    <string name="bx_share_training">Законченные тренировки, план и цели</string>
+    <string name="bx_share_check_in">Самочувствие (энергия, усталость, стресс, боль в мышцах)</string>
+    <string name="bx_share_body">Вес и измерения, которые вы ввели</string>
+    <string name="bx_share_food">Итоги питания, которые вы ввели</string>
+    <string name="bx_share_sleep">Сон, который вы ввели</string>
+    <string name="bx_kept_watch_sleep">сон с часов</string>
+    <string name="bx_kept_resting">пульс в покое и вариабельность</string>
+    <string name="bx_kept_food">загруженное питание</string>
+    <string name="bx_kept_scale">данные весов</string>
+    <string name="bx_kept_readiness">оценка восстановления</string>
 </resources>

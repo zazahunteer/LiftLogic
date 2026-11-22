@@ -180,4 +180,16 @@
     <string name="bx_topic_food">Food</string>
     <string name="bx_topic_training">Training</string>
     <string name="bx_show_topic">Show %1$s again</string>
+
+    <!-- Coach sharing -->
+    <string name="bx_share_training">Finished workouts, plan and goals</string>
+    <string name="bx_share_check_in">How you feel (energy, fatigue, stress, soreness)</string>
+    <string name="bx_share_body">Weight and measurements you typed</string>
+    <string name="bx_share_food">Food totals you typed</string>
+    <string name="bx_share_sleep">Sleep you typed</string>
+    <string name="bx_kept_watch_sleep">watch sleep</string>
+    <string name="bx_kept_resting">resting heart rate and HRV</string>
+    <string name="bx_kept_food">imported food</string>
+    <string name="bx_kept_scale">scale readings</string>
+    <string name="bx_kept_readiness">recovery score</string>
 </resources>
