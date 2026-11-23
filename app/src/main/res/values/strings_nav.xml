@@ -5,6 +5,8 @@
 
 
 
+    <string name="coach_consent_needed">The coach reads a short summary of your training only after you allow it. Nothing is sent before that.</string>
+    <string name="coach_consent_review">Review and allow</string>
     <string name="coach_signed_out">The coach is available after you sign in.</string>
     <string name="coach_starters_title">Try asking</string>
     <string name="coach_starter_week">How did my training go this week?</string>

@@ -462,6 +462,10 @@ public class UserProfile {
         return aiConsent;
     }
 
+    public void setAiConsent(boolean aiConsent) {
+        this.aiConsent = aiConsent;
+    }
+
     public String getUnits() {
         return units;
     }

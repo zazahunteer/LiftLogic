@@ -13,6 +13,11 @@
     <string name="choice_mode_scope">Ваши дни и текущая тренировка не изменятся.</string>
     <string name="choice_goal_scope">От цели зависят повторы, отдых и упражнения в планах приложения, а также советы тренера.</string>
     <string name="change_program_mode">Изменить</string>
+    <string name="chat_preview">Что уйдёт с этим сообщением</string>
+    <string name="chat_no_transfer">Для этого сообщения ничего не отправлено.</string>
+    <string name="chat_eligible">Разрешено этому получателю · %1$s</string>
+    <string name="chat_no_categories">Без личных данных</string>
+    <string name="chat_answer_data">Последний запрос с ответом · %1$s</string>
     <string-array name="activity_choices">
         <item>Сидячий образ жизни</item>
         <item>Немного движения</item>
@@ -38,4 +43,7 @@
     <string name="schedule_rebuild_own">Вы меняли эти дни сами. LiftLogic может составить новые по вашим ответам, а ваши останутся в истории планов.</string>
     <string name="schedule_keep_days">Оставить мои дни</string>
     <string name="technique_each_side">На схеме показаны мышцы каждой рабочей стороны.</string>
+    <string name="chat_history_turns">Добавлено прошлых сообщений: %1$d</string>
+    <string name="chat_history_summary">Добавлено краткое содержание прошлого разговора.</string>
+    <string name="chat_no_recipient">Выберите сервис в разделе «Настройки тренера», чтобы настроить, что ему доступно.</string>
 </resources>

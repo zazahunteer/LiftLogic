@@ -153,6 +153,15 @@
                 android:text="@string/coach_settings" />
         </LinearLayout>
 
+        <!-- Who answers, the limits and every value that may leave the phone -->
+        <Button
+            android:id="@+id/whatIsSent"
+            style="@style/Button.Ghost.Muted"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xs"
+            android:text="@string/coach_what_is_sent" />
+
         <LinearLayout
             android:id="@+id/inputBar"
             android:layout_width="match_parent"

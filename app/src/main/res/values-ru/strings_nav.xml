@@ -2,6 +2,8 @@
 <resources>
     <string name="tab_coach">Тренер</string>
     <string name="open_account">Открыть аккаунт</string>
+    <string name="coach_consent_needed">Тренер читает краткую сводку тренировок только после вашего разрешения. До этого ничего не отправляется.</string>
+    <string name="coach_consent_review">Посмотреть и разрешить</string>
     <string name="coach_signed_out">Тренер доступен после входа.</string>
     <string name="coach_starters_title">Попробуйте спросить</string>
     <string name="coach_starter_week">Как прошли мои тренировки на этой неделе?</string>

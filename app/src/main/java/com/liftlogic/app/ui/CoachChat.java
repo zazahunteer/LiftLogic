@@ -121,6 +121,13 @@ final class CoachChat {
 
     /** Sends a question that is already in the chat (new, or again after a failure). */
     void ask(ChatMessage question) {
+        if (!coach.sharing().isDecided()) {
+            question.setStatus(ChatMessage.Status.UNANSWERED);
+            rows.refresh(question);
+            session.chat().save(messages);
+            coach.sharing().ask(() -> ask(question));
+            return;
+        }
         if (question.getStatus() == ChatMessage.Status.UNANSWERED) {
             removeOldNotices(question);
         }

@@ -182,11 +182,20 @@
     <string name="bx_show_topic">Show %1$s again</string>
 
     <!-- Coach sharing -->
+    <string name="bx_share_title">What may %1$s receive?</string>
+    <string name="bx_share_text">Coach answers from what LiftLogic sends for each question. Choose what this recipient may receive. Health Connect data (watch sleep, heart metrics, imported food and scale readings) stays on this phone. Notes, symptoms and record ids are never sent. If you reported pain or illness, Coach only learns that the safety advice of the app is on.</string>
     <string name="bx_share_training">Finished workouts, plan and goals</string>
     <string name="bx_share_check_in">How you feel (energy, fatigue, stress, soreness)</string>
     <string name="bx_share_body">Weight and measurements you typed</string>
     <string name="bx_share_food">Food totals you typed</string>
     <string name="bx_share_sleep">Sleep you typed</string>
+    <string name="bx_share_selected">Share selected</string>
+    <string name="bx_share_nothing">Ask without my data</string>
+    <string name="bx_data_kept">Kept on this phone</string>
+    <string name="bx_data_as_of">As of %1$s</string>
+    <string name="bx_data_change">Change what may be shared</string>
+    <string name="bx_data_withdraw">Withdraw sharing</string>
+    <string name="bx_data_withdrawn">Sharing withdrawn. Nothing personal is sent until you choose again.</string>
     <string name="bx_kept_watch_sleep">watch sleep</string>
     <string name="bx_kept_resting">resting heart rate and HRV</string>
     <string name="bx_kept_food">imported food</string>

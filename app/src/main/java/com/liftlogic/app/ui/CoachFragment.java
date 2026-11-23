@@ -18,7 +18,8 @@ import com.liftlogic.app.data.ai.CoachRouter;
 /**
  * Who answers is decided by {@link CoachRouter}: LiftLogic's built-in AI or the user's own
  * provider, with an optional fallback. Every answer shows its provider and model, and a fallback
- * answer is a separate, marked message. The tab is created once and then shown or hidden, so the
+ * answer is a separate, marked message. What may be sent is decided in {@link CoachSharing} and
+ * always one tap away in "What is sent?". The tab is created once and then shown or hidden, so the
  * draft, the scroll position and a running answer survive switching tabs, and coming back to the
  * tab never sends a request again. The numbers are calculated by the app itself; the model only
  * explains them.
@@ -28,11 +29,16 @@ public class CoachFragment extends Fragment {
     private static final int FOLLOW_DP = 160;
 
     private AiSession session;
+    private CoachSharing sharing;
     private CoachChat chat;
     /** Why the AI can not answer now, or null when it can. */
     private CoachRouter.Reason blocked;
     private boolean offline;
     private NestedScrollView scroll;
+
+    CoachSharing sharing() {
+        return sharing;
+    }
 
     CoachChat chat() {
         return chat;
@@ -64,7 +70,9 @@ public class CoachFragment extends Fragment {
             showSignedOut(view);
             return view;
         }
+        sharing = new CoachSharing(this, session);
         chat = new CoachChat(this, session, view);
+        view.findViewById(R.id.whatIsSent).setOnClickListener(button -> sharing.showDetails(button));
         chat.load();
         return view;
     }
