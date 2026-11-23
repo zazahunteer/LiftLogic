@@ -9,4 +9,6 @@
     <string name="coach_truncated">Ответ дошёл до предела длины. Если нужно, попросите продолжить.</string>
     <string name="coach_retry">Повторить</string>
     <string name="coach_unanswered">Ответа ещё нет.</string>
+    <string name="coach_no_exercise">В плане нет упражнения, куда можно добавить подходы: %1$s. Добавьте его в разделе «План».</string>
+    <string name="coach_locked_note">План меняете только вы. Советы сами не применяются.</string>
 </resources>

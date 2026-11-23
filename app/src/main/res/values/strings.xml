@@ -249,6 +249,7 @@
 
     <!-- AI coach -->
     <string name="coach_week_label">Your week</string>
+    <string name="accept">Accept</string>
     <string name="accepted">Done</string>
     <string name="coach_refresh">New review</string>
     <string name="coach_hint">Ask about your training</string>

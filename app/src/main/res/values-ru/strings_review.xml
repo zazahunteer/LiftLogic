@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pch_title">Что изменится</string>
+    <plurals name="pch_sets">
+        <item quantity="one">Сейчас %1$d, после %2$d подход</item>
+        <item quantity="few">Сейчас %1$d, после %2$d подхода</item>
+        <item quantity="many">Сейчас %1$d, после %2$d подходов</item>
+        <item quantity="other">Сейчас %1$d, после %2$d подхода</item>
+    </plurals>
+    <string name="pch_week">%1$s: сейчас %2$s, после %3$s подх. за неделю плана. Ваша цель: %4$d–%5$d.</string>
+    <string name="pch_above">Это больше вашей цели.</string>
+    <string name="pch_below">Это меньше вашей цели.</string>
+    <string name="pch_long">%1$s займёт около %2$d мин. Вы указали %3$d мин на тренировку.</string>
+    <string name="pch_note">Пока вы не примете, ничего не меняется. Упражнения, порядок, повторы и веса останутся. Прежний план останется в истории.</string>
+    <string name="pch_decline">Отклонить</string>
+    <string name="pch_stale">План уже другой. Посмотрите изменение ещё раз.</string>
+    <string name="pch_no_less">В плане нет упражнения, где можно убрать подход: %1$s.</string>
+</resources>

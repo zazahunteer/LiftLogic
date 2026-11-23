@@ -224,6 +224,7 @@
     <string name="plan_exercise_removed">Упражнение убрано из плана</string>
     <string name="workout_deleted">Тренировка удалена</string>
     <string name="coach_week_label">Ваша неделя</string>
+    <string name="accept">Принять</string>
     <string name="accepted">Готово</string>
     <string name="coach_refresh">Новый обзор</string>
     <string name="coach_hint">Спросите о своих тренировках</string>

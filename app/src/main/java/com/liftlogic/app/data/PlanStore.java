@@ -1,6 +1,8 @@
 package com.liftlogic.app.data;
 
 import com.google.firebase.firestore.Source;
+import com.google.gson.Gson;
+import com.liftlogic.app.core.engine.PlanChange;
 import com.liftlogic.app.core.engine.PlanGenerator;
 import com.liftlogic.app.core.engine.ProfileRules;
 import com.liftlogic.app.core.model.DayPlan;
@@ -132,6 +134,32 @@ public final class PlanStore {
         }
         ProfileRules.planEdited(profile);
         data.saveProfile();
+    }
+
+    /**
+     * The user accepted a change. It is saved like an edit by hand.
+     *
+     * @return false when it cannot be done any more: the plan was changed or locked since it was shown
+     */
+    public boolean accept(PlanChange change) {
+        return change.refusal == PlanChange.Refusal.NONE && swap(change.before(), change.after());
+    }
+
+    /** Takes an accepted change back, unless the plan was changed again after it. */
+    public boolean undo(PlanChange change) {
+        return swap(change.after(), change.before());
+    }
+
+    private boolean swap(List<DayPlan> from, List<DayPlan> to) {
+        UserProfile profile = data.getProfile();
+        Gson gson = new Gson();
+        if (profile.planLocked() || !gson.toJson(from).equals(gson.toJson(profile.getPlan()))) {
+            return false;
+        }
+        profile.setPlan(PlanRevision.copyOf(to));
+        saveEdit(from);
+        data.notifyChanged();
+        return true;
     }
 
     /** Undoes the removal of one exercise. The plan may be a newer object by now, so the day is looked up again. */

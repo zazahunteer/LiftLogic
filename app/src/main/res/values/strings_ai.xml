@@ -22,6 +22,6 @@
     <string name="coach_truncated">The answer reached the length limit. Ask for the rest if you need it.</string>
     <string name="coach_retry">Retry</string>
     <string name="coach_unanswered">Not answered yet.</string>
-
-
+    <string name="coach_no_exercise">Your plan has no exercise for %1$s with room for more sets. Add one in Plan.</string>
+    <string name="coach_locked_note">Only you change your plan. Suggestions are never applied by themselves.</string>
 </resources>
