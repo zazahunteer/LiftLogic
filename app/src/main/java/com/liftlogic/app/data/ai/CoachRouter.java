@@ -269,6 +269,11 @@ public class CoachRouter {
                         poster.postDelayed(pendingRetry, wait);
                         return;
                     }
+                    if (error.kind == AiError.Kind.RATE_LIMIT && error.retryAfterMillis > MAX_WAIT_MILLIS) {
+                        // The provider asked for a long pause: respect it for the next messages too.
+                        state.pausedUntilMillis = now + error.retryAfterMillis;
+                        saveState.run();
+                    }
                     giveUpOnOwn(Reason.TEMPORARY, error, current);
                     return;
                 }
