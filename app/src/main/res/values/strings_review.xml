@@ -2,6 +2,8 @@
 <!-- The review of a week or a block -->
 <resources>
     <string name="pch_title">What changes</string>
+    <string name="pch_show">See the change</string>
+    <string name="pch_from_ai">Suggested by the AI coach. %1$s</string>
     <plurals name="pch_sets">
         <item quantity="one">Now %1$d, after %2$d set</item>
         <item quantity="other">Now %1$d, after %2$d sets</item>
@@ -12,6 +14,7 @@
     <string name="pch_long">%1$s would take about %2$d min. You have set %3$d min for a workout.</string>
     <string name="pch_note">Nothing changes until you accept. Exercises, their order, reps and weights stay. The older plan stays in the history.</string>
     <string name="pch_decline">Decline</string>
+    <string name="pch_declined">Declined</string>
     <string name="pch_stale">Your plan is different now. Look at the change again.</string>
     <string name="pch_no_less">No exercise for %1$s in your plan can lose a set.</string>
 </resources>

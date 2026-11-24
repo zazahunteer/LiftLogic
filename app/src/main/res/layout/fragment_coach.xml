@@ -50,6 +50,14 @@
                         android:layout_marginTop="2dp"
                         android:textAppearance="@style/Text.Secondary" />
 
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/reportProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:indeterminate="true"
+                        android:visibility="gone" />
+
                     <TextView
                         android:id="@+id/reportText"
                         android:layout_width="match_parent"
@@ -57,6 +65,20 @@
                         android:layout_marginTop="@dimen/space_m"
                         android:textAppearance="@style/Text.Body" />
 
+                    <LinearLayout
+                        android:id="@+id/suggestions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:orientation="vertical" />
+
+                    <Button
+                        android:id="@+id/consentReview"
+                        style="@style/Button.Primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:visibility="gone" />
 
                     <com.liftlogic.app.ui.views.ButtonRow
                         android:layout_width="match_parent"
@@ -90,6 +112,14 @@
                         android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- What this phone noticed by itself; filled in code -->
+            <LinearLayout
+                android:id="@+id/localInsights"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:orientation="vertical" />
 
             <!-- The conversation -->
             <LinearLayout

@@ -176,6 +176,7 @@
     <string name="body_week_less">На %1$s меньше, чем неделей раньше</string>
     <string name="body_week_same">Столько же, сколько неделей раньше</string>
     <string name="body_food_weight">Вес для расчёта еды</string>
+    <string name="coach_last_days">За 7 дней: %1$s</string>
     <string name="coach_all_numbers">Все цифры</string>
     <string name="coach_what_is_sent">Что отправляется?</string>
     <string name="coach_nothing_sent">Сейчас ничего не отправляется.</string>

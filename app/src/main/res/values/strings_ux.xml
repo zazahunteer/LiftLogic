@@ -158,6 +158,7 @@
     <string name="body_week_less">%1$s less than the week before</string>
     <string name="body_week_same">The same as the week before</string>
     <string name="body_food_weight">Weight for food targets</string>
+    <string name="coach_last_days">Last 7 days: %1$s</string>
     <string name="coach_all_numbers">All numbers</string>
     <string name="coach_what_is_sent">What is sent?</string>
     <string name="coach_nothing_sent">Nothing is sent now.</string>

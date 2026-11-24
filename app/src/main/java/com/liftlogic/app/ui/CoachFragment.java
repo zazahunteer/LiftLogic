@@ -15,14 +15,20 @@ import com.liftlogic.app.R;
 import com.liftlogic.app.data.ai.AiSession;
 import com.liftlogic.app.data.ai.CoachRouter;
 
+import java.time.LocalDate;
+
 /**
- * Who answers is decided by {@link CoachRouter}: LiftLogic's built-in AI or the user's own
- * provider, with an optional fallback. Every answer shows its provider and model, and a fallback
- * answer is a separate, marked message. What may be sent is decided in {@link CoachSharing} and
- * always one tap away in "What is sent?". The tab is created once and then shown or hidden, so the
- * draft, the scroll position and a running answer survive switching tabs, and coming back to the
- * tab never sends a request again. The numbers are calculated by the app itself; the model only
- * explains them.
+ * The Coach tab, one page: the card of the week ({@link CoachReview}), then the conversation
+ * ({@link CoachChat}) with a few ready questions, and the line for a question at the bottom.
+ *
+ * Who answers is decided by {@link CoachRouter}: LiftLogic's built-in AI or the user's own provider, with an
+ * optional fallback. Every answer shows its provider and model, and a fallback answer is a separate, marked
+ * message. What may be sent is decided in {@link CoachSharing} and always one tap away in "What is sent?".
+ *
+ * The tab is created once and then shown or hidden, so the draft, the scroll position and a running answer
+ * survive switching tabs, and coming back to the tab never sends a request again.
+ *
+ * The numbers are calculated by the app itself; the model only explains them.
  */
 public class CoachFragment extends Fragment {
     /** Within this distance from the end, new text keeps the list at the end. */
@@ -30,6 +36,7 @@ public class CoachFragment extends Fragment {
 
     private AiSession session;
     private CoachSharing sharing;
+    private CoachReview review;
     private CoachChat chat;
     /** Why the AI can not answer now, or null when it can. */
     private CoachRouter.Reason blocked;
@@ -38,6 +45,10 @@ public class CoachFragment extends Fragment {
 
     CoachSharing sharing() {
         return sharing;
+    }
+
+    CoachReview review() {
+        return review;
     }
 
     CoachChat chat() {
@@ -71,8 +82,10 @@ public class CoachFragment extends Fragment {
             return view;
         }
         sharing = new CoachSharing(this, session);
+        review = new CoachReview(this, session, view);
         chat = new CoachChat(this, session, view);
         view.findViewById(R.id.whatIsSent).setOnClickListener(button -> sharing.showDetails(button));
+        review.update(LocalDate.now().toEpochDay());
         chat.load();
         return view;
     }
@@ -116,6 +129,9 @@ public class CoachFragment extends Fragment {
         }
         // The settings may have changed in Coach settings.
         updateStatus();
+        review.update(LocalDate.now().toEpochDay());
+        review.showLocalInsights();
+        review.showForToday();
         chat.updateStarters();
     }
 
@@ -123,6 +139,7 @@ public class CoachFragment extends Fragment {
     public void onDestroyView() {
         if (chat != null) {
             chat.close();
+            review.close();
         }
         super.onDestroyView();
     }

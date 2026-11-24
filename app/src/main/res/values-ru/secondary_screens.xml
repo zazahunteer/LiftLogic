@@ -17,6 +17,7 @@
     <string name="chat_no_transfer">Для этого сообщения ничего не отправлено.</string>
     <string name="chat_eligible">Разрешено этому получателю · %1$s</string>
     <string name="chat_no_categories">Без личных данных</string>
+    <string name="review_preview">Что уйдёт в обзор недели</string>
     <string name="chat_answer_data">Последний запрос с ответом · %1$s</string>
     <string-array name="activity_choices">
         <item>Сидячий образ жизни</item>

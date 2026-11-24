@@ -16,6 +16,7 @@
     <string name="chat_no_transfer">Nothing sent for this draft.</string>
     <string name="chat_eligible">Allowed for this recipient · %1$s</string>
     <string name="chat_no_categories">No personal data categories</string>
+    <string name="review_preview">Weekly review preview</string>
     <string name="chat_answer_data">Last answered request · %1$s</string>
     <string-array name="activity_choices"><item>Sedentary</item><item>Lightly active</item><item>Moderately active</item><item>Very active</item></string-array>
     <string-array name="equation_choices">

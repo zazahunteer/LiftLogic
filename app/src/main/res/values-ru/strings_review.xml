@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pch_title">Что изменится</string>
+    <string name="pch_show">Посмотреть</string>
+    <string name="pch_from_ai">Предлагает AI-тренер. %1$s</string>
     <plurals name="pch_sets">
         <item quantity="one">Сейчас %1$d, после %2$d подход</item>
         <item quantity="few">Сейчас %1$d, после %2$d подхода</item>
@@ -13,6 +15,7 @@
     <string name="pch_long">%1$s займёт около %2$d мин. Вы указали %3$d мин на тренировку.</string>
     <string name="pch_note">Пока вы не примете, ничего не меняется. Упражнения, порядок, повторы и веса останутся. Прежний план останется в истории.</string>
     <string name="pch_decline">Отклонить</string>
+    <string name="pch_declined">Отклонено</string>
     <string name="pch_stale">План уже другой. Посмотрите изменение ещё раз.</string>
     <string name="pch_no_less">В плане нет упражнения, где можно убрать подход: %1$s.</string>
 </resources>

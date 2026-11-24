@@ -6,6 +6,7 @@ import com.liftlogic.app.core.engine.PlanChange;
 import com.liftlogic.app.core.engine.PlanGenerator;
 import com.liftlogic.app.core.engine.ProfileRules;
 import com.liftlogic.app.core.model.DayPlan;
+import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
@@ -134,6 +135,11 @@ public final class PlanStore {
         }
         ProfileRules.planEdited(profile);
         data.saveProfile();
+    }
+
+    /** What adding or taking away sets for one muscle would do. Nothing is changed or saved. */
+    public PlanChange propose(MuscleGroup muscle, int sets) {
+        return new PlanChange(data.getProfile(), copy(), copy(), muscle, sets);
     }
 
     /**

@@ -115,6 +115,7 @@ final class CoachSharing {
         // The older one-time flag stays true for older code paths that read it.
         AppData.get().getProfile().setAiConsent(true);
         AppData.get().saveProfile();
+        coach.review().restart();
         if (then != null) {
             then.run();
         }
@@ -166,11 +167,15 @@ final class CoachSharing {
             return;
         }
         addText(content, coach.getString(R.string.chat_eligible, namesOrNone(state.allowed(recipient))), R.style.Text_Body);
+        if (!coach.review().isEmpty()) {
+            addPacket(content, coach.getString(R.string.review_preview), coach.review().preview(recipient));
+        }
         SentData draft = coach.chat().preview(recipient);
         if (draft != null) {
             addPacket(content, coach.getString(R.string.chat_preview), draft);
             addText(content, coach.getString(R.string.chat_no_transfer), R.style.Text_Secondary);
         }
+        addAnswer(content, coach.review().answered());
         addAnswer(content, coach.chat().answered());
     }
 
@@ -201,6 +206,8 @@ final class CoachSharing {
         session.save();
         session.forgetPackets();
         coach.chat().forgetAnswered();
+        coach.review().forgetAnswered();
+        coach.review().showConsentNeeded();
         coach.message(coach.getString(R.string.bx_data_withdrawn));
     }
 

@@ -183,4 +183,6 @@
     <string name="bx_kept_food">загруженное питание</string>
     <string name="bx_kept_scale">данные весов</string>
     <string name="bx_kept_readiness">оценка восстановления</string>
+    <string name="bx_local_title">На этом телефоне</string>
+    <string name="bx_review_needs_training">%1$s может написать обзор, если вы разрешите законченные тренировки. Наблюдения выше посчитаны на этом телефоне.</string>
 </resources>
