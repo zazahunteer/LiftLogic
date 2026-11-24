@@ -361,6 +361,8 @@ public class MainActivity extends BaseActivity implements HeaderHost {
             return new PlanFragment();
         } else if (itemId == R.id.nav_progress) {
             return new ProgressFragment();
+        } else if (itemId == R.id.nav_coach) {
+            return new CoachFragment();
         }
         return new TodayFragment();
     }

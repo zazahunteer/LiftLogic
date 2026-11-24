@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of "Coach settings" (the user's own AI provider) and of the coach chat's provider handling. -->
+<resources>
+
+    <!-- Profile -->
+
+    <!-- Coach settings: who answers -->
+    <string name="ai_builtin_usage">Built-in AI today: %1$d of %2$d questions</string>
+
+
+
+
+
+
+
+    <!-- Chat -->
+    <string name="coach_stop">Stop</string>
+    <string name="coach_meta">%1$s · %2$s</string>
+    <string name="coach_meta_fallback">Fallback · %1$s · %2$s</string>
+    <string name="coach_partial">Interrupted: the connection broke before the answer was complete.</string>
+    <string name="coach_stopped">Stopped.</string>
+    <string name="coach_truncated">The answer reached the length limit. Ask for the rest if you need it.</string>
+    <string name="coach_retry">Retry</string>
+    <string name="coach_unanswered">Not answered yet.</string>
+    <string name="coach_review_tap">Tap New review to ask your AI. It uses your API credits.</string>
+    <string name="coach_no_exercise">Your plan has no exercise for %1$s with room for more sets. Add one in Plan.</string>
+    <string name="coach_locked_note">Only you change your plan. Suggestions are never applied by themselves.</string>
+</resources>

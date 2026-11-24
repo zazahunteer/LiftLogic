@@ -158,6 +158,10 @@ public class WeeklyStats {
         return volume;
     }
 
+    public Map<MuscleGroup, Double> getMuscleSets() {
+        return muscleSets;
+    }
+
     /** Muscles that got fewer sets than their target range. */
     public List<MuscleGroup> getBelow() {
         return below;

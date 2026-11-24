@@ -18,6 +18,8 @@
     <dimen name="radius_m">16dp</dimen>
     <dimen name="widget_radius">@dimen/radius_m</dimen>
     <dimen name="radius_s">10dp</dimen>
+    <dimen name="radius_xs">8dp</dimen>
+    <dimen name="radius_bubble">18dp</dimen>
 
     <!-- Touch sizes -->
     <dimen name="button_height">52dp</dimen>

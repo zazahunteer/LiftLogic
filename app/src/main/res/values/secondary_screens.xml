@@ -12,6 +12,12 @@
     <string name="choice_mode_scope">Your days and the workout in progress stay as they are.</string>
     <string name="choice_goal_scope">Your goal sets the reps, the rest and the exercises of plans the app builds, and it guides Coach advice.</string>
     <string name="change_program_mode">Change it</string>
+    <string name="chat_preview">Current draft preview</string>
+    <string name="chat_no_transfer">Nothing sent for this draft.</string>
+    <string name="chat_eligible">Allowed for this recipient · %1$s</string>
+    <string name="chat_no_categories">No personal data categories</string>
+    <string name="review_preview">Weekly review preview</string>
+    <string name="chat_answer_data">Last answered request · %1$s</string>
     <string-array name="activity_choices"><item>Sedentary</item><item>Lightly active</item><item>Moderately active</item><item>Very active</item></string-array>
     <string-array name="equation_choices">
         <item>In the middle</item>
@@ -28,4 +34,7 @@
     <string name="schedule_rebuild_own">You changed these days yourself. LiftLogic can build new ones from your answers, and yours stay in the plan history.</string>
     <string name="schedule_keep_days">Keep my days</string>
     <string name="technique_each_side">The map shows the regions used on each working side.</string>
+    <string name="chat_history_turns">Earlier conversation messages included: %1$d</string>
+    <string name="chat_history_summary">Includes a summary of earlier conversation.</string>
+    <string name="chat_no_recipient">Choose a provider in Coach settings to set what it can use.</string>
 </resources>

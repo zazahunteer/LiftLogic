@@ -94,15 +94,22 @@ dependencies {
     // Background work once a day
     implementation("androidx.work:work-runtime:2.12.0")
 
-    // Firebase: login and cloud database
+    // Firebase: login, cloud database, AI coach (Gemini)
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
-    // Proves to Firebase that a request comes from the real app.
+    implementation("com.google.firebase:firebase-ai")
+    // Proves to Firebase that a request comes from the real app. The built-in AI refuses other requests.
     "releaseImplementation"("com.google.firebase:firebase-appcheck-playintegrity")
     "debugImplementation"("com.google.firebase:firebase-appcheck-debug")
     "qaImplementation"("com.google.firebase:firebase-appcheck-debug")
 
+    // Needed to call the AI model from Java
+    implementation("com.google.guava:guava:31.0.1-android")
+    implementation("org.reactivestreams:reactive-streams:1.0.4")
+
     // Tests of the algorithms, they run on the computer
     testImplementation("junit:junit:4.13.2")
+    // Android's org.json is only a stub in computer tests; the AI adapters' JSON code needs the real one.
+    testImplementation("org.json:json:20240303")
 }

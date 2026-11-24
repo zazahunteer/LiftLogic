@@ -5,7 +5,26 @@
 
 
 
+    <string name="coach_consent_needed">The coach reads a short summary of your training only after you allow it. Nothing is sent before that.</string>
+    <string name="coach_consent_review">Review and allow</string>
+    <string name="coach_signed_out">The coach is available after you sign in.</string>
+    <string name="coach_starters_title">Try asking</string>
+    <string name="coach_starter_week">How did my training go this week?</string>
+    <string name="coach_starter_stuck">Which exercise is not growing, and why?</string>
+    <string name="coach_starter_next">What should I focus on in my next workout?</string>
+    <string name="coach_first_weight">How do I choose the weight for my first workout?</string>
+    <string name="coach_first_reserve">What does “2 reps left” mean?</string>
+    <string name="coach_first_warm_up">How should I warm up?</string>
+    <string name="coach_send_unavailable">Send, unavailable until the AI can answer</string>
+    <string name="coach_review_empty_title">No workouts to review yet</string>
+    <string name="coach_review_empty_period">No completed workouts in the last 7 days</string>
+    <string name="coach_review_empty_text">Finish a workout and the coach will review your week here.</string>
+    <string name="coach_review_empty_period_text">The review covers the last 7 days. Finish a workout to get a new one.</string>
+    <string name="coach_review_active_note">Your workout in progress counts once you finish it.</string>
+
     <string name="progress_empty_strength">Finish a workout to see your strength over time.</string>
     <string name="progress_no_work">No working sets yet</string>
     <string name="progress_no_work_text">Warm-up sets are saved, but only working sets count here.</string>
+    <string name="coach_you">You</string>
+    <string name="coach_author">Coach</string>
 </resources>

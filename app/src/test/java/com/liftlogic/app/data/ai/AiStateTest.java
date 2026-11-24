@@ -1,0 +1,83 @@
+package com.liftlogic.app.data.ai;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+
+import java.time.ZoneId;
+
+/**
+ * Saved AI settings, monthly usage, prices and per-user separation.
+ */
+public class AiStateTest {
+
+    @Test
+    public void jsonRoundTripKeepsEverythingButNoKey() {
+        AiState state = new AiState();
+        state.mode = AiState.Mode.OWN;
+        state.provider = AiProviderType.CUSTOM;
+        state.model = "my-model";
+        state.baseUrl = "https://api.example.com/v1";
+        state.fallbackConsented = true;
+        state.fallbackEnabled = true;
+        state.status = AiState.Status.QUOTA_PAUSED;
+        state.pausedUntilMillis = 123;
+        state.budgetUsd = 5;
+        state.monthInputTokens = 1000;
+        state.lastInputTokens = 10;
+        String json = state.toJson();
+        assertFalse(json.toLowerCase().contains("key\""));
+        AiState back = AiState.fromJson(json);
+        assertEquals(AiState.Mode.OWN, back.mode);
+        assertEquals(AiProviderType.CUSTOM, back.provider);
+        assertEquals("https://api.example.com/v1", back.baseUrl);
+        assertTrue(back.fallbackEnabled);
+        assertEquals(AiState.Status.QUOTA_PAUSED, back.status);
+        assertEquals(123, back.pausedUntilMillis);
+        assertEquals(5, back.budgetUsd, 0);
+        assertEquals(Integer.valueOf(10), back.lastInputTokens);
+        assertNull(back.lastOutputTokens);
+    }
+
+    @Test
+    public void fallbackNeedsConsent() {
+        AiState state = new AiState();
+        state.fallbackEnabled = true;
+        state.fallbackConsented = false;
+        assertFalse(AiState.fromJson(state.toJson()).fallbackEnabled);
+    }
+
+    @Test
+    public void brokenJsonGivesSafeDefaults() {
+        AiState state = AiState.fromJson("{not json");
+        assertEquals(AiState.Mode.BUILT_IN, state.mode);
+        assertEquals(AiState.Status.NOT_SET_UP, state.status);
+    }
+
+    @Test
+    public void newMonthAndNewDayResetCounters() {
+        AiState state = new AiState();
+        ZoneId utc = ZoneId.of("UTC");
+        long november = 1_763_200_000_000L; // 2025-11-15
+        state.rollOver(november, utc);
+        state.monthInputTokens = 500;
+        state.builtInCount = 7;
+        state.rollOver(november + 3600_000, utc);
+        assertEquals(500, state.monthInputTokens);
+        assertEquals(7, state.builtInCount);
+        state.rollOver(november + 20L * 24 * 3600_000, utc);
+        assertEquals(0, state.monthInputTokens);
+        assertEquals(0, state.builtInCount);
+    }
+
+    @Test
+    public void usersGetSeparateScopes() {
+        assertNotEquals(UserScope.of("user-a"), UserScope.of("user-b"));
+        assertEquals(UserScope.of("user-a"), UserScope.of("user-a"));
+        assertFalse(UserScope.of("user-a").contains("user-a"));
+    }
+}

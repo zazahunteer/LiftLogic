@@ -164,4 +164,25 @@
     <string name="bx_topic_food">Питание</string>
     <string name="bx_topic_training">Тренировки</string>
     <string name="bx_show_topic">Снова показывать: %1$s</string>
+    <string name="bx_share_title">Что может получать %1$s?</string>
+    <string name="bx_share_text">Тренер отвечает по тому, что LiftLogic отправляет с каждым вопросом. Выберите, что может получать этот сервис. Данные Health Connect (сон с часов, пульс, загруженное питание и вес) остаются на телефоне. Заметки, симптомы и номера записей не отправляются никогда. Если вы отметили боль или болезнь, тренер узнаёт только то, что в приложении включён совет по безопасности.</string>
+    <string name="bx_share_training">Законченные тренировки, план и цели</string>
+    <string name="bx_share_check_in">Самочувствие (энергия, усталость, стресс, боль в мышцах)</string>
+    <string name="bx_share_body">Вес и измерения, которые вы ввели</string>
+    <string name="bx_share_food">Итоги питания, которые вы ввели</string>
+    <string name="bx_share_sleep">Сон, который вы ввели</string>
+    <string name="bx_share_selected">Разрешить выбранное</string>
+    <string name="bx_share_nothing">Спросить без моих данных</string>
+    <string name="bx_data_kept">Осталось на телефоне</string>
+    <string name="bx_data_as_of">На %1$s</string>
+    <string name="bx_data_change">Изменить, что доступно</string>
+    <string name="bx_data_withdraw">Отозвать доступ</string>
+    <string name="bx_data_withdrawn">Доступ отозван. Ничего личного не отправляется, пока вы не выберете снова.</string>
+    <string name="bx_kept_watch_sleep">сон с часов</string>
+    <string name="bx_kept_resting">пульс в покое и вариабельность</string>
+    <string name="bx_kept_food">загруженное питание</string>
+    <string name="bx_kept_scale">данные весов</string>
+    <string name="bx_kept_readiness">оценка восстановления</string>
+    <string name="bx_local_title">На этом телефоне</string>
+    <string name="bx_review_needs_training">%1$s может написать обзор, если вы разрешите законченные тренировки. Наблюдения выше посчитаны на этом телефоне.</string>
 </resources>

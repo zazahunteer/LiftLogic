@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Internet for Firebase (login, cloud database). -->
+    <!-- Internet for Firebase (login, cloud database, AI coach). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Lets the app notice when the internet goes away and comes back. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />

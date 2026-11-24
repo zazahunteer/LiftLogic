@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_builtin_usage">Встроенный AI сегодня: %1$d из %2$d вопросов</string>
+    <string name="coach_stop">Стоп</string>
+    <string name="coach_meta">%1$s · %2$s</string>
+    <string name="coach_meta_fallback">Запасной · %1$s · %2$s</string>
+    <string name="coach_partial">Прервано: связь оборвалась до конца ответа.</string>
+    <string name="coach_stopped">Остановлено.</string>
+    <string name="coach_truncated">Ответ дошёл до предела длины. Если нужно, попросите продолжить.</string>
+    <string name="coach_retry">Повторить</string>
+    <string name="coach_unanswered">Ответа ещё нет.</string>
+    <string name="coach_review_tap">Нажмите «Новый обзор», чтобы спросить ваш AI. Это тратит ваши кредиты API.</string>
+    <string name="coach_no_exercise">В плане нет упражнения, куда можно добавить подходы: %1$s. Добавьте его в разделе «План».</string>
+    <string name="coach_locked_note">План меняете только вы. Советы сами не применяются.</string>
+</resources>

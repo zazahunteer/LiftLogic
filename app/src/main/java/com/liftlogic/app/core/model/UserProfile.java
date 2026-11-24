@@ -81,11 +81,21 @@ public class UserProfile {
     private Integer defaultRestSeconds;
     /** Training in blocks with a planned easy week, null when it is off. */
     private BlockPlan block;
+    /** Exercise id to the user's own note on it. */
+    private Map<String, String> exerciseNotes = new HashMap<>();
     /** Days without training the user planned. Old ones stay: a past week needs them. */
     private List<TrainingPause> pauses = new ArrayList<>();
 
     public List<TrainingPause> getPauses() {
         return pauses;
+    }
+
+    public void setPauses(List<TrainingPause> pauses) {
+        this.pauses = pauses == null ? new ArrayList<TrainingPause>() : pauses;
+    }
+
+    public Map<String, String> getExerciseNotes() {
+        return exerciseNotes;
     }
 
     public BlockPlan getBlock() {
@@ -450,6 +460,10 @@ public class UserProfile {
 
     public boolean isAiConsent() {
         return aiConsent;
+    }
+
+    public void setAiConsent(boolean aiConsent) {
+        this.aiConsent = aiConsent;
     }
 
     public String getUnits() {
