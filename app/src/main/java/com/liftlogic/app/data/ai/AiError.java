@@ -35,6 +35,8 @@ public class AiError extends Exception {
         SAFETY,
         /** The user pressed "Stop". */
         CANCELLED,
+        /** The request itself is wrong (400 that is none of the above). */
+        BAD_REQUEST,
         /** The app's own daily limit of the built-in AI is reached. */
         BUILT_IN_LIMIT,
         /** The built-in AI is not set up in this build (no Firebase) or switched off. */
@@ -65,6 +67,11 @@ public class AiError extends Exception {
 
     public AiError(Kind kind, String detail) {
         this(kind, 0, null, detail, 0);
+    }
+
+    /** True for failures that may pass if the same request is sent again a bit later. */
+    public boolean isTemporary() {
+        return kind == Kind.RATE_LIMIT || kind == Kind.PROVIDER || kind == Kind.TIMEOUT;
     }
 
     private static String shorten(String text) {

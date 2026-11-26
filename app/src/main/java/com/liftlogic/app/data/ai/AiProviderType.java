@@ -15,6 +15,10 @@ public enum AiProviderType {
     OPENAI("OpenAI", "https://api.openai.com/v1", false),
     /** console.anthropic.com, Messages API. */
     ANTHROPIC("Anthropic (Claude)", "https://api.anthropic.com/v1", false),
+    /** aistudio.google.com, Gemini API (generateContent). */
+    GEMINI("Google Gemini", "https://generativelanguage.googleapis.com/v1beta", false),
+    /** openrouter.ai: OpenAI-compatible, and it has an official sign-in (OAuth PKCE) for apps. */
+    OPENROUTER("OpenRouter", "https://openrouter.ai/api/v1", false),
     /** Any other service with an OpenAI-compatible Chat Completions endpoint. */
     CUSTOM("OpenAI-compatible (custom)", null, true);
 
