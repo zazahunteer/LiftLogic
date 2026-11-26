@@ -39,6 +39,8 @@ public class AiError extends Exception {
         BUILT_IN_LIMIT,
         /** The built-in AI is not set up in this build (no Firebase) or switched off. */
         UNAVAILABLE,
+        /** The endpoint address is not allowed (not HTTPS, private network). */
+        ENDPOINT_BLOCKED,
         /** Anything else. */
         UNKNOWN
     }
