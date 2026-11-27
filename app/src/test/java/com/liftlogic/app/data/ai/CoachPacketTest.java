@@ -177,6 +177,39 @@ public class CoachPacketTest {
         assertTrue(packet.keptOnDevice.contains(SharePolicy.DeviceCategory.WATCH_SLEEP));
     }
 
+    @Test
+    public void healthConnectDataNotesAndSymptomsNeverReachTheSerializedRequest() throws Exception {
+        addEverythingOnThePhone();
+        Set<SharePolicy.Category> everything = EnumSet.allOf(SharePolicy.Category.class);
+        CoachPacket.Result review = CoachPacket.build(data, QuestionTopics.weeklyReview(), CoachPacket.Mode.REVIEW,
+                null, everything, false);
+        CoachPacket.Result sleepQuestion = chat("I slept badly, how is my weight and food?", everything);
+        List<String> bodies = new ArrayList<>();
+        for (CoachPacket.Result packet : Arrays.asList(review, sleepQuestion)) {
+            AiRequest request = packet == review ? CoachPrompts.weeklyReport(packet.text(), Locale.US)
+                    : CoachPrompts.chat(packet.text(), new ArrayList<ChatMessage>(), "I slept badly", false, false);
+            bodies.add(new AnthropicProvider("key", null, () -> true).streamSpec("claude-opus-5-5", request).body);
+            bodies.add(new OpenAiCompatibleProvider(AiProviderType.OPENAI, "key", AiProviderType.OPENAI.defaultBaseUrl,
+                    null, () -> true).streamSpec("gpt-5", request).body);
+            bodies.add(new GeminiProvider("key", null, () -> true).streamSpec("gemini-3-flash", request).body);
+        }
+        for (String body : bodies) {
+            for (String secret : NEVER_SENT) {
+                assertFalse(secret + " leaked", body.contains(secret));
+            }
+        }
+        // What is approved and first-party arrives, with its rule and coverage.
+        JSONObject json = review.json;
+        assertEquals(0.6, json.getJSONObject("bodyWeight").getDouble("changeKg"), 1e-9);
+        assertEquals(3, json.getJSONObject("bodyWeight").getJSONObject("later").getInt("measuredDays"));
+        assertEquals(2, json.getJSONObject("checkIn").getInt("energy"));
+        assertTrue(json.getBoolean("safetyGuidanceActive"));
+        assertFalse("imported food source: no food block", json.has("food"));
+        assertTrue(review.keptOnDevice.containsAll(EnumSet.of(SharePolicy.DeviceCategory.WATCH_SLEEP,
+                SharePolicy.DeviceCategory.RESTING_METRICS, SharePolicy.DeviceCategory.IMPORTED_FOOD,
+                SharePolicy.DeviceCategory.SCALE_READINGS, SharePolicy.DeviceCategory.READINESS_SCORE)));
+    }
+
     /** One switch opens one kind of data and no other. */
     @Test
     public void everyCategoryOpensOnlyItsOwnBlocks() {

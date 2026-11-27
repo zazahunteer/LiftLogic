@@ -105,4 +105,16 @@ public class AiStateTest {
         assertEquals(UserScope.of("user-a"), UserScope.of("user-a"));
         assertFalse(UserScope.of("user-a").contains("user-a"));
     }
+
+    @Test
+    public void adapterDetails() {
+        assertTrue(AnthropicProvider.supportsEffort("claude-opus-5-5"));
+        assertTrue(AnthropicProvider.supportsEffort("claude-sonnet-4-6"));
+        assertFalse(AnthropicProvider.supportsEffort("claude-haiku-4-5"));
+        assertTrue(OpenAiCompatibleProvider.openAiChatModel("gpt-5"));
+        assertFalse(OpenAiCompatibleProvider.openAiChatModel("gpt-4o-realtime-preview"));
+        assertFalse(OpenAiCompatibleProvider.openAiChatModel("text-embedding-3-small"));
+        assertTrue(OpenAiCompatibleProvider.reasoningModel("o4-mini"));
+        assertFalse(OpenAiCompatibleProvider.reasoningModel("gpt-4.1"));
+    }
 }
