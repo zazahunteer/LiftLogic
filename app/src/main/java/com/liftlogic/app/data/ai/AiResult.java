@@ -23,4 +23,8 @@ public final class AiResult {
         this.truncated = truncated;
         this.model = model;
     }
+
+    public boolean usageKnown() {
+        return inputTokens != null && outputTokens != null;
+    }
 }

@@ -163,6 +163,25 @@ public class AiState {
         return budgetUsd > 0 && monthCostUsd >= budgetUsd;
     }
 
+    /** Adds one answer of the user's provider to the month. */
+    public void recordOwnUsage(AiResult result, ModelPricing.Price price) {
+        monthRequests++;
+        lastModel = result.model;
+        lastInputTokens = result.inputTokens;
+        lastOutputTokens = result.outputTokens;
+        if (!result.usageKnown()) {
+            monthUnreportedRequests++;
+            return;
+        }
+        monthInputTokens += result.inputTokens;
+        monthOutputTokens += result.outputTokens;
+        if (price == null) {
+            monthUnpricedRequests++;
+        } else {
+            monthCostUsd += price.cost(result.inputTokens, result.outputTokens);
+        }
+    }
+
     public void setStatus(Status newStatus, String detail, long nowMillis) {
         status = newStatus;
         statusDetail = detail;

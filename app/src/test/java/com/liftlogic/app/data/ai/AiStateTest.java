@@ -75,6 +75,31 @@ public class AiStateTest {
     }
 
     @Test
+    public void usageWithUnknownPriceOrUnknownTokens() {
+        AiState state = new AiState();
+        state.recordOwnUsage(new AiResult("x", 100, 50, false, "m"), null);
+        assertEquals(1, state.monthUnpricedRequests);
+        assertEquals(0, state.monthCostUsd, 0);
+        state.recordOwnUsage(new AiResult("x", null, null, false, "m"), null);
+        assertEquals(1, state.monthUnreportedRequests);
+        assertEquals(150, state.monthInputTokens + state.monthOutputTokens);
+    }
+
+    @Test
+    public void pricesOnlyWhereKnownOrTyped() {
+        AiState state = new AiState();
+        state.provider = AiProviderType.OPENAI;
+        state.model = "gpt-something";
+        assertNull(ModelPricing.priceFor(state));
+        state.priceInPerMillion = 1.5;
+        state.priceOutPerMillion = 6;
+        assertTrue(ModelPricing.priceFor(state).userEntered);
+        assertEquals(1.5e-6 * 1000 + 6e-6 * 100, ModelPricing.priceFor(state).cost(1000, 100), 1e-12);
+        assertEquals(4, ModelPricing.knownPrice(AiProviderType.ANTHROPIC, "claude-opus-5-5").inputPerMillion, 0);
+        assertNull(ModelPricing.knownPrice(AiProviderType.ANTHROPIC, "claude-unknown"));
+    }
+
+    @Test
     public void usersGetSeparateScopes() {
         assertNotEquals(UserScope.of("user-a"), UserScope.of("user-b"));
         assertEquals(UserScope.of("user-a"), UserScope.of("user-a"));

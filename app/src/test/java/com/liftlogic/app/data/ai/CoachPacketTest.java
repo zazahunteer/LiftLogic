@@ -46,6 +46,10 @@ public class CoachPacketTest {
     private static final ZoneId ZONE = ZoneId.of("Europe/Berlin");
     private static final LocalDate TODAY = LocalDate.of(2026, 11, 29);
     private static final String QUESTION = "How has my bench press changed?";
+    /** Values that exist only in Health Connect data or in the user's private notes. */
+    private static final String[] NEVER_SENT = {
+            "shealth", "Samsung", "312.4", "5.2", "55.5", "61.3", "83.7", "cronometer", "2345", "sharp left shoulder",
+            "my private note", "pinky on the ring", "hc:", "rec-", "w2026"};
 
     private CoachContext.Data data;
     private Map<Long, DayLog> days;
@@ -311,6 +315,38 @@ public class CoachPacketTest {
         }
         // Without the boundary the same history would have been sent.
         assertEquals(3, CoachPrompts.chat("{}", history, QUESTION, false, false, 0).turns.size());
+    }
+
+    @Test
+    public void providerBodyFollowsConsentAtSendTimeAfterPreviewAndWithdrawal() throws Exception {
+        addEverythingOnThePhone();
+        AiState state = new AiState();
+        state.mode = AiState.Mode.OWN;
+        state.provider = AiProviderType.OPENAI;
+        state.model = "fixture";
+        state.status = AiState.Status.CONNECTED;
+        String recipient = state.activeRecipient();
+        state.decide(recipient, EnumSet.of(SharePolicy.Category.TRAINING), 1_000);
+        CoachRouterTest.FakeProvider transport = new CoachRouterTest.FakeProvider(AiProviderType.OPENAI)
+                .answers("Fixture response", 1, 1).answers("Fixture response", 1, 1);
+        CoachRouter router = new CoachRouter(state, () -> {}, transport, null, new CoachRouterTest.FakePoster(),
+                () -> 4_000L, ZONE, new Random(1));
+        CoachRouter.Requests build = (to, reduced) -> CoachPrompts.chat(chat(QUESTION, state.allowed(to)).text(),
+                new ArrayList<>(), QUESTION, false, reduced, state.sharingSince(to));
+        build.build(recipient, false);
+        assertTrue(transport.requests.isEmpty());
+        router.send(build, new CoachRouterTest.Recorder());
+        state.withdraw(recipient, 3_000);
+        router.send(build, new CoachRouterTest.Recorder());
+        assertEquals(2, transport.requests.size());
+        OpenAiCompatibleProvider adapter = new OpenAiCompatibleProvider(AiProviderType.OPENAI, "fixture",
+                "https://example.invalid", new CoachRouterTest.FakePoster(), () -> true);
+        for (int i = 0; i < transport.requests.size(); i++) {
+            JSONObject body = new JSONObject(adapter.streamSpec("fixture", transport.requests.get(i)).body);
+            String outgoing = body.getJSONArray("messages").getJSONObject(1).getString("content");
+            assertEquals(i == 0, outgoing.contains("LiftLogic completed sets"));
+            for (String privateValue : NEVER_SENT) assertFalse(privateValue, outgoing.contains(privateValue));
+        }
     }
 
     @Test

@@ -213,6 +213,7 @@ public class CoachRouter {
 
                 @Override
                 public void onComplete(AiResult result) {
+                    state.recordOwnUsage(result, ModelPricing.priceFor(state));
                     if (state.status == AiState.Status.QUOTA_PAUSED) {
                         // The cooldown ended and a real request passed: the provider works again.
                         state.setStatus(AiState.Status.CONNECTED, null, clock.getAsLong());
@@ -450,6 +451,7 @@ public class CoachRouter {
                 long now = clock.getAsLong();
                 state.setStatus(AiState.Status.CONNECTED, null, now);
                 state.pausedUntilMillis = 0;
+                state.recordOwnUsage(result, ModelPricing.priceFor(state));
                 saveState.run();
                 callback.onResult(AiState.Status.CONNECTED, null);
             }
