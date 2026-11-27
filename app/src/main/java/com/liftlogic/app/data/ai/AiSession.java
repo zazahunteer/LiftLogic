@@ -3,6 +3,8 @@ package com.liftlogic.app.data.ai;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
+import android.os.Handler;
+import android.os.Looper;
 
 import com.liftlogic.app.core.body.Measurement;
 import com.liftlogic.app.core.model.Workout;
@@ -34,6 +36,7 @@ public final class AiSession {
     private final AiStateStore store;
     private final AiState state;
     private final ChatStore chat;
+    private final Poster poster;
     private final BooleanSupplier online;
     private final BuiltInAiProvider builtIn;
     /** Built contexts by question topics; dropped when the user's data changes. */
@@ -53,6 +56,23 @@ public final class AiSession {
         store = new AiStateStore(this.context, scope);
         state = store.load();
         chat = new ChatStore(new File(this.context.getFilesDir(), "ai/" + scope));
+        Handler handler = new Handler(Looper.getMainLooper());
+        poster = new Poster() {
+            @Override
+            public void post(Runnable task) {
+                handler.post(task);
+            }
+
+            @Override
+            public void postDelayed(Runnable task, long delayMillis) {
+                handler.postDelayed(task, delayMillis);
+            }
+
+            @Override
+            public void cancel(Runnable task) {
+                handler.removeCallbacks(task);
+            }
+        };
         online = () -> isOnline(this.context);
         BuiltInModel.refresh(this.context);
         builtIn = new BuiltInAiProvider(this.context, online);
@@ -85,6 +105,10 @@ public final class AiSession {
 
     public ChatStore chat() {
         return chat;
+    }
+
+    public Poster poster() {
+        return poster;
     }
 
     public boolean online() {

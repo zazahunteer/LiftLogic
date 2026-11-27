@@ -24,5 +24,7 @@ public interface AiProvider {
         void cancel();
     }
 
+    AiProviderType type();
+
     Call stream(String model, AiRequest request, Listener listener);
 }

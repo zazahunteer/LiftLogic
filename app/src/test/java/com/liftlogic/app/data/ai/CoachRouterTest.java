@@ -31,6 +31,11 @@ public class CoachRouterTest {
         final List<Long> delays = new ArrayList<>();
 
         @Override
+        public void post(Runnable task) {
+            task.run();
+        }
+
+        @Override
         public void postDelayed(Runnable task, long delayMillis) {
             delayed.add(task);
             delays.add(delayMillis);
@@ -84,6 +89,11 @@ public class CoachRouterTest {
         FakeProvider hangs() {
             script.add(listener -> { });
             return this;
+        }
+
+        @Override
+        public AiProviderType type() {
+            return type;
         }
 
         @Override

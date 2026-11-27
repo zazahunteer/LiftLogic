@@ -6,6 +6,9 @@ package com.liftlogic.app.data.ai;
  * Android.
  */
 public interface Poster {
+
+    void post(Runnable task);
+
     void postDelayed(Runnable task, long delayMillis);
 
     /** Removes a task posted with {@link #postDelayed}, if it did not run yet. */

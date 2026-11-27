@@ -65,6 +65,11 @@ public class BuiltInAiProvider implements AiProvider {
     }
 
     @Override
+    public AiProviderType type() {
+        return AiProviderType.BUILT_IN;
+    }
+
+    @Override
     public Call stream(String model, AiRequest request, Listener listener) {
         boolean[] cancelled = {false};
         String modelName = BuiltInModel.current();

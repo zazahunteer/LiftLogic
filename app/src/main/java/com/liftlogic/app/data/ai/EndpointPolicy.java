@@ -18,7 +18,7 @@ import java.util.Locale;
  * <li>no localhost, .local / .internal / .lan names, and no private, loopback,
  *     link-local, carrier-grade NAT or multicast IP addresses - checked again
  *     after the name is resolved, right before connecting;</li>
- * <li>redirects are never followed (see the http ai provider), so a server
+ * <li>redirects are never followed (see {@link HttpAiProvider}), so a server
  *     can not forward the key to another host.</li>
  * </ul>
  */
