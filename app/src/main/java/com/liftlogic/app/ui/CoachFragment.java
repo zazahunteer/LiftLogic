@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -71,6 +72,10 @@ public class CoachFragment extends Fragment {
                 : getString(R.string.coach_status_ready, session.router().activeLabel());
     }
 
+    void openSettings() {
+        startActivity(new Intent(requireContext(), MyAiActivity.class));
+    }
+
     void message(String text) {
         if (getActivity() instanceof BaseActivity) {
             ((BaseActivity) getActivity()).showMessage(text);
@@ -91,6 +96,7 @@ public class CoachFragment extends Fragment {
         sharing = new CoachSharing(this, session);
         review = new CoachReview(this, session, view);
         chat = new CoachChat(this, session, view);
+        view.findViewById(R.id.coachProblemAction).setOnClickListener(button -> openSettings());
         view.findViewById(R.id.whatIsSent).setOnClickListener(button -> sharing.showDetails(button));
         review.update(LocalDate.now().toEpochDay());
         chat.load();

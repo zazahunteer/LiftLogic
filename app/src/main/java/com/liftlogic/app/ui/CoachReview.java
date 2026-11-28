@@ -119,6 +119,7 @@ final class CoachReview {
             start();
         } else if (coach.notSetUp()) {
             showOwn(localReview());
+            showAction(R.string.coach_set_up_ai, coach::openSettings);
             refresh.setVisibility(View.GONE);
             started = false;
         } else if (coach.sharing().isDecided()) {

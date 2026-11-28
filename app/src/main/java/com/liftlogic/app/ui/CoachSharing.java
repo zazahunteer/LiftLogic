@@ -161,6 +161,7 @@ final class CoachSharing {
         Rows.add(group, 0, coach.getString(R.string.coach_settings), coach.getString(R.string.coach_settings_row), null,
                 () -> {
                     sheet.dismiss();
+                    coach.openSettings();
                 });
     }
 

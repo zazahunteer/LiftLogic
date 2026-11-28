@@ -35,6 +35,7 @@ import com.google.firebase.ai.type.UnsupportedUserLocationException;
 import com.google.firebase.ai.type.UsageMetadata;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executor;
@@ -203,5 +204,10 @@ public class BuiltInAiProvider implements AiProvider {
             return new AiError(AiError.Kind.OFFLINE, "No internet connection");
         }
         return new AiError(AiError.Kind.UNKNOWN, message);
+    }
+
+    @Override
+    public void listModels(ModelsCallback callback) {
+        mainExecutor.execute(() -> callback.onModels(Collections.singletonList(BuiltInModel.current())));
     }
 }

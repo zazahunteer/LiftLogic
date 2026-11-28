@@ -1,5 +1,7 @@
 package com.liftlogic.app.data.ai;
 
+import java.util.List;
+
 /**
  * An adapter for one AI service. The coach and the settings screen use only
  * this interface, so a new service is one new class.
@@ -24,7 +26,16 @@ public interface AiProvider {
         void cancel();
     }
 
+    /** Receives the models this key may use. */
+    interface ModelsCallback {
+        void onModels(List<String> models);
+
+        void onError(AiError error);
+    }
+
     AiProviderType type();
 
     Call stream(String model, AiRequest request, Listener listener);
+
+    void listModels(ModelsCallback callback);
 }

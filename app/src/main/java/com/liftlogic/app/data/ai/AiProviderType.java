@@ -34,6 +34,11 @@ public enum AiProviderType {
         this.customEndpoint = customEndpoint;
     }
 
+    /** The user's own providers, in the order they are offered. */
+    public static AiProviderType[] userProviders() {
+        return new AiProviderType[]{OPENAI, ANTHROPIC, GEMINI, OPENROUTER, CUSTOM};
+    }
+
     public static AiProviderType fromName(String name) {
         if (name == null) {
             return null;

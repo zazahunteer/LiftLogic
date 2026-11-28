@@ -12,6 +12,7 @@ import java.time.ZoneId;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
 import java.util.Random;
@@ -105,6 +106,11 @@ public class CoachRouterTest {
             }
             step.accept(listener);
             return () -> cancelled++;
+        }
+
+        @Override
+        public void listModels(ModelsCallback callback) {
+            callback.onModels(Collections.singletonList("m"));
         }
     }
 

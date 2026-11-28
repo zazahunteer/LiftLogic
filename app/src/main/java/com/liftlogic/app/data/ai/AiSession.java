@@ -106,6 +106,10 @@ public final class AiSession {
         return store;
     }
 
+    public CredentialStore credentials() {
+        return credentials;
+    }
+
     public ChatStore chat() {
         return chat;
     }

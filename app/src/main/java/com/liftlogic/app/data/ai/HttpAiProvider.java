@@ -193,6 +193,34 @@ public abstract class HttpAiProvider implements AiProvider {
         return state.error != null;
     }
 
+    @Override
+    public void listModels(ModelsCallback callback) {
+        NETWORK.execute(() -> {
+            HttpCall call = new HttpCall();
+            try {
+                HttpURLConnection connection = open(modelsSpec(), call);
+                int status = connection.getResponseCode();
+                if (status < 200 || status >= 300) {
+                    AiError error = ErrorClassifier.classify(type(), status, connection.getHeaderField("retry-after"),
+                            readLimited(connection.getErrorStream(), MAX_ERROR_BODY));
+                    poster.post(() -> callback.onError(error));
+                    return;
+                }
+                List<String> models = parseModels(readLimited(connection.getInputStream(), MAX_MODELS_BODY));
+                poster.post(() -> callback.onModels(models));
+            } catch (AiError error) {
+                poster.post(() -> callback.onError(error));
+            } catch (Exception exception) {
+                AiError error = ErrorClassifier.fromException(exception, online.getAsBoolean());
+                poster.post(() -> callback.onError(error));
+            } finally {
+                if (call.connection != null) {
+                    call.connection.disconnect();
+                }
+            }
+        });
+    }
+
     private HttpURLConnection open(Spec spec, HttpCall call) throws Exception {
         URL url = new URL(spec.url);
         if (!"https".equals(url.getProtocol())) {
