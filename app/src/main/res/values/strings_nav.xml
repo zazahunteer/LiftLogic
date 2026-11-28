@@ -15,6 +15,7 @@
     <string name="coach_first_weight">How do I choose the weight for my first workout?</string>
     <string name="coach_first_reserve">What does “2 reps left” mean?</string>
     <string name="coach_first_warm_up">How should I warm up?</string>
+    <string name="coach_set_up_ai">Set up</string>
     <string name="coach_status_not_connected">Coach is not ready yet</string>
     <string name="coach_status_invalid_key">Your AI key was rejected. Fix it in Coach settings.</string>
     <string name="coach_status_permission">Your AI key has no access to this model.</string>

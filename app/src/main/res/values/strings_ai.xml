@@ -5,13 +5,80 @@
     <!-- Profile -->
 
     <!-- Coach settings: who answers -->
+    <string name="my_ai_mode_label">Who answers</string>
+    <string name="my_ai_builtin_title">LiftLogic AI</string>
+    <string name="my_ai_builtin_text">Free and built in. Up to %1$d questions a day. No key needed. Needs internet.</string>
+    <string name="my_ai_own_title">My own AI provider</string>
+    <string name="my_ai_own_text">Use your own API account. You pay your provider directly.</string>
     <string name="ai_builtin_usage">Built-in AI today: %1$d of %2$d questions</string>
 
+    <!-- Coach settings: provider and access -->
+    <string name="my_ai_provider_label">Provider</string>
+    <string name="my_ai_access_label">Access</string>
+    <string name="ai_provider_choose">Choose a provider</string>
+    <string name="ai_access_openai">Uses the OpenAI API, which is billed separately from ChatGPT. A ChatGPT Plus or Pro subscription does not include API access or API credits. Create a key at platform.openai.com → API keys, and add a payment method or prepaid credits there.</string>
+    <string name="ai_access_anthropic">Uses the Claude API, which is billed separately from the Claude Pro and Max subscriptions; they do not include API credits. Create a key at console.anthropic.com → API keys and buy credits there.</string>
+    <string name="ai_access_gemini">Uses the Gemini API with a key from Google AI Studio (aistudio.google.com → Get API key). The free tier has low daily limits; paid use needs Cloud Billing on the key\'s project.\n\nA Google AI Pro or Ultra subscription does not work inside other apps by itself, but it includes monthly Google Cloud credits: activate them in the Google Developer Program dashboard. They then pay for Gemini API use on a project with Cloud Billing (with prepay billing, a paid balance above $0 is needed to activate them).</string>
+    <string name="ai_access_openrouter">Sign in with your OpenRouter account (OpenRouter\'s official sign-in for apps) or paste an OpenRouter key. You need OpenRouter credits for paid models.</string>
+    <string name="ai_access_custom">Any service with an OpenAI-compatible Chat Completions API (POST …/chat/completions). Compatibility is confirmed only by a successful test. Your questions and the training data needed to answer them are sent to the address you enter, so use only a service you trust.</string>
+    <string name="ai_no_passwords">LiftLogic never asks for your password, browser cookies or session tokens. Only an official API key or an official sign-in is used. API access and an available API balance are required.</string>
+    <string name="ai_privacy_note">Your key is encrypted with a key from Android\'s Keystore and stays on this phone. It is never uploaded, logged or shown again.</string>
 
+    <!-- Coach settings: key -->
+    <string name="ai_key_hint">API key</string>
+    <string name="ai_key_saved">Key saved (%1$s), encrypted on this phone.</string>
+    <string name="ai_key_none">No key saved.</string>
+    <string name="ai_key_save">Save key</string>
+    <string name="ai_key_delete">Delete key</string>
+    <string name="ai_key_delete_confirm">Delete the saved key for %1$s? You will need to enter it again to use this provider.</string>
+    <string name="ai_key_empty">Paste the key first.</string>
+    <string name="ai_openrouter_signin">Sign in with OpenRouter</string>
+    <string name="ai_endpoint_label">Endpoint (advanced)</string>
+    <string name="ai_endpoint_save">Save address</string>
 
+    <!-- Coach settings: model and test -->
+    <string name="ai_model_label">Model</string>
+    <string name="ai_model_choose">Choose model</string>
+    <string name="ai_model_none">Not chosen</string>
+    <string name="ai_model_loading">Loading the models of your key…</string>
+    <string name="ai_model_manual">Type a model name</string>
+    <string name="ai_model_list_failed">The model list could not be loaded: %1$s</string>
+    <string name="ai_test">Test connection</string>
+    <string name="ai_check_again">Check again</string>
+    <string name="ai_test_title">Test the connection?</string>
+    <string name="ai_test_text">LiftLogic sends one very short real request (a few tokens) to %1$s with the model %2$s. It may use a tiny amount of your API credits.</string>
+    <string name="ai_test_send">Send test</string>
+    <string name="ai_test_need_model">Choose a model first.</string>
+    <string name="ai_test_need_key">Save a key first.</string>
 
+    <!-- Coach settings: status -->
+    <string name="ai_status_label">Status</string>
+    <string name="ai_status_not_set_up">Not set up.</string>
+    <string name="ai_status_key_saved">Key saved, not tested with this model yet. Not connected until a test passes.</string>
+    <string name="ai_status_testing">Testing…</string>
+    <string name="ai_status_connected">Connected. Last test passed %1$s.</string>
+    <string name="ai_status_invalid">The key was rejected (invalid, revoked or expired). Create a new key with your provider and save it here.</string>
+    <string name="ai_status_permission">The key may not do this (region, workspace or project settings). Check your provider account.</string>
+    <string name="ai_status_quota">Your provider says the credits or quota are used up. Not used again until %1$s, unless you tap Check again after adding credits.</string>
+    <string name="ai_status_model">This model is not available to your key. Choose another model and test again.</string>
+    <string name="ai_status_failed">The last test did not pass: %1$s</string>
+    <string name="ai_status_detail">Provider said: %1$s</string>
 
+    <!-- Coach settings: fallback -->
+    <string name="ai_fallback_title">Automatic fallback</string>
+    <string name="ai_fallback_text">When your provider can not answer (credits used up, key rejected, outage), LiftLogic\'s built-in AI answers instead.</string>
+    <string name="ai_fallback_consent_title">Send questions to another provider?</string>
+    <string name="ai_fallback_consent_text">With fallback on, when your provider fails, your question and the data needed to answer it (for example recent sets, or the sleep and food you typed in, when you allowed it) are sent to LiftLogic\'s built-in AI (Google Gemini through Firebase) instead. Fallback answers are marked in the chat.\n\nA safety refusal never triggers a fallback, and without internet no AI can answer.</string>
+    <string name="ai_fallback_agree">Turn on</string>
 
+    <!-- Coach settings: spending -->
+    <string name="ai_budget_label">Spending</string>
+    <string name="ai_price_known">Known: $%1$s / $%2$s</string>
+    <string name="ai_price_unknown">Unknown</string>
+    <string name="ai_budget_note">LiftLogic counts only requests made from this app on this phone. It can not see use from other apps or keys, does not know your remaining balance, and can not change auto-recharge settings at your provider. Set hard limits in your provider\'s console too.</string>
+
+    <!-- Coach settings: disconnect -->
+    <string name="ai_use_builtin">Use LiftLogic AI instead</string>
 
     <!-- Chat -->
     <string name="coach_stop">Stop</string>

@@ -243,6 +243,20 @@
     </style>
 
 
+    <!-- A tappable row inside a Card.Flat -->
+    <style name="Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/row_height_large</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/card_padding</item>
+        <item name="android:paddingEnd">@dimen/card_padding_compact</item>
+        <item name="android:paddingTop">@dimen/space_m</item>
+        <item name="android:paddingBottom">@dimen/space_m</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
     <style name="Divider">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
@@ -576,6 +590,18 @@
     <style name="PopupMenu" parent="Widget.Material3.PopupMenu">
         <item name="android:popupBackground">@drawable/bg_popup</item>
     </style>
+
+    <!-- A small caps label above a group of rows on a settings-like screen -->
+    <style name="SectionLabel" parent="Text.Overline">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_m</item>
+        <item name="android:layout_marginBottom">@dimen/space_s</item>
+        <item name="android:paddingStart">@dimen/space_xs</item>
+        <item name="android:paddingEnd">@dimen/space_xs</item>
+    </style>
+
+
 
     <!-- One entry of a legend under a chart: a dot and a word -->
     <style name="Button.Google" parent="Widget.Material3.Button.OutlinedButton">

@@ -263,6 +263,7 @@
     <string name="leaderboard_empty">На этой неделе результатов пока нет.</string>
     <string name="login_title">С возвращением</string>
     <string name="no_value">–</string>
+    <string name="change">Изменить</string>
     <string name="selected">Выбрано</string>
     <string name="percent_value">%1$d%%</string>
     <string name="resume_workout">Продолжить тренировку</string>

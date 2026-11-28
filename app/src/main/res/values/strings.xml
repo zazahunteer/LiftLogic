@@ -302,6 +302,7 @@
 
     <!-- ===== Version 2: shared ===== -->
     <string name="no_value">–</string>
+    <string name="change">Change</string>
     <string name="selected">Selected</string>
     <string name="percent_value">%1$d%%</string>
 
