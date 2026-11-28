@@ -44,6 +44,16 @@ public class AiStateStore {
         return same ? file.getString(KEY_REPORT, null) : null;
     }
 
+    public void setWeeklyReport(String report, long epochDay, String shareKey) {
+        SharedPreferences.Editor editor = file.edit().putString(KEY_REPORT, report).putLong(KEY_REPORT_DAY, epochDay)
+                .putString(KEY_REPORT_SHARE, shareKey);
+        // Decisions belong to the suggestions of one review.
+        for (int i = 0; i < CoachReport.MAX_SUGGESTIONS; i++) {
+            editor.remove(KEY_DECISION + i);
+        }
+        editor.apply();
+    }
+
     /** The review stays on this phone for the day, so an accepted suggestion must not be offered again. */
     public Decision decision(int suggestion) {
         int saved = file.getInt(KEY_DECISION + suggestion, 0);

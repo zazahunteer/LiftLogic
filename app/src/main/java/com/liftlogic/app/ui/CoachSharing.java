@@ -59,6 +59,15 @@ final class CoachSharing {
         return session.state().mode == AiState.Mode.OWN && session.state().provider == null;
     }
 
+    /** Remembers what went to one recipient under its current sharing choice. */
+    void capture(SentData sent, CoachPacket.Result packet, String recipient) {
+        sent.packet = packet;
+        sent.recipientKey = recipient;
+        sent.recipientLabel = SharePolicy.builtInKey().equals(recipient)
+                ? AiProviderType.BUILT_IN.label : recipientLabel();
+        sent.consentTime = session.state().sharingSince(recipient);
+    }
+
     /**
      * Nothing about the user is sent before they choose, for this recipient,
      * which categories it may receive. A new provider is asked again.
@@ -158,6 +167,7 @@ final class CoachSharing {
     private void addRecipient(LinearLayout content) {
         AiState state = session.state();
         String recipient = state.activeRecipient();
+        addText(content, coach.whoAnswers(), R.style.Text_Title);
         if (state.mode == AiState.Mode.BUILT_IN) {
             addText(content, coach.getString(R.string.ai_builtin_usage, state.builtInCount, AiState.BUILT_IN_DAILY_LIMIT),
                     R.style.Text_Secondary);

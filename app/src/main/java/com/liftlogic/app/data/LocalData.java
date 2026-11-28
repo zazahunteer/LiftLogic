@@ -2,6 +2,7 @@ package com.liftlogic.app.data;
 
 import android.content.Context;
 
+import com.liftlogic.app.data.ai.CredentialStore;
 import com.liftlogic.app.data.ai.UserScope;
 import com.liftlogic.app.data.body.BodyRepository;
 
@@ -19,6 +20,7 @@ final class LocalData {
         String local = Backend.localScope();
         BodyRepository.signOut();
         context.deleteDatabase("body_" + local + scope + ".db");
+        new CredentialStore(context, scope).deleteAll();
         for (String file : new String[]{
                 "progress_" + local + uid,
                 "rest_" + local + uid,

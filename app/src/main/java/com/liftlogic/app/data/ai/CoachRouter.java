@@ -90,6 +90,40 @@ public class CoachRouter {
         this.random = random;
     }
 
+    /** Label of who answers next, for the line at the top of the chat. */
+    public String activeLabel() {
+        long now = clock.getAsLong();
+        String builtInLabel = AiProviderType.BUILT_IN.label + " · " + BuiltInModel.current();
+        if (state.mode != AiState.Mode.OWN) {
+            return builtInLabel;
+        }
+        if (own != null && state.ownUsable(now) && !state.budgetReached()) {
+            return state.provider.label + " · " + state.model;
+        }
+        if (state.fallbackEnabled && state.fallbackConsented) {
+            return builtInLabel + " (fallback)";
+        }
+        // The user's provider can not answer now and there is no fallback: say so instead of naming another AI.
+        return (state.provider == null ? "My AI" : state.provider.label) + " · not available (see My AI)";
+    }
+
+    /**
+     * Why no AI can answer a question right now, or null when one can be sent.
+     * The Coach screen shows this one cause before anything is sent, instead
+     * of letting a request fail. With a consented fallback the built-in AI
+     * answers, so the user's provider being blocked is not a block.
+     */
+    public Reason unavailableReason() {
+        if (state.mode != AiState.Mode.OWN) {
+            return null;
+        }
+        Reason blocked = blockReasonAt(clock.getAsLong());
+        if (blocked == null || (state.fallbackEnabled && state.fallbackConsented)) {
+            return null;
+        }
+        return blocked;
+    }
+
     private Reason blockReasonAt(long now) {
         if (own == null || state.provider == null || state.model == null) {
             return Reason.NOT_CONNECTED;

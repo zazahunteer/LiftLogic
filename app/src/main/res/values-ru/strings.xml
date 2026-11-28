@@ -225,6 +225,7 @@
     <string name="workout_deleted">Тренировка удалена</string>
     <string name="coach_week_label">Ваша неделя</string>
     <string name="coach_week">%1$s · %2$s · %3$s</string>
+    <string name="coach_unavailable">AI сейчас недоступен. Эти цифры посчитал телефон.</string>
     <string name="review_balanced">На этой неделе всем мышцам хватило подходов.</string>
     <string name="review_below">На этой неделе мало подходов: %1$s.</string>
     <string name="review_stuck">Давно нет прогресса: %1$s.</string>

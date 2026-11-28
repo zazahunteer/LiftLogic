@@ -25,4 +25,37 @@
     <string name="coach_review_tap">Tap New review to ask your AI. It uses your API credits.</string>
     <string name="coach_no_exercise">Your plan has no exercise for %1$s with room for more sets. Add one in Plan.</string>
     <string name="coach_locked_note">Only you change your plan. Suggestions are never applied by themselves.</string>
+
+    <!-- Chat notices -->
+    <string name="notice_switched_quota">Your selected AI provider has reached its available usage limit. Switched to LiftLogic\'s built-in AI.</string>
+    <string name="notice_quota">Your selected AI provider has reached its available usage limit. It is paused; add credits and tap Check again in Coach settings, or turn on fallback.</string>
+    <string name="notice_switched_invalid">Your API key was rejected. Switched to LiftLogic\'s built-in AI. Repair the key in Coach settings.</string>
+    <string name="notice_invalid">Your API key was rejected (invalid, revoked or expired). Repair it in Coach settings, or use LiftLogic\'s built-in AI.</string>
+    <string name="notice_switched_permission">Your key may not use this provider feature. Switched to LiftLogic\'s built-in AI.</string>
+    <string name="notice_permission">Your key may not use this (region, workspace or project settings). Check it in Coach settings.</string>
+    <string name="notice_switched_model">Your chosen model is not available. Switched to LiftLogic\'s built-in AI. Choose another model in Coach settings.</string>
+    <string name="notice_model">Your chosen model is not available. Choose another model in Coach settings.</string>
+    <string name="notice_switched_temporary">Your provider is busy or not answering. LiftLogic\'s built-in AI answers this question.</string>
+    <string name="notice_temporary">Your provider is busy or not answering. Try again in a moment.</string>
+    <string name="notice_switched_not_connected">Your provider is not connected yet (run Test connection in Coach settings). LiftLogic\'s built-in AI answers.</string>
+    <string name="notice_not_connected">Your provider is not connected yet. Run Test connection in Coach settings.</string>
+    <string name="notice_switched_budget">Your monthly limit from Coach settings is reached. Switched to LiftLogic\'s built-in AI.</string>
+    <string name="notice_budget">Your monthly limit from Coach settings is reached. Raise it in Coach settings to keep using your provider.</string>
+    <string name="notice_switched_paused">Your provider asked to wait before the next request. LiftLogic\'s built-in AI answers.</string>
+    <string name="notice_paused">Your provider asked to wait a while before the next request.</string>
+    <string name="notice_switched_other">Your provider could not answer (%1$s). Switched to LiftLogic\'s built-in AI.</string>
+    <string name="notice_other">Your provider could not answer: %1$s</string>
+    <string name="notice_context_reduced">The request was too long for the model. Sent again with less history.</string>
+    <string name="notice_retrying">The AI is busy. Trying again in %1$d s…</string>
+
+    <!-- Chat failures -->
+    <string name="fail_offline">No internet. Your question is kept: tap Retry when you are back online. The built-in AI also needs internet.</string>
+    <string name="fail_safety">The AI declined to answer this. LiftLogic does not ask another AI to get around a refusal.</string>
+    <string name="fail_builtin_limit">You used today\'s %1$d free questions to the built-in AI. They reset at midnight, or connect your own AI in Coach settings.</string>
+    <string name="fail_builtin_busy">LiftLogic\'s free AI is busy (its shared limit is reached). Try again in a minute.</string>
+    <string name="fail_unavailable">LiftLogic\'s built-in AI is switched off right now. Try again later, or connect your own AI in Coach settings. Everything else in the app works without it.</string>
+    <string name="fail_app_check">The built-in AI could not confirm that this copy of LiftLogic is genuine, so it did not answer. Update the app from the place you got it, or connect your own AI in Coach settings.</string>
+    <string name="fail_model">The built-in AI is changing its model. Tap Retry in a moment.</string>
+    <string name="fail_timeout">No answer in time. Tap Retry.</string>
+    <string name="fail_generic">The AI did not answer: %1$s</string>
 </resources>

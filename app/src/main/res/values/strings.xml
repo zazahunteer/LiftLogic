@@ -250,6 +250,7 @@
     <!-- AI coach -->
     <string name="coach_week_label">Your week</string>
     <string name="coach_week">%1$s · %2$s · %3$s</string>
+    <string name="coach_unavailable">The AI coach is not available now. These numbers come from this phone.</string>
     <string name="review_balanced">All muscles got enough sets this week.</string>
     <string name="review_below">Not enough sets this week for: %1$s.</string>
     <string name="review_stuck">No progress lately in: %1$s.</string>
