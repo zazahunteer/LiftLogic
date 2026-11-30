@@ -38,6 +38,7 @@ public class MyAiActivity extends BaseActivity {
     private AiSession session;
     private AiState state;
     private AiProvider.Call testCall;
+    private MyAiBudgetPanel budget;
 
     private ViewGroup modeRows;
     private TextView builtinUsage;
@@ -72,6 +73,7 @@ public class MyAiActivity extends BaseActivity {
             return;
         }
         state = session.state();
+        budget = new MyAiBudgetPanel(this, session, this::render);
         setContentView(R.layout.activity_my_ai);
         setUpToolbar(R.string.coach_settings, true);
         SystemBars.padBottom(findViewById(R.id.scroll));
@@ -161,6 +163,7 @@ public class MyAiActivity extends BaseActivity {
         fallbackSwitch.setOnCheckedChangeListener(null);
         fallbackSwitch.setChecked(state.fallbackEnabled);
         fallbackSwitch.setOnCheckedChangeListener((button, checked) -> setFallback(checked));
+        budget.render(budgetRows, usageText);
     }
 
     private void renderModel(AiProviderType provider) {

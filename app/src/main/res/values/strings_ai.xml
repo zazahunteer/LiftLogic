@@ -73,9 +73,20 @@
 
     <!-- Coach settings: spending -->
     <string name="ai_budget_label">Spending</string>
+    <string name="ai_budget_usd">Monthly limit (USD)</string>
+    <string name="ai_budget_tokens">Monthly limit (tokens)</string>
+    <string name="ai_price_in">Input price (USD per 1M tokens)</string>
+    <string name="ai_price_out">Output price (USD per 1M tokens)</string>
+    <string name="ai_budget_none">No limit</string>
     <string name="ai_price_known">Known: $%1$s / $%2$s</string>
     <string name="ai_price_unknown">Unknown</string>
     <string name="ai_budget_note">LiftLogic counts only requests made from this app on this phone. It can not see use from other apps or keys, does not know your remaining balance, and can not change auto-recharge settings at your provider. Set hard limits in your provider\'s console too.</string>
+    <string name="ai_usage_month">Requests this month: %1$d · %2$s input + %3$s output tokens (reported by the provider)</string>
+    <string name="ai_usage_cost">Estimated cost: $%1$s</string>
+    <string name="ai_usage_cost_unknown">Cost unknown: no price for this model. Enter its prices from your provider\'s price page to estimate cost and to use a dollar limit.</string>
+    <string name="ai_usage_unreported">Requests without token numbers: %1$d.</string>
+    <string name="ai_last_request">Last answer: %1$s input + %2$s output tokens (%3$s)</string>
+    <string name="ai_unknown">unknown</string>
 
     <!-- Coach settings: disconnect -->
     <string name="ai_use_builtin">Use LiftLogic AI instead</string>
