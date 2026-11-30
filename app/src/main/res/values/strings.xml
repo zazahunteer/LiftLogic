@@ -59,6 +59,9 @@
     <string name="error_max_priority">Choose up to 3 muscles</string>
     <string name="error_no_days">Choose one day or more</string>
 
+    <!-- Gym editor -->
+    <string name="error_number_range">Enter a number from %1$s to %2$s</string>
+
     <!-- Main screen -->
     <string name="tab_today">Today</string>
     <string name="tab_plan">Plan</string>
@@ -250,6 +253,7 @@
     <!-- AI coach -->
     <string name="coach_week_label">Your week</string>
     <string name="coach_week">%1$s · %2$s · %3$s</string>
+    <string name="coach_unavailable">The AI coach is not available now. These numbers come from this phone.</string>
     <string name="review_balanced">All muscles got enough sets this week.</string>
     <string name="review_below">Not enough sets this week for: %1$s.</string>
     <string name="review_stuck">No progress lately in: %1$s.</string>
@@ -301,8 +305,10 @@
 
     <!-- ===== Version 2: shared ===== -->
     <string name="no_value">–</string>
+    <string name="change">Change</string>
     <string name="selected">Selected</string>
     <string name="percent_value">%1$d%%</string>
+    <string name="number_empty_hint">Leave empty if you do not know or do not want to set it.</string>
 
     <!-- ===== Version 2: Today ===== -->
     <string name="resume_workout">Resume workout</string>

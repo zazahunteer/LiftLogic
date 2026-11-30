@@ -13,8 +13,11 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /**
- * Plain Java with a JSON form, saved per user by {@link AiStateStore}, so the router logic can be
- * tested on the computer.
+ * Everything the app remembers about one user's AI settings and usage,
+ * except the API key itself (that lives encrypted in {@link CredentialStore}).
+ *
+ * Plain Java with a JSON form, saved per user by {@link AiStateStore}, so the
+ * router logic can be tested on the computer.
  */
 public class AiState {
     public enum Mode { BUILT_IN, OWN }
@@ -136,6 +139,12 @@ public class AiState {
         return since == null ? 0 : since;
     }
 
+    /** True when requests may go to the user's provider right now. */
+    public boolean ownUsable(long nowMillis) {
+        return mode == Mode.OWN && provider != null && model != null && status == Status.CONNECTED
+                && nowMillis >= pausedUntilMillis;
+    }
+
     /** Moves the usage counters to a new month, and the built-in counter to a new day. */
     public void rollOver(long nowMillis, ZoneId zone) {
         LocalDate today = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate();
@@ -161,6 +170,25 @@ public class AiState {
             return true;
         }
         return budgetUsd > 0 && monthCostUsd >= budgetUsd;
+    }
+
+    /** Adds one answer of the user's provider to the month. */
+    public void recordOwnUsage(AiResult result, ModelPricing.Price price) {
+        monthRequests++;
+        lastModel = result.model;
+        lastInputTokens = result.inputTokens;
+        lastOutputTokens = result.outputTokens;
+        if (!result.usageKnown()) {
+            monthUnreportedRequests++;
+            return;
+        }
+        monthInputTokens += result.inputTokens;
+        monthOutputTokens += result.outputTokens;
+        if (price == null) {
+            monthUnpricedRequests++;
+        } else {
+            monthCostUsd += price.cost(result.inputTokens, result.outputTokens);
+        }
     }
 
     public void setStatus(Status newStatus, String detail, long nowMillis) {

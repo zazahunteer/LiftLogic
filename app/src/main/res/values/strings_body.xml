@@ -203,4 +203,6 @@
     <string name="bx_kept_readiness">recovery score</string>
     <string name="bx_local_title">On this phone</string>
     <string name="bx_review_needs_training">%1$s can write a review when you allow your completed workouts. The observations above were calculated on this phone.</string>
+    <string name="bx_answer_unverified_ids">A reference the app couldn’t match was removed.</string>
+    <string name="bx_answer_unverified_numbers">Not app statistics: %1$s</string>
 </resources>

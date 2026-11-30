@@ -12,6 +12,15 @@
     <string name="coach_first_weight">Как выбрать вес для первой тренировки?</string>
     <string name="coach_first_reserve">Что значит «запас 2 повтора»?</string>
     <string name="coach_first_warm_up">Как мне разминаться?</string>
+    <string name="coach_set_up_ai">Настроить</string>
+    <string name="coach_status_not_connected">Тренер ещё не готов</string>
+    <string name="coach_status_invalid_key">Ваш ключ AI отклонён. Исправьте его в разделе «Настройки тренера».</string>
+    <string name="coach_status_permission">У вашего ключа AI нет доступа к этой модели.</string>
+    <string name="coach_status_model">Выбранная модель AI недоступна.</string>
+    <string name="coach_status_paused">Ваш AI на паузе: достигнут лимит.</string>
+    <string name="coach_status_budget">Достигнут ваш лимит расходов на AI за этот месяц.</string>
+    <string name="coach_status_offline">Нет сети. Черновик и сообщения сохранены.</string>
+    <string name="coach_status_ready">Отвечает: %1$s</string>
     <string name="coach_send_unavailable">Отправить, недоступно, пока AI не может ответить</string>
     <string name="coach_review_empty_title">Тренировок для обзора пока нет</string>
     <string name="coach_review_empty_period">За последние 7 дней нет законченных тренировок</string>

@@ -12,10 +12,13 @@ import com.liftlogic.app.core.engine.WeeklyStats;
 import com.liftlogic.app.core.insight.Insight;
 import com.liftlogic.app.core.insight.InsightEngine;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.ai.AiError;
+import com.liftlogic.app.data.ai.AiResult;
 import com.liftlogic.app.data.ai.AiSession;
 import com.liftlogic.app.data.ai.AiState;
 import com.liftlogic.app.data.ai.CoachContext;
 import com.liftlogic.app.data.ai.CoachPacket;
+import com.liftlogic.app.data.ai.CoachPrompts;
 import com.liftlogic.app.data.ai.CoachReport;
 import com.liftlogic.app.data.ai.CoachRouter;
 import com.liftlogic.app.data.ai.QuestionTopics;
@@ -116,6 +119,7 @@ final class CoachReview {
             start();
         } else if (coach.notSetUp()) {
             showOwn(localReview());
+            showAction(R.string.coach_set_up_ai, coach::openSettings);
             refresh.setVisibility(View.GONE);
             started = false;
         } else if (coach.sharing().isDecided()) {
@@ -261,6 +265,89 @@ final class CoachReview {
         showOwn(localReview());
         progress.setVisibility(View.VISIBLE);
         refresh.setEnabled(false);
+        CoachContext.Data data = session.data();
+        SentData sent = new SentData();
+        CoachRouter.Requests requests = (to, reduced) -> {
+            CoachPacket.Result packet = packet(data, to, reduced);
+            coach.sharing().capture(sent, packet, to);
+            return CoachPrompts.weeklyReport(packet.text(), AppLanguage.locale());
+        };
+        CoachRouter.Handle started = session.router().send(requests,
+                new Answer(sent, today, shareKey(session.state().activeRecipient())));
+        // The run may already be over (finished at once); then there is nothing to stop later.
+        handle = running ? started : null;
+    }
+
+    /** Waits for the review. A review is shown whole, so the pieces and the retries are not. */
+    private final class Answer implements CoachRouter.Listener {
+        private final SentData sent;
+        private final long day;
+        private final String shareKey;
+        private String writer;
+
+        Answer(SentData sent, long day, String shareKey) {
+            this.sent = sent;
+            this.day = day;
+            this.shareKey = shareKey;
+        }
+
+        @Override
+        public void onAttempt(String providerLabel, String model, boolean fallback) {
+            writer = coach.getString(fallback ? R.string.coach_meta_fallback : R.string.coach_meta,
+                    providerLabel, model);
+        }
+
+        @Override
+        public void onDelta(String text) {
+        }
+
+        @Override
+        public void onAttemptFailed(AiError error, String partial) {
+        }
+
+        @Override
+        public void onNotice(CoachRouter.Reason reason, boolean switched, AiError cause) {
+            coach.message(CoachTexts.notice(coach.requireContext(), reason, switched, cause));
+        }
+
+        @Override
+        public void onRetrying(long delayMillis) {
+        }
+
+        @Override
+        public void onContextReduced() {
+        }
+
+        @Override
+        public void onDone(AiResult result) {
+            answered = sent;
+            session.store().setWeeklyReport(result.text, day, shareKey);
+            if (finished()) {
+                show(CoachReport.parse(result.text));
+                reportText.append("\n\n" + writer);
+                coach.updateStatus();
+            }
+        }
+
+        @Override
+        public void onFailed(AiError error) {
+            if (finished()) {
+                showOwn(localReview() + "\n\n" + coach.getString(R.string.coach_unavailable));
+                coach.updateStatus();
+            }
+        }
+    }
+
+    /** @return false when the screen is gone and there is nothing to draw on */
+    private boolean finished() {
+        running = false;
+        handle = null;
+        if (coach.getView() == null) {
+            return false;
+        }
+        progress.setVisibility(View.GONE);
+        refresh.setEnabled(true);
+        return true;
     }
 
     private void show(CoachReport report) {

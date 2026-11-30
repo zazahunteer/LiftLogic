@@ -75,9 +75,53 @@ public class AiStateTest {
     }
 
     @Test
+    public void usageWithUnknownPriceOrUnknownTokens() {
+        AiState state = new AiState();
+        state.recordOwnUsage(new AiResult("x", 100, 50, false, "m"), null);
+        assertEquals(1, state.monthUnpricedRequests);
+        assertEquals(0, state.monthCostUsd, 0);
+        state.recordOwnUsage(new AiResult("x", null, null, false, "m"), null);
+        assertEquals(1, state.monthUnreportedRequests);
+        assertEquals(150, state.monthInputTokens + state.monthOutputTokens);
+    }
+
+    @Test
+    public void pricesOnlyWhereKnownOrTyped() {
+        AiState state = new AiState();
+        state.provider = AiProviderType.OPENAI;
+        state.model = "gpt-something";
+        assertNull(ModelPricing.priceFor(state));
+        state.priceInPerMillion = 1.5;
+        state.priceOutPerMillion = 6;
+        assertTrue(ModelPricing.priceFor(state).userEntered);
+        assertEquals(1.5e-6 * 1000 + 6e-6 * 100, ModelPricing.priceFor(state).cost(1000, 100), 1e-12);
+        assertEquals(4, ModelPricing.knownPrice(AiProviderType.ANTHROPIC, "claude-opus-5-5").inputPerMillion, 0);
+        assertNull(ModelPricing.knownPrice(AiProviderType.ANTHROPIC, "claude-unknown"));
+    }
+
+    @Test
     public void usersGetSeparateScopes() {
         assertNotEquals(UserScope.of("user-a"), UserScope.of("user-b"));
         assertEquals(UserScope.of("user-a"), UserScope.of("user-a"));
         assertFalse(UserScope.of("user-a").contains("user-a"));
+    }
+
+    @Test
+    public void openRouterPkceChallengeMatchesTheStandardExample() throws Exception {
+        // RFC 7636, appendix B.
+        assertEquals("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+                OpenRouterAuth.challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"));
+    }
+
+    @Test
+    public void adapterDetails() {
+        assertTrue(AnthropicProvider.supportsEffort("claude-opus-5-5"));
+        assertTrue(AnthropicProvider.supportsEffort("claude-sonnet-4-6"));
+        assertFalse(AnthropicProvider.supportsEffort("claude-haiku-4-5"));
+        assertTrue(OpenAiCompatibleProvider.openAiChatModel("gpt-5"));
+        assertFalse(OpenAiCompatibleProvider.openAiChatModel("gpt-4o-realtime-preview"));
+        assertFalse(OpenAiCompatibleProvider.openAiChatModel("text-embedding-3-small"));
+        assertTrue(OpenAiCompatibleProvider.reasoningModel("o4-mini"));
+        assertFalse(OpenAiCompatibleProvider.reasoningModel("gpt-4.1"));
     }
 }

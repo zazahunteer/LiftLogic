@@ -12,6 +12,7 @@ import java.time.ZoneId;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
 import java.util.Random;
@@ -29,6 +30,11 @@ public class CoachRouterTest {
     static final class FakePoster implements Poster {
         final List<Runnable> delayed = new ArrayList<>();
         final List<Long> delays = new ArrayList<>();
+
+        @Override
+        public void post(Runnable task) {
+            task.run();
+        }
 
         @Override
         public void postDelayed(Runnable task, long delayMillis) {
@@ -87,6 +93,11 @@ public class CoachRouterTest {
         }
 
         @Override
+        public AiProviderType type() {
+            return type;
+        }
+
+        @Override
         public Call stream(String model, AiRequest request, Listener listener) {
             requests.add(request);
             Consumer<Listener> step = script.poll();
@@ -95,6 +106,11 @@ public class CoachRouterTest {
             }
             step.accept(listener);
             return () -> cancelled++;
+        }
+
+        @Override
+        public void listModels(ModelsCallback callback) {
+            callback.onModels(Collections.singletonList("m"));
         }
     }
 

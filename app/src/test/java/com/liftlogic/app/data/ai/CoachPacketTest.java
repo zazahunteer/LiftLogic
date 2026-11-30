@@ -46,6 +46,10 @@ public class CoachPacketTest {
     private static final ZoneId ZONE = ZoneId.of("Europe/Berlin");
     private static final LocalDate TODAY = LocalDate.of(2026, 11, 29);
     private static final String QUESTION = "How has my bench press changed?";
+    /** Values that exist only in Health Connect data or in the user's private notes. */
+    private static final String[] NEVER_SENT = {
+            "shealth", "Samsung", "312.4", "5.2", "55.5", "61.3", "83.7", "cronometer", "2345", "sharp left shoulder",
+            "my private note", "pinky on the ring", "hc:", "rec-", "w2026"};
 
     private CoachContext.Data data;
     private Map<Long, DayLog> days;
@@ -171,6 +175,39 @@ public class CoachPacketTest {
             assertFalse(word, packet.text().toLowerCase().contains(word.toLowerCase()));
         }
         assertTrue(packet.keptOnDevice.contains(SharePolicy.DeviceCategory.WATCH_SLEEP));
+    }
+
+    @Test
+    public void healthConnectDataNotesAndSymptomsNeverReachTheSerializedRequest() throws Exception {
+        addEverythingOnThePhone();
+        Set<SharePolicy.Category> everything = EnumSet.allOf(SharePolicy.Category.class);
+        CoachPacket.Result review = CoachPacket.build(data, QuestionTopics.weeklyReview(), CoachPacket.Mode.REVIEW,
+                null, everything, false);
+        CoachPacket.Result sleepQuestion = chat("I slept badly, how is my weight and food?", everything);
+        List<String> bodies = new ArrayList<>();
+        for (CoachPacket.Result packet : Arrays.asList(review, sleepQuestion)) {
+            AiRequest request = packet == review ? CoachPrompts.weeklyReport(packet.text(), Locale.US)
+                    : CoachPrompts.chat(packet.text(), new ArrayList<ChatMessage>(), "I slept badly", false, false);
+            bodies.add(new AnthropicProvider("key", null, () -> true).streamSpec("claude-opus-5-5", request).body);
+            bodies.add(new OpenAiCompatibleProvider(AiProviderType.OPENAI, "key", AiProviderType.OPENAI.defaultBaseUrl,
+                    null, () -> true).streamSpec("gpt-5", request).body);
+            bodies.add(new GeminiProvider("key", null, () -> true).streamSpec("gemini-3-flash", request).body);
+        }
+        for (String body : bodies) {
+            for (String secret : NEVER_SENT) {
+                assertFalse(secret + " leaked", body.contains(secret));
+            }
+        }
+        // What is approved and first-party arrives, with its rule and coverage.
+        JSONObject json = review.json;
+        assertEquals(0.6, json.getJSONObject("bodyWeight").getDouble("changeKg"), 1e-9);
+        assertEquals(3, json.getJSONObject("bodyWeight").getJSONObject("later").getInt("measuredDays"));
+        assertEquals(2, json.getJSONObject("checkIn").getInt("energy"));
+        assertTrue(json.getBoolean("safetyGuidanceActive"));
+        assertFalse("imported food source: no food block", json.has("food"));
+        assertTrue(review.keptOnDevice.containsAll(EnumSet.of(SharePolicy.DeviceCategory.WATCH_SLEEP,
+                SharePolicy.DeviceCategory.RESTING_METRICS, SharePolicy.DeviceCategory.IMPORTED_FOOD,
+                SharePolicy.DeviceCategory.SCALE_READINGS, SharePolicy.DeviceCategory.READINESS_SCORE)));
     }
 
     /** One switch opens one kind of data and no other. */
@@ -311,6 +348,38 @@ public class CoachPacketTest {
         }
         // Without the boundary the same history would have been sent.
         assertEquals(3, CoachPrompts.chat("{}", history, QUESTION, false, false, 0).turns.size());
+    }
+
+    @Test
+    public void providerBodyFollowsConsentAtSendTimeAfterPreviewAndWithdrawal() throws Exception {
+        addEverythingOnThePhone();
+        AiState state = new AiState();
+        state.mode = AiState.Mode.OWN;
+        state.provider = AiProviderType.OPENAI;
+        state.model = "fixture";
+        state.status = AiState.Status.CONNECTED;
+        String recipient = state.activeRecipient();
+        state.decide(recipient, EnumSet.of(SharePolicy.Category.TRAINING), 1_000);
+        CoachRouterTest.FakeProvider transport = new CoachRouterTest.FakeProvider(AiProviderType.OPENAI)
+                .answers("Fixture response", 1, 1).answers("Fixture response", 1, 1);
+        CoachRouter router = new CoachRouter(state, () -> {}, transport, null, new CoachRouterTest.FakePoster(),
+                () -> 4_000L, ZONE, new Random(1));
+        CoachRouter.Requests build = (to, reduced) -> CoachPrompts.chat(chat(QUESTION, state.allowed(to)).text(),
+                new ArrayList<>(), QUESTION, false, reduced, state.sharingSince(to));
+        build.build(recipient, false);
+        assertTrue(transport.requests.isEmpty());
+        router.send(build, new CoachRouterTest.Recorder());
+        state.withdraw(recipient, 3_000);
+        router.send(build, new CoachRouterTest.Recorder());
+        assertEquals(2, transport.requests.size());
+        OpenAiCompatibleProvider adapter = new OpenAiCompatibleProvider(AiProviderType.OPENAI, "fixture",
+                "https://example.invalid", new CoachRouterTest.FakePoster(), () -> true);
+        for (int i = 0; i < transport.requests.size(); i++) {
+            JSONObject body = new JSONObject(adapter.streamSpec("fixture", transport.requests.get(i)).body);
+            String outgoing = body.getJSONArray("messages").getJSONObject(1).getString("content");
+            assertEquals(i == 0, outgoing.contains("LiftLogic completed sets"));
+            for (String privateValue : NEVER_SENT) assertFalse(privateValue, outgoing.contains(privateValue));
+        }
     }
 
     @Test

@@ -175,6 +175,15 @@
             android:paddingEnd="@dimen/space_s"
             android:visibility="gone">
 
+            <TextView
+                android:id="@+id/coachProblemText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:accessibilityLiveRegion="polite"
+                android:textAppearance="@style/Text.Secondary"
+                android:textColor="@color/warning" />
+
             <Button
                 android:id="@+id/coachProblemAction"
                 style="@style/Button.Ghost"

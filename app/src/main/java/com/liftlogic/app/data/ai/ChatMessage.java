@@ -74,6 +74,10 @@ public class ChatMessage {
         return text;
     }
 
+    public void setText(String text) {
+        this.text = text;
+    }
+
     public Status getStatus() {
         return status;
     }

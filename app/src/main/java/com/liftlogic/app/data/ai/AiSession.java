@@ -3,6 +3,8 @@ package com.liftlogic.app.data.ai;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
+import android.os.Handler;
+import android.os.Looper;
 
 import com.liftlogic.app.core.body.Measurement;
 import com.liftlogic.app.core.model.Workout;
@@ -15,6 +17,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 
@@ -33,7 +36,9 @@ public final class AiSession {
     private final String uid;
     private final AiStateStore store;
     private final AiState state;
+    private final CredentialStore credentials;
     private final ChatStore chat;
+    private final Poster poster;
     private final BooleanSupplier online;
     private final BuiltInAiProvider builtIn;
     /** Built contexts by question topics; dropped when the user's data changes. */
@@ -52,7 +57,25 @@ public final class AiSession {
         String scope = UserScope.of(uid);
         store = new AiStateStore(this.context, scope);
         state = store.load();
+        credentials = new CredentialStore(this.context, scope);
         chat = new ChatStore(new File(this.context.getFilesDir(), "ai/" + scope));
+        Handler handler = new Handler(Looper.getMainLooper());
+        poster = new Poster() {
+            @Override
+            public void post(Runnable task) {
+                handler.post(task);
+            }
+
+            @Override
+            public void postDelayed(Runnable task, long delayMillis) {
+                handler.postDelayed(task, delayMillis);
+            }
+
+            @Override
+            public void cancel(Runnable task) {
+                handler.removeCallbacks(task);
+            }
+        };
         online = () -> isOnline(this.context);
         BuiltInModel.refresh(this.context);
         builtIn = new BuiltInAiProvider(this.context, online);
@@ -83,12 +106,52 @@ public final class AiSession {
         return store;
     }
 
+    public CredentialStore credentials() {
+        return credentials;
+    }
+
     public ChatStore chat() {
         return chat;
     }
 
+    public Poster poster() {
+        return poster;
+    }
+
     public boolean online() {
         return online.getAsBoolean();
+    }
+
+    /** An adapter for the given provider and key, or null when the address is not allowed. */
+    public AiProvider provider(AiProviderType type, String apiKey, String baseUrl) {
+        switch (type) {
+            case ANTHROPIC:
+                return new AnthropicProvider(apiKey, poster, online);
+            case GEMINI:
+                return new GeminiProvider(apiKey, poster, online);
+            case OPENAI:
+            case OPENROUTER:
+                return new OpenAiCompatibleProvider(type, apiKey, type.defaultBaseUrl, poster, online);
+            case CUSTOM:
+                return EndpointPolicy.validate(baseUrl) != null ? null
+                        : new OpenAiCompatibleProvider(type, apiKey, baseUrl, poster, online);
+            default:
+                return builtIn;
+        }
+    }
+
+    /** The user's chosen provider with its saved key, or null when something is missing. */
+    public AiProvider ownProvider() {
+        if (state.provider == null) {
+            return null;
+        }
+        String key = credentials.load(state.provider);
+        return key == null ? null : provider(state.provider, key, state.baseUrl);
+    }
+
+    public CoachRouter router() {
+        return new CoachRouter(state, this::save, state.mode == AiState.Mode.OWN ? ownProvider() : null, builtIn,
+                poster, System::currentTimeMillis, ZoneId.systemDefault(), new Random());
     }
 
     /** The app's data of this user, read only. */

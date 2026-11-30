@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -64,6 +65,17 @@ public class CoachFragment extends Fragment {
         return blocked == CoachRouter.Reason.NOT_CONNECTED;
     }
 
+    /** Who answers now, or why nobody does. */
+    String whoAnswers() {
+        return offline ? getString(R.string.coach_status_offline)
+                : blocked != null ? getString(CoachTexts.status(blocked))
+                : getString(R.string.coach_status_ready, session.router().activeLabel());
+    }
+
+    void openSettings() {
+        startActivity(new Intent(requireContext(), MyAiActivity.class));
+    }
+
     void message(String text) {
         if (getActivity() instanceof BaseActivity) {
             ((BaseActivity) getActivity()).showMessage(text);
@@ -84,6 +96,7 @@ public class CoachFragment extends Fragment {
         sharing = new CoachSharing(this, session);
         review = new CoachReview(this, session, view);
         chat = new CoachChat(this, session, view);
+        view.findViewById(R.id.coachProblemAction).setOnClickListener(button -> openSettings());
         view.findViewById(R.id.whatIsSent).setOnClickListener(button -> sharing.showDetails(button));
         review.update(LocalDate.now().toEpochDay());
         chat.load();
@@ -152,7 +165,9 @@ public class CoachFragment extends Fragment {
         }
         BaseActivity activity = getActivity() instanceof BaseActivity ? (BaseActivity) getActivity() : null;
         offline = activity != null && !activity.isOnline();
+        blocked = session.router().unavailableReason();
         view.findViewById(R.id.coachProblem).setVisibility(canAnswer() || notSetUp() ? View.GONE : View.VISIBLE);
+        ((TextView) view.findViewById(R.id.coachProblemText)).setText(whoAnswers());
         view.findViewById(R.id.coachProblemAction).setVisibility(offline ? View.GONE : View.VISIBLE);
         // Without an AI a question has nobody to go to: Set up in the card is the next step.
         view.findViewById(R.id.inputBar).setVisibility(notSetUp() ? View.GONE : View.VISIBLE);

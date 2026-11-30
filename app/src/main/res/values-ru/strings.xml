@@ -51,6 +51,7 @@
     <string name="setup_priority">Какие мышцы растить в первую очередь (до 3)</string>
     <string name="error_max_priority">Выберите не больше 3 мышц</string>
     <string name="error_no_days">Выберите хотя бы один день</string>
+    <string name="error_number_range">Введите число от %1$s до %2$s</string>
     <string name="tab_today">Сегодня</string>
     <string name="tab_plan">План</string>
     <string name="tab_progress">Прогресс</string>
@@ -225,6 +226,7 @@
     <string name="workout_deleted">Тренировка удалена</string>
     <string name="coach_week_label">Ваша неделя</string>
     <string name="coach_week">%1$s · %2$s · %3$s</string>
+    <string name="coach_unavailable">AI сейчас недоступен. Эти цифры посчитал телефон.</string>
     <string name="review_balanced">На этой неделе всем мышцам хватило подходов.</string>
     <string name="review_below">На этой неделе мало подходов: %1$s.</string>
     <string name="review_stuck">Давно нет прогресса: %1$s.</string>
@@ -262,8 +264,10 @@
     <string name="leaderboard_empty">На этой неделе результатов пока нет.</string>
     <string name="login_title">С возвращением</string>
     <string name="no_value">–</string>
+    <string name="change">Изменить</string>
     <string name="selected">Выбрано</string>
     <string name="percent_value">%1$d%%</string>
+    <string name="number_empty_hint">Оставьте пустым, если не знаете или не хотите указывать.</string>
     <string name="resume_workout">Продолжить тренировку</string>
     <string name="discard_workout">Удалить</string>
     <string name="target_range">%1$d–%2$d повт.</string>

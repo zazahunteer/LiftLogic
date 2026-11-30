@@ -12,6 +12,7 @@
     <dimen name="screen_margin">16dp</dimen>
     <dimen name="section_gap">28dp</dimen>
     <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_padding_compact">14dp</dimen>
 
     <!-- Corners: soft on cards, tighter on filters and selected controls -->
     <dimen name="radius_l">20dp</dimen>

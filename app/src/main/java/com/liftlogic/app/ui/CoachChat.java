@@ -4,13 +4,16 @@ import android.view.View;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.ai.AiError;
 import com.liftlogic.app.data.ai.AiRequest;
+import com.liftlogic.app.data.ai.AiResult;
 import com.liftlogic.app.data.ai.AiSession;
 import com.liftlogic.app.data.ai.ChatMessage;
 import com.liftlogic.app.data.ai.CoachContext;
 import com.liftlogic.app.data.ai.CoachPacket;
 import com.liftlogic.app.data.ai.CoachPrompts;
 import com.liftlogic.app.data.ai.CoachRouter;
+import com.liftlogic.app.data.ai.EvidenceCheck;
 import com.liftlogic.app.data.ai.QuestionTopics;
 
 import java.util.ArrayList;
@@ -32,6 +35,8 @@ final class CoachChat {
     private boolean running;
     private ChatMessage currentQuestion;
     private ChatMessage currentAnswer;
+    /** The failure a notice already explained; the same failure is not shown twice. */
+    private String attemptProblem;
     private SentData answered;
 
     CoachChat(CoachFragment coach, AiSession session, View root) {
@@ -135,8 +140,23 @@ final class CoachChat {
         question.setRetryDetail(null);
         question.setStatus(ChatMessage.Status.UNANSWERED);
         rows.refresh(question);
+        attemptProblem = null;
+        List<ChatMessage> history = new ArrayList<>(messages.subList(0, messages.indexOf(question)));
+        CoachContext.Data data = session.data();
+        SentData sent = new SentData();
+        // Built for the recipient of each attempt, with only what it may receive and only
+        // the conversation since its current sharing choice.
+        CoachRouter.Requests requests = (recipient, reduced) -> {
+            AiRequest request = request(data, question.getText(), history, recipient, reduced, sent);
+            coach.sharing().capture(sent, sent.packet, recipient);
+            return request;
+        };
         input.setBusy(true);
         running = true;
+        CoachRouter.Handle started = session.router().send(requests, new Answer(question, sent));
+        // The router may finish at once (for example a known invalid key, with no request sent);
+        // then the run is already over and must not look busy.
+        handle = running ? started : null;
         if (!running && currentQuestion == null) {
             rows.refresh(question);
         }
@@ -159,6 +179,100 @@ final class CoachChat {
         int first = messages.indexOf(question) + 1;
         while (first < messages.size() && messages.get(first).getRole() == ChatMessage.Role.NOTICE) {
             remove(messages.get(first));
+        }
+    }
+
+    /** Writes the answer into the chat while it arrives. */
+    private final class Answer implements CoachRouter.Listener {
+        private final ChatMessage question;
+        private final SentData sent;
+
+        Answer(ChatMessage question, SentData sent) {
+            this.question = question;
+            this.sent = sent;
+        }
+
+        @Override
+        public void onAttempt(String providerLabel, String model, boolean fallback) {
+            currentAnswer = new ChatMessage(nextId++, ChatMessage.Role.ASSISTANT, "",
+                    ChatMessage.Status.STREAMING, providerLabel, model, fallback, System.currentTimeMillis());
+            add(currentAnswer);
+        }
+
+        @Override
+        public void onDelta(String text) {
+            if (currentAnswer != null) {
+                currentAnswer.setText(currentAnswer.getText() + text);
+                rows.refresh(currentAnswer);
+                coach.scrollDown(false);
+            }
+        }
+
+        @Override
+        public void onAttemptFailed(AiError error, String partial) {
+            closeAnswer(ChatMessage.Status.INTERRUPTED);
+        }
+
+        @Override
+        public void onNotice(CoachRouter.Reason reason, boolean switched, AiError cause) {
+            String text = CoachTexts.notice(coach.requireContext(), reason, switched, cause);
+            if (switched) {
+                addNotice(text);
+            } else {
+                attemptProblem = text;
+            }
+        }
+
+        @Override
+        public void onRetrying(long delayMillis) {
+            coach.message(coach.getString(R.string.notice_retrying, (int) Math.max(1, (delayMillis + 999) / 1000)));
+        }
+
+        @Override
+        public void onContextReduced() {
+            addNotice(coach.getString(R.string.notice_context_reduced));
+        }
+
+        @Override
+        public void onDone(AiResult result) {
+            question.setStatus(ChatMessage.Status.COMPLETE);
+            answered = sent;
+            if (currentAnswer != null) {
+                showChecked(result, sent.packet);
+            }
+            finishRun();
+        }
+
+        @Override
+        public void onFailed(AiError error) {
+            question.setStatus(ChatMessage.Status.UNANSWERED);
+            rows.refresh(question);
+            question.setRetryDetail(attemptProblem == null ? CoachTexts.failure(coach.requireContext(), error)
+                    : attemptProblem);
+            finishRun();
+        }
+    }
+
+    /**
+     * The provider's final text is the answer; the streamed pieces were only the preview.
+     * It is checked against the packet of this request: unknown evidence ids are removed.
+     */
+    private void showChecked(AiResult result, CoachPacket.Result packet) {
+        ChatMessage.Status status = result.truncated ? ChatMessage.Status.TRUNCATED : ChatMessage.Status.COMPLETE;
+        if (packet == null) {
+            currentAnswer.setText(result.text);
+            closeAnswer(status);
+            return;
+        }
+        EvidenceCheck.Result checked = EvidenceCheck.check(result.text, packet.evidence);
+        currentAnswer.setText(checked.text);
+        closeAnswer(status);
+        if (!checked.unknownIds.isEmpty()) {
+            addNotice(coach.getString(R.string.bx_answer_unverified_ids));
+        }
+        if (!checked.unsupportedNumbers.isEmpty()) {
+            addNotice(coach.getString(R.string.bx_answer_unverified_numbers,
+                    String.join(", ", checked.unsupportedNumbers)));
         }
     }
 
@@ -204,6 +318,10 @@ final class CoachChat {
             input.setBusy(false);
             coach.updateStatus();
         }
+    }
+
+    private void addNotice(String text) {
+        add(ChatMessage.notice(nextId++, text, System.currentTimeMillis()));
     }
 
     private void add(ChatMessage message) {
