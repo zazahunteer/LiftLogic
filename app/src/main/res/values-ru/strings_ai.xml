@@ -24,6 +24,8 @@
     <string name="ai_key_delete_confirm">Удалить сохранённый ключ %1$s? Чтобы снова пользоваться сервисом, его придётся ввести ещё раз.</string>
     <string name="ai_key_empty">Сначала вставьте ключ.</string>
     <string name="ai_openrouter_signin">Войти через OpenRouter</string>
+    <string name="ai_openrouter_code_title">Вставьте код</string>
+    <string name="ai_openrouter_done">Вход выполнен. Ключ OpenRouter сохранён.</string>
     <string name="ai_endpoint_label">Адрес сервиса (для опытных)</string>
     <string name="ai_endpoint_save">Сохранить адрес</string>
     <string name="ai_model_label">Модель</string>

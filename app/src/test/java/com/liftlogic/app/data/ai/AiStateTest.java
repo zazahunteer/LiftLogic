@@ -107,6 +107,13 @@ public class AiStateTest {
     }
 
     @Test
+    public void openRouterPkceChallengeMatchesTheStandardExample() throws Exception {
+        // RFC 7636, appendix B.
+        assertEquals("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+                OpenRouterAuth.challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"));
+    }
+
+    @Test
     public void adapterDetails() {
         assertTrue(AnthropicProvider.supportsEffort("claude-opus-5-5"));
         assertTrue(AnthropicProvider.supportsEffort("claude-sonnet-4-6"));

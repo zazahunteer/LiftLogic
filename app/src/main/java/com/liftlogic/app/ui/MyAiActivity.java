@@ -38,6 +38,8 @@ public class MyAiActivity extends BaseActivity {
     private AiSession session;
     private AiState state;
     private AiProvider.Call testCall;
+    private final OpenRouterSignIn openRouter = new OpenRouterSignIn(this,
+            key -> storeKey(AiProviderType.OPENROUTER, key));
     private MyAiBudgetPanel budget;
 
     private ViewGroup modeRows;
@@ -74,6 +76,9 @@ public class MyAiActivity extends BaseActivity {
         }
         state = session.state();
         budget = new MyAiBudgetPanel(this, session, this::render);
+        if (savedInstanceState != null && savedInstanceState.getString(STATE_VERIFIER) != null) {
+            openRouter.restore(savedInstanceState.getString(STATE_VERIFIER));
+        }
         setContentView(R.layout.activity_my_ai);
         setUpToolbar(R.string.coach_settings, true);
         SystemBars.padBottom(findViewById(R.id.scroll));
@@ -101,6 +106,7 @@ public class MyAiActivity extends BaseActivity {
 
         findViewById(R.id.saveKey).setOnClickListener(button -> saveKey());
         deleteKey.setOnClickListener(button -> confirmDeleteKey());
+        openRouterSignIn.setOnClickListener(button -> openRouter.start());
         saveEndpoint.setOnClickListener(button -> saveEndpoint());
         testButton.setOnClickListener(button -> confirmTest());
         findViewById(R.id.useBuiltIn).setOnClickListener(button -> setMode(AiState.Mode.BUILT_IN));
@@ -111,6 +117,7 @@ public class MyAiActivity extends BaseActivity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
+        outState.putString(STATE_VERIFIER, openRouter.verifier());
     }
 
     @Override
