@@ -9,6 +9,7 @@ import com.liftlogic.app.core.model.MovementPattern;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.core.strength.StrengthConfig;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -52,7 +53,7 @@ public class PlanGenerator {
     private int limitSeconds;
 
     public PlanGenerator() {
-        this(false);
+        this(StrengthConfig.LIVE);
     }
 
     PlanGenerator(boolean focusDays) {
