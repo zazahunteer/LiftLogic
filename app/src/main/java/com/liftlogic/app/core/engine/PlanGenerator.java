@@ -346,6 +346,7 @@ public class PlanGenerator {
                 planned.setRepsMax(line.reps[1]);
                 planned.setRestSeconds(rules.ownRest() ? 0 : line.rest);
                 if (focusDays) {
+                    planned.setRir(PlanRules.reserve(line));
                     planned.setRole(line.role == null ? null : line.role.name());
                 }
                 exercises.add(planned);
