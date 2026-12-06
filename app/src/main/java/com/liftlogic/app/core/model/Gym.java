@@ -149,4 +149,8 @@ public class Gym {
     public List<PlateStack> getPlates() {
         return plates;
     }
+
+    public void setPlates(List<PlateStack> plates) {
+        this.plates = plates == null ? new ArrayList<PlateStack>() : plates;
+    }
 }
