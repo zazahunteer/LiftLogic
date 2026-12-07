@@ -9,6 +9,7 @@ import com.liftlogic.app.core.model.RangedExercise;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.core.readiness.TrainingAdvice;
+import com.liftlogic.app.core.strength.StrengthContext;
 
 import java.util.List;
 
@@ -42,8 +43,16 @@ public class ProgressionEngine {
 
     private final ProgressionStrategy weighted = new DoubleProgression();
     private final ProgressionStrategy unweighted = new RepsProgression();
+    /** What the strength model needs to know, or null to plan by the rules of double progression only. */
+    private final StrengthContext strength;
 
     public ProgressionEngine() {
+        this(null);
+    }
+
+    /** With a context a lift of up to 12 reps is planned from its estimated max. */
+    public ProgressionEngine(StrengthContext strength) {
+        this.strength = strength;
     }
 
     /**

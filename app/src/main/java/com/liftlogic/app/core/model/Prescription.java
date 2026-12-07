@@ -27,7 +27,11 @@ public class Prescription {
         /** The easy week at the end of a block. */
         PLANNED_EASY_WEEK,
         /** The user's own locked program: exactly what the plan says, nothing is changed. */
-        AS_WRITTEN
+        AS_WRITTEN,
+        /** The first workout after more than three weeks without this lift. */
+        AFTER_BREAK,
+        /** The same target, but the first set goes on until one rep is left: nobody answered lately. */
+        OPEN_SET
     }
 
     private final String exerciseId;

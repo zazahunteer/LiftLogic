@@ -4,6 +4,8 @@ import com.liftlogic.app.core.model.Equipment;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.core.strength.StrengthConfig;
+import com.liftlogic.app.core.strength.StrengthPlanner;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -26,6 +28,7 @@ final class PlanRules {
     private static final int TOO_HARD = 1000;
     private static final int USED_THIS_WEEK = 300;
     private static final int GOAL_FIT = 200;
+    private static final int LIGHT_RESERVE = 4;
 
     private final UserProfile profile;
     private final UserProfile.Goal goal;
@@ -118,6 +121,15 @@ final class PlanRules {
     /** A few good heavy sets are enough for strength; the volume day has the rest. */
     int sets(PlannedExercise.Role role) {
         return role == PlannedExercise.Role.VOLUME_PRIORITY && experience != UserProfile.Experience.BEGINNER ? 4 : 3;
+    }
+
+    /** Reps in reserve for the big lifts, or -1: small exercises are not asked about. */
+    static int reserve(PlanLine line) {
+        if (line.role != null) {
+            return line.role == PlannedExercise.Role.LIGHT_PRACTICE ? LIGHT_RESERVE : StrengthConfig.DEFAULT_RIR;
+        }
+        return line.base && StrengthPlanner.handles(line.exercise) && line.reps[1] <= line.exercise.getMaxReps()
+                ? StrengthConfig.DEFAULT_RIR : -1;
     }
 
     /** True when the user has chosen a rest for the whole program. The plan then writes none of its own. */

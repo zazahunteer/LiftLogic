@@ -5,11 +5,13 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 
 import com.liftlogic.app.core.TestData;
+import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.Prescription;
+import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
 import org.junit.Test;
@@ -58,6 +60,27 @@ public class RepRangeHistoryTest {
     }
 
     @Test
+    public void bothDaysGrowOverEightWeeks() {
+        PlanFollower user = new PlanFollower(new UserProfile(), gym);
+        user.history.add(TestData.workout(100, BENCH_ID, 100, 4, 2, 3));
+        user.history.add(TestData.workout(102, BENCH_ID, 75, 9, 2, 3));
+        DayPlan heavyDay = new DayPlan("Heavy", Collections.singletonList(line(3, 5)));
+        DayPlan volumeDay = new DayPlan("Volume", Collections.singletonList(line(8, 10)));
+        double heavy = 100;
+        double volume = 75;
+        for (int week = 0; week < 8; week++) {
+            double nextHeavy = user.train(heavyDay, PlanFollower.Effort.NOT_RECORDED).topWeight(BENCH_ID);
+            double nextVolume = user.train(volumeDay, PlanFollower.Effort.NOT_RECORDED).topWeight(BENCH_ID);
+            assertTrue("heavy day " + nextHeavy, nextHeavy >= heavy && nextHeavy <= heavy + 2.5);
+            assertTrue("volume day " + nextVolume, nextVolume >= volume && nextVolume <= volume + 2.5);
+            heavy = nextHeavy;
+            volume = nextVolume;
+        }
+        assertTrue("heavy day stayed at " + heavy, heavy > 100);
+        assertTrue("volume day stayed at " + volume, volume > 75);
+    }
+
+    @Test
     public void aNewRangeStartsWithACautiousEstimate() {
         Prescription volume = next(line(8, 10), plain(100, 4));
         assertEquals(Prescription.Reason.ESTIMATED_START, volume.getReason());
@@ -68,6 +91,18 @@ public class RepRangeHistoryTest {
         Prescription heavy = next(line(3, 5), plain(75, 9));
         assertEquals(Prescription.Reason.ESTIMATED_START, heavy.getReason());
         assertTrue("got " + heavy.getWeight(), heavy.getWeight() > 75 && heavy.getWeight() <= 87.5);
+    }
+
+    @Test
+    public void afterTheEstimateTheNewRangeHasItsOwnHistory() {
+        PlanFollower user = new PlanFollower(new UserProfile(), gym);
+        user.history.add(TestData.workout(100, BENCH_ID, 100, 4, 2, 3));
+        DayPlan day = new DayPlan("Volume", Collections.singletonList(line(8, 10)));
+        double start = user.train(day, PlanFollower.Effort.NOT_RECORDED).topWeight(BENCH_ID);
+        Prescription second = next(line(8, 10), user.history);
+        assertEquals(Prescription.Reason.ADD_REPS, second.getReason());
+        assertEquals(start, second.getWeight(), 0);
+        assertEquals(9, second.getReps());
     }
 
     @Test
