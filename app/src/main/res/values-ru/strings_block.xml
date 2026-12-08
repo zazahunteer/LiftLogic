@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="block_title">Тренировочный блок</string>
+    <string name="block_what">Блок — это несколько недель роста и в конце одна запланированная лёгкая неделя: вес на 10% меньше и на один подход меньше в каждом упражнении. Тело восстанавливается до того, как рост остановится, а новый блок начинается с ваших полных весов.</string>
+    <string name="block_locked">План меняете только вы, поэтому лёгкой недели нет.</string>
+    <string name="block_length">Длина блока</string>
+    <string name="block_off">Выключен</string>
+    <string name="block_off_detail">Без запланированных лёгких недель. Упражнение всё равно получит более лёгкую тренировку, если перестанет расти.</string>
+    <plurals name="block_weeks">
+        <item quantity="one">%d неделя</item>
+        <item quantity="few">%d недели</item>
+        <item quantity="many">%d недель</item>
+        <item quantity="other">%d недели</item>
+    </plurals>
+    <plurals name="block_weeks_detail">
+        <item quantity="one">%d неделя роста, затем лёгкая неделя.</item>
+        <item quantity="few">%d недели роста, затем лёгкая неделя.</item>
+        <item quantity="many">%d недель роста, затем лёгкая неделя.</item>
+        <item quantity="other">%d недели роста, затем лёгкая неделя.</item>
+    </plurals>
+    <string name="block_suggested">Подходит вашему опыту.</string>
+    <string name="block_week">Неделя %1$d</string>
+    <string name="block_week_of">Неделя %1$d из %2$d</string>
+    <string name="block_easy">Лёгкая неделя</string>
+    <string name="block_easy_now">Лёгкая неделя блока</string>
+    <string name="block_now">Сейчас</string>
+    <string name="block_start_new">Начать новый блок с этой недели</string>
+    <string name="block_easy_this_week">Сделать эту неделю лёгкой</string>
     <string name="reason_easy_week">Запланированная лёгкая неделя в конце блока: вес на 10% меньше и на один подход меньше. Сейчас вы восстанавливаетесь, а новый блок начнётся с полных весов. Эта неделя не считается откатом.</string>
     <string name="why_easy_week">Запланированная лёгкая неделя блока</string>
 </resources>

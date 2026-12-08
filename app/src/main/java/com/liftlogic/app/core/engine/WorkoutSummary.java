@@ -161,16 +161,28 @@ public final class WorkoutSummary {
     }
 
     private void lookAhead(Workout done, List<Workout> finished, UserProfile profile, Gym gym) {
+        ProgressionEngine engine = new ProgressionEngine();
+        TrainingBlock block = TrainingBlock.of(profile, nextTurn(done, profile));
         for (String id : done.exerciseIds()) {
             Exercise exercise = ExerciseCatalog.byId(id);
             PlannedExercise planned = plannedLine(done, profile, id);
             if (exercise == null || planned == null) {
                 continue;
             }
+            Prescription target = engine.prescribe(exercise, planned, false, finished, gym,
+                    block == null ? null : block.advice());
+            next.add(new Next(exercise, target, TargetBasis.of(exercise, target, finished)));
         }
         // A heavier weight is the news, then more reps. The order of the workout stays inside each group.
         next.sort(Comparator.comparingInt(item -> item.target.getReason() == Prescription.Reason.INCREASE_WEIGHT ? 0
                 : item.grows() ? 1 : 2));
+    }
+
+    /** About when this day of the plan comes again, not in a pause. It may fall into the easy week of a block. */
+    private static long nextTurn(Workout done, UserProfile profile) {
+        int perWeek = Math.max(1, profile.getTrainingDays().size());
+        long turn = done.getEpochDay() + Math.max(1, Math.round(7.0 * profile.getPlan().size() / perWeek));
+        return PauseCalendar.of(profile.getPauses()).nextFree(turn);
     }
 
     /** The line of the plan as it is now, or null: an exercise outside the plan has no next time. */

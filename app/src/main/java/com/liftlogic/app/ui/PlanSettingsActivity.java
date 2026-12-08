@@ -205,7 +205,10 @@ public final class PlanSettingsActivity extends ProfilePage {
         Rows.add(lists, 0, getString(R.string.ux_exercise_exclusions), null,
                 String.valueOf(profile.getExcludedExercises().size()),
                 () -> startActivity(ChosenExercisesActivity.never(this)));
+        String block = TrainingBlockActivity.now(this, profile);
         LinearLayout last = Rows.nextGroup(content);
+        Rows.add(last, 0, getString(R.string.block_title), block == null ? getString(R.string.block_off) : block, null,
+                () -> startActivity(new Intent(this, TrainingBlockActivity.class)));
         Rows.add(last, 0, getString(R.string.plan_history), getString(R.string.plan_history_summary), null,
                 () -> startActivity(PlanHistoryActivity.intent(this)));
         if (profile.hasPlan() && !profile.planLocked()) {

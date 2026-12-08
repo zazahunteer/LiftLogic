@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Training blocks with a planned easy week -->
 <resources>
+    <string name="block_title">Training block</string>
+    <string name="block_what">A block is a few weeks of progress and then one planned easy week: 10% less weight and one set fewer in every exercise. The body recovers before the progress stops, and the next block starts from your full weights.</string>
+    <string name="block_locked">Only you change your plan, so there is no easy week.</string>
+    <string name="block_length">Block length</string>
+    <string name="block_off">Off</string>
+    <string name="block_off_detail">No planned easy weeks. An exercise still gets an easier workout when it stops growing.</string>
+    <plurals name="block_weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <plurals name="block_weeks_detail">
+        <item quantity="one">%d week of progress, then an easy week.</item>
+        <item quantity="other">%d weeks of progress, then an easy week.</item>
+    </plurals>
+    <string name="block_suggested">Suggested for your experience.</string>
+    <string name="block_week">Week %1$d</string>
+    <string name="block_week_of">Week %1$d of %2$d</string>
+    <string name="block_easy">Easy week</string>
+    <string name="block_easy_now">Easy week of the block</string>
+    <string name="block_now">Now</string>
+    <string name="block_start_new">Start a new block this week</string>
+    <string name="block_easy_this_week">Make this week the easy one</string>
     <string name="reason_easy_week">The planned easy week at the end of your block: 10% less weight and one set fewer. You recover now, so the next block starts from your full weights. This week does not count as a step back.</string>
     <string name="why_easy_week">Planned easy week of your block</string>
 </resources>

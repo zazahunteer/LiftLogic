@@ -3,6 +3,7 @@ package com.liftlogic.app.core.engine;
 import com.liftlogic.app.core.TestData;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.core.model.Prescription;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
@@ -94,5 +95,39 @@ public class WorkoutSummaryTest {
         assertEquals(105, records.get(0).getWeight(), 0);
         session(114, 0, "squat", 140, 5);
         assertEquals("a later workout does not take the record away", 1, summary(done).records.size());
+    }
+
+    @Test
+    public void nextTimeTellsWhatGrowsFirst() {
+        session(100, 0, "squat", 100, 8, 8, 8);
+        Workout done = all.get(0);
+        add(done, "db_curl", 12, 9, 9, 9);
+        WorkoutSummary summary = summary(done);
+        assertEquals(2, summary.next.size());
+        assertEquals("squat", summary.next.get(0).exercise.getId());
+        assertEquals(Prescription.Reason.INCREASE_WEIGHT, summary.next.get(0).target.getReason());
+        assertTrue(summary.next.get(0).target.getWeight() > 100);
+        assertTrue(summary.next.get(1).grows());
+    }
+
+    @Test
+    public void noNextTimeForAnOldWorkoutALockedPlanOrAnExerciseOutsideThePlan() {
+        Workout old = session(100, 0, "squat", 100, 8, 8, 8);
+        Workout done = session(107, 0, "squat", 102.5, 6, 6, 6);
+        add(done, "leg_press", 100, 10);
+        assertTrue(summary(old).next.isEmpty());
+        assertEquals(1, summary(done).next.size());
+        profile.setPlanMode("CUSTOM_LOCKED");
+        assertTrue(summary(done).next.isEmpty());
+    }
+
+    @Test
+    public void theNextTargetIsTheOneTheNextWorkoutGets() {
+        Workout done = session(100, 0, "squat", 100, 8, 8, 8);
+        Prescription shown = summary(done).next.get(0).target;
+        Prescription real = new SessionBuilder().build(profile.getPlan().get(0), TestData.fullGym(), profile, all, null)
+                .get(0).target;
+        assertEquals(real.getWeight(), shown.getWeight(), 0);
+        assertEquals(real.getReps(), shown.getReps());
     }
 }

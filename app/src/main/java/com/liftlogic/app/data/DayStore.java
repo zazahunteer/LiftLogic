@@ -1,5 +1,6 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.engine.TrainingBlock;
 import com.liftlogic.app.core.nutrition.NutritionDay;
 import com.liftlogic.app.core.readiness.TrainingAdvice;
 import com.liftlogic.app.core.readiness.TrainingAdvisor;
@@ -76,7 +77,8 @@ public final class DayStore {
      * lighter day the user agreed to. The easy week already has everything a lighter day would change.
      */
     public TrainingAdvice adviceToday() {
-        return confirmedAdvice();
+        TrainingBlock block = TrainingBlock.of(data.getProfile(), LocalDate.now().toEpochDay());
+        return block != null && block.isEasyWeek() ? block.advice() : confirmedAdvice();
     }
 
     /**

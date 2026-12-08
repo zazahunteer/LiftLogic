@@ -2,6 +2,10 @@ package com.liftlogic.app.core.model;
 
 /** The choice to train in blocks. Saved inside the profile, null there means no blocks. */
 public class BlockPlan {
+    /** How many weeks a block has, the easy one at its end included. */
+    private int weeks;
+    /** The first day of the first block. The next blocks follow it without a gap. */
+    private long startEpochDay;
     /** {@link #LIFT_GOAL}, or null for the usual blocks with an easy week. */
     private String kind;
     /** The lift of the goal. */
@@ -34,5 +38,23 @@ public class BlockPlan {
     }
 
     public BlockPlan(int weeks, long startEpochDay) {
+        this.weeks = weeks;
+        this.startEpochDay = startEpochDay;
+    }
+
+    public int getWeeks() {
+        return weeks;
+    }
+
+    public void setWeeks(int weeks) {
+        this.weeks = weeks;
+    }
+
+    public long getStartEpochDay() {
+        return startEpochDay;
+    }
+
+    public void setStartEpochDay(long startEpochDay) {
+        this.startEpochDay = startEpochDay;
     }
 }

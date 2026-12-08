@@ -5,7 +5,10 @@
 
     <string name="pause_title">Pause</string>
     <string name="pause_until_day">Until %1$s</string>
-
+    <plurals name="pause_first_workout">
+        <item quantity="one">First workout in %d day. Take less weight if it feels heavy.</item>
+        <item quantity="other">First workout in %d days. Take less weight if it feels heavy.</item>
+    </plurals>
 
     <string name="body_no_sets">No sets for this muscle in this time.</string>
 </resources>

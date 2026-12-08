@@ -102,6 +102,10 @@ public class UserProfile {
         return block;
     }
 
+    public void setBlock(BlockPlan block) {
+        this.block = block;
+    }
+
     public Integer getDefaultRestSeconds() {
         return defaultRestSeconds;
     }
