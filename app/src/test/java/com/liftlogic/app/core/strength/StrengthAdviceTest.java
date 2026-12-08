@@ -66,4 +66,15 @@ public class StrengthAdviceTest {
         state.p11 = 0.002 * 0.002;
         return state;
     }
+
+    @Test
+    public void aFarGoalGetsADateWithAnEvenChance() {
+        StrengthState now = state(147);
+        assertTrue(GoalForecast.of(now, 0.002, 170, 12).chance < 0.2);
+        int weeks = GoalForecast.weeksToEvenChance(now, 0.002, 155);
+        assertTrue("weeks " + weeks, weeks > 12 && weeks < 40);
+        assertEquals(0.5, GoalForecast.of(now, 0.002, 155, weeks).chance, 0.05);
+        assertEquals("already there", 0, GoalForecast.weeksToEvenChance(now, 0.002, 140));
+        assertEquals("too far to name a date", -1, GoalForecast.weeksToEvenChance(now, 0.002, 250));
+    }
 }

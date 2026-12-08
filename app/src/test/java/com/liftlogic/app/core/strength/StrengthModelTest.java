@@ -118,6 +118,16 @@ public class StrengthModelTest {
     }
 
     @Test
+    public void theForecastIsARangeAndFartherGoalsAreLessLikely() {
+        StrengthState s = StrengthEstimator.start(146, 0.02, 0.002, 0);
+        GoalForecast near = GoalForecast.of(s, 0.002, 150, 5);
+        GoalForecast far = GoalForecast.of(s, 0.002, 170, 22);
+        assertTrue(near.low < near.expected && near.expected < near.high);
+        assertTrue(near.chance > far.chance);
+        assertTrue(far.chance >= 0 && near.chance <= 1);
+    }
+
+    @Test
     public void randomHistoriesNeverBreakTheRules() {
         Random random = new Random(1);
         for (int person = 0; person < 1000; person++) {
