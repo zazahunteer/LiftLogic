@@ -7,8 +7,13 @@ import com.liftlogic.app.core.model.Prescription;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.core.strength.LiftTimeline;
+import com.liftlogic.app.core.strength.StrengthContext;
 
+import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -26,6 +31,26 @@ final class EngineComparison {
         this.gym = gym;
         this.zone = zone;
         this.experience = experience;
+    }
+
+    /** One line a workout: the date, what the old one asked, what the new one asks, what was done, the estimate. */
+    List<String> rows(List<Workout> history) {
+        List<Workout> before = new ArrayList<>();
+        List<String> rows = new ArrayList<>();
+        for (Workout workout : ExerciseHistory.sessions(exercise, history)) {
+            long day = ProgressData.day(workout, zone);
+            StrengthContext context = StrengthContext.of(day, zone, experience);
+            PlannedExercise line = lineOf(workout);
+            Prescription old = new ProgressionEngine().prescribe(exercise, line, false, before, gym, null);
+            Prescription now = new ProgressionEngine(context).prescribe(exercise, line, false, before, gym, null);
+            before.add(workout);
+            LiftTimeline after = LiftTimeline.of(exercise, before, context);
+            String estimate = after.isEmpty() ? "-" : String.format(Locale.US, "%.0f +-%.0f", after.today().max(),
+                    after.today().max() * after.today().uncertainty());
+            rows.add(String.format(Locale.US, "%s | %d-%d | %s | %s | %s | %s", LocalDate.ofEpochDay(day),
+                    line.getRepsMin(), line.getRepsMax(), text(old), text(now), done(workout), estimate));
+        }
+        return rows;
     }
 
     /** The rep range that was asked for that day, or a range around the reps that were done. */

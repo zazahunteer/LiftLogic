@@ -41,6 +41,11 @@ public final class MuscleStrength {
             }
             LiftTimeline line = LiftTimeline.of(exercise, finished, context);
             lines.add(line);
+            if (StrengthTrend.of(line) != StrengthTrend.NOT_ENOUGH_DATA) {
+                growth += line.last().state.weeklyGrowth();
+                doubt += line.last().state.growthDoubt();
+                judged++;
+            }
         }
         return new MuscleStrength(judged == 0 ? StrengthTrend.NOT_ENOUGH_DATA : StrengthTrend.judge(growth / judged,
                 doubt / judged, change(lines, StrengthConfig.STANDSTILL_DAYS)), lines);
@@ -58,6 +63,11 @@ public final class MuscleStrength {
     private static Double change(List<LiftTimeline> lines, int days) {
         double sum = 0;
         int count = 0;
+        for (LiftTimeline line : lines) {
+            Double change = line.isEmpty() ? null : line.change(days);
+            sum += change == null ? 0 : change;
+            count += change == null ? 0 : 1;
+        }
         return count == 0 ? null : sum / count;
     }
 }

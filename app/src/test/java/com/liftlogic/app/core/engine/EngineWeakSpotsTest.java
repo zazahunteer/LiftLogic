@@ -59,6 +59,12 @@ public class EngineWeakSpotsTest {
         return Arrays.asList(line, line, line);
     }
 
+    private PeopleSimulation oldEngine(double plate) {
+        return new PeopleSimulation((history, line, gym, day, hoursShort) ->
+                engine.prescribe(PeopleSimulation.BENCH, line, false, history, gym, null),
+                gymWithSmallestPlate(plate), threeHeavyDays(), 0, 2, 4);
+    }
+
     @Test
     public void everyBenchDayOfAFocusPlanIsHeavy() {
         int sets = 0;
@@ -85,6 +91,18 @@ public class EngineWeakSpotsTest {
             most = Math.max(most, chest);
         }
         assertTrue("most chest sets in a day " + most, most >= 12);
+    }
+
+    @Test
+    public void manySetsFailForPeopleWhoGrowSlowly() {
+        for (double plate : new double[]{1.25, 2.5}) {
+            for (double growth : new double[]{0.002, 0.005}) {
+                PeopleSimulation.Result result = oldEngine(plate).run(growth);
+                System.out.printf("old engine, step %.1f, growth %.1f%%: %s%n", plate * 2, growth * 100, result);
+                assertTrue(result.toString(), result.failedShare() > 0.07);
+                assertTrue("a growing person is told to deload", result.deloads > 0.01 * result.workouts);
+            }
+        }
     }
 
     /** Somebody who never fails and grows faster than any plate: only the plates decide the speed. */

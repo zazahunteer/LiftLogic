@@ -10,8 +10,13 @@ public class BlockPlan {
     private String kind;
     /** The lift of the goal. */
     private String exerciseId;
+    /** The goal in kilograms. */
+    private double goalKg;
+    /** The day of the goal, 0 without a date. */
+    private long goalEpochDay;
     /** Two or three days of this lift a week. */
     private int timesAWeek;
+    private boolean shortOnTime;
 
     /** Twelve weeks towards a weight in one lift. Older versions take no block of this length and show none. */
     public static final String LIFT_GOAL = "LIFT_GOAL";
@@ -29,8 +34,44 @@ public class BlockPlan {
         return kind;
     }
 
+    public void setKind(String kind) {
+        this.kind = kind;
+    }
+
+    public String getExerciseId() {
+        return exerciseId;
+    }
+
+    public void setExerciseId(String exerciseId) {
+        this.exerciseId = exerciseId;
+    }
+
+    public double getGoalKg() {
+        return goalKg;
+    }
+
+    public void setGoalKg(double goalKg) {
+        this.goalKg = goalKg;
+    }
+
+    public long getGoalEpochDay() {
+        return goalEpochDay;
+    }
+
+    public void setGoalEpochDay(long goalEpochDay) {
+        this.goalEpochDay = goalEpochDay;
+    }
+
     public int getTimesAWeek() {
         return timesAWeek;
+    }
+
+    public boolean isShortOnTime() {
+        return shortOnTime;
+    }
+
+    public void setShortOnTime(boolean shortOnTime) {
+        this.shortOnTime = shortOnTime;
     }
 
     /** Empty constructor, Firestore needs it to build the object. */

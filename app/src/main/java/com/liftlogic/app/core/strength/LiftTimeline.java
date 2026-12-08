@@ -55,13 +55,41 @@ public final class LiftTimeline {
     /** @param history finished workouts in any order */
     public static LiftTimeline of(Exercise exercise, List<Workout> history, StrengthContext context) {
         LiftTimeline line = new LiftTimeline(exercise, history, context);
+        boolean oldAnswers = oldAnswersAreReal(history);
+        StrengthState state = null;
         for (Workout workout : line.sessions) {
             SetEntry set = firstHardSet(workout, line.exerciseId);
             if (set == null || set.getReps() > StrengthConfig.MAX_REPS) {
                 continue;
             }
+            Integer said = answer(set, oldAnswers);
+            state = line.observe(state, workout, set, said == null ? line.openSetAnswer(workout, set) : said);
         }
         return line;
+    }
+
+    private StrengthState observe(StrengthState before, Workout workout, SetEntry set, Integer rir) {
+        long day = context.dayOf(workout);
+        boolean failed = failed(workout, set, rir);
+        double form = context.formOn(day);
+        int planned = Math.max(plannedReserve(workout), expectedReserve(before, set, form, day));
+        double left = failed ? 0.5 : rir == null ? planned
+                : rir + (rir > 0 ? StrengthConfig.REPS_IN_RESERVE_BIAS : 0);
+        double result = RepCurve.max(set.getWeight(), set.getReps() + left, k) / form;
+        StrengthState state = before == null
+                ? start(result, rir == null && !failed, day)
+                : StrengthEstimator.observe(before, set.getWeight(), set.getReps(), rir, planned, failed, form, k, day);
+        points.add(new Point(day, workout, set, result, state));
+        return state;
+    }
+
+    private StrengthState start(double result, boolean guessed, long day) {
+        StrengthState state = StrengthEstimator.start(result, guessed ? StrengthConfig.START_DOUBT_NO_ANSWER
+                : StrengthConfig.START_DOUBT, context.usualGrowth(), day);
+        if (context.usualGrowth() >= StrengthConfig.GROWTH_BEGINNER) {
+            state.p11 = StrengthConfig.GROWTH_DOUBT_BEGINNER * StrengthConfig.GROWTH_DOUBT_BEGINNER;
+        }
+        return state;
     }
 
     /** The first work set with the heaviest weight: later sets are tired, lighter ones say less. */
@@ -151,6 +179,21 @@ public final class LiftTimeline {
         return heaviest != null ? heaviest : new SetGoal(target.getWeight(), target.getRepsMin(), target.getRir());
     }
 
+    /**
+     * How much the estimate changed in the last days, as a share: 0.03 is 3 percent.
+     *
+     * @return null when the lift was not trained both before and during this time
+     */
+    public Double change(int days) {
+        long from = context.today() - days;
+        StrengthState before = null;
+        for (Point point : points) {
+            before = point.day <= from ? point.state : before;
+        }
+        return before == null || last().day <= from ? null
+                : Math.exp(last().state.level - StrengthEstimator.predict(before, from).level) - 1;
+    }
+
     public boolean isEmpty() {
         return points.isEmpty();
     }
@@ -163,19 +206,43 @@ public final class LiftTimeline {
         return points.isEmpty() ? null : points.get(points.size() - 1);
     }
 
+    /** What is expected today, before the form of the day. Null without any usable workout. */
+    public StrengthState today() {
+        if (points.isEmpty()) {
+            return null;
+        }
+        StrengthState state = StrengthEstimator.predict(last().state, context.today());
+        state.level += Math.log(share);
+        return state;
+    }
+
     /** The bench press as a careful guess for the paused one. */
     public LiftTimeline asPaused() {
         share = StrengthConfig.PAUSED_SHARE;
         return this;
     }
 
+    long day() {
+        return context.today();
+    }
+
     double curve() {
         return k;
+    }
+
+    /** Days since this lift was done the last time, in any rep range. */
+    long daysSinceLast() {
+        return sessions.isEmpty() ? 0 : context.today() - context.dayOf(sessions.get(sessions.size() - 1));
     }
 
     /** The heaviest weight of the last weeks, or of the last workout when these weeks are empty. */
     double bestLately() {
         double best = 0;
+        for (Workout workout : sessions) {
+            if (context.today() - context.dayOf(workout) <= StrengthConfig.CAP_DAYS) {
+                best = Math.max(best, workout.progressWeight(exerciseId));
+            }
+        }
         return best > 0 || sessions.isEmpty() ? best
                 : sessions.get(sessions.size() - 1).progressWeight(exerciseId);
     }
@@ -184,6 +251,9 @@ public final class LiftTimeline {
     double provenFor(int reps) {
         double best = 0;
         for (Workout workout : sessions) {
+            if (context.today() - context.dayOf(workout) > StrengthConfig.CAP_DAYS) {
+                continue;
+            }
             for (SetEntry set : workout.progressSets(exerciseId)) {
                 best = set.getReps() >= reps ? Math.max(best, set.getWeight()) : best;
             }

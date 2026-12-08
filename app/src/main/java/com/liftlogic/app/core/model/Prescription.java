@@ -28,10 +28,15 @@ public class Prescription {
         PLANNED_EASY_WEEK,
         /** The user's own locked program: exactly what the plan says, nothing is changed. */
         AS_WRITTEN,
+        // New names only at the end: an older version of the app reads them as AS_WRITTEN.
+        /** From the estimated max of this lift. */
+        BY_ESTIMATE,
         /** The first workout after more than three weeks without this lift. */
         AFTER_BREAK,
         /** The same target, but the first set goes on until one rep is left: nobody answered lately. */
-        OPEN_SET
+        OPEN_SET,
+        /** One day of the twelve weeks of a bench goal. */
+        BLOCK_WEEK
     }
 
     private final String exerciseId;
@@ -117,6 +122,15 @@ public class Prescription {
 
     public List<SetGoal> getGoals() {
         return goals;
+    }
+
+    /**
+     * The target of one set.
+     *
+     * @param number the place of the set among the planned ones, from 0. Extra sets repeat the last target.
+     */
+    public SetGoal goalOf(int number) {
+        return goals.isEmpty() ? new SetGoal(weight, reps, rir) : goals.get(Math.min(number, goals.size() - 1));
     }
 
     public String getRole() {
