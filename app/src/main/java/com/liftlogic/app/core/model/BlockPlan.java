@@ -66,6 +66,10 @@ public class BlockPlan {
         return timesAWeek;
     }
 
+    public void setTimesAWeek(int timesAWeek) {
+        this.timesAWeek = timesAWeek;
+    }
+
     public boolean isShortOnTime() {
         return shortOnTime;
     }

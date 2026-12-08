@@ -70,6 +70,7 @@ public class PlanGenerator {
             return new ArrayList<>();
         }
         placeWantedLifts();
+        placeHelpers();
         placeBase();
         fillPlaces();
         addSets();
@@ -137,6 +138,16 @@ public class PlanGenerator {
                         && !profile.isExcluded(ExerciseCatalog.PAUSED_BENCH);
                 Exercise shown = paused ? ExerciseCatalog.byId(ExerciseCatalog.PAUSED_BENCH) : lift;
                 place(item.getValue(), new PlanLine(shown, rules, item.getKey()));
+            }
+        }
+    }
+
+    private void placeHelpers() {
+        for (MuscleGroup muscle : BenchHelpers.muscles(profile)) {
+            PlanDay day = BenchHelpers.day(days, muscle);
+            Exercise exercise = BenchHelpers.exercise(possible, muscle);
+            if (day != null && exercise != null) {
+                place(day, exercise, false);
             }
         }
     }
