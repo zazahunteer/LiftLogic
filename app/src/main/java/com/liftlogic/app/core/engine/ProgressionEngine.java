@@ -218,6 +218,24 @@ public class ProgressionEngine {
         return stuck;
     }
 
+    /** True when the exercise improves in at least one of its rep ranges. Both answers are false with too few workouts. */
+    public boolean isGrowing(Exercise exercise, List<Workout> history) {
+        StrengthTrend trend = strengthTrend(exercise, history);
+        if (trend != null) {
+            return trend == StrengthTrend.GROWING;
+        }
+        List<Workout> rest = ExerciseHistory.sessions(exercise, history);
+        while (!rest.isEmpty()) {
+            List<Workout> group = ExerciseHistory.sameRangeAsLast(exercise, rest);
+            List<Workout> full = ExerciseHistory.withoutLightDays(exercise.getId(), group);
+            if (trend(exercise.getId(), full) == PlateauDetector.Trend.PROGRESSING) {
+                return true;
+            }
+            rest.removeAll(group);
+        }
+        return false;
+    }
+
     /** The same question for sessions that are already in one rep range, oldest first. */
     public boolean isStuck(String exerciseId, List<Workout> sessions) {
         PlateauDetector.Trend trend = trend(exerciseId, sessions);

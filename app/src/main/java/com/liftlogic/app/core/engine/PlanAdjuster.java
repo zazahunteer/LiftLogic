@@ -5,6 +5,7 @@ import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.core.model.UserProfile;
 
 import java.util.EnumMap;
 import java.util.List;
@@ -43,6 +44,11 @@ public final class PlanAdjuster {
         return done;
     }
 
+    /** The sets every muscle gets in one week of the plan. Every muscle is in the result. */
+    public static Map<MuscleGroup, Double> weeklySets(UserProfile profile) {
+        return weeklySets(profile.getPlan(), profile.getTrainingDays().size());
+    }
+
     static Map<MuscleGroup, Double> weeklySets(List<DayPlan> plan, int trainingDays) {
         Map<MuscleGroup, Double> result = new EnumMap<>(MuscleGroup.class);
         // With 4 training days and a plan of 3 days, every day comes a little more than once a week.
@@ -55,6 +61,15 @@ public final class PlanAdjuster {
             result.put(muscle, sets * turns);
         }
         return result;
+    }
+
+    /** @param step 1 to add a set, -1 to take one away */
+    public static boolean canChange(List<DayPlan> plan, MuscleGroup muscle, int step) {
+        return canChange(plan, muscle, step, Integer.MAX_VALUE);
+    }
+
+    public static boolean canChange(List<DayPlan> plan, MuscleGroup muscle, int step, int mostADay) {
+        return lineToChange(plan, muscle, step, mostADay) != null;
     }
 
     /** The sets of a muscle on one day of the plan. */

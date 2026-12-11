@@ -100,6 +100,14 @@ public class TrainingBlockTest {
     }
 
     @Test
+    public void theReviewDoesNotAskForMoreInAnEasyWeek() {
+        Workout light = TestData.workout(START + 36, "squat", 90, 8, 4, 2);
+        List<Workout> history = Arrays.asList(light);
+        assertEquals(PeriodReview.Kind.EASY_WEEK,
+                PeriodReview.of(history, profile, START + 32, START + 38).suggestion.kind);
+    }
+
+    @Test
     public void theSummaryShowsTheEasyTargetWhenTheNextWorkoutFallsIntoTheEasyWeek() {
         Workout done = TestData.workout(START + 30, "squat", 100, 8, 2, 3);
         done.setPlanIndex(0);
