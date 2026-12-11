@@ -2,10 +2,14 @@ package com.liftlogic.app.core.engine;
 
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
+import com.liftlogic.app.core.model.Gym;
+import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.Prescription;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
@@ -15,6 +19,13 @@ import java.util.Random;
  * is given from outside, and the people follow the same rep curve the formulas were made from.
  */
 final class PeopleSimulation {
+
+    /** Decides one line of the plan for one day. */
+    interface Coach {
+        /** @param hoursShort how much shorter than usual the night was, as the watch says */
+        Prescription next(List<Workout> history, PlannedExercise line, Gym gym, long day, double hoursShort);
+    }
+
     /** What happened to all the people together. */
     static final class Result {
         int sets;
@@ -76,10 +87,57 @@ final class PeopleSimulation {
         }
     }
 
+    private final Coach coach;
+    private final Gym gym;
+    private final List<PlannedExercise> week;
+    private final int[] weekDays;
     /** False for people who never answer the question about the reps left. */
     boolean answers = true;
     int people = 400;
     int weeks = 24;
+
+    /** @param week the bench lines of one week, the first one is done on {@code weekDays[0]} */
+    PeopleSimulation(Coach coach, Gym gym, List<PlannedExercise> week, int... weekDays) {
+        this.coach = coach;
+        this.gym = gym;
+        this.week = week;
+        this.weekDays = weekDays;
+    }
+
+    Result run(double weeklyGrowth) {
+        Result result = new Result();
+        for (int seed = 0; seed < people; seed++) {
+            train(new Person(seed), weeklyGrowth, result);
+        }
+        return result;
+    }
+
+    private void train(Person person, double growth, Result result) {
+        List<Workout> history = new ArrayList<>();
+        // The week before: five reps with two left, the way most people find their weight.
+        double known = BENCH.roundDown(person.startMax / (1 + 6 / person.k), gym);
+        history.add(workout(FIRST_DAY - 4, null));
+        for (int i = 0; i < 3; i++) {
+            history.get(0).getSets().add(set(known, 5, 2, history.get(0), i));
+        }
+        double top = 0;
+        for (int w = 0; w < weeks; w++) {
+            top = 0;
+            for (int d = 0; d < week.size(); d++) {
+                long day = FIRST_DAY + w * 7L + weekDays[d];
+                double hoursShort = person.random.nextInt(4) == 0 ? 1 + person.random.nextDouble() * 3 : 0;
+                double today = person.maxOn(day, growth) * (1 + person.random.nextGaussian() * DAY_FORM)
+                        * (1 - SLEEP_PER_HOUR * hoursShort);
+                Prescription target = coach.next(history, week.get(d), gym, day, hoursShort);
+                history.add(doWorkout(person, today, day, target, result));
+                result.workouts++;
+                result.deloads += target.getReason() == Prescription.Reason.DELOAD ? 1 : 0;
+                top = Math.max(top, target.getWeight());
+            }
+            result.firstTop += w == 0 ? top / people : 0;
+        }
+        result.lastTop += top / people;
+    }
 
     private Workout doWorkout(Person person, double today, long day, Prescription target, Result result) {
         Workout workout = workout(day, target);

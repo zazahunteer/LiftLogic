@@ -1,6 +1,7 @@
 package com.liftlogic.app.core.engine;
 
 import com.liftlogic.app.core.model.Exercise;
+import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.OneRepMax;
 import com.liftlogic.app.core.model.PlannedExercise;
@@ -9,7 +10,11 @@ import com.liftlogic.app.core.model.RangedExercise;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.core.readiness.TrainingAdvice;
+import com.liftlogic.app.core.strength.BenchBlock;
+import com.liftlogic.app.core.strength.LiftTimeline;
 import com.liftlogic.app.core.strength.StrengthContext;
+import com.liftlogic.app.core.strength.StrengthPlanner;
+import com.liftlogic.app.core.strength.StrengthTrend;
 
 import java.util.List;
 
@@ -121,7 +126,10 @@ public class ProgressionEngine {
             result = new Prescription(id, weight, ranged.getMinReps(), planned.getSets(),
                     Prescription.Reason.AS_WRITTEN);
         } else {
-            result = prescribe(ranged, history, gym, planned.getSets(), advice);
+            result = fromEstimate(ranged, planned, history, gym, advice);
+            if (result == null) {
+                result = prescribe(ranged, history, gym, planned.getSets(), advice);
+            }
             if (result.getReason() == Prescription.Reason.FIRST_TIME && planned.getWeight() > 0) {
                 result = new Prescription(id, planned.getWeight(), result.getReps(), result.getSets(),
                         Prescription.Reason.FIRST_TIME);
@@ -129,6 +137,34 @@ public class ProgressionEngine {
         }
         return ranged(result, ranged).withPlan(planned.ownRange() ? planned.getRepsMax() : 0,
                 planned.getRir(), planned.getRestSeconds()).withRole(planned.getRole());
+    }
+
+    /** The target of the strength model, or null when this line keeps the older rules. */
+    private Prescription fromEstimate(Exercise ranged, PlannedExercise planned, List<Workout> history, Gym gym,
+                                      TrainingAdvice advice) {
+        if (strength == null || !StrengthPlanner.handles(ranged)) {
+            return null;
+        }
+        LiftTimeline line = LiftTimeline.of(ranged, history, strength);
+        BenchBlock block = strength.block();
+        PlannedExercise.Role role = planned.roleValue();
+        if (block != null && block.covers(ranged, role)) {
+            return StrengthPlanner.next(ranged, role, block, line, gym, advice, strength);
+        }
+        if (line.isEmpty() && ExerciseCatalog.PAUSED_BENCH.equals(ranged.getId())) {
+            // The first paused workout starts from the usual bench press. After it the lift has its own numbers.
+            line = LiftTimeline.of(ExerciseCatalog.byId(ExerciseCatalog.BENCH), history, strength).asPaused();
+        }
+        return StrengthPlanner.next(ranged, planned.getSets(), planned.getRir(), line, gym, advice, strength);
+    }
+
+    /** What the strength model says about the growth of a lift, or null when it has nothing to judge. */
+    private StrengthTrend strengthTrend(Exercise exercise, List<Workout> history) {
+        if (strength == null || !exercise.isWeighted()) {
+            return null;
+        }
+        LiftTimeline line = LiftTimeline.of(exercise, history, strength);
+        return line.isEmpty() ? null : StrengthTrend.of(line);
     }
 
     private static Prescription ranged(Prescription target, Exercise exercise) {
@@ -163,6 +199,10 @@ public class ProgressionEngine {
      * apart, and progress in one of them is progress.
      */
     public boolean isStuck(Exercise exercise, List<Workout> history) {
+        StrengthTrend trend = strengthTrend(exercise, history);
+        if (trend != null) {
+            return trend.isStuck();
+        }
         String id = exercise.getId();
         List<Workout> rest = ExerciseHistory.sessions(exercise, history);
         boolean stuck = false;
@@ -176,6 +216,24 @@ public class ProgressionEngine {
             rest.removeAll(group);
         }
         return stuck;
+    }
+
+    /** True when the exercise improves in at least one of its rep ranges. Both answers are false with too few workouts. */
+    public boolean isGrowing(Exercise exercise, List<Workout> history) {
+        StrengthTrend trend = strengthTrend(exercise, history);
+        if (trend != null) {
+            return trend == StrengthTrend.GROWING;
+        }
+        List<Workout> rest = ExerciseHistory.sessions(exercise, history);
+        while (!rest.isEmpty()) {
+            List<Workout> group = ExerciseHistory.sameRangeAsLast(exercise, rest);
+            List<Workout> full = ExerciseHistory.withoutLightDays(exercise.getId(), group);
+            if (trend(exercise.getId(), full) == PlateauDetector.Trend.PROGRESSING) {
+                return true;
+            }
+            rest.removeAll(group);
+        }
+        return false;
     }
 
     /** The same question for sessions that are already in one rep range, oldest first. */

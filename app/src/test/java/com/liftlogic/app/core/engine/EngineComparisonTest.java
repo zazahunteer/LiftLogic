@@ -1,9 +1,18 @@
 package com.liftlogic.app.core.engine;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import com.liftlogic.app.core.model.ExerciseCatalog;
+import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.SetEntry;
+import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
+import org.junit.Test;
+
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,5 +40,14 @@ public class EngineComparisonTest {
             result.add(workout);
         }
         return result;
+    }
+
+    @Test
+    public void theJournalSideBySide() {
+        List<String> rows = new EngineComparison(ExerciseCatalog.byId("bench_press"), Gym.conventional(null, false),
+                ZoneOffset.UTC, UserProfile.Experience.INTERMEDIATE).rows(journal());
+        rows.forEach(System.out::println);
+        assertEquals(5, rows.size());
+        assertTrue(rows.get(4), rows.get(4).endsWith("| 147 +-7"));
     }
 }

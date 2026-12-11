@@ -5,7 +5,12 @@
 
     <string name="pause_title">Пауза</string>
     <string name="pause_until_day">По %1$s</string>
-
+    <plurals name="pause_first_workout">
+        <item quantity="one">Первая тренировка за %d день. Возьмите меньше, если покажется тяжело.</item>
+        <item quantity="few">Первая тренировка за %d дня. Возьмите меньше, если покажется тяжело.</item>
+        <item quantity="many">Первая тренировка за %d дней. Возьмите меньше, если покажется тяжело.</item>
+        <item quantity="other">Первая тренировка за %d дня. Возьмите меньше, если покажется тяжело.</item>
+    </plurals>
 
     <string name="body_no_sets">За это время подходов на эту мышцу нет.</string>
 </resources>

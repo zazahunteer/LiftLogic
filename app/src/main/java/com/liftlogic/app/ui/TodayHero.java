@@ -10,10 +10,12 @@ import androidx.annotation.Nullable;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.Comeback;
 import com.liftlogic.app.core.engine.NextWorkout;
 import com.liftlogic.app.core.engine.ProgressData;
 import com.liftlogic.app.core.engine.RestClock;
 import com.liftlogic.app.core.engine.SessionBuilder;
+import com.liftlogic.app.core.engine.SessionTime;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.engine.WorkoutCompletion;
 import com.liftlogic.app.core.model.DayPlan;
@@ -22,6 +24,7 @@ import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.Prefs;
 import com.liftlogic.app.data.RestStore;
 
 import java.time.LocalDate;
@@ -125,6 +128,14 @@ final class TodayHero {
                 data.finishedWorkouts(), data.days().adviceToday())) {
             exercises.add(item.exercise);
         }
+        int minutes = SessionTime.minutes(day, profile, new Prefs(today.requireContext()).getRestSeconds());
+        String block = TrainingBlockActivity.now(today.requireContext(), profile);
+        int away = Comeback.daysAway(data.getWorkouts(), LocalDate.now().toEpochDay(), ZoneId.systemDefault());
+        String size = count(R.plurals.ux_exercises, exercises.size())
+                + (minutes > 0 ? " · " + text(R.string.plan_minutes, minutes) : "")
+                + (block == null ? "" : "\n" + block)
+                + (away == 0 ? "" : "\n" + count(R.plurals.pause_first_workout, away));
+        meta.setText(size);
         PictureStrip.show(pictures, exercises);
         mainAction(R.string.start_workout, true, () -> openWorkout(place));
     }

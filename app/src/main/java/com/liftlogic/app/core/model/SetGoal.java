@@ -24,6 +24,10 @@ public class SetGoal {
         return weight;
     }
 
+    public void setWeight(double weight) {
+        this.weight = weight;
+    }
+
     public int getReps() {
         return reps;
     }

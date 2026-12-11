@@ -97,6 +97,47 @@ public final class PauseCalendar {
         return pausedDays(firstDay, firstDay + WEEK - 1) == WEEK;
     }
 
+    /**
+     * The first days of the weeks of the block that this day belongs to. A paused week is no week of the block,
+     * so the block waits. In a paused week the block is already at the week that comes next.
+     */
+    public long[] blockWeeks(long start, int weeks, long day) {
+        long week = start;
+        while (true) {
+            long[] block = new long[weeks];
+            for (int i = 0; i < weeks; i++) {
+                while (isPausedWeek(week)) {
+                    week += WEEK;
+                }
+                block[i] = week;
+                week += WEEK;
+            }
+            if (day < week) {
+                return block;
+            }
+        }
+    }
+
+    /** The first day of a block whose last week begins on this day. Paused weeks before it do not count. */
+    long startOfBlockEndingWith(long lastWeek, int weeks) {
+        long start = lastWeek;
+        for (int left = weeks - 1; left > 0; ) {
+            start -= WEEK;
+            left -= isPausedWeek(start) ? 0 : 1;
+        }
+        return start;
+    }
+
+    /** The number of the week from 1. In a paused week it is the next one. */
+    public static int weekOf(long[] block, long day) {
+        for (int i = 0; i < block.length; i++) {
+            if (day < block[i] + WEEK) {
+                return i + 1;
+            }
+        }
+        return block.length;
+    }
+
     /** A new list with this pause in it. Pauses that touch or overlap become one. */
     public static List<TrainingPause> with(Collection<TrainingPause> saved, long from, long to) {
         long first = from;
