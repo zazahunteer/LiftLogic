@@ -1,5 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="rev_title">Итог недели и блока</string>
+    <string name="rev_week">Последние 7 дней</string>
+    <string name="rev_block">Последние 4 недели</string>
+    <string name="rev_empty">За это время ещё нет завершённых тренировок. Итог появится после первой.</string>
+    <string name="rev_next_week">На следующую неделю</string>
+    <string name="rev_missed">Выполнено тренировок: %1$d из %2$d по плану. Сначала сделайте все: план пока менять не нужно.</string>
+    <plurals name="rev_add_sets">
+        <item quantity="one">%1$s: добавьте %2$d подход в неделю. Было %3$s, цель %4$d–%5$d.</item>
+        <item quantity="few">%1$s: добавьте %2$d подхода в неделю. Было %3$s, цель %4$d–%5$d.</item>
+        <item quantity="many">%1$s: добавьте %2$d подходов в неделю. Было %3$s, цель %4$d–%5$d.</item>
+        <item quantity="other">%1$s: добавьте %2$d подхода в неделю. Было %3$s, цель %4$d–%5$d.</item>
+    </plurals>
+    <plurals name="rev_remove_sets">
+        <item quantity="one">%1$s: уберите %2$d подход в неделю. Было %3$s, цель %4$d–%5$d.</item>
+        <item quantity="few">%1$s: уберите %2$d подхода в неделю. Было %3$s, цель %4$d–%5$d.</item>
+        <item quantity="many">%1$s: уберите %2$d подходов в неделю. Было %3$s, цель %4$d–%5$d.</item>
+        <item quantity="other">%1$s: уберите %2$d подхода в неделю. Было %3$s, цель %4$d–%5$d.</item>
+    </plurals>
+    <string name="rev_stands_still">%1$s: нет роста 5 тренировок подряд. Если лёгкая тренировка не поможет, замените на похожее упражнение.</string>
+    <string name="rev_keep_going">Всё идёт хорошо. Оставьте план как есть.</string>
+    <string name="rev_volume">Подходы в неделю по мышцам</string>
+    <string name="rev_growing">Растёт</string>
+    <string name="rev_standing">Стоит на месте</string>
+    <string name="rev_too_early">Чтобы понять, растёт ли упражнение, нужно 5 тренировок с ним.</string>
+    <string name="rev_add_exercise">%1$s: подходов в неделю %2$s, цель %3$d–%4$d, а в плане добавить их некуда. Добавьте упражнение в разделе «План».</string>
+    <string name="rev_volume_hint">Обведённая часть полосы — цель на неделю.</string>
+    <string name="rev_new_plan">Ваш план действует с %1$s. Потренируйтесь по нему неделю, потом приложение предложит следующее изменение.</string>
+    <string name="rev_do_planned">%1$s: подходов в неделю сделано %2$s, а в плане %3$s. Сначала делайте все подходы плана.</string>
+    <string name="rev_this_block">Этот блок</string>
+    <string name="rev_easy_week">Последние дни — это лёгкая неделя блока, поэтому меньше работы и должно быть. Следующий совет появится после полной недели.</string>
     <string name="pch_title">Что изменится</string>
     <string name="pch_show">Посмотреть</string>
     <string name="pch_from_ai">Предлагает AI-тренер. %1$s</string>

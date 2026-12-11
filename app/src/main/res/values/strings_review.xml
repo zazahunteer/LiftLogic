@@ -1,6 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The review of a week or a block -->
 <resources>
+    <string name="rev_title">Week and block review</string>
+    <string name="rev_week">Last 7 days</string>
+    <string name="rev_block">Last 4 weeks</string>
+    <string name="rev_empty">No finished workouts in this time yet. The review appears after the first one.</string>
+    <string name="rev_next_week">For the next week</string>
+    <string name="rev_missed">You did %1$d of %2$d planned workouts. Do all of them first: the plan needs no change yet.</string>
+    <plurals name="rev_add_sets">
+        <item quantity="one">%1$s: add %2$d set a week. It got %3$s, the goal is %4$d–%5$d.</item>
+        <item quantity="other">%1$s: add %2$d sets a week. It got %3$s, the goal is %4$d–%5$d.</item>
+    </plurals>
+    <plurals name="rev_remove_sets">
+        <item quantity="one">%1$s: take away %2$d set a week. It got %3$s, the goal is %4$d–%5$d.</item>
+        <item quantity="other">%1$s: take away %2$d sets a week. It got %3$s, the goal is %4$d–%5$d.</item>
+    </plurals>
+    <string name="rev_stands_still">%1$s has not grown for 5 workouts. If an easier workout does not help, replace it with a similar exercise.</string>
+    <string name="rev_keep_going">Everything is on track. Keep the plan as it is.</string>
+    <string name="rev_volume">Sets a week by muscle</string>
+    <string name="rev_growing">Growing</string>
+    <string name="rev_standing">Standing still</string>
+    <string name="rev_too_early">An exercise needs 5 workouts before the app can tell whether it grows.</string>
+    <string name="rev_add_exercise">%1$s: %2$s sets a week, the goal is %3$d–%4$d, and the plan has no room for more sets. Add an exercise for it in Plan.</string>
+    <string name="rev_volume_hint">The outlined part of a bar is the goal for a week.</string>
+    <string name="rev_new_plan">Your plan is from %1$s. Train with it for a week, then the app can suggest the next change.</string>
+    <string name="rev_do_planned">%1$s: %2$s sets a week were done, and the plan has %3$s. Do all the planned sets first.</string>
+    <string name="rev_this_block">This block</string>
+    <string name="rev_easy_week">The last days are from the easy week of your block, so less work is right. The next suggestion comes after a full week.</string>
     <string name="pch_title">What changes</string>
     <string name="pch_show">See the change</string>
     <string name="pch_from_ai">Suggested by the AI coach. %1$s</string>
