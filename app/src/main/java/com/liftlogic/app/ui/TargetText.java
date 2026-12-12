@@ -123,6 +123,16 @@ public final class TargetText {
         return plain && !details.isEmpty() ? details : why(context, exercise, target, basis);
     }
 
+    /** "Last time: 55 kg, 10 / 9 / 8", or null when there is nothing to compare with. */
+    static String lastTime(Context context, Exercise exercise, TargetBasis basis) {
+        if (basis == null) {
+            return null;
+        }
+        String reps = reps(basis, " / ");
+        return context.getString(R.string.last_time, exercise.isWeighted() && basis.weight > 0
+                ? context.getString(R.string.weight_then_reps, weight(context, basis.weight), reps) : reps);
+    }
+
     /** A replacement or a line of an own plan without a weight: "as written" would explain nothing. */
     private static boolean missesWeight(Exercise exercise, Prescription target) {
         return exercise.isWeighted() && target.getWeight() <= 0;

@@ -76,6 +76,11 @@ final class PlanDayList extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     /** The heading and the line under the name follow the numbers. The steppers draw themselves. */
     void numbersChanged() {
         notifyItemChanged(0, SAME_ROW);
+        RecyclerView.ViewHolder card = openCard;
+        if (card != null && open >= 0 && open < lines().size()) {
+            ((TextView) card.itemView.findViewById(R.id.choiceMeta)).setText(
+                    PlanWords.line(screen, screen.day(), lines().get(open)));
+        }
     }
 
     private RecyclerView.ViewHolder openCard;
@@ -212,7 +217,14 @@ final class PlanDayList extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         PlannedExercise line = lines().get(index);
         boolean isOpen = index == open;
         View head = view.findViewById(R.id.lineHead);
-        ((TextView) head.findViewById(R.id.choiceName)).setText(line.getExerciseId());
+        Exercise exercise = ExerciseCatalog.byId(line.getExerciseId());
+        String words = PlanWords.line(screen, screen.day(), line);
+        if (exercise != null) {
+            ExerciseRows.bind(head, exercise, words, null, R.drawable.ic_drag);
+        } else {
+            ((TextView) head.findViewById(R.id.choiceName)).setText(line.getExerciseId());
+            ((TextView) head.findViewById(R.id.choiceMeta)).setText(words);
+        }
         head.setOnClickListener(tapped -> show(isOpen ? -1 : index));
         ViewCompat.setStateDescription(head, screen.getString(isOpen ? R.string.gx_expanded : R.string.gx_collapsed));
         addMoves(head, line);

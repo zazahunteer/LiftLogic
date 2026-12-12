@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.SlotReplacement;
+import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.model.Equipment;
 
 import java.util.ArrayList;
@@ -49,7 +50,14 @@ final class OpenExercise {
 
     /** "Last time: 55 kg, 10 / 9 / 8". A replacement says here what it stands in for. */
     private static String lastTime(WorkoutActivity screen, WorkoutRow row) {
+        String last = TargetText.lastTime(screen, row.exercise, row.basis);
+        String place = SupersetText.place(screen, Supersets.linesOf(screen.workout()), row.exercise.getId());
         List<String> lines = new ArrayList<>();
+        for (String line : new String[]{last, place, row.note}) {
+            if (line != null && !line.isEmpty()) {
+                lines.add(line);
+            }
+        }
         return TextUtils.join("\n", lines);
     }
 

@@ -108,6 +108,12 @@
         <item quantity="many">%d\u00A0тренировок</item>
         <item quantity="other">%d\u00A0тренировки</item>
     </plurals>
+    <plurals name="sets_all_done">
+        <item quantity="one">%d\u00A0подход готов</item>
+        <item quantity="few">%d\u00A0подхода готово</item>
+        <item quantity="many">%d\u00A0подходов готово</item>
+        <item quantity="other">%d\u00A0подхода готово</item>
+    </plurals>
     <plurals name="check_neglected_text">
         <item quantity="one">Нет нагрузки уже %d\u00A0день. Добавьте её в следующую тренировку.</item>
         <item quantity="few">Нет нагрузки уже %d\u00A0дня. Добавьте её в следующую тренировку.</item>

@@ -151,9 +151,13 @@ final class WorkoutList extends RecyclerView.Adapter<WorkoutList.Holder> {
         int logged = workout.plannedSetsDone(id);
         int planned = row.target.getSets();
         boolean done = logged >= planned;
+        String sets = done ? Formats.count(screen, R.plurals.sets_all_done, logged)
+                : screen.getString(R.string.sets_progress, logged, planned);
+        String line = SupersetText.join(sets, SupersetText.place(screen, Supersets.linesOf(workout), id));
         // A finished exercise needs no warning.
         boolean closed = SlotReplacement.isClosed(workout, id);
         String remark = row.painMark != null && !done && !closed ? row.painMark : row.note;
+        ExerciseRows.bind(view, row.exercise, line, remark, done ? R.drawable.ic_check : R.drawable.ic_expand_more);
         ((TextView) view.findViewById(R.id.choiceRating)).setTextColor(
                 screen.getColor(remark != null && remark.equals(row.painMark) ? R.color.warning : R.color.text_muted));
         view.setAlpha(done ? .7f : 1);

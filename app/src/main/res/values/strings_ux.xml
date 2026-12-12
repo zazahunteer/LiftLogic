@@ -32,6 +32,8 @@
         <item quantity="one">%1$d planned set is not done.</item>
         <item quantity="other">%1$d planned sets are not done.</item>
     </plurals>
+    <string name="last_time">Last time: %1$s</string>
+    <string name="weight_then_reps">%1$s, %2$s</string>
     <string name="why_short">%1$s: you did %2$s</string>
     <string name="next_set">Next set</string>
     <string name="result_title">Workout done</string>
@@ -54,6 +56,7 @@
     <string name="plan_settings">Plan settings</string>
     <string name="plan_settings_hint">Goal, days, rest and who changes the plan</string>
     <string name="title_plan_day">Plan day</string>
+    <string name="plan_line">%1$s, %2$s reps</string>
     <string name="plan_range">%1$d to %2$d</string>
     <string name="plan_exact_reps">set the fewest and the most reps</string>
     <string name="plan_reps_left_hint">How many more could you do at the end of a set?</string>

@@ -277,6 +277,9 @@
     <string name="in_progress_label">In progress</string>
     <string name="get_started">Get started</string>
 
+    <!-- ===== Redesign: Plan ===== -->
+    <string name="sets_progress">%1$d of %2$d sets</string>
+
     <!-- ===== Redesign: Progress ===== -->
     <string name="go_to_today">Go to Today</string>
 
