@@ -7,6 +7,8 @@ import android.widget.TextView;
 
 import androidx.core.view.ViewCompat;
 
+import com.google.android.material.button.MaterialButton;
+
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.SlotReplacement;
 import com.liftlogic.app.core.engine.Supersets;
@@ -39,6 +41,7 @@ final class OpenExercise {
         bindReason(screen, card.findViewById(R.id.exerciseReason), row);
         boolean closed = SlotReplacement.isClosed(screen.workout(), row.exercise.getId());
         bindPain(screen, cards, card, row, closed);
+        bindWarmUp(screen, card.findViewById(R.id.warmUp), row, closed);
         return bindSets(screen, card, row, closed);
     }
 
@@ -79,6 +82,13 @@ final class OpenExercise {
         View skip = card.findViewById(R.id.painSkip);
         skip.setVisibility(screen.workout().allSetsOf(row.exercise.getId()).isEmpty() ? View.VISIBLE : View.GONE);
         skip.setOnClickListener(tapped -> cards.skip(row));
+    }
+
+    private static void bindWarmUp(WorkoutActivity screen, MaterialButton warmUp, WorkoutRow row, boolean closed) {
+        String words = closed ? null : WarmUpSheet.label(screen, row);
+        warmUp.setText(words);
+        warmUp.setVisibility(words == null ? View.GONE : View.VISIBLE);
+        warmUp.setOnClickListener(tapped -> WarmUpSheet.show(screen, row));
     }
 
     private static SetTable bindSets(WorkoutActivity screen, View card, WorkoutRow row, boolean closed) {

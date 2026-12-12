@@ -72,6 +72,10 @@ public final class OpenSets {
             return draft.getWeight();
         }
         double usual = workingWeight(workout, exercise, target);
+        if (SetEntry.TYPE_WARMUP.equals(draft.getType())) {
+            WarmUpLadder.Step step = nextWarmUp(workout, exercise, target, gym);
+            return step == null ? usual : step.weight;
+        }
         // An unknown weight stays unknown: rounding 0 would give the empty bar.
         boolean lighter = SetEntry.TYPE_DROP.equals(draft.getType()) && exercise.isWeighted() && usual > 0;
         return lighter ? exercise.roundDown(usual * DROP_SHARE, gym) : usual;
@@ -80,6 +84,12 @@ public final class OpenSets {
     public static int reps(SetDraft draft, Workout workout, Exercise exercise, Prescription target, Gym gym) {
         if (draft.getReps() != null) {
             return draft.getReps();
+        }
+        if (SetEntry.TYPE_WARMUP.equals(draft.getType())) {
+            WarmUpLadder.Step step = nextWarmUp(workout, exercise, target, gym);
+            if (step != null) {
+                return step.reps;
+            }
         }
         SetEntry last = last(workout, exercise);
         return last == null ? target.getReps() : last.getReps();
@@ -94,5 +104,17 @@ public final class OpenSets {
     private static SetEntry last(Workout workout, Exercise exercise) {
         List<SetEntry> done = workout.progressSets(exercise.getId());
         return done.isEmpty() ? null : done.get(done.size() - 1);
+    }
+
+    private static WarmUpLadder.Step nextWarmUp(Workout workout, Exercise exercise, Prescription target, Gym gym) {
+        List<WarmUpLadder.Step> steps = warmUps(workout, exercise, target, gym);
+        return steps.isEmpty() ? null : steps.get(Math.min(WarmUpLadder.done(workout, exercise), steps.size() - 1));
+    }
+
+    /** The way up to the working weight of now. */
+    public static List<WarmUpLadder.Step> warmUps(Workout workout, Exercise exercise, Prescription target, Gym gym) {
+        SetEntry last = last(workout, exercise);
+        return WarmUpLadder.steps(exercise, workingWeight(workout, exercise, target),
+                last == null ? target.getReps() : last.getReps(), gym, WarmUpLadder.alreadyWarm(workout, exercise));
     }
 }

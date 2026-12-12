@@ -220,7 +220,9 @@
     <string name="set_chip_failure">Failure</string>
     <string name="set_badge_warm_up">W</string>
     <string name="set_badge_drop">D</string>
+    <string name="set_note_warm_up">Does not count in the totals, records or progress.</string>
     <string name="set_note_ladder">Suggested for %1$s: %2$s. Does not count in the totals or records.</string>
+    <string name="set_ladder_step">%1$s × %2$d</string>
     <string name="set_note_drop">Counts in the totals, but not as one of the planned sets.</string>
     <string name="set_note_failure">No reps were left. The weight goes up only after sets with something left.</string>
     <string name="forgotten_title">Is this workout over?</string>

@@ -18,6 +18,7 @@ import org.junit.Test;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 /** Warm-up, working, drop and failure sets, and the suggested warm-up. */
 public class SetTypeTest {
@@ -88,5 +89,67 @@ public class SetTypeTest {
                 SetEntry.class);
         assertTrue(old.countsAsWork());
         assertEquals(1, workout(old).plannedSetsDone("squat"));
+    }
+
+    private static String text(List<WarmUpLadder.Step> steps) {
+        StringBuilder text = new StringBuilder();
+        for (WarmUpLadder.Step step : steps) {
+            text.append(text.length() == 0 ? "" : ", ").append(step.weight).append('x').append(step.reps);
+        }
+        return text.toString();
+    }
+
+    @Test
+    public void theLadderGoesUpToTheWorkingWeight() {
+        Exercise bench = ExerciseCatalog.byId("bench_press");
+        assertEquals("40.0x8, 60.0x5, 80.0x3", text(WarmUpLadder.steps(bench, 100, 8, GYM, false)));
+        assertEquals("a heavy low-rep day gets one more single",
+                "40.0x8, 60.0x5, 80.0x3, 90.0x1", text(WarmUpLadder.steps(bench, 100, 4, GYM, false)));
+        assertEquals("never lighter than the empty bar",
+                "20.0x8, 30.0x3", text(WarmUpLadder.steps(bench, 37.5, 8, GYM, false)));
+    }
+
+    @Test
+    public void lessWarmUpWhenItIsNotNeeded() {
+        Exercise bench = ExerciseCatalog.byId("bench_press");
+        assertEquals("the muscles are warm already", "60.0x5", text(WarmUpLadder.steps(bench, 100, 8, GYM, true)));
+        assertEquals("one light set for a small movement",
+                1, WarmUpLadder.steps(ExerciseCatalog.byId("cable_fly"), 20, 12, GYM, false).size());
+        assertTrue(WarmUpLadder.steps(bench, 20, 8, GYM, false).isEmpty());
+        assertTrue(WarmUpLadder.steps(bench, 0, 8, GYM, false).isEmpty());
+        assertTrue(WarmUpLadder.steps(ExerciseCatalog.byId("pull_up"), 0, 8, GYM, false).isEmpty());
+    }
+
+    @Test
+    public void everyStepIsLighterThanTheWorkAndTheNextStep() {
+        for (Exercise exercise : ExerciseCatalog.all()) {
+            for (double weight = 2.5; weight <= 250; weight += 2.5) {
+                double before = 0;
+                for (WarmUpLadder.Step step : WarmUpLadder.steps(exercise, weight, 5, GYM, false)) {
+                    assertTrue(exercise.getId() + " " + weight, step.weight > before && step.weight < weight);
+                    assertTrue(step.reps >= 1);
+                    before = step.weight;
+                }
+            }
+        }
+    }
+
+    @Test
+    public void theNextStepIsFoundFromTheWarmUpsOfThisExercise() {
+        Exercise bench = ExerciseCatalog.byId("bench_press");
+        Workout workout = workout(set(SetEntry.TYPE_WARMUP, "squat", 40, 8), set(SetEntry.TYPE_WARMUP, "bench_press", 40, 8));
+        assertEquals(1, WarmUpLadder.done(workout, bench));
+        workout.getSets().add(set(SetEntry.TYPE_WORK, "bench_press", 100, 8));
+        assertEquals("a working set is not a warm-up", 1, WarmUpLadder.done(workout, bench));
+    }
+
+    @Test
+    public void warmMusclesAreSeenFromTheSetsOfToday() {
+        Workout workout = workout(set(SetEntry.TYPE_WORK, "bench_press", 60, 8));
+        Exercise incline = ExerciseCatalog.byId("db_bench_press");
+        assertFalse(WarmUpLadder.alreadyWarm(workout, incline));
+        workout.getSets().add(set(SetEntry.TYPE_WORK, "bench_press", 60, 8));
+        assertTrue(WarmUpLadder.alreadyWarm(workout, incline));
+        assertFalse(WarmUpLadder.alreadyWarm(workout, ExerciseCatalog.byId("squat")));
     }
 }

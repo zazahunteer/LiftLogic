@@ -80,6 +80,11 @@ final class PlateDialog implements TextWatcher {
         result.setText(describe(context, gym, Formats.number(target, -1), Formats.number(bar, -1)));
     }
 
+    /** The plates of each side for a weight in kilograms, on the bar of the gym. */
+    static String describe(Context context, Gym gym, double kilograms) {
+        return describe(context, gym, WeightUnits.display(kilograms), WeightUnits.display(gym.getBarWeight()));
+    }
+
     /** Both weights are in the unit of the screen. */
     private static String describe(Context context, Gym gym, double targetWeight, double barWeight) {
         if (targetWeight < 0 || barWeight < 0 || barWeight > WeightUnits.display(MAX_BAR)) {
