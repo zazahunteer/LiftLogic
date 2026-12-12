@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A note on an exercise, a shorter workout, a pause, the weekly copy and the week on a body. -->
 <resources>
-
+    <string name="note_mine">My note</string>
+    <string name="note_add">Add a note</string>
+    <string name="note_spoken">My note: %1$s</string>
+    <string name="note_deleted">Note deleted</string>
+    <string name="note_not_saved">The note was not saved. Try again.</string>
 
     <string name="pause_title">Pause</string>
     <string name="pause_until_day">Until %1$s</string>

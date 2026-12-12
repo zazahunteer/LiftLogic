@@ -294,6 +294,7 @@ public class WorkoutActivity extends BaseActivity {
             takeFreshCopy();
             rebuild();
         }
+        ExerciseNote.refresh(this);
         finish.askAboutForgotten();
     }
 

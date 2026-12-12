@@ -31,6 +31,7 @@ final class OpenExercise {
         ImageView picture = card.findViewById(R.id.exercisePicture);
         ExerciseRows.picture(picture, row.exercise);
         text(card, R.id.exerciseLast, lastTime(screen, row));
+        ExerciseNote.bind(screen, card.findViewById(R.id.exerciseNote), row.exercise);
 
         View info = card.findViewById(R.id.exerciseInfo);
         info.setContentDescription(screen.getString(R.string.gx_exercise_technique_of, name));

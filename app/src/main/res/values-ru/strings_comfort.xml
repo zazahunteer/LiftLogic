@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A note on an exercise, a shorter workout, a pause, the weekly copy and the week on a body. -->
 <resources>
-
+    <string name="note_mine">Моя заметка</string>
+    <string name="note_add">Добавить заметку</string>
+    <string name="note_spoken">Моя заметка: %1$s</string>
+    <string name="note_deleted">Заметка удалена</string>
+    <string name="note_not_saved">Заметка не сохранилась. Попробуйте ещё раз.</string>
 
     <string name="pause_title">Пауза</string>
     <string name="pause_until_day">По %1$s</string>
