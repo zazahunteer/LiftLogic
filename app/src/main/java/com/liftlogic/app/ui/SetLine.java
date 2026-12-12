@@ -170,6 +170,18 @@ final class SetLine {
         }
     }
 
+    /** Fills in what the voice said. The tick is still the user's. */
+    void fill(Double kilograms, Integer repetitions) {
+        if (kilograms != null) {
+            setKilograms(kilograms);
+        }
+        if (repetitions != null) {
+            setCount(repetitions);
+        }
+        weight.refresh();
+        reps.refresh();
+    }
+
     /** True when a logged set has a number that is not saved yet. */
     boolean isChanged() {
         return logged != null && (newWeight != null && newWeight != logged.getWeight()

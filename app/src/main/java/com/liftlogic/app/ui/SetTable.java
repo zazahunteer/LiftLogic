@@ -328,6 +328,16 @@ final class SetTable {
         return open.isEmpty() ? null : open.get(0);
     }
 
+    @Nullable
+    SetLine line(String id) {
+        for (SetLine line : lines) {
+            if (id.equals(line.logged != null ? line.logged.getId() : line.draft.getId())) {
+                return line;
+            }
+        }
+        return null;
+    }
+
     /** The view of the row that comes now, to keep it above the rest timer. */
     @Nullable
     View nextView() {

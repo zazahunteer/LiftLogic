@@ -177,6 +177,9 @@
     <string name="weight_unusual_save">Да, сохранить</string>
     <string name="weight_unusual_change">Изменить</string>
     <string name="error_reps">Введите повторы</string>
+    <string name="voice_prompt">Скажите, например: 80 килограмм 8 повторений</string>
+    <string name="voice_not_understood">Услышано «%1$s», подхода в этом нет. Скажите, например: 80 килограмм 8 повторений.</string>
+    <string name="voice_heard">Услышано «%1$s». Подставлено %2$s. Проверьте и отметьте подход.</string>
     <string name="next_none">Последний подход готов</string>
     <string name="next_exercise">Дальше: %1$s</string>
     <string name="speech_next_weight">Дальше: %1$s, %2$s килограмм, %3$s.</string>

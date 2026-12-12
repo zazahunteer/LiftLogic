@@ -46,6 +46,7 @@ public class WorkoutActivity extends BaseActivity {
     private final SessionSetup setup = new SessionSetup(this);
     private final FinishFlow finish = new FinishFlow(this);
     private final ExerciseCards cards = new ExerciseCards(this);
+    private final SetVoice voice = new SetVoice(this);
     private final List<WorkoutRow> rows = new ArrayList<>();
     private Workout workout;
     private Gym gym;
@@ -159,6 +160,10 @@ public class WorkoutActivity extends BaseActivity {
         }
     }
 
+    SetVoice voice() {
+        return voice;
+    }
+
     /** The reps left were answered, or the rest is over: the exercise that waited for it opens. */
     void goOn() {
         if (afterAnswer != null) {
@@ -244,6 +249,7 @@ public class WorkoutActivity extends BaseActivity {
     private void showList(Bundle saved) {
         String wanted = saved != null ? saved.getString(STATE_OPEN) : getIntent().getStringExtra(EXTRA_QUICK_EXERCISE);
         afterAnswer = saved == null ? null : saved.getString(STATE_AFTER);
+        voice.restore(saved);
         WorkoutRow row = wanted == null ? null : rowOf(wanted);
         adapter = new WorkoutList(this, cards, row != null ? wanted : Supersets.current(workout));
         sets.findRecords();
@@ -260,6 +266,7 @@ public class WorkoutActivity extends BaseActivity {
         if (adapter != null) {
             out.putString(STATE_OPEN, adapter.openId());
             out.putString(STATE_AFTER, afterAnswer);
+            voice.save(out);
         }
     }
 

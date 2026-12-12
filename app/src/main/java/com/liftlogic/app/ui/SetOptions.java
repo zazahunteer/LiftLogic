@@ -72,6 +72,7 @@ final class SetOptions {
         Rows.add(group, R.drawable.ic_mic, screen.getString(R.string.set_say), screen.getString(R.string.set_say_note),
                 null, () -> {
                     close.run();
+                    screen.voice().listen(logged != null ? logged.getId() : draft.getId());
                 });
         if (logged != null) {
             Rows.add(group, R.drawable.ic_remove, screen.getString(R.string.set_delete), null, null, () -> {
