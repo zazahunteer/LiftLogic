@@ -9,6 +9,7 @@ import com.liftlogic.app.core.engine.ProgressionEngine;
 import com.liftlogic.app.core.engine.QuickReplacement;
 import com.liftlogic.app.core.engine.SessionBuilder;
 import com.liftlogic.app.core.engine.SessionTargets;
+import com.liftlogic.app.core.engine.ShortSession;
 import com.liftlogic.app.core.engine.SlotReplacement;
 import com.liftlogic.app.core.engine.TargetBasis;
 import com.liftlogic.app.core.model.BodyArea;
@@ -112,7 +113,10 @@ final class SessionSetup {
 
     private void fillFromPlan(Workout created, int planIndex, Gym gym, int minutes) {
         UserProfile profile = AppData.get().getProfile();
-        DayPlan day = profile.getPlan().get(planIndex);
+        DayPlan whole = profile.getPlan().get(planIndex);
+        ShortSession less = minutes <= 0 ? null : ShortSession.of(whole, profile, usualRest(), minutes);
+        DayPlan day = less == null ? whole : less.day;
+        created.setShortMinutes(less == null ? 0 : less.minutes);
         created.setPlanIndex(planIndex);
         // The name and the revision stay with the workout, also when the plan is replaced later.
         created.setPlanTitle(day.getTitle());
@@ -121,6 +125,11 @@ final class SessionSetup {
         for (SessionBuilder.Item item : sessionBuilder.build(day, gym, profile, AppData.get().finishedWorkouts(),
                 advice())) {
             created.getExerciseOrder().add(item.exercise.getId());
+            if (less != null) {
+                // Later the target would come from the plan, and the plan still has all the sets.
+                SessionTargets.freeze(created, item.target, item.planned, day, profile, usualRest());
+                SessionTargets.remember(created, item.target);
+            }
             if (item.substituted) {
                 replaced++;
             }
