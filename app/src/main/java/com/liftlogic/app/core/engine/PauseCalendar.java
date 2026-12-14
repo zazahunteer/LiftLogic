@@ -104,7 +104,7 @@ public final class PauseCalendar {
 
     /** Most of the seven days from this one are paused. */
     boolean isPausedWeek(long firstDay) {
-        return pausedDays(firstDay, firstDay + WEEK - 1) == WEEK;
+        return pausedDays(firstDay, firstDay + WEEK - 1) >= MOST_OF_A_WEEK;
     }
 
     /**

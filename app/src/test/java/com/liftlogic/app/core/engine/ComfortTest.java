@@ -1,5 +1,6 @@
 package com.liftlogic.app.core.engine;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -173,6 +174,22 @@ public class ComfortTest {
         assertTrue("ended on its first day it never was", PauseCalendar.endedOn(two, day("2027-04-20")).isEmpty());
         assertNull(PauseCalendar.of(null).on(day("2027-04-20")));
         assertNull("a broken one", PauseCalendar.of(Collections.singletonList(new TrainingPause(20, 10))).on(15));
+    }
+
+    @Test
+    public void aBlockWaitsForPausedWeeks() {
+        long start = day("2027-04-05");
+        long[] without = PauseCalendar.of(null).blockWeeks(start, 4, day("2027-04-20"));
+        assertArrayEquals(new long[]{start, start + 7, start + 14, start + 21}, without);
+        PauseCalendar calendar = PauseCalendar.of(pause("2027-04-20", "2027-04-30"));
+        long[] block = calendar.blockWeeks(start, 4, day("2027-05-04"));
+        assertArrayEquals(new long[]{start, start + 7, day("2027-05-03"), day("2027-05-10")}, block);
+        assertEquals("week 3 comes after the trip", 3, PauseCalendar.weekOf(block, day("2027-05-04")));
+        assertEquals("and in the trip it is next", 3, PauseCalendar.weekOf(block, day("2027-04-27")));
+        long[] next = calendar.blockWeeks(start, 4, day("2027-05-17"));
+        assertEquals(day("2027-05-17"), next[0]);
+        PauseCalendar few = PauseCalendar.of(pause("2027-04-20", "2027-04-22"));
+        assertArrayEquals("three days move nothing", without, few.blockWeeks(start, 4, day("2027-04-20")));
     }
 
     @Test
