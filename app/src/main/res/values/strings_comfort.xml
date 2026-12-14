@@ -7,6 +7,14 @@
     <string name="note_deleted">Note deleted</string>
     <string name="note_not_saved">The note was not saved. Try again.</string>
 
+    <string name="short_action">Less time today</string>
+    <string name="short_title">How much time today?</string>
+    <string name="short_note">Only for this workout. The plan stays as it is.</string>
+    <string name="short_line">%1$s %2$d</string>
+    <string name="short_version">Short version, %1$d min</string>
+    <string name="short_version_left_out">Short version, %1$d min. Left out: %2$s</string>
+    <string name="short_mark">Short</string>
+
     <string name="pause_title">Pause</string>
     <string name="pause_until_day">Until %1$s</string>
     <plurals name="pause_first_workout">

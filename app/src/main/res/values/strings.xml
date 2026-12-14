@@ -239,6 +239,7 @@
         <item quantity="one">Its %d set will be gone from your history.</item>
         <item quantity="other">Its %d sets will be gone from your history.</item>
     </plurals>
+    <string name="minutes_corrected">about %1$d min (Finish was late)</string>
     <string name="discard">Leave</string>
     <string name="finish_title">Finish the workout?</string>
     <string name="finish">Finish</string>

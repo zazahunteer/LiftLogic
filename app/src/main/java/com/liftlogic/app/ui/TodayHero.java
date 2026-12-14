@@ -16,6 +16,7 @@ import com.liftlogic.app.core.engine.ProgressData;
 import com.liftlogic.app.core.engine.RestClock;
 import com.liftlogic.app.core.engine.SessionBuilder;
 import com.liftlogic.app.core.engine.SessionTime;
+import com.liftlogic.app.core.engine.ShortSession;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.engine.WorkoutCompletion;
 import com.liftlogic.app.core.model.DayPlan;
@@ -138,6 +139,16 @@ final class TodayHero {
         meta.setText(size);
         PictureStrip.show(pictures, exercises);
         mainAction(R.string.start_workout, true, () -> openWorkout(place));
+        offerLessTime(day, place);
+    }
+
+    /** The same day in less time, only today. A day that is short already has no such button. */
+    private void offerLessTime(DayPlan day, int place) {
+        List<ShortSession> choices = ShortSheet.choices(today.requireContext(), day);
+        if (!choices.isEmpty()) {
+            quietAction(quietToo, text(R.string.short_action), () -> ShortSheet.show(
+                    (BaseActivity) today.requireActivity(), choices, minutes -> openWorkout(place, minutes)));
+        }
     }
 
     /** No equipment setup is needed: the only missing piece is a program. */
@@ -223,6 +234,7 @@ final class TodayHero {
         label.setText(R.string.rd_scheduled_rest);
         title.setText(R.string.rd_rest_day);
         mainAction(R.string.rd_train_anyway, false, () -> openWorkout(place));
+        offerLessTime(day, place);
     }
 
     /** The running rest of the session. On Today it lives in the card, not in a second bar. */

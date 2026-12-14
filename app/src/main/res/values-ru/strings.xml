@@ -218,6 +218,7 @@
         <item quantity="many">Из истории исчезнут %d\u00A0подходов.</item>
         <item quantity="other">Из истории исчезнут %d\u00A0подхода.</item>
     </plurals>
+    <string name="minutes_corrected">примерно %1$d мин (завершено с опозданием)</string>
     <string name="discard">Выйти</string>
     <string name="finish_title">Завершить тренировку?</string>
     <string name="finish">Завершить</string>

@@ -354,6 +354,7 @@ public class WorkoutActivity extends BaseActivity {
         rows.clear();
         rows.addAll(setup.rows(workout, gym, painful));
         orderShown = new ArrayList<>(workout.getExerciseOrder());
+        ShortSheet.bind(findViewById(R.id.shortNotice), workout);
         findViewById(R.id.emptyText).setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
     }
 

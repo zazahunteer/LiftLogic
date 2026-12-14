@@ -7,6 +7,14 @@
     <string name="note_deleted">Заметка удалена</string>
     <string name="note_not_saved">Заметка не сохранилась. Попробуйте ещё раз.</string>
 
+    <string name="short_action">Сегодня меньше времени</string>
+    <string name="short_title">Сколько времени сегодня?</string>
+    <string name="short_note">Только для этой тренировки. План остаётся прежним.</string>
+    <string name="short_line">%1$s %2$d</string>
+    <string name="short_version">Короткий вариант, %1$d мин</string>
+    <string name="short_version_left_out">Короткий вариант, %1$d мин. Без упражнений: %2$s</string>
+    <string name="short_mark">Короткая</string>
+
     <string name="pause_title">Пауза</string>
     <string name="pause_until_day">По %1$s</string>
     <plurals name="pause_first_workout">

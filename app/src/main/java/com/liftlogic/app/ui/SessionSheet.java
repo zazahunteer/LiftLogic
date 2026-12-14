@@ -12,6 +12,7 @@ import androidx.core.view.ViewCompat;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.ProgressAnalytics;
+import com.liftlogic.app.core.engine.WorkoutCompletion;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.SetEntry;
@@ -48,6 +49,7 @@ public final class SessionSheet {
 
         TextView when = new TextView(activity);
         when.setTextAppearance(R.style.Text_Secondary);
+        when.setText(context(activity, workout));
         content.addView(when);
 
         LinearLayout summary = addTotals(activity, content, workout);
@@ -126,6 +128,19 @@ public final class SessionSheet {
                                 ExerciseDetailActivity.intent(activity, id, ExerciseDetailActivity.ENTRY_PROGRESS)));
             }
         }
+    }
+
+    private static String context(BaseActivity activity, Workout workout) {
+        String text = Formats.date(workout.getDateMillis());
+        if (workout.getGymName() != null && !workout.getGymName().isEmpty()) {
+            text += " · " + workout.getGymName();
+        }
+        int seconds = WorkoutCompletion.shownSeconds(workout);
+        if (seconds >= 60) {
+            text += " · " + activity.getString(WorkoutCompletion.durationCorrected(workout)
+                    ? R.string.minutes_corrected : R.string.rd_minutes, seconds / 60);
+        }
+        return text + ShortSheet.mark(activity, workout);
     }
 
     /** The exercises in screen order, then any exercise that has sets but is not in that order. */
