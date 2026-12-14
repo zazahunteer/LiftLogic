@@ -22,6 +22,17 @@
             android:textAppearance="@style/Text.Secondary" />
     </com.google.android.material.appbar.MaterialToolbar>
 
+    <!-- "Short version, 28 min", when the user has less time today -->
+    <TextView
+        android:id="@+id/shortNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:layout_marginBottom="@dimen/space_s"
+        android:textAppearance="@style/Text.Secondary"
+        android:visibility="gone" />
+
     <!-- One piece for every exercise -->
     <com.liftlogic.app.ui.views.WorkoutBar
         android:id="@+id/workoutBar"

@@ -131,6 +131,19 @@ public class OpenSetsTest {
     }
 
     @Test
+    public void theKindOfTheSetChangesTheSuggestion() {
+        List<WarmUpLadder.Step> steps = OpenSets.warmUps(workout, BENCH, TARGET, GYM);
+        SetDraft warmUp = added(SetEntry.TYPE_WARMUP);
+        assertEquals(steps.get(0).weight, weight(warmUp), 0.001);
+        assertEquals(steps.get(0).reps, reps(warmUp));
+        log(SetEntry.TYPE_WARMUP, steps.get(0).weight, steps.get(0).reps);
+        assertEquals("the next step", steps.get(1).weight, weight(warmUp), 0.001);
+
+        assertEquals("a drop set is about a fifth lighter", 47.5, weight(added(SetEntry.TYPE_DROP)), 0.001);
+        assertEquals(60, weight(added(SetEntry.TYPE_FAILURE)), 0.001);
+    }
+
+    @Test
     public void anUnknownWeightStaysZero() {
         Prescription first = new Prescription("bench_press", 0, 8, 3, Prescription.Reason.FIRST_TIME);
         for (String type : new String[]{SetEntry.TYPE_WORK, SetEntry.TYPE_WARMUP, SetEntry.TYPE_DROP}) {

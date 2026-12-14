@@ -98,6 +98,10 @@ public class UserProfile {
         return exerciseNotes;
     }
 
+    public void setExerciseNotes(Map<String, String> notes) {
+        exerciseNotes = notes == null ? new HashMap<String, String>() : notes;
+    }
+
     public BlockPlan getBlock() {
         return block;
     }

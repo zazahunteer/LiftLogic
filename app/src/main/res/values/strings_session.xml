@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Before, during and after a workout: warm-up, supersets, the summary. -->
 <resources>
+    <plurals name="warm_up_sets">
+        <item quantity="one">Warm-up: %d set</item>
+        <item quantity="other">Warm-up: %d sets</item>
+    </plurals>
+    <string name="warm_up_progress">Warm-up: %1$d of %2$d done</string>
+    <string name="warm_up_for">Warm-up for %1$s</string>
+    <string name="warm_up_next">Next</string>
+    <string name="warm_up_done">Done</string>
+    <string name="warm_up_log">Log %1$s</string>
     <string name="sum_records">New records</string>
     <string name="sum_compared">Compared with %1$s</string>
     <string name="sum_last_time">Last time: %1$s · %2$s</string>
@@ -14,6 +23,8 @@
         <item quantity="one">−%d rep</item>
         <item quantity="other">−%d reps</item>
     </plurals>
+    <string name="superset_place">Superset, %1$d of %2$d</string>
+    <string name="circuit_place">Circuit, %1$d of %2$d</string>
     <string name="superset_with">Superset with %1$s</string>
     <string name="superset_link">Superset with the next exercise</string>
     <string name="superset_unlink">Take out of the superset</string>

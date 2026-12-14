@@ -76,6 +76,7 @@ public final class PlanSettingsActivity extends ProfilePage {
         padBottom(R.id.pageBar);
         getOnBackPressedDispatcher().addCallback(this, askFirst);
         findViewById(R.id.pageAction).setOnClickListener(tapped -> save());
+        PlanPause.listenAgain(this, this::redraw);
     }
 
     @Override
@@ -104,6 +105,11 @@ public final class PlanSettingsActivity extends ProfilePage {
         addRest(content, profile);
         String[] modes = getResources().getStringArray(R.array.plan_mode_names);
         LinearLayout group = Rows.nextGroup(content);
+        if (profile.hasPlan()) {
+            String pause = PlanPause.now(this);
+            Rows.add(group, 0, getString(R.string.pause_title), pause == null ? getString(R.string.pause_note)
+                    : pause + "\n" + getString(R.string.pause_calendar), null, () -> PlanPause.open(this, this::redraw));
+        }
         Rows.add(group, 0, getString(R.string.ux_program_mode), modes[profile.planModeValue().ordinal()], null,
                 () -> chooseMode(profile, modes));
         if (more) {

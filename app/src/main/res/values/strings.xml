@@ -200,6 +200,9 @@
     <string name="weight_unusual_save">Yes, save</string>
     <string name="weight_unusual_change">Change</string>
     <string name="error_reps">Enter the reps</string>
+    <string name="voice_prompt">Say for example: 80 kilos 8 reps</string>
+    <string name="voice_not_understood">Heard “%1$s” and found no set in it. Say for example: 80 kilos 8 reps.</string>
+    <string name="voice_heard">Heard “%1$s”. Filled in %2$s. Check it, then tick the set.</string>
     <string name="next_none">Last set done</string>
     <string name="next_exercise">Next: %1$s</string>
     <string name="speech_next_weight">Next: %1$s, %2$s kilos, %3$s.</string>
@@ -220,7 +223,9 @@
     <string name="set_chip_failure">Failure</string>
     <string name="set_badge_warm_up">W</string>
     <string name="set_badge_drop">D</string>
+    <string name="set_note_warm_up">Does not count in the totals, records or progress.</string>
     <string name="set_note_ladder">Suggested for %1$s: %2$s. Does not count in the totals or records.</string>
+    <string name="set_ladder_step">%1$s × %2$d</string>
     <string name="set_note_drop">Counts in the totals, but not as one of the planned sets.</string>
     <string name="set_note_failure">No reps were left. The weight goes up only after sets with something left.</string>
     <string name="forgotten_title">Is this workout over?</string>
@@ -234,6 +239,7 @@
         <item quantity="one">Its %d set will be gone from your history.</item>
         <item quantity="other">Its %d sets will be gone from your history.</item>
     </plurals>
+    <string name="minutes_corrected">about %1$d min (Finish was late)</string>
     <string name="discard">Leave</string>
     <string name="finish_title">Finish the workout?</string>
     <string name="finish">Finish</string>
@@ -276,6 +282,9 @@
     <string name="up_next">Up next</string>
     <string name="in_progress_label">In progress</string>
     <string name="get_started">Get started</string>
+
+    <!-- ===== Redesign: Plan ===== -->
+    <string name="sets_progress">%1$d of %2$d sets</string>
 
     <!-- ===== Redesign: Progress ===== -->
     <string name="go_to_today">Go to Today</string>
@@ -348,6 +357,8 @@
     <string name="kcal_short">kcal</string>
     <string name="gram_short">g</string>
     <string name="reason_as_written">As written in your plan.</string>
+    <string name="other_day">Choose another day</string>
+    <string name="day_confirm_title">Which workout today?</string>
     <string name="advice_apply">Apply to today</string>
     <string name="advice_keep">Keep the plan</string>
     <string name="advice_undo">Undo</string>

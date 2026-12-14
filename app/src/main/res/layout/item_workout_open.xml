@@ -53,6 +53,23 @@
                     android:layout_height="wrap_content"
                     android:textAppearance="@style/Text.Secondary" />
 
+                <!-- The user's own note. A tap opens all of it. -->
+                <TextView
+                    android:id="@+id/exerciseNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:drawablePadding="@dimen/space_xs"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical"
+                    android:maxLines="2"
+                    android:minHeight="@dimen/touch_target"
+                    android:textAppearance="@style/Text.Secondary"
+                    android:textColor="@color/text"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_note"
+                    app:drawableTint="@color/text_secondary" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/exerciseInfo"
                     style="@style/Button.Ghost.Muted"
@@ -120,6 +137,16 @@
                     android:text="@string/skip_exercise" />
             </LinearLayout>
         </LinearLayout>
+
+        <!-- Only before the first working set: the steps to its weight -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/warmUp"
+            style="@style/Button.Ghost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-12dp"
+            app:icon="@drawable/ic_chevron_right"
+            app:iconGravity="textEnd" />
 
         <LinearLayout
             android:id="@+id/setsHead"

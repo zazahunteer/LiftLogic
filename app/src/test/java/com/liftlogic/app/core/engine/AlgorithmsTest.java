@@ -310,4 +310,26 @@ public class AlgorithmsTest {
         tracker.onSetLogged(new SetEntry("bench_press", 82.5, 8, 2, 0));
         assertEquals(Arrays.asList("bench_press 107 110"), events);
     }
+
+    @Test
+    public void spokenSets() {
+        VoiceSetParser.Result both = VoiceSetParser.parse("80 by 8");
+        assertTrue(both.hasWeight);
+        assertEquals(80, both.weight, 0.0001);
+        assertEquals(8, both.reps);
+
+        VoiceSetParser.Result half = VoiceSetParser.parse("82 and a half times 6");
+        assertEquals(82.5, half.weight, 0.0001);
+        assertEquals(6, half.reps);
+
+        VoiceSetParser.Result comma = VoiceSetParser.parse("62,5 x 10");
+        assertEquals(62.5, comma.weight, 0.0001);
+
+        VoiceSetParser.Result repsOnly = VoiceSetParser.parse("12 reps");
+        assertFalse(repsOnly.hasWeight);
+        assertEquals(12, repsOnly.reps);
+
+        assertNull(VoiceSetParser.parse("hello"));
+        assertNull(VoiceSetParser.parse(null));
+    }
 }

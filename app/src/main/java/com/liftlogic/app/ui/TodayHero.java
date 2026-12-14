@@ -16,6 +16,7 @@ import com.liftlogic.app.core.engine.ProgressData;
 import com.liftlogic.app.core.engine.RestClock;
 import com.liftlogic.app.core.engine.SessionBuilder;
 import com.liftlogic.app.core.engine.SessionTime;
+import com.liftlogic.app.core.engine.ShortSession;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.engine.WorkoutCompletion;
 import com.liftlogic.app.core.model.DayPlan;
@@ -90,6 +91,8 @@ final class TodayHero {
             renderFinished(workoutOfToday());
         } else if (day == null) {
             renderNoPlan();
+        } else if (PlanPause.isPaused(LocalDate.now())) {
+            renderPause(profile, day);
         } else if (isRestDay(profile)) {
             renderRestDay(profile, day);
         } else {
@@ -138,6 +141,18 @@ final class TodayHero {
         meta.setText(size);
         PictureStrip.show(pictures, exercises);
         mainAction(R.string.start_workout, true, () -> openWorkout(place));
+        // The card names the day, so the button starts it. After a missed workout another day is one tap away.
+        quietAction(quiet, text(R.string.other_day), this::chooseDay);
+        offerLessTime(day, place);
+    }
+
+    /** The same day in less time, only today. A day that is short already has no such button. */
+    private void offerLessTime(DayPlan day, int place) {
+        List<ShortSession> choices = ShortSheet.choices(today.requireContext(), day);
+        if (!choices.isEmpty()) {
+            quietAction(quietToo, text(R.string.short_action), () -> ShortSheet.show(
+                    (BaseActivity) today.requireActivity(), choices, minutes -> openWorkout(place, minutes)));
+        }
     }
 
     /** No equipment setup is needed: the only missing piece is a program. */
@@ -210,6 +225,7 @@ final class TodayHero {
         meta.setText(line);
         mainAction(R.string.ux_view_summary, false, () -> SessionSheet.show(
                 (BaseActivity) today.requireActivity(), done, today::render, main));
+        quietAction(quiet, text(R.string.ux_start_another), this::chooseDay);
     }
 
     /** A rest day only when the user's schedule says so. No schedule means no claim. */
@@ -218,11 +234,27 @@ final class TodayHero {
                 && !profile.getTrainingDays().contains(LocalDate.now().getDayOfWeek().getValue());
     }
 
+    /** Nothing is expected until the last day of the pause. A workout in it is allowed and does not end it. */
+    private void renderPause(UserProfile profile, DayPlan day) {
+        int place = Math.floorMod(profile.getNextPlanIndex(), profile.getPlan().size());
+        label.setText(R.string.pause_title);
+        title.setText(PlanPause.now(today.requireContext()));
+        meta.setText(text(R.string.rd_next_session, PlanPause.nextDay(profile),
+                Formats.dayName(today.requireContext(), place, day.getTitle())));
+        mainAction(R.string.rd_train_anyway, false, () -> openWorkout(place));
+        BaseActivity screen = (BaseActivity) today.requireActivity();
+        quietAction(quiet, text(R.string.pause_end), () -> PlanPause.end(screen, today::render));
+    }
+
     private void renderRestDay(UserProfile profile, DayPlan day) {
         int place = Math.floorMod(profile.getNextPlanIndex(), profile.getPlan().size());
         label.setText(R.string.rd_scheduled_rest);
         title.setText(R.string.rd_rest_day);
+        meta.setText(text(R.string.rd_next_session, PlanPause.nextDay(profile),
+                Formats.dayName(today.requireContext(), place, day.getTitle())));
         mainAction(R.string.rd_train_anyway, false, () -> openWorkout(place));
+        quietAction(quiet, text(R.string.other_day), this::chooseDay);
+        offerLessTime(day, place);
     }
 
     /** The running rest of the session. On Today it lives in the card, not in a second bar. */
@@ -272,6 +304,10 @@ final class TodayHero {
             }
         }
         return null;
+    }
+
+    private void chooseDay() {
+        DaySheet.show((BaseActivity) today.requireActivity(), this::openWorkout, today::render);
     }
 
     /** Without a day of the plan the screen only opens what is going on and never starts a new workout. */

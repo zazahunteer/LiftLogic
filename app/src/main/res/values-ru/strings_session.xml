@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="warm_up_sets">
+        <item quantity="one">Разминка: %d подход</item>
+        <item quantity="few">Разминка: %d подхода</item>
+        <item quantity="many">Разминка: %d подходов</item>
+        <item quantity="other">Разминка: %d подхода</item>
+    </plurals>
+    <string name="warm_up_progress">Разминка: %1$d из %2$d</string>
+    <string name="warm_up_for">Разминка перед %1$s</string>
+    <string name="warm_up_next">Следующий</string>
+    <string name="warm_up_done">Готово</string>
+    <string name="warm_up_log">Записать %1$s</string>
     <string name="sum_records">Новые рекорды</string>
     <string name="sum_compared">По сравнению с %1$s</string>
     <string name="sum_last_time">В прошлый раз: %1$s · %2$s</string>
@@ -17,6 +28,8 @@
         <item quantity="many">−%d повторов</item>
         <item quantity="other">−%d повтора</item>
     </plurals>
+    <string name="superset_place">Суперсет, %1$d из %2$d</string>
+    <string name="circuit_place">Круг, %1$d из %2$d</string>
     <string name="superset_with">Суперсет: вместе с %1$s</string>
     <string name="superset_link">Суперсет со следующим упражнением</string>
     <string name="superset_unlink">Убрать из суперсета</string>

@@ -177,6 +177,9 @@
     <string name="weight_unusual_save">Да, сохранить</string>
     <string name="weight_unusual_change">Изменить</string>
     <string name="error_reps">Введите повторы</string>
+    <string name="voice_prompt">Скажите, например: 80 килограмм 8 повторений</string>
+    <string name="voice_not_understood">Услышано «%1$s», подхода в этом нет. Скажите, например: 80 килограмм 8 повторений.</string>
+    <string name="voice_heard">Услышано «%1$s». Подставлено %2$s. Проверьте и отметьте подход.</string>
     <string name="next_none">Последний подход готов</string>
     <string name="next_exercise">Дальше: %1$s</string>
     <string name="speech_next_weight">Дальше: %1$s, %2$s килограмм, %3$s.</string>
@@ -197,7 +200,9 @@
     <string name="set_chip_failure">Отказ</string>
     <string name="set_badge_warm_up">Р</string>
     <string name="set_badge_drop">Д</string>
+    <string name="set_note_warm_up">Не входит в суммы, рекорды и прогресс.</string>
     <string name="set_note_ladder">Подсказка для %1$s: %2$s. Не входит в суммы и рекорды.</string>
+    <string name="set_ladder_step">%1$s × %2$d</string>
     <string name="set_note_drop">Входит в суммы, но не в число запланированных подходов.</string>
     <string name="set_note_failure">Запаса не осталось. Вес растёт только после подходов с запасом.</string>
     <string name="forgotten_title">Тренировка закончена?</string>
@@ -213,6 +218,7 @@
         <item quantity="many">Из истории исчезнут %d\u00A0подходов.</item>
         <item quantity="other">Из истории исчезнут %d\u00A0подхода.</item>
     </plurals>
+    <string name="minutes_corrected">примерно %1$d мин (завершено с опозданием)</string>
     <string name="discard">Выйти</string>
     <string name="finish_title">Завершить тренировку?</string>
     <string name="finish">Завершить</string>
@@ -243,6 +249,7 @@
     <string name="up_next">Дальше</string>
     <string name="in_progress_label">Идёт сейчас</string>
     <string name="get_started">Начало</string>
+    <string name="sets_progress">%1$d из %2$d подх.</string>
     <string name="go_to_today">На экран «Сегодня»</string>
     <string name="group_title_empty">Вместе интереснее</string>
     <string name="group_text_empty">Создайте группу или вступите к друзьям по коду. Все видят одну таблицу недели. Она обновляется, когда тренировки участников попадают в сеть.</string>
@@ -304,6 +311,8 @@
     <string name="kcal_short">ккал</string>
     <string name="gram_short">г</string>
     <string name="reason_as_written">Как записано в вашем плане.</string>
+    <string name="other_day">Выбрать другой день</string>
+    <string name="day_confirm_title">Какая тренировка сегодня?</string>
     <string name="advice_apply">Применить сегодня</string>
     <string name="advice_keep">Оставить план</string>
     <string name="advice_undo">Вернуть</string>

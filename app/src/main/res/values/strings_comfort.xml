@@ -1,10 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A note on an exercise, a shorter workout, a pause, the weekly copy and the week on a body. -->
 <resources>
+    <string name="note_mine">My note</string>
+    <string name="note_add">Add a note</string>
+    <string name="note_spoken">My note: %1$s</string>
+    <string name="note_deleted">Note deleted</string>
+    <string name="note_not_saved">The note was not saved. Try again.</string>
 
+    <string name="short_action">Less time today</string>
+    <string name="short_title">How much time today?</string>
+    <string name="short_note">Only for this workout. The plan stays as it is.</string>
+    <string name="short_line">%1$s %2$d</string>
+    <string name="short_version">Short version, %1$d min</string>
+    <string name="short_version_left_out">Short version, %1$d min. Left out: %2$s</string>
+    <string name="short_mark">Short</string>
 
     <string name="pause_title">Pause</string>
+    <string name="pause_action">Pause the plan</string>
+    <string name="pause_note">A trip, exams, an illness. The plan waits and no day counts as missed.</string>
+    <string name="pause_dates">First and last day of the pause</string>
+    <string name="pause_until">Until %1$s, %2$s</string>
     <string name="pause_until_day">Until %1$s</string>
+    <string name="pause_set">The plan waits. %1$s</string>
+    <string name="pause_ended">The pause is over</string>
+    <string name="pause_end">End the pause</string>
+    <string name="pause_remove">Remove the pause</string>
+    <string name="pause_add_days">Add days</string>
+    <string name="pause_day">Pause. No workout is expected.</string>
+    <string name="pause_calendar">Events you saved in your calendar stay there.</string>
     <plurals name="pause_first_workout">
         <item quantity="one">First workout in %d day. Take less weight if it feels heavy.</item>
         <item quantity="other">First workout in %d days. Take less weight if it feels heavy.</item>

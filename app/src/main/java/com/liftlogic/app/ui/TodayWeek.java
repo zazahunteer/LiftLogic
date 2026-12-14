@@ -49,7 +49,7 @@ final class TodayWeek {
         int done = ProgressData.completed(workouts, start.toEpochDay(), today.toEpochDay(), zone).size();
         // Only a schedule makes a number of workouts to reach. Without one, and past it, the week just counts.
         List<Integer> days = AppData.get().getProfile().getTrainingDays();
-        PauseCalendar pauses = PauseCalendar.of(AppData.get().getProfile().getPauses());
+        PauseCalendar pauses = PlanPause.calendar();
         long end = start.toEpochDay() + DAYS - 1;
         int paused = pauses.pausedDays(start.toEpochDay(), end);
         int planned = paused == 0 ? days.size() : pauses.expected(days, start.toEpochDay(), end);
@@ -62,8 +62,7 @@ final class TodayWeek {
             LocalDate date = start.plusDays(i);
             long day = date.toEpochDay();
             boolean completed = !ProgressData.completed(workouts, day, day, zone).isEmpty();
-            boolean scheduled = !completed
-                    && AppData.get().getProfile().getTrainingDays().contains(date.getDayOfWeek().getValue());
+            boolean scheduled = !completed && MonthGrid.isPlanned(date);
             boolean isToday = date.equals(today);
             DayCellView cell = (DayCellView) strip.getChildAt(i);
             cell.bind(Labels.shortest(activity, date.getDayOfWeek()), String.valueOf(date.getDayOfMonth()), isToday,

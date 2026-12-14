@@ -8,6 +8,7 @@ import com.liftlogic.app.core.engine.ProfileRules;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.core.model.TrainingPause;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
@@ -24,6 +25,14 @@ public final class PlanStore {
     }
 
     public enum Choice {GOAL, MODE}
+
+    /** Changes what is expected of the user and nothing that was done. The group compares with the smaller plan too. */
+    public void setPauses(List<TrainingPause> pauses) {
+        data.getProfile().setPauses(pauses);
+        data.saveProfile();
+        data.publishGroupStats();
+        data.notifyChanged();
+    }
 
     /** On rejection restore Firestore's local projection, including any later queued edit. */
     public void saveChoice(Choice choice, String value, Runnable rejected) {

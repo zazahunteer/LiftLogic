@@ -46,6 +46,13 @@ final class PlanWords {
         return minutes <= 0 ? exercises : exercises + " · " + context.getString(R.string.plan_minutes, minutes);
     }
 
+    /** "3 sets, 6 to 10 reps", with the superset when there is one. */
+    static String line(Context context, DayPlan day, PlannedExercise line) {
+        String sets = Formats.count(context, R.plurals.planned_sets, line.getSets());
+        String text = context.getString(R.string.plan_line, sets, range(context, line));
+        return SupersetText.join(text, SupersetText.place(context, day.getExercises(), line.getExerciseId()));
+    }
+
     /** "6 to 10", or one number when both ends are the same. */
     static String range(Context context, PlannedExercise line) {
         int low = lowest(line);

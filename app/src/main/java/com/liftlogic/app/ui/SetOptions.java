@@ -11,6 +11,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.OpenSets;
+import com.liftlogic.app.core.engine.WarmUpLadder;
 import com.liftlogic.app.core.model.SetDraft;
 import com.liftlogic.app.core.model.SetEntry;
 
@@ -71,6 +72,7 @@ final class SetOptions {
         Rows.add(group, R.drawable.ic_mic, screen.getString(R.string.set_say), screen.getString(R.string.set_say_note),
                 null, () -> {
                     close.run();
+                    screen.voice().listen(logged != null ? logged.getId() : draft.getId());
                 });
         if (logged != null) {
             Rows.add(group, R.drawable.ic_remove, screen.getString(R.string.set_delete), null, null, () -> {
@@ -133,7 +135,15 @@ final class SetOptions {
 
     /** The suggested warm-up on the way to the working weight. */
     private String ladder() {
+        List<WarmUpLadder.Step> steps = OpenSets.warmUps(screen.workout(), row.exercise, row.target, screen.gym());
+        if (steps.isEmpty()) {
+            return screen.getString(R.string.set_note_warm_up);
+        }
         List<String> words = new ArrayList<>();
+        for (WarmUpLadder.Step step : steps) {
+            words.add(screen.getString(R.string.set_ladder_step, Formats.weight(WeightUnits.display(step.weight)),
+                    step.reps));
+        }
         double working = OpenSets.workingWeight(screen.workout(), row.exercise, row.target);
         return screen.getString(R.string.set_note_ladder,
                 Formats.weight(WeightUnits.display(working)) + " " + WeightUnits.unit(), TextUtils.join(", ", words));

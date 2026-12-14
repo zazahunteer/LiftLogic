@@ -66,6 +66,7 @@ public class TodayFragment extends Fragment {
         week = new TodayWeek((BaseActivity) requireActivity(), view.findViewById(R.id.weekSummary),
                 view.findViewById(R.id.weekStrip), this::openHistory);
         rows = new TodayRows(this, view.findViewById(R.id.dailyGroup));
+        PlanPause.listenAgain((BaseActivity) requireActivity(), this::render);
         friends = new TodayFriends(this, view.findViewById(R.id.friendsLine));
         return view;
     }

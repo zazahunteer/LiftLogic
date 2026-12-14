@@ -72,6 +72,10 @@ public class Workout {
         return shortMinutes;
     }
 
+    public void setShortMinutes(int shortMinutes) {
+        this.shortMinutes = shortMinutes;
+    }
+
     public Map<String, String> getSubstitutions() {
         return substitutions;
     }

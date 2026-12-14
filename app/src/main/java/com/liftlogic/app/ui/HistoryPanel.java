@@ -180,6 +180,14 @@ final class HistoryPanel {
 
     /** An empty history, an empty day and a filter without a match are different situations. */
     private String emptyWords() {
+        if (day != null) {
+            LocalDate date = LocalDate.ofEpochDay(day);
+            if (PlanPause.isPaused(date)) {
+                return activity.getString(R.string.pause_day);
+            }
+            return activity.getString(MonthGrid.isPlanned(date) ? R.string.rd_day_scheduled
+                    : date.isAfter(LocalDate.now()) ? R.string.rd_day_future : R.string.rd_day_empty);
+        }
         boolean nothingYet = AppData.get().finishedWorkouts().isEmpty();
         return activity.getString(nothingYet ? R.string.history_empty : R.string.history_empty_filtered);
     }

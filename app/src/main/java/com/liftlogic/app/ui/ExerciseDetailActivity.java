@@ -133,6 +133,7 @@ public class ExerciseDetailActivity extends BaseActivity {
         LinearLayout facts = findViewById(R.id.factsSection);
         ExerciseContent.addSteps(facts, exercise);
         ExerciseContent.addNotes(facts, exercise);
+        ExerciseNote.addSection(this, facts, exercise);
         ExerciseContent.addMuscles(facts, exercise);
     }
 

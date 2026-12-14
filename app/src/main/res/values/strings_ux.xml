@@ -32,6 +32,8 @@
         <item quantity="one">%1$d planned set is not done.</item>
         <item quantity="other">%1$d planned sets are not done.</item>
     </plurals>
+    <string name="last_time">Last time: %1$s</string>
+    <string name="weight_then_reps">%1$s, %2$s</string>
     <string name="why_short">%1$s: you did %2$s</string>
     <string name="next_set">Next set</string>
     <string name="result_title">Workout done</string>
@@ -54,6 +56,7 @@
     <string name="plan_settings">Plan settings</string>
     <string name="plan_settings_hint">Goal, days, rest and who changes the plan</string>
     <string name="title_plan_day">Plan day</string>
+    <string name="plan_line">%1$s, %2$s reps</string>
     <string name="plan_range">%1$d to %2$d</string>
     <string name="plan_exact_reps">set the fewest and the most reps</string>
     <string name="plan_reps_left_hint">How many more could you do at the end of a set?</string>
@@ -90,6 +93,7 @@
     <string name="replace_plan_too">Replace in the plan too</string>
     <string name="pictures_more">+%1$d</string>
     <string name="empty_workout">Empty workout</string>
+    <string name="empty_workout_note">Add exercises as you go</string>
     <string name="food">Food</string>
     <string name="feel_seconds">20 sec</string>
     <string name="forgotten_card">Unfinished workout from %1$s</string>
@@ -225,7 +229,9 @@
     <string name="share_title">Share my workouts</string>
     <string name="calendar_add">Add to calendar</string>
     <string name="calendar_note">Opens your calendar app with a repeating event for your training days. You save it there. LiftLogic can not see your calendar.</string>
+    <string name="calendar_title">Workout</string>
     <string name="calendar_no_days">Choose your training days in Plan settings first.</string>
+    <string name="calendar_missing">There is no calendar app on this phone.</string>
     <string name="other_services">Other services</string>
     <string name="other_services_row">What can not be connected directly, and why</string>
     <string name="other_intro">LiftLogic has no server of its own. These services need one, or they do not allow it.</string>

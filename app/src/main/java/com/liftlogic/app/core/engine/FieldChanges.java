@@ -2,6 +2,7 @@ package com.liftlogic.app.core.engine;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import java.lang.reflect.Field;
@@ -31,6 +32,19 @@ public final class FieldChanges {
     /** The document is now the same here and in the cloud. */
     public void remember(String id, Object document) {
         known.put(id, tree(document));
+    }
+
+    /** This one field is now the same here and in the cloud. Changes of other fields still wait to be saved. */
+    public void remember(String id, Object document, String field) {
+        JsonObject saved = known.get(id);
+        if (saved != null) {
+            JsonElement now = tree(document).get(field);
+            if (now == null) {
+                saved.remove(field);
+            } else {
+                saved.add(field, now);
+            }
+        }
     }
 
     /** These fields were not accepted, so the next save sends them again. */

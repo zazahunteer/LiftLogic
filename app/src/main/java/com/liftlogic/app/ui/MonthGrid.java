@@ -14,12 +14,17 @@ import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.ProgressData;
 import com.liftlogic.app.core.engine.Week;
+import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.core.model.Workout;
+import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.ui.views.DayCellView;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.time.ZoneId;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.List;
@@ -125,6 +130,11 @@ final class MonthGrid extends LinearLayout {
         long day = date.toEpochDay();
         DayCellView cell = new DayCellView(getContext());
         boolean chosen = selected != null && selected == day;
+        boolean completed = !workoutsOn(day).isEmpty();
+        boolean planned = !completed && isPlanned(date);
+        cell.bind(null, String.valueOf(date.getDayOfMonth()), day == today, chosen, completed, planned,
+                !YearMonth.from(date).equals(month) || !completed && PlanPause.isPaused(date));
+        cell.setContentDescription(describe(getContext(), date, day == today, completed, planned));
         cell.setSelected(chosen);
         cell.setOnClickListener(view -> {
             selected = chosen ? null : day;
@@ -133,6 +143,17 @@ final class MonthGrid extends LinearLayout {
             listener.onChanged(month, selected);
         });
         return cell;
+    }
+
+    static List<Workout> workoutsOn(long day) {
+        return ProgressData.completed(AppData.get().getWorkouts(), day, day, ZoneId.systemDefault());
+    }
+
+    /** True for a later day that is one of the user's training days. Past days are facts, not plans. */
+    static boolean isPlanned(LocalDate date) {
+        UserProfile profile = AppData.get().getProfile();
+        return date.isAfter(LocalDate.now()) && profile.hasPlan() && !PlanPause.isPaused(date)
+                && profile.getTrainingDays().contains(date.getDayOfWeek().getValue());
     }
 
     /** "Friday, 12 June" */
@@ -151,6 +172,8 @@ final class MonthGrid extends LinearLayout {
             parts.add(context.getString(R.string.rd_day_completed));
         } else if (planned) {
             parts.add(context.getString(R.string.rd_day_planned));
+        } else if (PlanPause.isPaused(date)) {
+            parts.add(context.getString(R.string.pause_title));
         }
         return TextUtils.join(", ", parts);
     }

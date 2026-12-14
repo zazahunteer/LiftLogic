@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import com.liftlogic.app.core.engine.PlanGenerator;
 import com.liftlogic.app.core.engine.ProgressionEngine;
+import com.liftlogic.app.core.engine.VoiceSetParser;
 import com.liftlogic.app.core.engine.VolumeCalculator;
 import com.liftlogic.app.core.engine.WeeklyStats;
 import com.liftlogic.app.core.engine.WorkoutCompletion;
@@ -218,6 +219,13 @@ public class RoadmapLogicTest {
                 Arrays.asList(done(0, 0, 10, 3, 2, null)), gym, null);
         assertNotEquals("0 kg on the bar became " + next.getWeight() + " kg",
                 Prescription.Reason.INCREASE_WEIGHT, next.getReason());
+    }
+
+    @Test
+    public void s2_09_voiceUnderstandsRepsBeforeWeight() {
+        VoiceSetParser.Result result = VoiceSetParser.parse("8 reps at 80 kilos");
+        assertEquals(80, result.weight, 0.001);
+        assertEquals(8, result.reps);
     }
 
     @Test

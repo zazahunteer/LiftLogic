@@ -36,6 +36,8 @@
         <item quantity="many">Не сделано %1$d запланированных подходов.</item>
         <item quantity="other">Не сделано %1$d запланированного подхода.</item>
     </plurals>
+    <string name="last_time">В прошлый раз: %1$s</string>
+    <string name="weight_then_reps">%1$s, %2$s</string>
     <string name="why_short">%1$s: было %2$s</string>
     <string name="next_set">Следующий подход</string>
     <string name="result_title">Тренировка завершена</string>
@@ -58,6 +60,7 @@
     <string name="plan_settings">Настройки плана</string>
     <string name="plan_settings_hint">Цель, дни, отдых и кто меняет план</string>
     <string name="title_plan_day">День плана</string>
+    <string name="plan_line">%1$s, повторы: %2$s</string>
     <string name="plan_range">от %1$d до %2$d</string>
     <string name="plan_exact_reps">задать наименьшее и наибольшее число повторов</string>
     <string name="plan_reps_left_hint">Сколько ещё повторов получилось бы в конце подхода?</string>
@@ -98,6 +101,7 @@
     <string name="replace_plan_too">Заменить и в плане</string>
     <string name="pictures_more">+%1$d</string>
     <string name="empty_workout">Пустая тренировка</string>
+    <string name="empty_workout_note">Упражнения добавите по ходу</string>
     <string name="food">Еда</string>
     <string name="feel_seconds">20 сек</string>
     <string name="forgotten_card">Незаконченная тренировка от %1$s</string>
@@ -247,7 +251,9 @@
     <string name="share_title">Делиться тренировками</string>
     <string name="calendar_add">Добавить в календарь</string>
     <string name="calendar_note">Откроет ваш календарь с повторяющимся событием на дни тренировок. Сохраняете его вы сами. LiftLogic не видит ваш календарь.</string>
+    <string name="calendar_title">Тренировка</string>
     <string name="calendar_no_days">Сначала выберите дни тренировок в настройках плана.</string>
+    <string name="calendar_missing">На этом телефоне нет приложения календаря.</string>
     <string name="other_services">Другие сервисы</string>
     <string name="other_services_row">Что нельзя подключить напрямую и почему</string>
     <string name="other_intro">У LiftLogic нет своего сервера. Этим сервисам он нужен, или они такого не разрешают.</string>

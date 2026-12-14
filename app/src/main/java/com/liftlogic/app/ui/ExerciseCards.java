@@ -73,6 +73,8 @@ final class ExerciseCards {
         if (!closed) {
             add(group, R.drawable.ic_swap, R.string.gx_replace, close, () -> replace(row));
         }
+        add(group, R.drawable.ic_edit, ExerciseNote.action(row.exercise), close,
+                () -> ExerciseNote.editOnCard(screen, row.exercise));
         if (row.exercise instanceof BarbellExercise) {
             add(group, R.drawable.ic_plates, R.string.plates, close, () -> PlateDialog.show(screen, screen.gym(),
                     OpenSets.workingWeight(screen.workout(), row.exercise, row.target)));

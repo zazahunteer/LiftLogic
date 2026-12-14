@@ -5,6 +5,8 @@ import android.util.Log;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldPath;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
 import com.google.firebase.firestore.Source;
@@ -30,6 +32,7 @@ public class UserRepository {
     private static final String TAG = "UserRepository";
 
     private static final String PROFILE = "profile";
+    private static final String NOTES = "exerciseNotes";
     /** The plan and everything that says which plan it is. Half of one plan with half of another is no plan. */
     private static final List<String> PLAN_FIELDS = Arrays.asList(
             "plan", "planRevision", "planSource", "planStartEpochDay", "planMode");
@@ -110,6 +113,22 @@ public class UserRepository {
             changes.remember(PROFILE, profile);
         }
         userDocument.update(field, value).addOnFailureListener(error -> rejected.run());
+    }
+
+    /**
+     * Writes one note alone, so the notes that another phone wrote stay. The id of an own exercise may hold
+     * any sign, a dot too, so it is a step of a path and not a part of a name.
+     *
+     * @param note null takes it away
+     */
+    void saveNote(UserProfile profile, String exerciseId, String note, Runnable rejected) {
+        changes.remember(PROFILE, profile, NOTES);
+        userDocument.update(FieldPath.of(NOTES, exerciseId), note == null ? FieldValue.delete() : note)
+                .addOnFailureListener(error -> {
+                    Log.w(TAG, "Note was not saved", error);
+                    rejected.run();
+                    changes.remember(PROFILE, profile, NOTES);
+                });
     }
 
     public void loadGyms(Source source, DataCallback<List<Gym>> callback) {
