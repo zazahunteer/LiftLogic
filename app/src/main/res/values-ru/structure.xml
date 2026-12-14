@@ -77,6 +77,7 @@
     <string name="ux_sleep_target">Цель по сну</string>
     <string name="ux_completed_today">Сделано сегодня</string>
     <string name="ux_view_summary">Посмотреть итоги</string>
+    <string name="ux_start_another">Ещё тренировка</string>
     <string name="ux_goal_muscle">Рост мышц</string>
     <string name="ux_goal_strength">Сила</string>
     <string name="ux_goal_general">Общая форма</string>

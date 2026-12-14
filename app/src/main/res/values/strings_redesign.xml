@@ -36,6 +36,9 @@
     <!-- Calendar -->
     <string name="rd_previous_month">Previous month</string>
     <string name="rd_next_month">Next month</string>
+    <string name="rd_day_empty">No workout logged.</string>
+    <string name="rd_day_future">Nothing scheduled.</string>
+    <string name="rd_day_scheduled">Training day in your schedule.</string>
     <string name="rd_day_completed">workout completed</string>
     <string name="rd_day_planned">training day</string>
 

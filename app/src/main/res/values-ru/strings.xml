@@ -311,6 +311,8 @@
     <string name="kcal_short">ккал</string>
     <string name="gram_short">г</string>
     <string name="reason_as_written">Как записано в вашем плане.</string>
+    <string name="other_day">Выбрать другой день</string>
+    <string name="day_confirm_title">Какая тренировка сегодня?</string>
     <string name="advice_apply">Применить сегодня</string>
     <string name="advice_keep">Оставить план</string>
     <string name="advice_undo">Вернуть</string>

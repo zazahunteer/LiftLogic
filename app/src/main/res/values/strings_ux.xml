@@ -93,6 +93,7 @@
     <string name="replace_plan_too">Replace in the plan too</string>
     <string name="pictures_more">+%1$d</string>
     <string name="empty_workout">Empty workout</string>
+    <string name="empty_workout_note">Add exercises as you go</string>
     <string name="food">Food</string>
     <string name="feel_seconds">20 sec</string>
     <string name="forgotten_card">Unfinished workout from %1$s</string>
@@ -228,7 +229,9 @@
     <string name="share_title">Share my workouts</string>
     <string name="calendar_add">Add to calendar</string>
     <string name="calendar_note">Opens your calendar app with a repeating event for your training days. You save it there. LiftLogic can not see your calendar.</string>
+    <string name="calendar_title">Workout</string>
     <string name="calendar_no_days">Choose your training days in Plan settings first.</string>
+    <string name="calendar_missing">There is no calendar app on this phone.</string>
     <string name="other_services">Other services</string>
     <string name="other_services_row">What can not be connected directly, and why</string>
     <string name="other_intro">LiftLogic has no server of its own. These services need one, or they do not allow it.</string>

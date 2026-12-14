@@ -66,6 +66,7 @@
     <string name="ux_sleep_target">Sleep target</string>
     <string name="ux_completed_today">Completed today</string>
     <string name="ux_view_summary">View summary</string>
+    <string name="ux_start_another">Start another workout</string>
     <string name="ux_goal_muscle">Muscle gain</string>
     <string name="ux_goal_strength">Strength</string>
     <string name="ux_goal_general">General fitness</string>

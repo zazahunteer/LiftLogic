@@ -48,6 +48,16 @@ public final class PauseCalendar {
         return null;
     }
 
+    /** The pause of this day, else the next one, or null. */
+    public TrainingPause nowOrNext(long day) {
+        for (TrainingPause pause : pauses) {
+            if (pause.getToEpochDay() >= day) {
+                return pause;
+            }
+        }
+        return null;
+    }
+
     public boolean isPaused(long day) {
         return on(day) != null;
     }
@@ -153,6 +163,20 @@ public final class PauseCalendar {
         }
         result.add(new TrainingPause(first, last));
         result.sort(Comparator.comparingLong(TrainingPause::getFromEpochDay));
+        return result;
+    }
+
+    /** A new list where training goes on from this day. The days before it stay paused. */
+    public static List<TrainingPause> endedOn(Collection<TrainingPause> saved, long day) {
+        List<TrainingPause> result = new ArrayList<>();
+        for (TrainingPause pause : of(saved).pauses) {
+            boolean now = day >= pause.getFromEpochDay() && day <= pause.getToEpochDay();
+            if (!now) {
+                result.add(new TrainingPause(pause.getFromEpochDay(), pause.getToEpochDay()));
+            } else if (pause.getFromEpochDay() < day) {
+                result.add(new TrainingPause(pause.getFromEpochDay(), day - 1));
+            }
+        }
         return result;
     }
 }

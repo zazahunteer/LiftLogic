@@ -16,7 +16,18 @@
     <string name="short_mark">Короткая</string>
 
     <string name="pause_title">Пауза</string>
+    <string name="pause_action">Поставить план на паузу</string>
+    <string name="pause_note">Поездка, экзамены, болезнь. План ждёт, дни не считаются пропущенными.</string>
+    <string name="pause_dates">Первый и последний день паузы</string>
+    <string name="pause_until">По %2$s (%1$s)</string>
     <string name="pause_until_day">По %1$s</string>
+    <string name="pause_set">План ждёт. %1$s</string>
+    <string name="pause_ended">Пауза закончена</string>
+    <string name="pause_end">Закончить паузу</string>
+    <string name="pause_remove">Убрать паузу</string>
+    <string name="pause_add_days">Добавить дни</string>
+    <string name="pause_day">Пауза. Тренировки в этот день не ждут.</string>
+    <string name="pause_calendar">События, которые вы сохранили в календаре, останутся там.</string>
     <plurals name="pause_first_workout">
         <item quantity="one">Первая тренировка за %d день. Возьмите меньше, если покажется тяжело.</item>
         <item quantity="few">Первая тренировка за %d дня. Возьмите меньше, если покажется тяжело.</item>

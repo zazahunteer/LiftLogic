@@ -29,6 +29,9 @@
     </plurals>
     <string name="rd_previous_month">Предыдущий месяц</string>
     <string name="rd_next_month">Следующий месяц</string>
+    <string name="rd_day_empty">Тренировки не было.</string>
+    <string name="rd_day_future">Ничего не запланировано.</string>
+    <string name="rd_day_scheduled">День тренировки по расписанию.</string>
     <string name="rd_day_completed">тренировка закончена</string>
     <string name="rd_day_planned">день тренировки</string>
     <string name="rd_working_sets">Рабочие подходы</string>

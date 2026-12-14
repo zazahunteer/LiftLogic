@@ -357,6 +357,8 @@
     <string name="kcal_short">kcal</string>
     <string name="gram_short">g</string>
     <string name="reason_as_written">As written in your plan.</string>
+    <string name="other_day">Choose another day</string>
+    <string name="day_confirm_title">Which workout today?</string>
     <string name="advice_apply">Apply to today</string>
     <string name="advice_keep">Keep the plan</string>
     <string name="advice_undo">Undo</string>
