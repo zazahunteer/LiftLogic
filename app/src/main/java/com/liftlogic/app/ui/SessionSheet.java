@@ -16,6 +16,7 @@ import com.liftlogic.app.core.engine.WorkoutCompletion;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.SetEntry;
+import com.liftlogic.app.core.model.SetRevision;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
 
@@ -87,6 +88,10 @@ public final class SessionSheet {
         }
         content.addView(PageUi.action(activity, activity.getString(R.string.ux_review_edits), false, () -> {
             holder[0].dismiss();
+            SetConflictDialog.show(activity, workout, conflict, () -> {
+                changed(onChanged);
+                show(activity, workout, onChanged, opener);
+            });
         }));
     }
 
@@ -175,6 +180,10 @@ public final class SessionSheet {
         }
         if (set.isSyncConflict()) {
             parts.add(activity.getString(R.string.ux_review_edits));
+        }
+        for (SetRevision revision : set.getPreviousValues()) {
+            parts.add(activity.getString(R.string.ux_previous_values) + " " + SetConflictDialog.label(activity,
+                    revision));
         }
         return parts.isEmpty() ? null : TextUtils.join(" · ", parts);
     }
