@@ -74,6 +74,11 @@ public final class FieldChanges {
         return different(before != null ? before : tree(empty), tree(document));
     }
 
+    /** The names of the fields that are different in two documents of the same kind. */
+    public static List<String> between(Object before, Object after) {
+        return different(tree(before), tree(after));
+    }
+
     private static List<String> different(JsonObject before, JsonObject after) {
         TreeSet<String> names = new TreeSet<>(before.keySet());
         names.addAll(after.keySet());

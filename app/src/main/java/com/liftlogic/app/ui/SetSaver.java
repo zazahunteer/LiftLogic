@@ -5,6 +5,7 @@ import com.google.gson.Gson;
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.RecordTracker;
 import com.liftlogic.app.core.engine.SetLedger;
+import com.liftlogic.app.core.engine.WorkoutMerge;
 import com.liftlogic.app.core.model.SetDraft;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
@@ -62,6 +63,7 @@ final class SetSaver {
         Workout workout = screen.workout();
         List<SetEntry> backup = copyOf(workout.getSets());
         SetEntry edited = currentOf(workout, set);
+        WorkoutMerge.edited(edited);
         edited.setWeight(weight);
         edited.setReps(reps);
         edited.setType(type);
@@ -114,12 +116,14 @@ final class SetSaver {
 
     /** Puts a removed set back. The rest it started stays off, that moment is over. */
     void restore(SetEntry set) {
+        WorkoutMerge.restore(screen.workout(), set);
         AppData.get().saveWorkout(screen.workout());
         screen.setsChanged();
     }
 
     /** Takes a set out of the workout, with the rest it started. */
     void remove(SetEntry set) {
+        WorkoutMerge.remove(screen.workout(), set);
         AppData.get().saveWorkout(screen.workout());
         new RestStore(screen).undo(set.getId());
     }

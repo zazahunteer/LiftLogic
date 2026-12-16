@@ -1,5 +1,6 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.engine.WorkoutMerge;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.PlannedExercise;
@@ -12,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -246,8 +248,35 @@ public final class AppData {
         }
     }
 
+    public void acceptSyncedWorkout(String owner, Workout merged) {
+        if (!Objects.equals(owner, auth().uid())) {
+            return;
+        }
+        // After this the journal forgets the workout, so a server answer from before it is too old.
+        sync.workoutChanged();
+        int index = indexOfWorkout(merged.getId());
+        if (index < 0) {
+            return;
+        }
+        Workout current = workouts.get(index);
+        current.setSets(merged.getSets());
+        current.setDeletedSetIds(merged.getDeletedSetIds());
+        current.setFinished(merged.isFinished());
+        current.setFinishedAtMillis(merged.getFinishedAtMillis());
+        current.setDurationSeconds(merged.getDurationSeconds());
+        current.setResumedAtMillis(merged.getResumedAtMillis());
+        current.setSessionRpe(merged.getSessionRpe());
+        current.setSessionRpeAtMillis(merged.getSessionRpeAtMillis());
+        current.setGymSnapshot(merged.getGymSnapshot());
+        current.setPrescriptions(merged.getPrescriptions());
+        current.setSubstitutions(merged.getSubstitutions());
+        current.setShortMinutes(merged.getShortMinutes());
+        notifyChanged();
+    }
+
     /** Saves a new or changed workout, here and in the cloud. The same id is never kept twice. */
     public void saveWorkout(Workout workout) {
+        WorkoutMerge.normalize(workout);
         String localVersion = LocalWorkoutJournal.save(workout);
         sync.workoutChanged();
         int index = indexOfWorkout(workout.getId());

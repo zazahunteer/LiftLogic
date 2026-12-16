@@ -1,5 +1,7 @@
 package com.liftlogic.app.core.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -12,6 +14,7 @@ public class SetEntry {
 
     private String versionId;
     private boolean syncConflict;
+    private List<SetRevision> previousValues = new ArrayList<>();
 
     public String getVersionId() {
         return versionId;
@@ -29,6 +32,14 @@ public class SetEntry {
         syncConflict = value;
     }
 
+    public List<SetRevision> getPreviousValues() {
+        return previousValues;
+    }
+
+    public void setPreviousValues(List<SetRevision> value) {
+        previousValues = value == null ? new ArrayList<>() : value;
+    }
+
     private String exerciseId;
     private double weight;
     private int reps;
@@ -39,6 +50,7 @@ public class SetEntry {
     private String id;
     /** One of the TYPE_ names below. Empty in old sets, which were all working sets. */
     private String type;
+    private String note;
     private Boolean effortRecorded;
 
     public Boolean getEffortRecorded() {
@@ -170,5 +182,13 @@ public class SetEntry {
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    public String getNote() {
+        return note;
+    }
+
+    public void setNote(String note) {
+        this.note = note;
     }
 }

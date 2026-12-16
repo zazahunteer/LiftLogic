@@ -1,6 +1,7 @@
 package com.liftlogic.app.core.engine;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -150,6 +151,18 @@ public class ShortWorkoutTest {
         assertTrue("there with another name", !ShortSession.leftOut(workout, profile).contains(replaced));
         profile.setPlanRevision(profile.getPlanRevision() + 1);
         assertTrue("the plan is another one", ShortSession.leftOut(workout, profile).isEmpty());
+    }
+
+    @Test
+    public void theMarkSurvivesTheMergeWithAnOldCopy() {
+        Workout workout = start(person(), 30, null);
+        Workout old = reopened(workout);
+        old.setShortMinutes(0);
+        assertNotEquals(0, workout.getShortMinutes());
+        assertEquals(workout.getShortMinutes(), WorkoutMerge.merge(old, workout).getShortMinutes());
+        assertEquals(workout.getShortMinutes(), WorkoutMerge.merge(workout, old).getShortMinutes());
+        assertEquals("a workout of an older version", 0,
+                new Gson().fromJson("{\"id\":\"w\"}", Workout.class).getShortMinutes());
     }
 
     @Test

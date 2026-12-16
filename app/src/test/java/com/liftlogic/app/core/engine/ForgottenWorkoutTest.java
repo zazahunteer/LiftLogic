@@ -101,6 +101,20 @@ public class ForgottenWorkoutTest {
     }
 
     @Test
+    public void theFirstFinishWinsWithItsOwnLength() {
+        Gson json = new Gson();
+        Workout forgotten = open();
+        WorkoutMerge.normalize(forgotten);
+        Workout phone = json.fromJson(json.toJson(forgotten), Workout.class);
+        phone.setFinished(true);
+        phone.setFinishedAtMillis(START + 225 * HOUR);
+        phone.setDurationSeconds(225 * 3600);
+        WorkoutCompletion.complete(forgotten, START + 300 * HOUR);
+        assertEquals(20 * 60, WorkoutMerge.merge(phone, forgotten).getDurationSeconds());
+        assertEquals(20 * 60, WorkoutMerge.merge(forgotten, phone).getDurationSeconds());
+    }
+
+    @Test
     public void aWorkoutOfAnOlderVersionReadsWithoutAReturn() {
         Workout old = new Gson().fromJson("{\"id\":\"w\",\"dateMillis\":" + START + ",\"finished\":false,\"sets\":[]}",
                 Workout.class);

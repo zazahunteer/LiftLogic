@@ -1,5 +1,6 @@
 package com.liftlogic.app.core.engine;
 
+import com.google.gson.Gson;
 import com.liftlogic.app.core.TestData;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.Workout;
@@ -25,6 +26,7 @@ import static org.junit.Assert.assertTrue;
 public class FinishAndSummaryTest {
     private static final ZoneId UTC = ZoneOffset.UTC;
     private static final long DAY = 20_000;
+    private static final Gson JSON = new Gson();
 
     private static Workout open(long day) {
         Workout workout = new Workout();
@@ -70,6 +72,36 @@ public class FinishAndSummaryTest {
         assertEquals(0, workout.getFinishedAtMillis());
         assertEquals(1, workout.getSets().size());
         assertTrue(WorkoutCompletion.canFinish(workout));
+    }
+
+    @Test
+    public void replayedSyncKeepsOneCompletionTimeAndCountsSetsOnce() {
+        Workout local = open(DAY);
+        local.getSets().add(set("bench_press", 60, 8, 1));
+        local.getSets().add(set("bench_press", 65, 8, 2));
+        WorkoutMerge.normalize(local);
+        Workout remoteOpen = JSON.fromJson(JSON.toJson(local), Workout.class);
+        WorkoutCompletion.complete(local, 5_000);
+        Workout merged = WorkoutMerge.merge(remoteOpen, local);
+        Workout again = WorkoutMerge.merge(merged, local);
+        assertTrue(again.isFinished());
+        assertEquals(5_000, again.getFinishedAtMillis());
+        assertEquals(2, again.getSets().size());
+        // The brief's reconciliation: 60 x 8 + 65 x 8 = 1,000 kg and two working sets, once.
+        ProgressAnalytics.Tonnage tonnage = ProgressAnalytics.tonnage(Collections.singletonList(again));
+        assertEquals(1000, tonnage.kilograms, 0.001);
+        assertEquals(2, tonnage.sets);
+    }
+
+    @Test
+    public void earlierCompletionTimeWinsWhenTwoDevicesFinish() {
+        Workout a = open(DAY);
+        a.getSets().add(set("squat", 100, 5, 1));
+        Workout b = JSON.fromJson(JSON.toJson(a), Workout.class);
+        WorkoutCompletion.complete(a, 9_000);
+        WorkoutCompletion.complete(b, 7_000);
+        assertEquals(7_000, WorkoutMerge.merge(a, b).getFinishedAtMillis());
+        assertEquals(7_000, WorkoutMerge.merge(b, a).getFinishedAtMillis());
     }
 
     private static Workout done(long day, String id, SetEntry... sets) {

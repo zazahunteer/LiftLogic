@@ -3,10 +3,14 @@ package com.liftlogic.app.data;
 import android.util.Log;
 
 import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.SetOptions;
 import com.google.firebase.firestore.Source;
+import com.google.gson.Gson;
+import com.liftlogic.app.core.engine.WorkoutMerge;
 import com.liftlogic.app.core.model.Workout;
 
 import java.util.ArrayList;
@@ -25,6 +29,7 @@ import java.util.Set;
 public class WorkoutRepository {
 
     private static final String TAG = "WorkoutRepository";
+    private static final Gson JSON = new Gson();
 
     private final CollectionReference workouts;
     private final String uid;
@@ -54,6 +59,7 @@ public class WorkoutRepository {
             Workout workout = document.toObject(Workout.class);
             if (workout != null) {
                 workout.setId(document.getId());
+                WorkoutMerge.normalize(workout);
                 result.add(workout);
             }
         }
@@ -80,6 +86,42 @@ public class WorkoutRepository {
             return;
         }
         inFlight.put(id, version);
+        Workout copy = JSON.fromJson(JSON.toJson(workout), Workout.class);
+        DocumentReference ref = workouts.document(id);
+        Backend.db().runTransaction(transaction -> {
+            DocumentSnapshot existing = transaction.get(ref);
+            Workout remote = existing.exists() ? existing.toObject(Workout.class) : null;
+            Workout merged = WorkoutMerge.merge(remote, copy);
+            transaction.set(ref, merged, SetOptions.merge());
+            // Merging only adds to a map, so a replacement that was taken back would stay in the cloud.
+            transaction.update(ref, "substitutions", merged.getSubstitutions());
+            return merged;
+        }).addOnSuccessListener(merged -> {
+            inFlight.remove(id);
+            if (pendingDeletes.remove(id)) {
+                delete(id);
+                return;
+            }
+            boolean latest = version.equals(LocalWorkoutJournal.current(uid, id));
+            if (latest) {
+                AppData.get().acceptSyncedWorkout(uid, merged);
+                // A transaction does not update the copy on the phone, and the next start reads that copy.
+                // Reading the document back updates it. Until then the journal keeps this version,
+                // so a restart can never bring back an older session or start a second one.
+                ref.get(Source.SERVER).addOnSuccessListener(fresh -> LocalWorkoutJournal.acknowledge(uid, id, version));
+            }
+            String pending = LocalWorkoutJournal.current(uid, id);
+            if (pending != null && !pending.equals("deleted") && !pending.equals(version)) {
+                queue(JSON.fromJson(pending, Workout.class), pending);
+            }
+        }).addOnFailureListener(error -> {
+            inFlight.remove(id);
+            if (pendingDeletes.remove(id)) {
+                delete(id);
+                return;
+            }
+            Log.w(TAG, "Workout remains saved locally; sync pending", error);
+        });
     }
 
     public void delete(String workoutId) {

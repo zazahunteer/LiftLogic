@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 
 import com.google.gson.Gson;
 import com.liftlogic.app.core.engine.RestClock;
+import com.liftlogic.app.core.engine.WorkoutMerge;
 import com.liftlogic.app.core.model.Workout;
 
 import java.util.ArrayList;
@@ -39,6 +40,11 @@ public final class LocalWorkoutJournal {
             throw new IllegalStateException("Local storage is full");
         }
         return json;
+    }
+
+    public static String current(String uid, String id) {
+        return context.getSharedPreferences("workout_journal_" + Backend.localScope() + uid, Context.MODE_PRIVATE)
+                .getString(id, null);
     }
 
     public static void acknowledge(String uid, String id, String version) {
@@ -81,6 +87,12 @@ public final class LocalWorkoutJournal {
             if ("deleted".equals(raw)) {
                 all.remove(entry.getKey());
                 continue;
+            }
+            // Sets of another phone may be in the cloud already, so the two copies are joined set by set.
+            try {
+                all.put(entry.getKey(), WorkoutMerge.merge(all.get(entry.getKey()),
+                        JSON.fromJson(raw, Workout.class)));
+            } catch (RuntimeException ignored) {
             }
         }
         List<Workout> result = new ArrayList<>(all.values());
