@@ -1,5 +1,6 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.engine.RecentRefresh;
 import com.liftlogic.app.core.engine.WorkoutMerge;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.ExerciseCatalog;
@@ -210,6 +211,18 @@ public final class AppData {
     /** True while the older workouts are not here yet, so "best ever" can not be claimed. */
     public boolean historyMayBeIncomplete() {
         return !sync.hasWholeHistory();
+    }
+
+    /** The older part of the history arrived. What was logged, changed or deleted in the meantime stays as it is. */
+    void addOlderWorkouts(List<Workout> history) {
+        List<Workout> older = new ArrayList<>(workouts);
+        List<String> deleted = LocalWorkoutJournal.deletedIds();
+        history.removeIf(workout -> deleted.contains(workout.getId()));
+        RecentRefresh.addPage(older, history);
+        older.sort(Comparator.comparingLong(Workout::getDateMillis).reversed());
+        workouts.clear();
+        workouts.addAll(older);
+        notifyChanged();
     }
 
     /** The workout that was started and not finished yet, or null. */

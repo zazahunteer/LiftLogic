@@ -10,9 +10,11 @@ import com.liftlogic.app.core.engine.WorkoutMerge;
 import com.liftlogic.app.core.model.Workout;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Synchronous local acknowledgement before UI success; whole-session writes retain stable IDs.
@@ -53,6 +55,10 @@ public final class LocalWorkoutJournal {
         if (version.equals(store.getString(id, null))) {
             store.edit().remove(id).commit();
         }
+    }
+
+    static Set<String> waitingIds() {
+        return new HashSet<>(prefs().getAll().keySet());
     }
 
     public static List<String> deletedIds() {

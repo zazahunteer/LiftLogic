@@ -2,6 +2,7 @@ package com.liftlogic.app.data;
 
 import android.util.Log;
 
+import com.google.firebase.firestore.AggregateSource;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -51,6 +52,20 @@ public class WorkoutRepository {
     public void loadRecent(int limit, Source source, DataCallback<List<Workout>> callback) {
         Reading.answer(workouts.orderBy("dateMillis", Query.Direction.DESCENDING).limit(limit).get(source),
                 WorkoutRepository::toWorkouts, callback);
+    }
+
+    /** The next older workouts, with the ones of this moment. */
+    void loadUpTo(long millis, int limit, Source source, DataCallback<List<Workout>> callback) {
+        Reading.answer(workouts.whereLessThanOrEqualTo("dateMillis", millis)
+                .orderBy("dateMillis", Query.Direction.DESCENDING).limit(limit).get(source),
+                WorkoutRepository::toWorkouts, callback);
+    }
+
+    /** How many workouts the server has. It costs one read, not one for each. */
+    void count(DataCallback<Long> callback) {
+        workouts.orderBy("dateMillis").count().get(AggregateSource.SERVER)
+                .addOnSuccessListener(answer -> callback.onSuccess(answer.getCount()))
+                .addOnFailureListener(callback::onError);
     }
 
     private static List<Workout> toWorkouts(QuerySnapshot snapshot) {

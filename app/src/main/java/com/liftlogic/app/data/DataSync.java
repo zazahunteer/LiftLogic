@@ -1,12 +1,17 @@
 package com.liftlogic.app.data;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.SystemClock;
 
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.firestore.Source;
+import com.liftlogic.app.core.engine.RecentRefresh;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
@@ -22,8 +27,15 @@ final class DataSync {
     /** The app opens with these. The older ones follow while it is already in use. */
     static final int FIRST_WORKOUTS = 300;
     private static final int DAYS_TO_LOAD = 120;
+    /** The days that another phone can still have changed since the last start. */
+    private static final int RECENT_DAYS = 14;
     /** The app came back to the screen after this time: another phone may have been used. */
     private static final long OLD_MILLIS = 30 * 60_000;
+    private static final String LAST_FULL = "last_full";
+    /** How many workouts there were when this phone and the server agreed the last time. */
+    private static final String CONFIRMED = "confirmed_workouts";
+    /** Writes come one after another only while the user is typing, so a few tries are enough. */
+    private static final int REFRESH_TRIES = 5;
 
     private final AppData data;
     private Stores stores;
@@ -171,6 +183,11 @@ final class DataSync {
                 state = AppData.SyncState.REFRESHING;
             }
             callback.onSuccess(null);
+            if (!whole) {
+                addOlder(workouts, onPhone);
+            } else if (onPhone) {
+                refreshFromServer();
+            }
         }
 
         private void giveUp(Exception error) {
@@ -184,6 +201,30 @@ final class DataSync {
                 callback.onError(error);
             }
         }
+    }
+
+    /**
+     * The app is already open with the newest workouts, now the older ones follow.
+     *
+     * @param newest the answer itself. The list on the screen may end with an old workout that waits to be
+     *               sent, and everything before it would be missed.
+     */
+    private void addOlder(List<Workout> newest, boolean onPhone) {
+        List<Workout> history = new ArrayList<>(newest);
+        Source source = onPhone ? Source.CACHE : Source.SERVER;
+        WorkoutRefresh.older(stores.workouts, history, source, new Fresh<Void>() {
+            @Override
+            void got(Void done) {
+                data.addOlderWorkouts(history);
+                if (onPhone) {
+                    whole = RecentRefresh.isWhole(history.size(), FIRST_WORKOUTS, times().getInt(CONFIRMED, 0));
+                    refreshFromServer();
+                } else {
+                    confirmWhole(true);
+                    finishRefresh(AppData.SyncState.SYNCED);
+                }
+            }
+        });
     }
 
     private void takeGyms(List<Gym> result) {
@@ -222,6 +263,91 @@ final class DataSync {
                 && SystemClock.elapsedRealtime() - refreshedAt >= OLD_MILLIS;
         if (loaded && stores != null && (state == AppData.SyncState.SAVED_COPY || old)) {
             state = AppData.SyncState.REFRESHING;
+            refreshFromServer();
         }
+    }
+
+    private void finishRefresh(AppData.SyncState newState) {
+        state = newState;
+        refreshedAt = SystemClock.elapsedRealtime();
+        data.notifyChanged();
+    }
+
+    /** One answer of a refresh. Without a network the phone copy is the best there is, and the screens say so. */
+    private abstract class Fresh<T> extends Answer<T> {
+        @Override
+        final void failed(Exception error) {
+            finishRefresh(AppData.SyncState.SAVED_COPY);
+        }
+    }
+
+    /**
+     * Brings the changes of other devices. The answer of the server already contains the writes
+     * of this phone that are still on their way, and unsent workouts are merged set by set, so
+     * nothing typed here is lost. Without a network the phone copy stays.
+     */
+    private void refreshFromServer() {
+        int before = workoutWrites;
+        boolean all = RecentRefresh.needsAll(times().getLong(LAST_FULL, 0), System.currentTimeMillis());
+        WorkoutRefresh.read(stores.workouts, data.getWorkouts(), all, new Fresh<WorkoutRefresh.Answer>() {
+            @Override
+            void got(WorkoutRefresh.Answer fresh) {
+                refreshTheRest(fresh, before, 1);
+            }
+        });
+    }
+
+    private static SharedPreferences times() {
+        return FirebaseApp.getInstance().getApplicationContext().getSharedPreferences(
+                "refresh_" + Backend.localScope() + AppData.get().auth().uid(), Context.MODE_PRIVATE);
+    }
+
+    /**
+     * The workouts are the largest part, so they are read again only when one of them was changed
+     * here. The days are read again from the phone: the first answer has already brought them there.
+     */
+    private void refreshTheRest(WorkoutRefresh.Answer fresh, int workoutsBefore, int attempt) {
+        Source ofDays = attempt == 1 ? Source.SERVER : Source.CACHE;
+        int before = writes;
+        stores.users.loadProfile(Source.SERVER, new Fresh<UserProfile>() {
+            @Override
+            void got(UserProfile freshProfile) {
+                if (freshProfile == null) {
+                    finishRefresh(AppData.SyncState.SAVED_COPY);
+                    return;
+                }
+                stores.users.loadGyms(Source.SERVER, new Fresh<List<Gym>>() {
+                    @Override
+                    void got(List<Gym> freshGyms) {
+                        stores.days.loadRecent(fresh.all ? DAYS_TO_LOAD : RECENT_DAYS, ofDays, new Fresh<List<DayLog>>() {
+                            @Override
+                            void got(List<DayLog> freshDays) {
+                                if (editors > 0 || attempt >= REFRESH_TRIES && before != writes) {
+                                    finishRefresh(AppData.SyncState.SAVED_COPY);
+                                } else if (workoutsBefore != workoutWrites) {
+                                    refreshFromServer();
+                                } else if (before != writes) {
+                                    refreshTheRest(fresh, workoutsBefore, attempt + 1);
+                                } else {
+                                    new FreshCopy(data, stores).apply(freshProfile, freshGyms, fresh.workouts, freshDays);
+                                    confirmWhole(fresh.all);
+                                    finishRefresh(AppData.SyncState.SYNCED);
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    /** The server gave all workouts, or counted as many as there are here. */
+    private void confirmWhole(boolean allWereRead) {
+        whole = true;
+        SharedPreferences.Editor edit = times().edit().putInt(CONFIRMED, data.getWorkouts().size());
+        if (allWereRead) {
+            edit.putLong(LAST_FULL, System.currentTimeMillis());
+        }
+        edit.apply();
     }
 }
