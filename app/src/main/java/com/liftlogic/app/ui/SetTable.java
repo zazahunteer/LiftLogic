@@ -99,6 +99,10 @@ final class SetTable {
         line.showNote(note(line, record), record);
         askRepsLeft(view.findViewById(R.id.setRepsLeft), line);
         if (logged != null && logged.isSyncConflict()) {
+            Runnable resolve = () -> SetConflictDialog.show(screen, screen.workout(), logged, screen::setsChanged);
+            tick.setOnClickListener(tapped -> resolve.run());
+            view.findViewById(R.id.setNumber).setOnClickListener(tapped -> resolve.run());
+            line.onNumbers(other -> resolve.run(), resolve);
             return line;
         }
         tick.setOnClickListener(tapped -> tick(line));

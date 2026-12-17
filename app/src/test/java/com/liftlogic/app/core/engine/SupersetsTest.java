@@ -119,6 +119,19 @@ public class SupersetsTest {
         assertEquals(2, Supersets.round(now, 0).size());
     }
 
+    @Test
+    public void aLateAnswerOfTheServerDoesNotUndoASuperset() {
+        workout.setId("session");
+        Workout before = copy(workout);
+        Supersets.link(workout, "bench_press");
+        Workout linked = copy(workout);
+        assertEquals(2, roundIn(WorkoutMerge.merge(copy(linked), copy(before))));
+        assertEquals("the other phone takes the change over", 2, roundIn(WorkoutMerge.merge(copy(before), copy(linked))));
+        Supersets.unlink(workout, "bench_press");
+        assertEquals(1, roundIn(WorkoutMerge.merge(copy(workout), copy(linked))));
+        assertEquals(1, roundIn(WorkoutMerge.merge(copy(linked), copy(workout))));
+    }
+
     private static Workout copy(Workout workout) {
         return new Gson().fromJson(new Gson().toJson(workout), Workout.class);
     }

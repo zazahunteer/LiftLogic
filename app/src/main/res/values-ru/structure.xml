@@ -82,5 +82,10 @@
     <string name="ux_goal_strength">Сила</string>
     <string name="ux_goal_general">Общая форма</string>
     <string name="ux_goal_endurance">Силовая выносливость</string>
+    <string name="ux_review_set_edits">Подход изменён на двух телефонах · выберите в истории</string>
     <string name="ux_review_edits">Проверить изменения</string>
+    <string name="ux_use_selected">Взять выбранные значения</string>
+    <string name="ux_set_removed">Этот подход удалён. Закройте это окно и откройте тренировку снова.</string>
+    <string name="ux_previous_values">Сохранённые раньше значения (это не лишние подходы):</string>
+    <string name="ux_revision_basic">%1$s %2$s · %3$s</string>
 </resources>

@@ -17,6 +17,10 @@ public class Workout {
         return deletedSetIds;
     }
 
+    public void setDeletedSetIds(List<String> value) {
+        deletedSetIds = value == null ? new ArrayList<>() : value;
+    }
+
     private String id;
     private long dateMillis;
     private long epochDay;
@@ -30,6 +34,7 @@ public class Workout {
     private int readinessScore = -1;
     /** How hard the whole session felt, 0 to 10. -1 means the user did not answer. */
     private int sessionRpe = -1;
+    private long sessionRpeAtMillis;
     /** When the user chose to go on after a long pause. 0 when that never happened. */
     private long resumedAtMillis;
     /** The name of the plan day at the moment of the workout, kept even if the plan changes later. */
@@ -58,6 +63,10 @@ public class Workout {
         return prescriptions;
     }
 
+    public void setPrescriptions(Map<String, PlannedExercise> value) {
+        prescriptions = value == null ? new HashMap<>() : value;
+    }
+
     /**
      * Replacements made during this session: new exercise id -> the id it replaced
      * (older workouts have an empty map). Sets already logged keep their original
@@ -80,8 +89,16 @@ public class Workout {
         return substitutions;
     }
 
+    public void setSubstitutions(Map<String, String> value) {
+        substitutions = value == null ? new HashMap<>() : value;
+    }
+
     public Map<String, Integer> getRestOverrides() {
         return restOverrides;
+    }
+
+    public void setRestOverrides(Map<String, Integer> value) {
+        restOverrides = value == null ? new HashMap<>() : value;
     }
 
     /** Empty constructor, Firestore needs it to build the object. */
@@ -327,9 +344,23 @@ public class Workout {
         return sessionRpe;
     }
 
+    /** When the answer was given or changed, 0 when it never was. The newest answer wins between devices. */
+    public long getSessionRpeAtMillis() {
+        return sessionRpeAtMillis;
+    }
+
+    public void setSessionRpeAtMillis(long sessionRpeAtMillis) {
+        this.sessionRpeAtMillis = sessionRpeAtMillis;
+    }
+
     /** Records how hard the whole workout was, 1 to 10, or -1 to take the answer back. */
     public void rate(int effort, long nowMillis) {
         sessionRpe = effort >= 1 && effort <= 10 ? effort : -1;
+        sessionRpeAtMillis = nowMillis;
+    }
+
+    public void setSessionRpe(int sessionRpe) {
+        this.sessionRpe = sessionRpe;
     }
 
     public String getPlanTitle() {

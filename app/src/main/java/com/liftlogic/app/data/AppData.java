@@ -1,17 +1,21 @@
 package com.liftlogic.app.data;
 
+import com.liftlogic.app.core.engine.RecentRefresh;
+import com.liftlogic.app.core.engine.WorkoutMerge;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot;
+import com.liftlogic.app.data.body.BodyRepository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -210,6 +214,18 @@ public final class AppData {
         return !sync.hasWholeHistory();
     }
 
+    /** The older part of the history arrived. What was logged, changed or deleted in the meantime stays as it is. */
+    void addOlderWorkouts(List<Workout> history) {
+        List<Workout> older = new ArrayList<>(workouts);
+        List<String> deleted = LocalWorkoutJournal.deletedIds();
+        history.removeIf(workout -> deleted.contains(workout.getId()));
+        RecentRefresh.addPage(older, history);
+        older.sort(Comparator.comparingLong(Workout::getDateMillis).reversed());
+        workouts.clear();
+        workouts.addAll(older);
+        notifyChanged();
+    }
+
     /** The workout that was started and not finished yet, or null. */
     public Workout activeWorkout() {
         for (Workout workout : workouts) {
@@ -246,8 +262,35 @@ public final class AppData {
         }
     }
 
+    public void acceptSyncedWorkout(String owner, Workout merged) {
+        if (!Objects.equals(owner, auth().uid())) {
+            return;
+        }
+        // After this the journal forgets the workout, so a server answer from before it is too old.
+        sync.workoutChanged();
+        int index = indexOfWorkout(merged.getId());
+        if (index < 0) {
+            return;
+        }
+        Workout current = workouts.get(index);
+        current.setSets(merged.getSets());
+        current.setDeletedSetIds(merged.getDeletedSetIds());
+        current.setFinished(merged.isFinished());
+        current.setFinishedAtMillis(merged.getFinishedAtMillis());
+        current.setDurationSeconds(merged.getDurationSeconds());
+        current.setResumedAtMillis(merged.getResumedAtMillis());
+        current.setSessionRpe(merged.getSessionRpe());
+        current.setSessionRpeAtMillis(merged.getSessionRpeAtMillis());
+        current.setGymSnapshot(merged.getGymSnapshot());
+        current.setPrescriptions(merged.getPrescriptions());
+        current.setSubstitutions(merged.getSubstitutions());
+        current.setShortMinutes(merged.getShortMinutes());
+        notifyChanged();
+    }
+
     /** Saves a new or changed workout, here and in the cloud. The same id is never kept twice. */
     public void saveWorkout(Workout workout) {
+        WorkoutMerge.normalize(workout);
         String localVersion = LocalWorkoutJournal.save(workout);
         sync.workoutChanged();
         int index = indexOfWorkout(workout.getId());
@@ -311,5 +354,20 @@ public final class AppData {
 
     public void setReadiness(ReadinessSnapshot readiness) {
         this.readiness = readiness;
+    }
+
+    /** Forgets everything, used at sign out. */
+    public void clear() {
+        setProfile(null);
+        gyms.all().clear();
+        workouts.clear();
+        days.all().clear();
+        health.clear();
+        BodyRepository.signOut();
+        readiness = ReadinessSnapshot.empty();
+        strength.close();
+        sync.signOut();
+        stores = null;
+        groups = null;
     }
 }

@@ -94,6 +94,14 @@ public final class Supersets {
         }
     }
 
+    /** Two copies of one line of a workout: the newer superset is written into the copy that stays. */
+    static void keepNewer(PlannedExercise stays, PlannedExercise other) {
+        if (other != null && other.getSupersetVersion() > stays.getSupersetVersion()) {
+            stays.setSupersetGroup(other.getSupersetGroup());
+            stays.setSupersetVersion(other.getSupersetVersion());
+        }
+    }
+
     public static int indexOf(List<PlannedExercise> lines, String exerciseId) {
         for (int i = 0; i < lines.size(); i++) {
             if (exerciseId.equals(lines.get(i).getExerciseId())) {

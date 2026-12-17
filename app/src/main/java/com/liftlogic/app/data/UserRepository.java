@@ -147,6 +147,26 @@ public class UserRepository {
                 .addOnFailureListener(callback::onError);
     }
 
+    /** Saves the gym. A new gym gets its id here. */
+    public void saveGym(Gym gym) {
+        boolean created = gym.getId() == null;
+        if (created) {
+            gym.setId(gyms().document().getId());
+        }
+        String key = gym.getId();
+        List<String> fields = changes.since(key, gym, new Gym());
+        if (fields.isEmpty()) {
+            return;
+        }
+        changes.remember(key, gym);
+        // A new gym is written whole, so a later change of the default bar can not change this one.
+        (created ? gyms().document(key).set(gym) : gyms().document(key).set(gym, SetOptions.mergeFields(fields)))
+                .addOnFailureListener(error -> {
+                    Log.w(TAG, "Gym was not saved", error);
+                    changes.notSaved(key, fields);
+                });
+    }
+
     /** Keeps a copy of a plan that is being replaced. The id is the revision, so a repeat changes nothing. */
     public void savePlanRevision(PlanRevision revision) {
         userDocument.collection("plans").document(String.valueOf(revision.getRevision())).set(revision)

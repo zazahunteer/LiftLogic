@@ -6,10 +6,13 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import com.google.gson.Gson;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.PlannedExercise;
+import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.core.readiness.CheckIn;
 import com.liftlogic.app.data.DayLog;
 
@@ -22,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 /** Only what changed is sent, so two phones do not undo each other. */
 public class FieldChangesTest {
@@ -119,6 +123,26 @@ public class FieldChangesTest {
         assertNotNull(new CheckIn());
     }
 
+    /** The quick comparison of a refresh must find every difference that the saved text of a document has. */
+    @Test
+    public void theQuickComparisonAgreesWithTheSavedText() {
+        Gson json = new Gson();
+        Random random = new Random(7);
+        int changed = 0;
+        for (int round = 0; round < 300; round++) {
+            Workout here = workout();
+            Workout fresh = json.fromJson(json.toJson(here), Workout.class);
+            for (int i = random.nextInt(3); i > 0; i--) {
+                change(fresh, random);
+            }
+            List<String> expected = FieldChanges.between(here, fresh);
+            changed += expected.isEmpty() ? 0 : 1;
+            assertEquals(expected, FieldChanges.update(here, fresh));
+            assertTrue(FieldChanges.between(here, fresh).isEmpty());
+        }
+        assertTrue(changed > 100);
+    }
+
     @Test
     public void numbersOfTheCloudAndOfThePhoneAreTheSame() {
         assertTrue(SameData.same(Collections.singletonMap("a", 5L), Collections.singletonMap("a", 5)));
@@ -129,5 +153,35 @@ public class FieldChangesTest {
         assertFalse(SameData.same(Arrays.asList(1, 2), Arrays.asList(2, 1)));
         assertFalse(SameData.same(null, Collections.emptyList()));
         assertFalse(SameData.same(5, "5"));
+    }
+
+    private static Workout workout() {
+        Workout workout = new Workout();
+        workout.setId("w");
+        workout.setGymSnapshot(new Gym());
+        workout.getPrescriptions().put("squat", new PlannedExercise("squat", 5));
+        workout.getRestOverrides().put("squat", 90);
+        for (int i = 0; i < 5; i++) {
+            workout.getSets().add(new SetEntry("squat", 80 + i, 5, 2, 1000L * i));
+        }
+        return workout;
+    }
+
+    private static void change(Workout workout, Random random) {
+        SetEntry set = workout.getSets().get(random.nextInt(workout.getSets().size()));
+        Gym other = new Gym();
+        other.setName("Other");
+        List<Runnable> changes = Arrays.asList(
+                () -> set.setWeight(set.getWeight() + 2.5),
+                () -> set.setReps(set.getReps() + 1),
+                () -> set.setNote("hard"),
+                () -> workout.getSets().add(new SetEntry("deadlift", 100, 5, 2, 9L)),
+                () -> workout.setFinished(!workout.isFinished()),
+                () -> workout.setGymSnapshot(other),
+                () -> workout.setGymSnapshot(null),
+                () -> workout.getPrescriptions().get("squat").setSets(random.nextInt(9)),
+                () -> workout.getRestOverrides().put("squat", random.nextInt(200)),
+                () -> Collections.reverse(workout.getSets()));
+        changes.get(random.nextInt(changes.size())).run();
     }
 }

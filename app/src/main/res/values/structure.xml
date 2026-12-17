@@ -71,5 +71,10 @@
     <string name="ux_goal_strength">Strength</string>
     <string name="ux_goal_general">General fitness</string>
     <string name="ux_goal_endurance">Muscular endurance</string>
+    <string name="ux_review_set_edits">A set was changed on two phones · choose one in History</string>
     <string name="ux_review_edits">Review edits</string>
+    <string name="ux_use_selected">Use selected values</string>
+    <string name="ux_set_removed">This set was removed. Close this and open the workout again.</string>
+    <string name="ux_previous_values">Earlier saved values (not extra sets):</string>
+    <string name="ux_revision_basic">%1$s %2$s · %3$s</string>
 </resources>

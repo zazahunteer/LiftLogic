@@ -113,6 +113,15 @@ public class SlotReplacementTest {
     }
 
     @Test
+    public void substitutionsSurviveASyncMerge() {
+        Workout local = session("squat");
+        SlotReplacement.inWorkout(local, "squat", ExerciseCatalog.byId("leg_press"), null);
+        Workout remote = session("squat");
+        Workout merged = WorkoutMerge.merge(remote, local);
+        assertEquals("squat", merged.getSubstitutions().get("leg_press"));
+    }
+
+    @Test
     public void anotherKindOfMovementGetsItsOwnReps() {
         PlannedExercise line = new PlannedExercise("bench_press", 4);
         line.setRepsMin(4);
@@ -155,6 +164,32 @@ public class SlotReplacementTest {
         assertTrue(result.loadCleared);
         assertEquals(SlotReplacement.Outcome.ALREADY_PRESENT,
                 SlotReplacement.inPlan(day, 0, ExerciseCatalog.byId("barbell_row")).outcome);
+    }
+
+    /** The cloud still has the replacement when it is taken back here. It must not return with the next sync. */
+    @Test
+    public void aReplacementTakenBackStaysTakenBackAfterASync() {
+        Workout workout = session("bench_press");
+        log(workout, "bench_press", 30, 8);
+        SlotReplacement.inWorkout(workout, "bench_press", ExerciseCatalog.byId("db_bench_press"), null);
+        Workout cloud = WorkoutMerge.merge(null, workout);
+        assertTrue(SlotReplacement.isClosed(cloud, "bench_press"));
+
+        assertTrue(SlotReplacement.undoInWorkout(workout, "db_bench_press", null));
+        Workout merged = WorkoutMerge.merge(cloud, workout);
+        assertFalse(SlotReplacement.isClosed(merged, "bench_press"));
+        assertTrue(merged.getSubstitutions().isEmpty());
+    }
+
+    /** Taking the new exercise out of the workout is not an undo: the old one stays closed after a sync too. */
+    @Test
+    public void takingOutTheNewExerciseKeepsTheOldOneClosed() {
+        Workout workout = session("bench_press");
+        log(workout, "bench_press", 30, 8);
+        SlotReplacement.inWorkout(workout, "bench_press", ExerciseCatalog.byId("db_bench_press"), null);
+        Workout cloud = WorkoutMerge.merge(null, workout);
+        workout.getExerciseOrder().remove("db_bench_press");
+        assertTrue(SlotReplacement.isClosed(WorkoutMerge.merge(cloud, workout), "bench_press"));
     }
 
     @Test

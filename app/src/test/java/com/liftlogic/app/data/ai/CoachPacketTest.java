@@ -210,6 +210,34 @@ public class CoachPacketTest {
                 SharePolicy.DeviceCategory.SCALE_READINGS, SharePolicy.DeviceCategory.READINESS_SCORE)));
     }
 
+    /** Who the user is, where they train and who trains with them is no category, so nobody can approve it. */
+    @Test
+    public void theIdentityOfTheUserIsNeverSent() {
+        addEverythingOnThePhone();
+        String[] identity = {"Dana Levi", "dana@example.test", "uid-77", "group-55", "gym-33", "Secret Gym", "1987",
+                "171.5", "felt weak"};
+        data.profile.setName(identity[0]);
+        data.profile.setEmail(identity[1]);
+        data.profile.setUid(identity[2]);
+        data.profile.setGroupId(identity[3]);
+        data.profile.setActiveGymId(identity[4]);
+        data.profile.setBirthYear(1987);
+        data.profile.setHeightCm(171.5);
+        for (Workout workout : data.workouts) {
+            workout.setGymId(identity[4]);
+            workout.setGymName(identity[5]);
+            workout.getSets().get(0).setNote(identity[8]);
+        }
+        Set<SharePolicy.Category> everything = EnumSet.allOf(SharePolicy.Category.class);
+        for (CoachPacket.Result packet : Arrays.asList(
+                CoachPacket.build(data, QuestionTopics.weeklyReview(), CoachPacket.Mode.REVIEW, null, everything, false),
+                chat("What should I do next in my program, how is my bench, sleep, food and weight?", everything))) {
+            for (String secret : identity) {
+                assertFalse(secret + " leaked", packet.text().contains(secret));
+            }
+        }
+    }
+
     /** One switch opens one kind of data and no other. */
     @Test
     public void everyCategoryOpensOnlyItsOwnBlocks() {
