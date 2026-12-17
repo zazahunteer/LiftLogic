@@ -8,6 +8,7 @@ import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.core.readiness.ReadinessSnapshot;
+import com.liftlogic.app.data.body.BodyRepository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -353,5 +354,20 @@ public final class AppData {
 
     public void setReadiness(ReadinessSnapshot readiness) {
         this.readiness = readiness;
+    }
+
+    /** Forgets everything, used at sign out. */
+    public void clear() {
+        setProfile(null);
+        gyms.all().clear();
+        workouts.clear();
+        days.all().clear();
+        health.clear();
+        BodyRepository.signOut();
+        readiness = ReadinessSnapshot.empty();
+        strength.close();
+        sync.signOut();
+        stores = null;
+        groups = null;
     }
 }

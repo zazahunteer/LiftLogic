@@ -122,6 +122,10 @@ public class Gym {
         this.name = name;
     }
 
+    public List<String> getEquipment() {
+        return equipment;
+    }
+
     public void setEquipment(List<String> equipment) {
         this.equipment = equipment == null ? new ArrayList<String>() : equipment;
     }

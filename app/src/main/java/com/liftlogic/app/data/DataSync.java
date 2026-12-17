@@ -77,6 +77,13 @@ final class DataSync {
         workoutWrites++;
     }
 
+    void signOut() {
+        stores = null;
+        loaded = false;
+        whole = false;
+        state = AppData.SyncState.SYNCED;
+    }
+
     /** Loads the profile, the gyms, the workouts and the days: from the phone when possible, else from the cloud. */
     void load(Stores newStores, DataCallback<Void> callback) {
         stores = newStores;

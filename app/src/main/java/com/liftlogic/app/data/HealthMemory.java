@@ -53,4 +53,12 @@ public final class HealthMemory {
     public Map<Long, NutritionDay> getNutrition() {
         return nutrition;
     }
+
+    void clear() {
+        days = new ArrayList<>();
+        nutrition.clear();
+        result = null;
+        failed = false;
+        newestActivityMillis = 0;
+    }
 }
