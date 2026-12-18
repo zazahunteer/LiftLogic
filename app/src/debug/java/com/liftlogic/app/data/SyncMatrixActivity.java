@@ -450,6 +450,7 @@ public class SyncMatrixActivity extends Activity {
             network(false);
             TaskCompletionSource<Void> saved = new TaskCompletionSource<>();
             onMain(() -> {
+                WorkoutImports.save(this, file, new ArrayList<>(), answer(saved));
                 return null;
             });
             done(saved.getTask());
@@ -461,6 +462,7 @@ public class SyncMatrixActivity extends Activity {
         check("the import taken back", () -> {
             TaskCompletionSource<Void> undone = new TaskCompletionSource<>();
             onMain(() -> {
+                WorkoutImports.undo(this, answer(undone));
                 return null;
             });
             done(undone.getTask());

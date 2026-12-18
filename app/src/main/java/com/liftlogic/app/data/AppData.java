@@ -193,6 +193,11 @@ public final class AppData {
         stores.users.saveProfile(profile);
     }
 
+    void ownExercisesChanged() {
+        ExerciseCatalog.setCustom(profile.getCustomExercises());
+        saveProfile();
+    }
+
     /** All workouts, newest first, with the one in progress. */
     public List<Workout> getWorkouts() {
         return workouts;
@@ -324,6 +329,13 @@ public final class AppData {
     public void restoreWorkout(Workout workout) {
         workout.setId(newWorkoutId());
         saveWorkout(workout);
+    }
+
+    /** Many workouts came or went at once, and the account knows it already. */
+    void workoutsExchanged() {
+        sync.workoutChanged();
+        publishGroupStats();
+        notifyChanged();
     }
 
     int indexOfWorkout(String workoutId) {
