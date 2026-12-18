@@ -3,6 +3,8 @@ package com.liftlogic.app.core.engine;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import com.liftlogic.app.core.export.ExportedHistory;
+import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.Gym;
 import com.liftlogic.app.core.model.PlannedExercise;
@@ -12,6 +14,7 @@ import com.liftlogic.app.core.model.Workout;
 
 import org.junit.Test;
 
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,5 +52,22 @@ public class EngineComparisonTest {
         rows.forEach(System.out::println);
         assertEquals(5, rows.size());
         assertTrue(rows.get(4), rows.get(4).endsWith("| 147 +-7"));
+    }
+
+    /** Only with the file of the owner: LIFTLOGIC_EXPORT names it. Without it there is nothing to compare. */
+    @Test
+    public void theRealHistorySideBySide() throws Exception {
+        if (ExportedHistory.file() == null) {
+            return;
+        }
+        List<Workout> history = ExportedHistory.workouts(ExportedHistory.file());
+        for (String id : new String[]{"bench_press", "back_squat", "deadlift", "overhead_press"}) {
+            Exercise exercise = ExerciseCatalog.byId(id);
+            if (exercise != null) {
+                System.out.println("== " + exercise.getName());
+                new EngineComparison(exercise, Gym.conventional(null, false), ZoneId.systemDefault(),
+                        UserProfile.Experience.INTERMEDIATE).rows(history).forEach(System.out::println);
+            }
+        }
     }
 }

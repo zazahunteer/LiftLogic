@@ -6,10 +6,12 @@ import static org.junit.Assert.assertTrue;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.liftlogic.app.core.export.AccountFile;
 import com.liftlogic.app.core.model.UserProfile;
 
 import org.junit.Test;
 
+import java.time.Instant;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -121,5 +123,15 @@ public class ExerciseNotesTest {
             account.add(field, JSON.toJsonTree(old).getAsJsonObject().get(field));
         }
         assertEquals("Heels up", ExerciseNotes.of(JSON.fromJson(account, UserProfile.class), "squat"));
+    }
+
+    @Test
+    public void theFullCopyHoldsTheNotes() {
+        UserProfile profile = new UserProfile();
+        ExerciseNotes.put(profile, "squat", "Heels up");
+        Map<String, Object> document = new HashMap<>();
+        document.put("exerciseNotes", profile.getExerciseNotes());
+        String file = AccountFile.write(null, document, new HashMap<>(), Instant.EPOCH);
+        assertTrue(file.contains("Heels up"));
     }
 }
