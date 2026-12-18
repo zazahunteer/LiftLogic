@@ -1,17 +1,20 @@
 package com.liftlogic.app.ui;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
 import android.content.MutableContextWrapper;
 import android.os.CancellationSignal;
 
 import androidx.core.content.ContextCompat;
+import androidx.credentials.ClearCredentialStateRequest;
 import androidx.credentials.Credential;
 import androidx.credentials.CredentialManager;
 import androidx.credentials.CredentialManagerCallback;
 import androidx.credentials.CustomCredential;
 import androidx.credentials.GetCredentialRequest;
 import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.ClearCredentialException;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
 import androidx.credentials.exceptions.GetCredentialProviderConfigurationException;
@@ -205,5 +208,19 @@ public final class GoogleAuthFlow implements DefaultLifecycleObserver {
         destroyed = true;
         cancellation.cancel();
         activity.getLifecycle().removeObserver(this);
+    }
+
+    public static void clear(Context context) {
+        CredentialManager.create(context).clearCredentialStateAsync(new ClearCredentialStateRequest(),
+                new CancellationSignal(), ContextCompat.getMainExecutor(context),
+                new CredentialManagerCallback<Void, ClearCredentialException>() {
+                    @Override
+                    public void onResult(Void result) {
+                    }
+
+                    @Override
+                    public void onError(ClearCredentialException error) {
+                    }
+                });
     }
 }

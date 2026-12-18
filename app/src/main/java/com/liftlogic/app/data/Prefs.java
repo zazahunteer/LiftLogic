@@ -165,6 +165,11 @@ public class Prefs {
         preferences.edit().putBoolean(KEY_ASKED_NOTIFICATIONS, true).apply();
     }
 
+    /** Removes everything, used at sign out. Only the fact that someone has an account stays. */
+    public void clear() {
+        preferences.edit().clear().putBoolean(KEY_HAD_ACCOUNT, true).apply();
+    }
+
     /** False on a new phone, where the app starts with a new account and not with "Welcome back". */
     public boolean hadAccount() {
         return preferences.getBoolean(KEY_HAD_ACCOUNT, false);

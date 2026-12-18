@@ -94,6 +94,11 @@ public final class AiSession {
         return current;
     }
 
+    /** Forgets the in-memory session at sign out. The user's encrypted files stay for their next sign in. */
+    public static synchronized void signOut() {
+        current = null;
+    }
+
     public AiState state() {
         return state;
     }

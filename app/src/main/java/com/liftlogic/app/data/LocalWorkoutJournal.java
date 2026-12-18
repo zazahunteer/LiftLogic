@@ -57,8 +57,18 @@ public final class LocalWorkoutJournal {
         }
     }
 
+    /** How many workouts, new, changed or deleted, the account does not have yet. */
+    public static int waiting() {
+        return prefs().getAll().size();
+    }
+
+    /** The workouts behind {@link #waiting}. */
     static Set<String> waitingIds() {
         return new HashSet<>(prefs().getAll().keySet());
+    }
+
+    static void erase(String uid) {
+        context.deleteSharedPreferences("workout_journal_" + Backend.localScope() + uid);
     }
 
     public static List<String> deletedIds() {

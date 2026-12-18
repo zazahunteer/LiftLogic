@@ -3,6 +3,7 @@ package com.liftlogic.app.data;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.appcheck.FirebaseAppCheck;
 import com.google.firebase.auth.FirebaseAuth;
@@ -28,6 +29,17 @@ public final class Backend {
             qa = FirebaseApp.initializeApp(context, FirebaseApp.getInstance().getOptions(), "workflow-qa");
             FirebaseAuth.getInstance(qa).useEmulator("10.0.2.2", 9099);
             FirebaseFirestore.getInstance(qa).useEmulator("10.0.2.2", 8080);
+        }
+    }
+
+    /** Removes the copy of the database on the phone. Every repository made before this must be dropped. */
+    static void eraseCache() throws Exception {
+        FirebaseFirestore old = db();
+        Tasks.await(old.terminate());
+        Tasks.await(old.clearPersistence());
+        // The next call of db() makes a new one, and that one does not know the emulator yet.
+        if (qa != null) {
+            db().useEmulator("10.0.2.2", 8080);
         }
     }
 

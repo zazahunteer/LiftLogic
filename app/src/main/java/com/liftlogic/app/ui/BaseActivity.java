@@ -9,9 +9,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.background.DailyCheckWorker;
 import com.liftlogic.app.background.NetworkMonitor;
 import com.liftlogic.app.background.NextWorkoutWidget;
+import com.liftlogic.app.background.ReminderScheduler;
+import com.liftlogic.app.background.RestTimerService;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.Prefs;
+import com.liftlogic.app.data.RestStore;
+import com.liftlogic.app.data.ai.AiSession;
 
 /**
  * Parent of all screens. It holds what every screen needs:
@@ -90,6 +96,26 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
 
     /** Asks for notifications when a feature needs them. */
     protected final NotificationAccess notifications = new NotificationAccess(this);
+
+    /** The timer, the daily check and the weekly copy of this user. The folder of the copies is forgotten. */
+    protected final void stopBackgroundWork() {
+        new RestStore(this).clear();
+        stopService(new Intent(this, RestTimerService.class));
+        DailyCheckWorker.cancel(this);
+    }
+
+    /** The last part of leaving an account, when nobody is signed in any more. */
+    protected final void openSignIn() {
+        new Prefs(this).clear();
+        ReminderScheduler.scheduleNext(this);
+        // The AI session of this account is closed; its encrypted key and chat stay only in its own files.
+        AiSession.signOut();
+        GoogleAuthFlow.clear(getApplicationContext());
+        AppData.get().clear();
+        startActivity(new Intent(this, LoginActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        finish();
+    }
 
     /**
      * Android can close the app in the background and later reopen a screen
