@@ -41,6 +41,8 @@ public class Workout {
     private String planTitle;
     /** The revision of the plan this workout was started from, 0 when unknown. */
     private int planRevision;
+    /** The time zone of the phone when the workout started, for example "Asia/Jerusalem". */
+    private String zoneId;
     private List<SetEntry> sets = new ArrayList<>();
     /** Ids of the exercises of this session in screen order, also the ones with no sets yet. */
     private List<String> exerciseOrder = new ArrayList<>();
@@ -377,5 +379,13 @@ public class Workout {
 
     public void setPlanRevision(int planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public String getZoneId() {
+        return zoneId;
+    }
+
+    public void setZoneId(String zoneId) {
+        this.zoneId = zoneId;
     }
 }
