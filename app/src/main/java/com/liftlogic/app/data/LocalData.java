@@ -35,6 +35,8 @@ final class LocalData {
         }
         deleteFolder(new File(context.getFilesDir(), "ai/" + scope));
         ProfilePhotoStore.deleteOf(context, uid);
+        CrashReports.erase(context);
+        new BackupStore(context, uid).forget();
     }
 
     private static void deleteFolder(File folder) {

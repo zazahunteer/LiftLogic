@@ -362,6 +362,10 @@ public class UserProfile {
         return customExercises;
     }
 
+    public void setCustomExercises(List<CustomExercise> customExercises) {
+        this.customExercises = customExercises;
+    }
+
     public int getBirthYear() {
         return birthYear;
     }

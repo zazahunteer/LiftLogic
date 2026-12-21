@@ -33,5 +33,25 @@
         <item quantity="other">First workout in %d days. Take less weight if it feels heavy.</item>
     </plurals>
 
+    <string name="backup_title">Weekly copy</string>
+    <string name="backup_switch">Save a copy every week</string>
+    <string name="backup_switch_note">The workouts as a table and everything as one file.</string>
+    <string name="backup_folder_hint">Make a folder for it, for example Documents / LiftLogic. Android does not allow Download itself.</string>
+    <string name="backup_folder">Folder</string>
+    <string name="backup_folder_choose">Choose a folder</string>
+    <string name="backup_last">Last copy</string>
+    <string name="backup_none">No copy yet</string>
+    <string name="backup_now">Save now</string>
+    <string name="backup_working">Saving…</string>
+    <string name="backup_note">The files are not encrypted. They hold your workouts, weight and how you felt. Pick a folder only you can open. Workouts can be brought back with Import. The rest is kept in the file.</string>
+    <string name="backup_folder_gone">The folder is not available. Choose it again.</string>
+    <string name="backup_failed">The copy was not saved. The app tries again tomorrow.</string>
+    <string name="backup_fewer">This copy has fewer workouts than the last one. Older copies are kept.</string>
+    <string name="backup_phone_only">only what is on this phone</string>
+    <string name="backup_nothing_new">Checked: %1$s, nothing new</string>
+    <string name="backup_delete_note">The copies in your folder stay there. Delete them yourself.</string>
+    <string name="backup_warn_title">No weekly copy for 3 weeks</string>
+    <string name="backup_warn_text">Open Your data to see what is wrong.</string>
+
     <string name="body_no_sets">No sets for this muscle in this time.</string>
 </resources>

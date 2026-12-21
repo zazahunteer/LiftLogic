@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The "Your data" screen: saved or not, a copy of the data, deletion of the account. -->
+<resources>
+    <string name="data_title">Your data</string>
+
+    <string name="data_saved_title">Saving</string>
+    <string name="data_saved_all">Everything is saved in your account.</string>
+    <string name="data_saved_sending">Saving your latest changes…</string>
+    <string name="data_saved_waiting">Your latest changes are safe on this phone. They will be saved in your account when there is internet.</string>
+    <string name="data_saved_offline">No internet. You see what is saved on this phone.</string>
+
+    <string name="data_copy_title">Download a copy</string>
+    <string name="data_sets">Workouts as a table</string>
+    <string name="data_sets_detail">CSV file for Excel or Google Sheets, one line for each set</string>
+    <string name="data_all">Everything</string>
+    <string name="data_all_detail">JSON file with your profile, plans, workouts, how you felt, food and measurements</string>
+    <string name="data_copy_note">Weights are written in kg. Data that comes from Health Connect stays there and is not in the file. The coach chat and AI keys are not in the file either.</string>
+    <string name="data_copy_done">The file is saved.</string>
+    <string name="data_copy_partial">The file is saved, but without internet it has only what is on this phone. Download it again when you are online to get everything.</string>
+    <string name="data_copy_failed">The file could not be saved. Try again or choose another folder.</string>
+    <string name="data_copy_working">Preparing the file…</string>
+
+    <string name="crash_title">Crash reports</string>
+    <string name="crash_switch">Send crash reports</string>
+    <string name="crash_note">The place in the code, the phone model and versions. No workouts, no name.</string>
+    <string name="crash_question">LiftLogic stopped last time. Send a report?</string>
+    <string name="crash_send">Send</string>
+    <string name="crash_not_now">Not now</string>
+
+    <string name="data_delete">Delete account</string>
+    <string name="data_delete_detail">Your profile, plans, workouts, answers about how you feel, food, measurements, photo, coach chat and AI keys are deleted from the server and from this phone. You leave your group, and groups that you created are deleted. This cannot be undone.</string>
+    <string name="data_delete_question">Delete your account?</string>
+    <string name="data_delete_continue">Continue</string>
+    <string name="data_delete_password">Enter your password to delete the account</string>
+    <string name="data_delete_google">Choose your Google account once more to confirm that it is you.</string>
+    <string name="data_delete_final">Delete forever</string>
+    <string name="data_delete_working">Deleting your account…</string>
+    <string name="data_delete_done">Your account and its data are deleted.</string>
+    <string name="data_delete_offline">You need internet to delete the account.</string>
+    <string name="data_delete_wrong">This password is not right.</string>
+    <string name="data_delete_failed">Not everything could be deleted. Sign in again and repeat the deletion.</string>
+</resources>

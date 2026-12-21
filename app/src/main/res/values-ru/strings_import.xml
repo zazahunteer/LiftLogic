@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_section">Перенести историю</string>
+    <string name="import_title">Импорт тренировок</string>
+    <string name="import_row">Из Strong, Hevy, FitNotes или таблицы LiftLogic</string>
+    <string name="import_intro">Выгрузите историю в другом приложении файлом CSV и выберите этот файл здесь. Сначала вы увидите, что внутри, и только потом решите, сохранять ли.</string>
+    <string name="import_choose">Выбрать файл</string>
+    <string name="import_reading">Читаем файл…</string>
+    <string name="import_not_history">Это не история тренировок. В файле нужны столбцы с датой, упражнением и повторами.</string>
+    <string name="import_no_sets">В файле нет подходов с повторами.</string>
+    <string name="import_dates">Даты в файле можно прочитать двумя способами: например, 03/04 это 4 марта или 3 апреля. Выгрузите файл с другим форматом даты.</string>
+    <string name="import_unreadable">Не удалось открыть файл.</string>
+    <string name="import_too_large">Файл слишком большой. Предел 20 МБ.</string>
+    <string name="import_wait">Старые тренировки ещё загружаются. Подключитесь к интернету и попробуйте снова, чтобы ничего не добавилось дважды.</string>
+    <string name="import_found">Что будет добавлено</string>
+    <string name="import_found_from">Что будет добавлено из %1$s</string>
+    <string name="import_nothing">Пока добавлять нечего.</string>
+    <string name="import_unit">Вес в этом файле</string>
+    <string name="import_unit_text">В файле не указано, килограммы это или фунты.</string>
+    <string name="import_unknown">Что это за упражнения?</string>
+    <string name="import_unknown_text">Нажмите, чтобы выбрать упражнение из библиотеки или оставить как своё. Остальные не добавятся.</string>
+    <string name="import_known">Узнанные упражнения</string>
+    <string name="import_known_text">Нажмите, если это другое упражнение.</string>
+    <string name="import_left_out">Не добавится</string>
+    <string name="import_latest">Последние тренировки в файле</string>
+    <string name="import_other_file">Выбрать другой файл</string>
+    <string name="import_saving">Сохраняем…</string>
+    <string name="import_failed">Тренировки не сохранены, ничего не изменилось. Попробуйте ещё раз.</string>
+    <string name="import_last">Последний импорт</string>
+    <string name="import_undo">Убрать эти тренировки</string>
+    <string name="import_undo_question">Убрать импортированные тренировки?</string>
+    <string name="import_undo_text">Правки, которые вы внесли в них позже, тоже пропадут. Остальные тренировки останутся.</string>
+    <string name="import_undo_yes">Убрать</string>
+    <string name="import_undone">Импортированные тренировки убраны.</string>
+    <string name="import_library">Выбрать из библиотеки</string>
+    <string name="import_own">Оставить как своё упражнение</string>
+    <string name="import_leave_out">Не добавлять</string>
+    <string name="import_muscle">Какую мышцу оно тренирует больше всего?</string>
+    <plurals name="import_add">
+        <item quantity="one">Добавить %d тренировку</item>
+        <item quantity="few">Добавить %d тренировки</item>
+        <item quantity="many">Добавить %d тренировок</item>
+        <item quantity="other">Добавить %d тренировки</item>
+    </plurals>
+    <plurals name="import_done">
+        <item quantity="one">Добавлена %d тренировка.</item>
+        <item quantity="few">Добавлено %d тренировки.</item>
+        <item quantity="many">Добавлено %d тренировок.</item>
+        <item quantity="other">Добавлено %d тренировки.</item>
+    </plurals>
+    <plurals name="import_already">
+        <item quantity="one">%d тренировка уже есть в аккаунте и второй раз не добавится.</item>
+        <item quantity="few">%d тренировки уже есть в аккаунте и второй раз не добавятся.</item>
+        <item quantity="many">%d тренировок уже есть в аккаунте и второй раз не добавятся.</item>
+        <item quantity="other">%d тренировки уже есть в аккаунте и второй раз не добавятся.</item>
+    </plurals>
+    <plurals name="import_lines">
+        <item quantity="one">%d строка не добавится: это не подход с повторами, а, например, бег или планка.</item>
+        <item quantity="few">%d строки не добавятся: это не подходы с повторами, а, например, бег или планка.</item>
+        <item quantity="many">%d строк не добавятся: это не подходы с повторами, а, например, бег или планка.</item>
+        <item quantity="other">%d строки не добавятся: это не подходы с повторами, а, например, бег или планка.</item>
+    </plurals>
+</resources>

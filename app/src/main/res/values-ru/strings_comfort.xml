@@ -35,5 +35,25 @@
         <item quantity="other">Первая тренировка за %d дня. Возьмите меньше, если покажется тяжело.</item>
     </plurals>
 
+    <string name="backup_title">Копия раз в неделю</string>
+    <string name="backup_switch">Сохранять копию каждую неделю</string>
+    <string name="backup_switch_note">Тренировки таблицей и всё вместе одним файлом.</string>
+    <string name="backup_folder_hint">Создайте для неё папку, например Documents / LiftLogic. Саму папку Download Android выбрать не даёт.</string>
+    <string name="backup_folder">Папка</string>
+    <string name="backup_folder_choose">Выбрать папку</string>
+    <string name="backup_last">Последняя копия</string>
+    <string name="backup_none">Копии ещё нет</string>
+    <string name="backup_now">Сохранить сейчас</string>
+    <string name="backup_working">Сохраняю…</string>
+    <string name="backup_note">Файлы не зашифрованы. В них ваши тренировки, вес и самочувствие. Выберите папку, которую можете открыть только вы. Тренировки можно вернуть через импорт. Остальное хранится в файле.</string>
+    <string name="backup_folder_gone">Папка недоступна. Выберите её снова.</string>
+    <string name="backup_failed">Копия не сохранилась. Приложение попробует ещё раз завтра.</string>
+    <string name="backup_fewer">В этой копии меньше тренировок, чем в прошлой. Старые копии сохранены.</string>
+    <string name="backup_phone_only">только то, что есть на этом телефоне</string>
+    <string name="backup_nothing_new">Проверено: %1$s, нового нет</string>
+    <string name="backup_delete_note">Копии в вашей папке останутся. Удалите их сами.</string>
+    <string name="backup_warn_title">3 недели нет копии</string>
+    <string name="backup_warn_text">Откройте «Ваши данные», там написано почему.</string>
+
     <string name="body_no_sets">За это время подходов на эту мышцу нет.</string>
 </resources>

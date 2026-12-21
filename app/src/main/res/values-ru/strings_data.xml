@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_title">Ваши данные</string>
+    <string name="data_saved_title">Сохранение</string>
+    <string name="data_saved_all">Всё сохранено в вашем аккаунте.</string>
+    <string name="data_saved_sending">Сохраняем последние изменения…</string>
+    <string name="data_saved_waiting">Последние изменения сохранены на этом телефоне. Они попадут в аккаунт, когда будет интернет.</string>
+    <string name="data_saved_offline">Нет интернета. Показано то, что сохранено на телефоне.</string>
+    <string name="data_copy_title">Скачать копию</string>
+    <string name="data_sets">Тренировки таблицей</string>
+    <string name="data_sets_detail">Файл CSV для Excel или Google Таблиц, строка на каждый подход</string>
+    <string name="data_all">Всё</string>
+    <string name="data_all_detail">Файл JSON: профиль, планы, тренировки, самочувствие, питание и измерения</string>
+    <string name="data_copy_note">Вес записан в кг. Данные из Health Connect остаются там и в файл не попадают. Чата с тренером и ключей AI в файле тоже нет.</string>
+    <string name="data_copy_done">Файл сохранён.</string>
+    <string name="data_copy_partial">Файл сохранён, но без интернета в нём только то, что есть на телефоне. Скачайте снова, когда будет связь, чтобы получить всё.</string>
+    <string name="data_copy_failed">Не удалось сохранить файл. Попробуйте снова или выберите другую папку.</string>
+    <string name="data_copy_working">Готовим файл…</string>
+    <string name="crash_title">Отчёты о сбоях</string>
+    <string name="crash_switch">Отправлять отчёты о сбоях</string>
+    <string name="crash_note">Место в коде, модель телефона и версии. Без тренировок и без имени.</string>
+    <string name="crash_question">В прошлый раз LiftLogic остановился. Отправить отчёт?</string>
+    <string name="crash_send">Отправить</string>
+    <string name="crash_not_now">Не сейчас</string>
+
+    <string name="data_delete">Удалить аккаунт</string>
+    <string name="data_delete_detail">Профиль, планы, тренировки, самочувствие, питание, измерения, фото, чат с тренером и ключи AI удаляются с сервера и с этого телефона. Вы выйдете из группы, а созданные вами группы удалятся. Отменить это нельзя.</string>
+    <string name="data_delete_question">Удалить аккаунт?</string>
+    <string name="data_delete_continue">Продолжить</string>
+    <string name="data_delete_password">Введите пароль, чтобы удалить аккаунт</string>
+    <string name="data_delete_google">Выберите свой аккаунт Google ещё раз, чтобы подтвердить, что это вы.</string>
+    <string name="data_delete_final">Удалить навсегда</string>
+    <string name="data_delete_working">Удаляем аккаунт…</string>
+    <string name="data_delete_done">Аккаунт и его данные удалены.</string>
+    <string name="data_delete_offline">Чтобы удалить аккаунт, нужен интернет.</string>
+    <string name="data_delete_wrong">Пароль неверный.</string>
+    <string name="data_delete_failed">Удалить удалось не всё. Войдите снова и повторите удаление.</string>
+</resources>

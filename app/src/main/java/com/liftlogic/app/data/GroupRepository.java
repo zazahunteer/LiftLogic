@@ -3,6 +3,7 @@ package com.liftlogic.app.data;
 import android.util.Log;
 
 import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -136,6 +137,12 @@ public class GroupRepository {
             batch.delete(groups.document(group.getId()));
             return batch.commit();
         });
+    }
+
+    /** The groups this user has created. */
+    Task<List<Group>> ownedBy(String uid) {
+        return groups.whereEqualTo("ownerId", uid).get(Source.SERVER)
+                .onSuccessTask(found -> Tasks.forResult(found.toObjects(Group.class)));
     }
 
     /** Gives the group, or null when it does not exist any more. */

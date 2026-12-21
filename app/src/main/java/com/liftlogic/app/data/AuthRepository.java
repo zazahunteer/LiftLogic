@@ -68,4 +68,8 @@ public class AuthRepository {
         }
         return auth.signInWithCredential(credential);
     }
+
+    public void logout() {
+        auth.signOut();
+    }
 }

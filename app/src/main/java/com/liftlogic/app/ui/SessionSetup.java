@@ -27,6 +27,7 @@ import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.Prefs;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -97,6 +98,7 @@ final class SessionSetup {
         created.setGymId(Gym.CONVENTION_ID.equals(gym.getId()) ? null : gym.getId());
         created.setGymName(gym.getName());
         created.setGymSnapshot(copyOf(gym));
+        created.setZoneId(ZoneId.systemDefault().getId());
 
         // The number is kept only when the rules allowed showing it.
         ReadinessSnapshot readiness = data.getReadiness();
