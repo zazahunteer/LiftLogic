@@ -47,6 +47,7 @@ public class TodayFragment extends Fragment {
     private TodayAdvice advice;
     private TodayWeek week;
     private TodayRows rows;
+    private CrashQuestion crashes;
     private TodayFriends friends;
     private BodyRepository observedBody;
     /** Body readings load in the background; the rows are drawn again when they arrive. */
@@ -66,6 +67,7 @@ public class TodayFragment extends Fragment {
         week = new TodayWeek((BaseActivity) requireActivity(), view.findViewById(R.id.weekSummary),
                 view.findViewById(R.id.weekStrip), this::openHistory);
         rows = new TodayRows(this, view.findViewById(R.id.dailyGroup));
+        crashes = new CrashQuestion((BaseActivity) requireActivity());
         PlanPause.listenAgain((BaseActivity) requireActivity(), this::render);
         friends = new TodayFriends(this, view.findViewById(R.id.friendsLine));
         return view;
@@ -150,6 +152,7 @@ public class TodayFragment extends Fragment {
         week.render();
         rows.render();
         friends.start();
+        crashes.askIfNeeded();
     }
 
     /** At most one insight, below the training action. It stays for the day and then rests if ignored. */

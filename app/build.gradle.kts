@@ -1,8 +1,10 @@
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
 
 plugins {
     id("com.android.application")
     id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
 }
 
 // A debug build often has the same package name and the usual debug key as another copy of the app, and Google accepts such a pair in one
@@ -47,9 +49,16 @@ android {
             initWith(getByName("debug"))
             applicationIdSuffix = ".qa"
             matchingFallbacks += "debug"
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = false
+            }
         }
         release {
             isMinifyEnabled = false
+            // Crash reports need mapping.txt to show the real names. Without the file there is nowhere to send it.
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = file("google-services.json").exists()
+            }
         }
     }
 
@@ -99,6 +108,8 @@ dependencies {
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-ai")
+    // Crash reports, only after the user agrees. Without Google Analytics.
+    implementation("com.google.firebase:firebase-crashlytics")
     // Proves to Firebase that a request comes from the real app. The built-in AI refuses other requests.
     "releaseImplementation"("com.google.firebase:firebase-appcheck-playintegrity")
     "debugImplementation"("com.google.firebase:firebase-appcheck-debug")

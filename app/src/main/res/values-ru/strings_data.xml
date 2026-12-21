@@ -16,6 +16,12 @@
     <string name="data_copy_partial">Файл сохранён, но без интернета в нём только то, что есть на телефоне. Скачайте снова, когда будет связь, чтобы получить всё.</string>
     <string name="data_copy_failed">Не удалось сохранить файл. Попробуйте снова или выберите другую папку.</string>
     <string name="data_copy_working">Готовим файл…</string>
+    <string name="crash_title">Отчёты о сбоях</string>
+    <string name="crash_switch">Отправлять отчёты о сбоях</string>
+    <string name="crash_note">Место в коде, модель телефона и версии. Без тренировок и без имени.</string>
+    <string name="crash_question">В прошлый раз LiftLogic остановился. Отправить отчёт?</string>
+    <string name="crash_send">Отправить</string>
+    <string name="crash_not_now">Не сейчас</string>
 
     <string name="data_delete">Удалить аккаунт</string>
     <string name="data_delete_detail">Профиль, планы, тренировки, самочувствие, питание, измерения, фото, чат с тренером и ключи AI удаляются с сервера и с этого телефона. Вы выйдете из группы, а созданные вами группы удалятся. Отменить это нельзя.</string>

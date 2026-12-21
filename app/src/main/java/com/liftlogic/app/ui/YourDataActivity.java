@@ -26,6 +26,7 @@ import com.google.firebase.auth.FirebaseAuthException;
 import com.liftlogic.app.R;
 import com.liftlogic.app.data.AccountData;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.CrashReports;
 import com.liftlogic.app.data.DataCallback;
 
 import java.io.OutputStream;
@@ -87,6 +88,8 @@ public class YourDataActivity extends BaseActivity {
         Rows.add(Rows.group(content), 0, getString(R.string.import_title), getString(R.string.import_row), null,
                 () -> startActivity(new Intent(this, ImportActivity.class)));
 
+        addCrashReports(content);
+
         MaterialButton delete = addDeletion(content);
         google = new GoogleAuthFlow(this, new GoogleAuthFlow.Ui() {
             @Override
@@ -99,6 +102,14 @@ public class YourDataActivity extends BaseActivity {
                 showMessage(message);
             }
         });
+    }
+
+    private void addCrashReports(LinearLayout content) {
+        if (CrashReports.isAvailable(this)) {
+            Rows.section(content, getString(R.string.crash_title));
+            SwitchRow.add(Rows.group(content), getString(R.string.crash_switch), getString(R.string.crash_note),
+                    CrashReports.isOn(), on -> CrashReports.turn(this, on));
+        }
     }
 
     private MaterialButton addDeletion(LinearLayout content) {

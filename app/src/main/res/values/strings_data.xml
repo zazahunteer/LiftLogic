@@ -20,6 +20,13 @@
     <string name="data_copy_failed">The file could not be saved. Try again or choose another folder.</string>
     <string name="data_copy_working">Preparing the file…</string>
 
+    <string name="crash_title">Crash reports</string>
+    <string name="crash_switch">Send crash reports</string>
+    <string name="crash_note">The place in the code, the phone model and versions. No workouts, no name.</string>
+    <string name="crash_question">LiftLogic stopped last time. Send a report?</string>
+    <string name="crash_send">Send</string>
+    <string name="crash_not_now">Not now</string>
+
     <string name="data_delete">Delete account</string>
     <string name="data_delete_detail">Your profile, plans, workouts, answers about how you feel, food, measurements, photo, coach chat and AI keys are deleted from the server and from this phone. You leave your group, and groups that you created are deleted. This cannot be undone.</string>
     <string name="data_delete_question">Delete your account?</string>
