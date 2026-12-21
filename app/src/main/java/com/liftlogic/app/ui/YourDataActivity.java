@@ -44,6 +44,7 @@ public class YourDataActivity extends BaseActivity {
     private final ActivityResultLauncher<String> everything = registerForActivityResult(
             new ActivityResultContracts.CreateDocument("application/json"), uri -> export(uri, false));
 
+    private final WeeklyCopy weekly = new WeeklyCopy(this);
     private TextView saved;
     /** How the last download went. It stays on the page, a file can take a while. */
     private TextView copied;
@@ -67,6 +68,8 @@ public class YourDataActivity extends BaseActivity {
         saved = PageUi.text(this, getString(R.string.data_saved_sending), R.style.Text_Secondary);
         saved.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         content.addView(saved);
+
+        weekly.addTo(content);
 
         Rows.section(content, getString(R.string.data_copy_title));
         LinearLayout files = Rows.group(content);
@@ -114,6 +117,7 @@ public class YourDataActivity extends BaseActivity {
         visible = true;
         if (saved != null) {
             AccountData.whenSent(() -> sent = true);
+            weekly.refresh();
             checkSaved();
         }
     }
@@ -178,6 +182,19 @@ public class YourDataActivity extends BaseActivity {
             showMessage(R.string.data_delete_offline);
             return;
         }
+        boolean password = AccountData.hasPassword();
+        new MaterialAlertDialogBuilder(this).setTitle(R.string.data_delete_question)
+                .setMessage(getString(R.string.data_delete_detail)
+                        + (weekly.hasFolder() ? "\n\n" + getString(R.string.backup_delete_note) : "")
+                        + (password ? "" : "\n\n" + getString(R.string.data_delete_google)))
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.data_delete_continue, (dialog, which) -> {
+                    if (password) {
+                        askPassword();
+                    } else {
+                        google.confirm(credential -> confirm(credential, null));
+                    }
+                }).show();
     }
 
     private void askPassword() {

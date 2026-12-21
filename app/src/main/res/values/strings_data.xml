@@ -23,7 +23,9 @@
     <string name="data_delete">Delete account</string>
     <string name="data_delete_detail">Your profile, plans, workouts, answers about how you feel, food, measurements, photo, coach chat and AI keys are deleted from the server and from this phone. You leave your group, and groups that you created are deleted. This cannot be undone.</string>
     <string name="data_delete_question">Delete your account?</string>
+    <string name="data_delete_continue">Continue</string>
     <string name="data_delete_password">Enter your password to delete the account</string>
+    <string name="data_delete_google">Choose your Google account once more to confirm that it is you.</string>
     <string name="data_delete_final">Delete forever</string>
     <string name="data_delete_working">Deleting your account…</string>
     <string name="data_delete_done">Your account and its data are deleted.</string>

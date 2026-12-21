@@ -20,7 +20,9 @@
     <string name="data_delete">Удалить аккаунт</string>
     <string name="data_delete_detail">Профиль, планы, тренировки, самочувствие, питание, измерения, фото, чат с тренером и ключи AI удаляются с сервера и с этого телефона. Вы выйдете из группы, а созданные вами группы удалятся. Отменить это нельзя.</string>
     <string name="data_delete_question">Удалить аккаунт?</string>
+    <string name="data_delete_continue">Продолжить</string>
     <string name="data_delete_password">Введите пароль, чтобы удалить аккаунт</string>
+    <string name="data_delete_google">Выберите свой аккаунт Google ещё раз, чтобы подтвердить, что это вы.</string>
     <string name="data_delete_final">Удалить навсегда</string>
     <string name="data_delete_working">Удаляем аккаунт…</string>
     <string name="data_delete_done">Аккаунт и его данные удалены.</string>

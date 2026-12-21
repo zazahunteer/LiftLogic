@@ -65,6 +65,12 @@ public final class GoogleAuthFlow implements DefaultLifecycleObserver {
 
     private Consumer<AuthCredential> confirmation;
 
+    /** Asks the owner of the open account to choose the Google account again. Nobody is signed in or linked. */
+    public void confirm(Consumer<AuthCredential> chosen) {
+        confirmation = chosen;
+        start(true);
+    }
+
     /**
      * The id of the web client, or 0. The Google Services plugin adds this text only when the Firebase
      * project has a sign-in client, so R.string.default_web_client_id does not exist in every build.
