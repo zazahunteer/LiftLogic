@@ -18,12 +18,17 @@ import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.Source;
 import com.google.firebase.firestore.WriteBatch;
 import com.liftlogic.app.core.engine.WorkoutMerge;
+import com.liftlogic.app.core.export.AccountFile;
+import com.liftlogic.app.core.export.BackupRun;
+import com.liftlogic.app.core.export.DataReport;
 import com.liftlogic.app.core.export.SetsTable;
 import com.liftlogic.app.core.model.CustomExercise;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
+import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.core.model.Workout;
 
+import java.time.Instant;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -86,6 +91,47 @@ public final class AccountData {
             QuerySnapshot cloud = done(user(uid).collection(UserCollections.WORKOUTS).get(source(online)));
             return new Export(table(workouts(cloud), Collections.emptyList()), cloud.getMetadata().isFromCache());
         });
+    }
+
+    /** Every document of the account as one JSON file. */
+    public static void everything(boolean online, DataCallback<Export> callback) {
+        String uid = AppData.get().auth().uid();
+        run(callback, () -> {
+            BackupRun.Copy copy = copy(uid, online);
+            return new Export(copy.json, copy.onlyFromPhone);
+        });
+    }
+
+    /** Both files from one read of the account. It waits for the cloud, so not on the main thread. */
+    static BackupRun.Copy copy(String uid, boolean online) throws Exception {
+        // All reads start together: a slow connection is waited for once and not seven times.
+        Task<DocumentSnapshot> profileRead = user(uid).get(source(online));
+        Map<String, Task<QuerySnapshot>> reads = new LinkedHashMap<>();
+        for (String name : UserCollections.ALL) {
+            reads.put(name, user(uid).collection(name).get(source(online)));
+        }
+        DocumentSnapshot profile = done(profileRead);
+        boolean fromCache = profile.getMetadata().isFromCache();
+        Map<String, List<Object>> collections = new LinkedHashMap<>();
+        List<Workout> workouts = new ArrayList<>();
+        for (String name : UserCollections.ALL) {
+            QuerySnapshot cloud = done(reads.get(name));
+            fromCache |= cloud.getMetadata().isFromCache();
+            if (name.equals(UserCollections.WORKOUTS)) {
+                // Asked before and after: a set that is logged in between must not make the two files differ.
+                Set<String> unsent = LocalWorkoutJournal.waitingIds();
+                workouts = workouts(cloud);
+                unsent.addAll(LocalWorkoutJournal.waitingIds());
+                collections.put(name, withUnsent(cloud, workouts, unsent));
+            } else {
+                collections.put(name, new ArrayList<>(documents(cloud).values()));
+            }
+        }
+        // Without the open app nobody has told the catalog about the user's own exercises.
+        UserProfile owner = profile.toObject(UserProfile.class);
+        DataReport report = DataReport.of(workouts);
+        return new BackupRun.Copy(AccountFile.write(report, profile.getData(), collections, Instant.now()),
+                table(workouts, owner == null ? Collections.emptyList() : owner.getCustomExercises()), report, fromCache);
     }
 
     private static String table(List<Workout> workouts, List<CustomExercise> own) {

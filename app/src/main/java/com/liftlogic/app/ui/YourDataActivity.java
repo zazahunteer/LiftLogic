@@ -163,6 +163,8 @@ public class YourDataActivity extends BaseActivity {
         };
         if (setsOnly) {
             AccountData.setsTable(isOnline(), write);
+        } else {
+            AccountData.everything(isOnline(), write);
         }
     }
 
