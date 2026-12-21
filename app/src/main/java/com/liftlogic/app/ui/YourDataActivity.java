@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.res.ColorStateList;
 import android.net.Uri;
@@ -80,6 +81,8 @@ public class YourDataActivity extends BaseActivity {
         content.addView(PageUi.text(this, getString(R.string.data_copy_note), R.style.Text_Secondary));
 
         Rows.section(content, getString(R.string.import_section));
+        Rows.add(Rows.group(content), 0, getString(R.string.import_title), getString(R.string.import_row), null,
+                () -> startActivity(new Intent(this, ImportActivity.class)));
 
         MaterialButton delete = addDeletion(content);
         google = new GoogleAuthFlow(this, new GoogleAuthFlow.Ui() {

@@ -2,4 +2,55 @@
 <!-- The import of workouts from the CSV file of another app. -->
 <resources>
     <string name="import_section">Bring your history</string>
+    <string name="import_title">Import workouts</string>
+    <string name="import_row">From Strong, Hevy, FitNotes or a LiftLogic table</string>
+    <string name="import_intro">Export your history in the other app as a CSV file, then choose the file here. You will see what is inside before anything is saved.</string>
+    <string name="import_choose">Choose a file</string>
+    <string name="import_reading">Reading the file…</string>
+    <string name="import_not_history">This is not a workout history. The file needs columns with the date, the exercise and the reps.</string>
+    <string name="import_no_sets">The file has no sets with reps.</string>
+    <string name="import_dates">The dates in this file can be read in two ways, for example 03/04 as March 4 or April 3. Export it again with another date format.</string>
+    <string name="import_unreadable">The file could not be opened.</string>
+    <string name="import_too_large">The file is too large. The limit is 20 MB.</string>
+    <string name="import_wait">Your older workouts are still loading. Connect to the internet and try again, so that nothing is added twice.</string>
+    <string name="import_found">What will be added</string>
+    <string name="import_found_from">What will be added from %1$s</string>
+    <string name="import_nothing">Nothing to add yet.</string>
+    <string name="import_unit">Weights in this file</string>
+    <string name="import_unit_text">The file does not say whether the weights are kg or lb.</string>
+    <string name="import_unknown">Which exercises are these?</string>
+    <string name="import_unknown_text">Tap one to choose it from the library or to keep it as your own exercise. The others are left out.</string>
+    <string name="import_known">Recognized exercises</string>
+    <string name="import_known_text">Tap one if it is a different exercise.</string>
+    <string name="import_left_out">Left out</string>
+    <string name="import_latest">The newest workouts in the file</string>
+    <string name="import_other_file">Choose another file</string>
+    <string name="import_saving">Saving…</string>
+    <string name="import_failed">The workouts were not saved. Nothing was changed. Try again.</string>
+    <string name="import_last">The last import</string>
+    <string name="import_undo">Remove these workouts</string>
+    <string name="import_undo_question">Remove the imported workouts?</string>
+    <string name="import_undo_text">Changes that you made in them later are removed too. Your other workouts stay.</string>
+    <string name="import_undo_yes">Remove</string>
+    <string name="import_undone">The imported workouts are removed.</string>
+    <string name="import_library">Choose from the library</string>
+    <string name="import_own">Keep as my own exercise</string>
+    <string name="import_leave_out">Leave it out</string>
+    <string name="import_muscle">Which muscle does it train most?</string>
+    <plurals name="import_add">
+        <item quantity="one">Add %d workout</item>
+        <item quantity="other">Add %d workouts</item>
+    </plurals>
+    <plurals name="import_done">
+        <item quantity="one">%d workout is added.</item>
+        <item quantity="other">%d workouts are added.</item>
+    </plurals>
+    <plurals name="import_already">
+        <item quantity="one">%d workout is already in your account and is not added again.</item>
+        <item quantity="other">%d workouts are already in your account and are not added again.</item>
+    </plurals>
+    <plurals name="import_lines">
+        <item quantity="one">%d line is not a set with reps, for example running or a plank. It is left out.</item>
+        <item quantity="other">%d lines are not sets with reps, for example running or a plank. They are left out.</item>
+    </plurals>
 </resources>
