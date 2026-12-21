@@ -9,12 +9,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.background.BackupWorker;
 import com.liftlogic.app.background.DailyCheckWorker;
 import com.liftlogic.app.background.NetworkMonitor;
 import com.liftlogic.app.background.NextWorkoutWidget;
 import com.liftlogic.app.background.ReminderScheduler;
 import com.liftlogic.app.background.RestTimerService;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.BackupStore;
 import com.liftlogic.app.data.Prefs;
 import com.liftlogic.app.data.RestStore;
 import com.liftlogic.app.data.ai.AiSession;
@@ -102,6 +104,11 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
         new RestStore(this).clear();
         stopService(new Intent(this, RestTimerService.class));
         DailyCheckWorker.cancel(this);
+        BackupWorker.cancel(this);
+        BackupStore copies = BackupStore.ofUser(this);
+        if (copies != null) {
+            copies.forget();
+        }
     }
 
     /** The last part of leaving an account, when nobody is signed in any more. */

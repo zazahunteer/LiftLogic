@@ -33,5 +33,8 @@
         <item quantity="other">First workout in %d days. Take less weight if it feels heavy.</item>
     </plurals>
 
+    <string name="backup_warn_title">No weekly copy for 3 weeks</string>
+    <string name="backup_warn_text">Open Your data to see what is wrong.</string>
+
     <string name="body_no_sets">No sets for this muscle in this time.</string>
 </resources>

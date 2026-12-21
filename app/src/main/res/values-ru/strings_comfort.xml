@@ -35,5 +35,8 @@
         <item quantity="other">Первая тренировка за %d дня. Возьмите меньше, если покажется тяжело.</item>
     </plurals>
 
+    <string name="backup_warn_title">3 недели нет копии</string>
+    <string name="backup_warn_text">Откройте «Ваши данные», там написано почему.</string>
+
     <string name="body_no_sets">За это время подходов на эту мышцу нет.</string>
 </resources>
