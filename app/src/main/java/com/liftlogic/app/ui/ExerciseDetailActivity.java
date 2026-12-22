@@ -131,6 +131,7 @@ public class ExerciseDetailActivity extends BaseActivity {
      */
     private void bindFacts() {
         LinearLayout facts = findViewById(R.id.factsSection);
+        ExerciseContent.addStage(facts, exercise);
         ExerciseContent.addSteps(facts, exercise);
         ExerciseContent.addNotes(facts, exercise);
         ExerciseNote.addSection(this, facts, exercise);

@@ -52,6 +52,7 @@ final class ReplacePreview {
         ViewCompat.setAccessibilityHeading(title, true);
         content.addView(title);
         content.addView(PageUi.text(screen, ExerciseRows.meta(screen, candidate), R.style.Text_Secondary));
+        ExerciseContent.addStage(content, candidate, true);
         if (rating != null) {
             addNotes(content, screen.getString(R.string.gx_why) + " · " + ExerciseRows.label(screen, rating.label),
                     rating.reasons);

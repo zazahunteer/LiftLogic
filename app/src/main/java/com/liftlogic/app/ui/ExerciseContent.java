@@ -43,6 +43,17 @@ public final class ExerciseContent {
     private ExerciseContent() {
     }
 
+    /** The demonstration stage (see {@link MediaStage}), already added to the parent. */
+    public static MediaStage addStage(ViewGroup parent, Exercise exercise) {
+        return addStage(parent, exercise, false);
+    }
+
+    public static MediaStage addStage(ViewGroup parent, Exercise exercise, boolean compact) {
+        MediaStage stage = new MediaStage(parent.getContext(), exercise, compact);
+        parent.addView(stage, new LinearLayout.LayoutParams(-1, -2));
+        return stage;
+    }
+
     /** Two to four short numbered steps. A step that belongs to a phase starts with its keyword. */
     public static void addSteps(ViewGroup parent, Exercise exercise) {
         Context context = parent.getContext();
