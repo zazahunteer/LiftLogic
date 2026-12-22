@@ -1,6 +1,7 @@
 package com.liftlogic.app.ui;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,6 +14,7 @@ import com.liftlogic.app.core.model.Equipment;
 import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseInfo;
 import com.liftlogic.app.core.model.ExerciseLibrary;
+import com.liftlogic.app.data.ExerciseMedia;
 
 /**
  * One exercise row, the same in the library and among replacement candidates: the picture
@@ -20,6 +22,9 @@ import com.liftlogic.app.core.model.ExerciseLibrary;
  * primary targets, and an optional rating that always names its context.
  */
 public final class ExerciseRows {
+
+    private static final int THUMB_DP = 52;
+
     private ExerciseRows() {
     }
 
@@ -77,9 +82,16 @@ public final class ExerciseRows {
         image.setBackgroundResource(R.drawable.bg_media_tile);
         image.setClipToOutline(true);
         image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        image.setScaleType(ImageView.ScaleType.CENTER);
-        image.setImageResource(pictogram(exercise.getEquipment()));
-        image.setColorFilter(context.getColor(R.color.text_muted));
+        Bitmap thumb = ExerciseMedia.thumbnail(context, exercise.getId(), PageUi.dp(context, THUMB_DP));
+        if (thumb != null) {
+            image.clearColorFilter();
+            image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            image.setImageBitmap(thumb);
+        } else {
+            image.setScaleType(ImageView.ScaleType.CENTER);
+            image.setImageResource(pictogram(exercise.getEquipment()));
+            image.setColorFilter(context.getColor(R.color.text_muted));
+        }
     }
 
     /** The quiet pictogram of a piece of equipment, the same size as a still. */

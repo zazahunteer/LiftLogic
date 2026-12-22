@@ -1,6 +1,7 @@
 package com.liftlogic.app.ui;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -23,6 +24,7 @@ import com.liftlogic.app.core.model.ExerciseInfo;
 import com.liftlogic.app.core.model.ExerciseLibrary;
 import com.liftlogic.app.core.model.ExerciseTexts;
 import com.liftlogic.app.core.model.MuscleRegion;
+import com.liftlogic.app.data.ExerciseMedia;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -171,6 +173,15 @@ public final class ExerciseContent {
     private static View muscle(Context context, MuscleRegion region, int role) {
         LinearLayout column = PageUi.column(context);
         int side = PageUi.dp(context, MUSCLE_DP);
+        Bitmap drawn = ExerciseMedia.muscle(context, region, side);
+        if (drawn != null) {
+            ImageView picture = new ImageView(context);
+            picture.setBackgroundResource(R.drawable.bg_media_tile);
+            picture.setClipToOutline(true);
+            picture.setPadding(PageUi.dp(context, 4), PageUi.dp(context, 4), PageUi.dp(context, 4), PageUi.dp(context, 4));
+            picture.setImageBitmap(drawn);
+            column.addView(picture, new LinearLayout.LayoutParams(-1, side));
+        }
         TextView name = PageUi.text(context, Labels.of(context, region), R.style.Text_Caption);
         name.setTextColor(context.getColor(R.color.text));
         name.setGravity(Gravity.CENTER);
