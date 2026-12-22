@@ -11,6 +11,9 @@
 # Firebase config of your own project. Do not publish it.
 /app/google-services.json
 
+# Python cache
+__pycache__/
+
 # Firebase emulator logs
 *-debug.log
 
@@ -18,3 +21,6 @@
 *.jks
 *.keystore
 keystore.properties
+
+# The exercise pictures of RepDB. Their licence does not allow a public copy; README says how to get them.
+/app/src/main/assets/exercise_media/*.webp
