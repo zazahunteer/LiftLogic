@@ -3,6 +3,11 @@
 <resources>
     <string name="ux_more_technique">More about technique</string>
     <string name="ux_technique_basis">What this is based on</string>
+    <string name="ux_picture_numbered">%1$d. %2$s</string>
+    <string name="ux_position_bottom">Bottom</string>
+    <string name="ux_position_top">Top</string>
+    <string name="ux_position_squeeze">Squeeze</string>
+    <string name="ux_position_end">End</string>
     <string name="ux_muscle_main">main</string>
     <string name="ux_muscle_helps">helps</string>
     <string name="ux_my_results">My results</string>
