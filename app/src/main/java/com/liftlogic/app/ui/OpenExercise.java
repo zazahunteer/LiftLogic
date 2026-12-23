@@ -30,11 +30,13 @@ final class OpenExercise {
         ViewCompat.setAccessibilityHeading(title, true);
         ImageView picture = card.findViewById(R.id.exercisePicture);
         ExerciseRows.picture(picture, row.exercise);
+        picture.setOnClickListener(tapped -> cards.showTechnique(row));
         text(card, R.id.exerciseLast, lastTime(screen, row));
         ExerciseNote.bind(screen, card.findViewById(R.id.exerciseNote), row.exercise);
 
         View info = card.findViewById(R.id.exerciseInfo);
         info.setContentDescription(screen.getString(R.string.gx_exercise_technique_of, name));
+        info.setOnClickListener(tapped -> cards.showTechnique(row));
         View more = card.findViewById(R.id.exerciseMore);
         more.setContentDescription(screen.getString(R.string.gx_exercise_actions, name));
         more.setOnClickListener(tapped -> cards.showMore(row, tapped));

@@ -64,6 +64,16 @@ final class ExerciseNote {
         edit(activity, exercise, () -> redraw(activity, line, exercise));
     }
 
+    /** Only to read, under the name in the technique sheet. */
+    static void addTo(ViewGroup parent, Exercise exercise) {
+        String note = NoteStore.of(exercise.getId());
+        if (note != null) {
+            TextView line = PageUi.text(parent.getContext(), "", R.style.Text_Body);
+            show(line, note);
+            parent.addView(line);
+        }
+    }
+
     /** The section of the exercise page. */
     static void addSection(BaseActivity activity, ViewGroup parent, Exercise exercise) {
         Rows.section(parent, activity.getString(R.string.note_mine));

@@ -255,6 +255,8 @@ final class PlanDayList extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         Exercise exercise = ExerciseCatalog.byId(line.getExerciseId());
         View technique = buttons.findViewById(R.id.lineHow);
         technique.setVisibility(exercise == null ? View.GONE : View.VISIBLE);
+        technique.setOnClickListener(tapped -> TechniqueSheet.show(screen, exercise, () -> screen.startActivity(
+                ExerciseDetailActivity.intent(screen, exercise.getId(), ExerciseDetailActivity.ENTRY_LIBRARY))));
         if (more) {
             numbers.addMore(editor, index);
         } else {

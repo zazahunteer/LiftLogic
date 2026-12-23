@@ -17,10 +17,12 @@
     </plurals>
 
     <!-- Exercise content: technique, muscles, evidence -->
+    <string name="gx_technique">Technique</string>
     <string name="gx_how_to">How to do it</string>
     <string name="gx_muscles">Muscles</string>
     <string name="gx_start">Start</string>
     <string name="gx_still_description">%1$s, %2$s position</string>
+    <string name="gx_details">Exercise details</string>
     <string name="gx_close">Close</string>
     <string name="gx_pattern">Movement</string>
     <string name="gx_equipment">Equipment</string>

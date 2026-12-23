@@ -12,6 +12,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -75,6 +77,14 @@ public class ExerciseLibraryActivity extends BaseActivity implements LibraryList
     /** In the order they were tapped. */
     private final Set<String> chosen = new LinkedHashSet<>();
     private final Set<String> taken = new HashSet<>();
+
+    /** The details screen can choose the exercise too. */
+    private final ActivityResultLauncher<Intent> details = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    choose(result.getData().getStringExtra(EXTRA_EXERCISE_ID), true);
+                }
+            });
 
     public static Intent browse(Context context) {
         return new Intent(context, ExerciseLibraryActivity.class);
@@ -335,6 +345,8 @@ public class ExerciseLibraryActivity extends BaseActivity implements LibraryList
 
     @Override
     public void onPicture(Exercise exercise) {
+        TechniqueSheet.show(this, exercise, () -> details.launch(ExerciseDetailActivity.intent(this,
+                exercise.getId(), ExerciseDetailActivity.ENTRY_PICKER)));
     }
 
     @Override

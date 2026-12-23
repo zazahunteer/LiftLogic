@@ -12,10 +12,12 @@
         <item quantity="many">На эту тренировку заменены %d\u00A0исключённых упражнений</item>
         <item quantity="other">На эту тренировку заменены %d\u00A0исключённых упражнения</item>
     </plurals>
+    <string name="gx_technique">Техника</string>
     <string name="gx_how_to">Как делать</string>
     <string name="gx_muscles">Мышцы</string>
     <string name="gx_start">Начало</string>
     <string name="gx_still_description">%1$s, положение: %2$s</string>
+    <string name="gx_details">Об упражнении</string>
     <string name="gx_close">Закрыть</string>
     <string name="gx_pattern">Движение</string>
     <string name="gx_equipment">Оборудование</string>
