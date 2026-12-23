@@ -40,6 +40,10 @@ public enum MuscleRegion {
         this.group = group;
     }
 
+    public View getView() {
+        return view;
+    }
+
     /** The training muscle group the region belongs to, or null for a region with none (inner thighs). */
     public MuscleGroup getGroup() {
         return group;

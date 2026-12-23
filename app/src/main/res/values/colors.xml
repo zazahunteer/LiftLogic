@@ -80,6 +80,14 @@
     <color name="danger_container">#4A1B17</color>
     <color name="on_danger_container">#FFDAD5</color>
 
+    <!-- The week on a body: one hue that gets lighter. Many sets are no mistake, so nothing here is red or green. -->
+    <color name="body">#2A2D32</color>
+    <color name="body_none">#3A3E45</color>
+    <color name="body_little">#4C5F70</color>
+    <color name="body_below">#64859F</color>
+    <color name="body_enough">@color/info</color>
+    <color name="body_much">#D6E8F7</color>
+
     <!-- Neutral chart bars: the selected bar alone is off-white -->
     <color name="chart_bar">#4A4E55</color>
 
