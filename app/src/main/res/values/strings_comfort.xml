@@ -53,5 +53,34 @@
     <string name="backup_warn_title">No weekly copy for 3 weeks</string>
     <string name="backup_warn_text">Open Your data to see what is wrong.</string>
 
+    <string name="body_title">Muscles, front and back</string>
+    <string name="body_none_word">None</string>
+    <string name="body_below_word">Below target</string>
+    <string name="body_enough_word">On target</string>
+    <string name="body_much_word">Above</string>
+    <string name="body_less">Less</string>
+    <string name="body_more">More</string>
     <string name="body_no_sets">No sets for this muscle in this time.</string>
+    <string name="body_sets">%1$s sets</string>
+    <string name="body_parts_note">One set can work several parts, so their sum can differ from the number of the muscle.</string>
+    <!-- Short names of the parts of a muscle, in the order of MuscleRegion -->
+    <string-array name="body_parts">
+        <item>Chest</item>
+        <item>Front</item>
+        <item>Side</item>
+        <item>Rear</item>
+        <item>Biceps</item>
+        <item>Triceps</item>
+        <item>Forearms</item>
+        <item>Abs</item>
+        <item>Obliques</item>
+        <item>Upper back</item>
+        <item>Lats</item>
+        <item>Lower back</item>
+        <item>Glutes</item>
+        <item>Quads</item>
+        <item>Inner thighs</item>
+        <item>Hamstrings</item>
+        <item>Calves</item>
+    </string-array>
 </resources>

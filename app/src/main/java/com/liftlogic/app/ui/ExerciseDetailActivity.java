@@ -28,6 +28,7 @@ public class ExerciseDetailActivity extends BaseActivity {
     public static final String EXTRA_ENTRY = "entry";
 
     public static final String ENTRY_PROGRESS = "progress";
+    public static final String ENTRY_WORKOUT = "workout";
     public static final String ENTRY_PICKER = "picker";
     /** Opened from the exercise library: browsing only, no plan action. */
     public static final String ENTRY_LIBRARY = "library";
@@ -131,6 +132,7 @@ public class ExerciseDetailActivity extends BaseActivity {
      */
     private void bindFacts() {
         LinearLayout facts = findViewById(R.id.factsSection);
+        ExerciseContent.addStage(facts, exercise);
         ExerciseContent.addSteps(facts, exercise);
         ExerciseContent.addNotes(facts, exercise);
         ExerciseNote.addSection(this, facts, exercise);

@@ -3,6 +3,11 @@
 <resources>
     <string name="ux_more_technique">Подробнее о технике</string>
     <string name="ux_technique_basis">На чём это основано</string>
+    <string name="ux_picture_numbered">%1$d. %2$s</string>
+    <string name="ux_position_bottom">Внизу</string>
+    <string name="ux_position_top">Вверху</string>
+    <string name="ux_position_squeeze">Сжатие</string>
+    <string name="ux_position_end">Конец</string>
     <string name="ux_muscle_main">главная</string>
     <string name="ux_muscle_helps">помогает</string>
     <string name="ux_my_results">Мои результаты</string>

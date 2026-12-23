@@ -17,8 +17,12 @@
     </plurals>
 
     <!-- Exercise content: technique, muscles, evidence -->
+    <string name="gx_technique">Technique</string>
     <string name="gx_how_to">How to do it</string>
     <string name="gx_muscles">Muscles</string>
+    <string name="gx_start">Start</string>
+    <string name="gx_still_description">%1$s, %2$s position</string>
+    <string name="gx_details">Exercise details</string>
     <string name="gx_close">Close</string>
     <string name="gx_pattern">Movement</string>
     <string name="gx_equipment">Equipment</string>
@@ -273,6 +277,20 @@
     <string name="gx_source_title">Source</string>
 
     <!-- exercise detail, media stage, muscle panel -->
+    <string name="gx_watch_demo">Watch demonstration</string>
+    <string name="gx_demo_replay">Replay</string>
+    <string name="gx_demo_pause">Pause</string>
+    <string name="gx_demo_play">Play</string>
+    <string name="gx_demo_stop">Stop</string>
+    <string name="gx_demo_play_again">Play again</string>
+    <string name="gx_demo_loading">Loading demonstration…</string>
+    <string name="gx_demo_failed">Couldn’t load the demonstration</string>
+    <string name="gx_demo_needs_newer">The moving demonstration needs Android 9 or newer. The pictures show the two positions.</string>
+    <string name="gx_demo_credit_unreviewed">%1$s · not yet reviewed by a coach</string>
+    <string name="gx_demo_description">%1$s demonstration, one repetition</string>
+    <string name="gx_demo_state_playing">Playing</string>
+    <string name="gx_demo_state_stopped">Stopped</string>
+    <string name="gx_demo_state_ready">Not playing</string>
     <string name="gx_expanded">Expanded</string>
     <string name="gx_collapsed">Collapsed</string>
 

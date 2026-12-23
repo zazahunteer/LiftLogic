@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The demonstration stage of MediaStage: one matte frame that fits the whole picture,
+     one Play action, honest Stop / Replay controls, the credit, and a quiet line when
+     there is no recording. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.liftlogic.app.ui.views.AspectFrameLayout
+        android:id="@+id/stageFrame"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_media_stage"
+        android:clipToOutline="true"
+        android:focusable="true"
+        android:importantForAccessibility="yes">
+
+        <ImageView
+            android:id="@+id/stagePicture"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter" />
+
+        <TextureView
+            android:id="@+id/stageVideo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/stageProblem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_popup"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/space_m"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/stageProblemText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:textAppearance="@style/Text.Body" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/stageRetry"
+                style="@style/Button.Ghost"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/gx_retry"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.liftlogic.app.ui.views.AspectFrameLayout>
+
+    <!-- One Play action under the poster, so the whole first frame stays in view -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/stagePlay"
+        style="@style/Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:minHeight="@dimen/touch_target"
+        android:text="@string/gx_watch_demo"
+        android:visibility="gone"
+        app:icon="@drawable/ic_play" />
+
+    <!-- Stop / Replay for an animated image (it cannot seek), Pause / Replay for a video -->
+    <LinearLayout
+        android:id="@+id/stageControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/stageToggle"
+            style="@style/Button.Ghost"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="@dimen/touch_target" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/stageReplay"
+            style="@style/Button.Ghost.Muted"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/gx_demo_replay" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/stageCredit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:textAppearance="@style/Text.Caption"
+        android:visibility="gone" />
+
+</merge>

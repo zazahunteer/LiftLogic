@@ -46,6 +46,12 @@ final class ExerciseCards {
                 });
     }
 
+    /** "How to do it": a read-only sheet over the workout. It changes neither the sets nor the rest. */
+    void showTechnique(WorkoutRow row) {
+        TechniqueSheet.show(screen, row.exercise, () -> screen.startActivity(ExerciseDetailActivity.intent(screen,
+                row.exercise.getId(), ExerciseDetailActivity.ENTRY_WORKOUT)));
+    }
+
     /** The three dots: the choices of the next set, then those of the exercise. */
     void showMore(WorkoutRow row, View opener) {
         LinearLayout content = PageUi.column(screen);
