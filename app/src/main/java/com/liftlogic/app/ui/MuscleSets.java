@@ -24,6 +24,7 @@ import java.util.Map;
 final class MuscleSets {
     private final BaseActivity activity;
     private final MuscleBarsView bars;
+    private final MuscleBody body;
     private final View empty;
     private final Runnable changed;
     private List<MuscleGroup> shown = new ArrayList<>();
@@ -36,6 +37,7 @@ final class MuscleSets {
         this.bars = bars;
         this.empty = empty;
         this.changed = changed;
+        body = new MuscleBody(activity, bars, this::open);
         bars.setRowListener(index -> {
             if (index < shown.size()) {
                 open(shown.get(index));
@@ -74,6 +76,7 @@ final class MuscleSets {
         bars.setContentDescription(spoken.toString());
         bars.setVisibility(trained.isEmpty() ? View.GONE : View.VISIBLE);
         empty.setVisibility(trained.isEmpty() ? View.VISIBLE : View.GONE);
+        body.show(counts, trained, weekly);
     }
 
     private void open(MuscleGroup muscle) {
@@ -85,6 +88,11 @@ final class MuscleSets {
         content.addView(title);
         content.addView(PageUi.text(activity, dates + " · " + activity.getString(R.string.rd_muscle_rule),
                 R.style.Text_Secondary));
+        String parts = MuscleBody.parts(activity, muscle, workouts);
+        if (parts != null) {
+            content.addView(PageUi.text(activity, parts, R.style.Text_Body));
+            content.addView(PageUi.text(activity, activity.getString(R.string.body_parts_note), R.style.Text_Secondary));
+        }
         if (!shown.contains(muscle)) {
             content.addView(PageUi.text(activity, activity.getString(R.string.body_no_sets), R.style.Text_Body));
         }

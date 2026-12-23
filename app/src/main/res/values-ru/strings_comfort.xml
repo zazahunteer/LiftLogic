@@ -55,5 +55,34 @@
     <string name="backup_warn_title">3 недели нет копии</string>
     <string name="backup_warn_text">Откройте «Ваши данные», там написано почему.</string>
 
+    <string name="body_title">Мышцы, спереди и сзади</string>
+    <string name="body_none_word">Нет</string>
+    <string name="body_below_word">Ниже цели</string>
+    <string name="body_enough_word">В цели</string>
+    <string name="body_much_word">Выше</string>
+    <string name="body_less">Меньше</string>
+    <string name="body_more">Больше</string>
     <string name="body_no_sets">За это время подходов на эту мышцу нет.</string>
+    <string name="body_sets">%1$s подхода</string>
+    <string name="body_parts_note">Один подход может нагружать несколько частей, поэтому их сумма может не совпадать с числом мышцы.</string>
+    <!-- Short names of the parts of a muscle, in the order of MuscleRegion -->
+    <string-array name="body_parts">
+        <item>Грудь</item>
+        <item>Передние</item>
+        <item>Средние</item>
+        <item>Задние</item>
+        <item>Бицепс</item>
+        <item>Трицепс</item>
+        <item>Предплечья</item>
+        <item>Пресс</item>
+        <item>Косые</item>
+        <item>Верх спины</item>
+        <item>Широчайшие</item>
+        <item>Поясница</item>
+        <item>Ягодицы</item>
+        <item>Квадрицепс</item>
+        <item>Приводящие</item>
+        <item>Бицепс бедра</item>
+        <item>Икры</item>
+    </string-array>
 </resources>

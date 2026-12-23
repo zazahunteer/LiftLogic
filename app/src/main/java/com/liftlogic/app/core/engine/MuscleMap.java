@@ -1,9 +1,15 @@
 package com.liftlogic.app.core.engine;
 
+import com.liftlogic.app.core.model.ExerciseInfo;
+import com.liftlogic.app.core.model.ExerciseLibrary;
 import com.liftlogic.app.core.model.MuscleGroup;
+import com.liftlogic.app.core.model.MuscleRegion;
+import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.UserProfile;
+import com.liftlogic.app.core.model.Workout;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -47,5 +53,20 @@ public final class MuscleMap {
                     : share <= .75 ? Level.ENOUGH : Level.MUCH);
         }
         return levels;
+    }
+
+    /** Sets of every region, for the sheet of one muscle. The user's own exercises have no regions. */
+    public static Map<MuscleRegion, Double> regions(List<Workout> workouts) {
+        Map<MuscleRegion, Double> sets = new EnumMap<>(MuscleRegion.class);
+        for (Workout workout : workouts) {
+            for (SetEntry set : workout.workSets()) {
+                ExerciseInfo info = ExerciseLibrary.of(set.getExerciseId());
+                if (info != null) {
+                    info.getPrimary().forEach(region -> sets.merge(region, 1.0, Double::sum));
+                    info.getSecondary().forEach(region -> sets.merge(region, HALF, Double::sum));
+                }
+            }
+        }
+        return sets;
     }
 }
