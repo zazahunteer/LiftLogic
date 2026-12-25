@@ -50,6 +50,10 @@ public final class HealthMemory {
         return newestActivityMillis;
     }
 
+    public void setNewestActivityMillis(long millis) {
+        newestActivityMillis = millis;
+    }
+
     public Map<Long, NutritionDay> getNutrition() {
         return nutrition;
     }

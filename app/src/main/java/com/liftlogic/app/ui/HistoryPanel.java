@@ -10,6 +10,7 @@ import com.liftlogic.app.core.model.MuscleGroup;
 import com.liftlogic.app.core.health.OtherActivity;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.health.WatchReader;
 
 import java.time.LocalDate;
 import java.time.Instant;
@@ -127,6 +128,7 @@ final class HistoryPanel {
 
     private void addActivity(OtherActivity other) {
         startMonth(date(other.startMillis));
+        ActivityRows.add(activity, group, other);
     }
 
     private void startMonth(LocalDate date) {
@@ -150,6 +152,19 @@ final class HistoryPanel {
         }
         othersOf = wanted;
         others = new ArrayList<>();
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDate first = day == null ? month.atDay(1) : LocalDate.ofEpochDay(day);
+        LocalDate last = day == null ? month.atEndOfMonth() : first;
+        long from = first.atStartOfDay(zone).toInstant().toEpochMilli();
+        long to = Math.min(System.currentTimeMillis(), last.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli() - 1);
+        WatchReader.activities(activity, from, to, found -> {
+            List<OtherActivity> toShow = OtherActivity.toShow(found, AppData.get().getWorkouts(),
+                    activity.getPackageName());
+            if (wanted.equals(othersOf) && !toShow.isEmpty()) {
+                others = toShow;
+                renderList();
+            }
+        });
     }
 
     private List<Workout> matches() {

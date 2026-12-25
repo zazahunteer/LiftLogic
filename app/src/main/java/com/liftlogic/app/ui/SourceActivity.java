@@ -15,6 +15,7 @@ import com.liftlogic.app.data.DataCallback;
 import com.liftlogic.app.data.health.HealthAccess;
 import com.liftlogic.app.data.health.HealthReadResult;
 import com.liftlogic.app.data.health.ReadinessLoader;
+import com.liftlogic.app.data.health.WatchReader;
 
 /**
  * One source of health data: its state, what really arrived, and the way to connect or disconnect it.
@@ -53,6 +54,7 @@ abstract class SourceActivity extends PageActivity {
             return;
         }
         reading = HealthAccess.readinessInputsGranted(this);
+        WatchReader.findNewestActivity(this, this::done);
         ReadinessLoader.load(getApplicationContext(), new DataCallback<ReadinessSnapshot>() {
             @Override
             public void onSuccess(ReadinessSnapshot result) {

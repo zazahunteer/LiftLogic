@@ -30,6 +30,11 @@
     <uses-permission android:name="android.permission.health.READ_WEIGHT" />
     <uses-permission android:name="android.permission.health.READ_BODY_FAT" />
     <uses-permission android:name="android.permission.health.READ_LEAN_BODY_MASS" />
+    <!-- Health Connect: the pulse of a workout and the activities of other apps, each asked by its own switch. -->
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+    <!-- Health Connect: finished workouts, only after "Share my workouts" was turned on. -->
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
 
     <!-- Other apps this app talks to: text to speech, speech recognition, camera. -->
     <queries>

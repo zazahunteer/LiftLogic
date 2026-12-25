@@ -14,8 +14,10 @@ import com.google.android.material.button.MaterialButton;
 
 import com.liftlogic.app.R;
 import com.liftlogic.app.core.engine.ProgressAnalytics;
+import com.liftlogic.app.core.health.SharedWorkout;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.health.WatchReader;
 
 import java.util.Collections;
 
@@ -117,6 +119,12 @@ public final class WorkoutResultActivity extends PageActivity {
     private void addPulse(LinearLayout content, Workout workout) {
         LinearLayout holder = PageUi.column(this);
         content.addView(holder);
+        WatchReader.pulse(this, workout.getDateMillis(), SharedWorkout.end(workout), pulse -> {
+            if (pulse != null && !isFinishing()) {
+                Rows.add(Rows.nextGroup(holder), 0, getString(R.string.pulse_title),
+                        NutritionText.source(this, pulse.origin), ActivityRows.words(this, pulse), null);
+            }
+        });
     }
 
     private void addNumber(LinearLayout line, String number, String label) {
