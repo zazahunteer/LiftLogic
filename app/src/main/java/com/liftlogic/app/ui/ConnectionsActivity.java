@@ -15,6 +15,7 @@ import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.body.BodyRepository;
 import com.liftlogic.app.data.health.HealthAccess;
 import com.liftlogic.app.data.health.ReadinessLoader;
+import com.liftlogic.app.data.health.WorkoutSharing;
 
 /**
  * Account > Connections: the Google account, the watch and the scale, the food app and the calendar, each with one
@@ -26,7 +27,11 @@ public class ConnectionsActivity extends SourceActivity {
 
     private final ActivityResultLauncher<String> sharing =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), allowed -> {
-                showMessage(R.string.share_not_allowed);
+                if (allowed) {
+                    WorkoutSharing.turnOn(this);
+                } else {
+                    showMessage(R.string.share_not_allowed);
+                }
                 redraw();
             });
     private boolean moreOpen;
@@ -82,14 +87,31 @@ public class ConnectionsActivity extends SourceActivity {
             Rows.add(group, 0, getString(R.string.share_title), getString(R.string.conn_needs_android), null, null);
             return;
         }
+        boolean on = WorkoutSharing.isOn(this);
+        SwitchRow.add(group, getString(R.string.share_title), getString(R.string.share_note), on, this::share);
+        int shared = WorkoutSharing.sharedCount(this);
+        if (!on && shared > 0 && HealthAccess.granted(this, HealthAccess.WRITE_EXERCISE)) {
+            Rows.add(group, 0, getString(R.string.share_remove), getString(R.string.share_remove_note),
+                    String.valueOf(shared), this::removeShared);
+        }
     }
 
     private void share(boolean on) {
         if (!on) {
+            WorkoutSharing.turnOff(this);
             redraw();
+        } else if (HealthAccess.granted(this, HealthAccess.WRITE_EXERCISE)) {
+            WorkoutSharing.turnOn(this);
         } else {
             sharing.launch(HealthAccess.WRITE_EXERCISE);
         }
+    }
+
+    private void removeShared() {
+        WorkoutSharing.removeShared(this, () -> {
+            Feedback.show(this, Feedback.Kind.SAVED, R.string.share_removed);
+            redraw();
+        }, () -> Feedback.show(this, Feedback.Kind.ERROR, R.string.share_remove_failed));
     }
 
     private void addMore(LinearLayout content) {

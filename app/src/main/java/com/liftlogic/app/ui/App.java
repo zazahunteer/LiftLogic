@@ -13,6 +13,7 @@ import com.liftlogic.app.data.AppData;
 import com.liftlogic.app.data.Backend;
 import com.liftlogic.app.data.CrashReports;
 import com.liftlogic.app.data.LocalWorkoutJournal;
+import com.liftlogic.app.data.health.WorkoutSharing;
 
 /**
  * Runs once when the app process starts, before any screen.
@@ -30,6 +31,7 @@ public class App extends Application {
         NotificationHelper.createChannels(this);
         LocalWorkoutJournal.init(this);
         AppData.get().observe(() -> NextWorkoutWidget.refresh(this));
+        AppData.get().observe(() -> WorkoutSharing.follow(this));
     }
 
     /** The language was changed in the settings of the phone. */

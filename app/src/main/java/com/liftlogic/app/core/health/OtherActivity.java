@@ -39,6 +39,14 @@ public final class OtherActivity {
         return (int) Math.max(1, Math.round((endMillis - startMillis) / 60000.0));
     }
 
+    /** True when a watch recorded the same gym visit: more than half of it lies inside the workout. */
+    public boolean isSameAs(Workout workout) {
+        long end = SharedWorkout.end(workout);
+        long shared = Math.min(endMillis, end) - Math.max(startMillis, workout.getDateMillis());
+        return kind != Kind.RUN && kind != Kind.RIDE && kind != Kind.SWIM
+                && shared * 2 > endMillis - startMillis;
+    }
+
     /**
      * What History lists, newest first: without the app's own shared workouts, without a second record of a
      * workout that is already in the list, and without the same activity from two apps.
@@ -47,7 +55,21 @@ public final class OtherActivity {
      */
     public static List<OtherActivity> toShow(List<OtherActivity> all, List<Workout> workouts, String ownPackage) {
         List<OtherActivity> shown = new ArrayList<>();
+        for (OtherActivity activity : all) {
+            if (!activity.origin.equals(ownPackage) && activity.endMillis > activity.startMillis
+                    && workouts.stream().noneMatch(w -> w.isFinished() && activity.isSameAs(w))
+                    && shown.stream().noneMatch(activity::isCopyOf)) {
+                shown.add(activity);
+            }
+        }
         shown.sort(Comparator.comparingLong((OtherActivity a) -> a.startMillis).reversed());
         return shown;
+    }
+
+    /** Two apps of one watch store the same run: the same kind, most of the time shared. */
+    private boolean isCopyOf(OtherActivity other) {
+        long shared = Math.min(endMillis, other.endMillis) - Math.max(startMillis, other.startMillis);
+        long shorter = Math.min(endMillis - startMillis, other.endMillis - other.startMillis);
+        return !origin.equals(other.origin) && kind == other.kind && shared * 2 > shorter;
     }
 }

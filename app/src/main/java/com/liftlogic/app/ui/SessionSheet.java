@@ -17,6 +17,7 @@ import com.liftlogic.app.core.model.Exercise;
 import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.SetEntry;
 import com.liftlogic.app.core.model.SetRevision;
+import com.liftlogic.app.core.health.SharedWorkout;
 import com.liftlogic.app.core.model.Workout;
 import com.liftlogic.app.data.AppData;
 
@@ -108,6 +109,7 @@ public final class SessionSheet {
                 totals.isPartial() ? activity.getResources().getQuantityString(R.plurals.rd_sets_without_load,
                         totals.uncountedSets(), totals.uncountedSets()) : null,
                 ProgressText.tonnage(activity, totals), null);
+        ActivityRows.addPulse(activity, summary, workout.getDateMillis(), SharedWorkout.end(workout));
         return summary;
     }
 

@@ -67,6 +67,7 @@ public final class BodyRepository {
     private List<Measurement> stored = new ArrayList<>();
     private Map<String, String> preferred = new HashMap<>();
     private Map<String, String> settings = new HashMap<>();
+    private boolean loaded;
     private boolean closed;
 
     private BodyRepository(Context context, String uid) {
@@ -108,6 +109,10 @@ public final class BodyRepository {
     /** True while this is still the signed-in account; an import checks it before it commits. */
     public boolean isCurrent() {
         return !closed && Objects.equals(uid, AppData.get().auth().uid());
+    }
+
+    public boolean isLoaded() {
+        return loaded;
     }
 
     public void observe(Runnable observer) {
@@ -152,6 +157,7 @@ public final class BodyRepository {
                 stored = rows;
                 preferred = prefs;
                 settings = setting;
+                loaded = true;
                 changed();
             });
         });

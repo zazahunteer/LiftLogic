@@ -254,6 +254,11 @@
     <string name="watch_other_name">Другое приложение</string>
     <string name="watch_other">Откройте настройки этого приложения и найдите Health Connect. Если его там нет, приложение не может передать данные, и всё можно вводить вручную.</string>
     <string name="share_title">Делиться тренировками</string>
+    <string name="share_note">Новые законченные тренировки попадут в Health Connect: название, начало и конец. Их увидят приложения, которым вы разрешили.</string>
+    <string name="share_remove">Убрать переданные тренировки</string>
+    <string name="share_remove_note">Только копии в Health Connect. Ваша история останется.</string>
+    <string name="share_removed">Переданные тренировки убраны</string>
+    <string name="share_remove_failed">Сейчас не получилось. Попробуйте ещё раз.</string>
     <string name="calendar_add">Добавить в календарь</string>
     <string name="calendar_note">Откроет ваш календарь с повторяющимся событием на дни тренировок. Сохраняете его вы сами. LiftLogic не видит ваш календарь.</string>
     <string name="calendar_title">Тренировка</string>
