@@ -1,5 +1,6 @@
 package com.liftlogic.app.ui;
 
+import android.app.Activity;
 import android.app.Dialog;
 import android.os.Build;
 import android.view.View;
@@ -40,6 +41,17 @@ public final class Sheets {
     private static final Deque<BottomSheetDialog> OPEN = new ArrayDeque<>();
 
     private Sheets() {
+    }
+
+    /** Where a message has to go to be seen: the front sheet or window of this screen, or null when none is open. */
+    @Nullable
+    static View front(Activity activity) {
+        for (BottomSheetDialog sheet : OPEN) {
+            if (sheet.isShowing() && sheet.getOwnerActivity() == activity) {
+                return sheet.findViewById(android.R.id.content);
+            }
+        }
+        return ZoomWindow.front(activity);
     }
 
     /** About 90 % of the screen for a tall sheet, leaving a slim sliver of the page above it. */
