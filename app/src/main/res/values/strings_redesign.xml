@@ -21,9 +21,13 @@
     <string name="rd_week_none">No workouts yet</string>
 
     <!-- Profile -->
+    <string name="rd_change_photo">Change profile photo</string>
+    <string name="rd_training_since">Training since %1$s</string>
     <string name="rd_not_set">Not set</string>
     <string name="history_limited">Not all workouts are on this phone yet. The older ones appear when the app reaches your account.</string>
     <string name="rd_records_limited">Not all workouts are on this phone yet, so older results are not compared.</string>
+    <string name="rd_on">On</string>
+    <string name="rd_off">Off</string>
     <string name="rd_email">Email</string>
 
     <!-- Plan -->
@@ -126,5 +130,6 @@
     <!-- Shell, Plan and Profile refinements -->
     <string name="rd_resume_named">Resume %1$s</string>
     <string name="rd_training_days">Training days</string>
+    <string name="rd_member_since">Member since %1$s</string>
     <string name="rd_group_sending">Sending…</string>
 </resources>

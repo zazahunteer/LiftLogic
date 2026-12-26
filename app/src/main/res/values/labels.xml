@@ -100,7 +100,18 @@
     <string name="fit_uses">Uses %1$s</string>
     <!-- The language of this folder. Dates and numbers follow it. -->
     <string name="language_tag">en-US</string>
+    <string name="language_phone">Same as the phone</string>
     <!-- Every language is written in itself, so it can be found from any other one. -->
+    <string-array name="language_names" translatable="false">
+        <item>English</item>
+        <item>Русский</item>
+        <item>עברית</item>
+    </string-array>
+    <string-array name="language_tags" translatable="false">
+        <item>en</item>
+        <item>ru</item>
+        <item>he</item>
+    </string-array>
     <string name="unit_kg">kg</string>
     <string name="unit_lb">lb</string>
     <string name="unit_cm">cm</string>

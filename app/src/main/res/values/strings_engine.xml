@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts added with the strength engine and the account window -->
+<resources>
+    <!-- Account window -->
+    <string name="rd_workout_history">Workout history</string>
+    <string name="rd_no_workouts_yet">No workouts yet</string>
+    <string name="gx_in_four_weeks">%1$s in 4 weeks</string>
+    <string name="ux_preferences">Preferences</string>
+    <plurals name="gx_records_count">
+        <item quantity="one">%d record</item>
+        <item quantity="other">%d records</item>
+    </plurals>
+</resources>
