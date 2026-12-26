@@ -99,6 +99,16 @@ public abstract class BaseActivity extends AppCompatActivity implements NetworkM
     /** Asks for notifications when a feature needs them. */
     protected final NotificationAccess notifications = new NotificationAccess(this);
 
+    /**
+     * Closes the account and its background work, then opens the sign in screen. What exists only on
+     * this phone (the photo, workouts that were not sent yet) stays in files of this account alone.
+     */
+    protected void signOut() {
+        stopBackgroundWork();
+        AppData.get().auth().logout();
+        openSignIn();
+    }
+
     /** The timer, the daily check and the weekly copy of this user. The folder of the copies is forgotten. */
     protected final void stopBackgroundWork() {
         new RestStore(this).clear();

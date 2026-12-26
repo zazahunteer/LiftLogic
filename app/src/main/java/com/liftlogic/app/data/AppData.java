@@ -184,6 +184,7 @@ public final class AppData {
         profile.setUid(auth().uid());
         profile.setName(name);
         profile.setEmail(email);
+        profile.setCreatedAt(System.currentTimeMillis());
         sync.changed();
         stores.users.createProfile(profile);
     }

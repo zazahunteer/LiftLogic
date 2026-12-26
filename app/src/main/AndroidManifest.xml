@@ -79,6 +79,7 @@
         <!-- No crash report leaves the phone before the user agrees: see CrashReports. -->
         <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />
 
+        <activity android:name=".ui.AccountActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.FriendsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.RemindersActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.TipsActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:exported="false" android:windowSoftInputMode="adjustResize" />

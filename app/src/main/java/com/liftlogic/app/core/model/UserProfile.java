@@ -26,6 +26,7 @@ public class UserProfile {
     private String groupId;
     private int nextPlanIndex;
     private List<DayPlan> plan = new ArrayList<>();
+    private long createdAt;
 
     /** The main goal: a name of a {@link Goal} value. */
     private String goal = "HYPERTROPHY";
@@ -292,6 +293,14 @@ public class UserProfile {
 
     public void setPlan(List<DayPlan> plan) {
         this.plan = plan == null ? new ArrayList<DayPlan>() : plan;
+    }
+
+    public long getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(long createdAt) {
+        this.createdAt = createdAt;
     }
 
     public String getGoal() {
