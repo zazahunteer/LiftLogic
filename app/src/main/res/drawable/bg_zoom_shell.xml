@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The surface of a window that grows out of a control: charcoal with one cold tone at the top.
+     ZoomShell cuts the corners and draws the edge, because both change on the way. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/sheet_shell" />
+    <item android:height="260dp" android:gravity="top|fill_horizontal">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:endColor="#00000000"
+                android:startColor="@color/sheet_shell_glow" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_tag">ru-RU</string>
+    <string name="language_phone">Как в телефоне</string>
     <string-array name="label_muscles">
         <item>Грудь</item>
         <item>Спина</item>

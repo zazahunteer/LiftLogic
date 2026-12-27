@@ -68,6 +68,7 @@ public class MainActivity extends BaseActivity implements HeaderHost {
     private TextView headerTitle;
     private TextView headerSubtitle;
     private View headerAvatar;
+    private AccountWindow account;
     private final Handler miniHandler = new Handler(Looper.getMainLooper());
     private final Runnable miniTick = new Runnable() {
         public void run() {
@@ -147,6 +148,7 @@ public class MainActivity extends BaseActivity implements HeaderHost {
         headerTitle = findViewById(R.id.headerTitle);
         headerSubtitle = findViewById(R.id.headerSubtitle);
         headerAvatar = findViewById(R.id.headerAvatar);
+        account = new AccountWindow(this, headerAvatar);
         bindAvatar();
 
         currentTab = validTab(savedInstanceState == null ? getIntent().getIntExtra(EXTRA_TAB, R.id.nav_today)
@@ -182,8 +184,10 @@ public class MainActivity extends BaseActivity implements HeaderHost {
 
         ReminderScheduler.follow(this, AppData.get().getProfile());
         DailyCheckWorker.schedule(this);
+        account.restore(savedInstanceState);
         if (savedInstanceState == null) {
             openFriendsIfAsked(getIntent());
+            account.openIfAsked(getIntent());
         }
     }
 
@@ -217,6 +221,7 @@ public class MainActivity extends BaseActivity implements HeaderHost {
         }
         if (navigation != null) {
             openFriendsIfAsked(intent);
+            account.openIfAsked(intent);
         }
     }
 
@@ -228,16 +233,23 @@ public class MainActivity extends BaseActivity implements HeaderHost {
         }
         // A new photo or name from the account appears at once on every tab.
         bindAvatar();
+        account.refreshIfOpen();
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt(KEY_TAB, currentTab);
+        if (account != null) {
+            account.save(outState);
+        }
     }
 
     @Override
     protected void onDestroy() {
+        if (account != null) {
+            account.forget();
+        }
         super.onDestroy();
     }
 

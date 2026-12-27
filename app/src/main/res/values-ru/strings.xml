@@ -10,6 +10,11 @@
     <string name="send">Отправить</string>
     <string name="loading">Загрузка…</string>
     <string name="hours_value">%1$s ч</string>
+    <string name="logout">Выйти</string>
+    <string name="logout_title">Выйти из аккаунта?</string>
+    <string name="logout_message">Тренировки останутся в вашем аккаунте.</string>
+    <string name="logout_unsent">Часть тренировок есть только на этом телефоне и ещё не попала в аккаунт. Они сохранятся здесь и отправятся, когда вы снова войдёте на этом телефоне.</string>
+    <string name="about_text">LiftLogic %1$s\n\nСоставляет тренировки в зале, подсказывает вес для каждого подхода и проверяет, готово ли тело к нагрузке сегодня.\n\nЭто общие сведения о тренировках, а не медицинский совет.</string>
     <string name="offline_signed_out">Нет интернета. Он нужен, чтобы войти или создать аккаунт.</string>
     <string name="offline_message">Нет интернета. Изменения сохранены на телефоне и отправятся позже.</string>
     <string name="setup_needed">Firebase ещё не подключён.\n\nПоложите файл google-services.json в папку app и соберите проект заново. Шаги описаны в README.md.</string>
@@ -250,6 +255,9 @@
     <string name="in_progress_label">Идёт сейчас</string>
     <string name="get_started">Начало</string>
     <string name="sets_progress">%1$d из %2$d подх.</string>
+    <string name="rest_spoken">Отдых, осталось %1$s. %2$s</string>
+    <string name="rest_actions_spoken">изменить отдых</string>
+    <string name="workout_time_spoken">Время тренировки, %1$s</string>
     <string name="go_to_today">На экран «Сегодня»</string>
     <string name="group_title_empty">Вместе интереснее</string>
     <string name="group_text_empty">Создайте группу или вступите к друзьям по коду. Все видят одну таблицу недели. Она обновляется, когда тренировки участников попадают в сеть.</string>

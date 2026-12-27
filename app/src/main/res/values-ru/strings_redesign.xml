@@ -16,9 +16,13 @@
     <string name="rd_recovery_manual">Ответ записан</string>
     <string name="rd_this_week">Эта неделя</string>
     <string name="rd_week_none">Тренировок пока нет</string>
+    <string name="rd_change_photo">Сменить фото профиля</string>
+    <string name="rd_training_since">Тренируетесь с %1$s</string>
     <string name="rd_not_set">Не задано</string>
     <string name="history_limited">На телефоне пока не все тренировки. Старые появятся, когда приложение свяжется с аккаунтом.</string>
     <string name="rd_records_limited">На телефоне пока не все тренировки, поэтому старые результаты не сравниваются.</string>
+    <string name="rd_on">Вкл.</string>
+    <string name="rd_off">Выкл.</string>
     <string name="rd_email">Почта</string>
     <string name="rd_day_title">День %1$d · %2$s</string>
     <plurals name="rd_plan_days">
@@ -115,5 +119,6 @@
     <string name="rd_rule_sets">Сколько рабочих подходов в каждой тренировке.</string>
     <string name="rd_resume_named">Продолжить: %1$s</string>
     <string name="rd_training_days">Дни тренировок</string>
+    <string name="rd_member_since">В LiftLogic с %1$s</string>
     <string name="rd_group_sending">Отправляем…</string>
 </resources>

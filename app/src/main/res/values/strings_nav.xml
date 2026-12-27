@@ -2,6 +2,7 @@
 <resources>
     <string name="tab_coach">Coach</string>
     <string name="open_account">Open account</string>
+    <string name="account_title">Account</string>
 
 
 

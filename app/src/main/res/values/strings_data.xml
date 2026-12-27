@@ -2,6 +2,7 @@
 <!-- The "Your data" screen: saved or not, a copy of the data, deletion of the account. -->
 <resources>
     <string name="data_title">Your data</string>
+    <string name="data_row">Saving, download, delete account</string>
 
     <string name="data_saved_title">Saving</string>
     <string name="data_saved_all">Everything is saved in your account.</string>

@@ -71,6 +71,8 @@ final class RestPanel implements RestTimerService.Listener {
         next = screen.findViewById(R.id.timerNext);
         progress = screen.findViewById(R.id.timerProgress);
         panel.setOnClickListener(v -> RestEditor.show(screen, screen.workout()));
+        Spoken.describe(panel, this::spoken);
+        Spoken.clickLabel(panel, R.string.rest_actions_spoken);
         View less = screen.findViewById(R.id.timerLess);
         View add = screen.findViewById(R.id.timerAdd);
         View skip = screen.findViewById(R.id.timerSkip);
@@ -87,6 +89,16 @@ final class RestPanel implements RestTimerService.Listener {
                 service.skip();
             }
         });
+    }
+
+    /** The time left and what comes next, for TalkBack. */
+    private CharSequence spoken() {
+        RestStore store = new RestStore(screen);
+        RestClock clock = store.read();
+        String words = screen.getString(R.string.rest_spoken,
+                Spoken.duration((store.left(clock) + 999) / 1000), next.getText());
+        return clock != null && clock.paused
+                ? words + ". " + screen.getString(R.string.ux_rest_paused_status) : words;
     }
 
     void onStart() {

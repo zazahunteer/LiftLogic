@@ -210,6 +210,8 @@ public class WorkoutActivity extends BaseActivity {
         openSets = new OpenSetStore(this, workout.getId());
         rest = new RestPanel(this);
         sessionTime = findViewById(R.id.sessionTime);
+        Spoken.describe(sessionTime, () -> getString(R.string.workout_time_spoken, Spoken.duration(
+                WorkoutCompletion.activeMillis(workout, System.currentTimeMillis()) / 1000)));
         buildRows();
         showList(savedInstanceState);
         AppData.get().saveWorkout(workout);

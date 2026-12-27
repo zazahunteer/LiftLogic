@@ -2,10 +2,13 @@ package com.liftlogic.app.ui;
 
 import android.content.Context;
 
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.LocaleManagerCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.os.LocaleListCompat;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.background.NotificationHelper;
 import com.liftlogic.app.core.engine.Week;
 
 import java.text.DecimalFormat;
@@ -58,6 +61,18 @@ public final class AppLanguage {
                     shown.getString(R.string.unit_cm), shown.getString(R.string.unit_in));
         }
         return shown;
+    }
+
+    /** The language chosen in the app, for example "ru", or empty when it follows the phone. */
+    static String chosen() {
+        return AppCompatDelegate.getApplicationLocales().toLanguageTags();
+    }
+
+    /** Changes the language of the app alone. The open screens are built again. */
+    static void choose(Context context, String tag) {
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag));
+        // The names of the notification channels are kept by Android.
+        NotificationHelper.createChannels(context.getApplicationContext());
     }
 
     static void set(Locale locale, String kilograms, String pounds, String centimetres, String inches) {

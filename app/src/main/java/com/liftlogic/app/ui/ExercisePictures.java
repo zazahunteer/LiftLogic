@@ -131,6 +131,7 @@ final class ExercisePictures {
         column.setContentDescription(shot.spoken);
         if (open != null) {
             column.setOnClickListener(view -> open.run());
+            Spoken.clickLabel(column, R.string.ux_picture_open);
         }
         return column;
     }

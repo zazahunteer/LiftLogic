@@ -61,6 +61,7 @@ final class NutritionTargetsPanel {
 
     private void go(BottomSheetDialog sheet, String page) {
         sheet.dismiss();
+        activity.startActivity(Places.of(activity, page));
     }
 
     /** "Your own" or "Estimate"; nothing when unset, because the value already says Not set. */

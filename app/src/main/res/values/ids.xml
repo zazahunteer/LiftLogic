@@ -6,4 +6,5 @@
     <item name="nav_progress" type="id" />
     <item name="nav_group" type="id" />
     <item name="nav_coach" type="id" />
+    <item name="zoomLayer" type="id" />
 </resources>

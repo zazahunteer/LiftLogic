@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts added with the strength engine and the account window -->
+<resources>
+    <!-- Account window -->
+    <string name="rd_edit_profile">Изменить профиль</string>
+    <string name="rd_workout_history">История тренировок</string>
+    <string name="rd_no_workouts_yet">Тренировок пока нет</string>
+    <string name="gx_in_four_weeks">%1$s за 4 недели</string>
+    <string name="rd_training">Тренировки</string>
+    <string name="rd_frequency">Частота</string>
+    <string name="ux_preferences">Настройки</string>
+    <plurals name="gx_records_count">
+        <item quantity="one">%d\u00A0рекорд</item>
+        <item quantity="few">%d\u00A0рекорда</item>
+        <item quantity="many">%d\u00A0рекордов</item>
+        <item quantity="other">%d\u00A0рекорда</item>
+    </plurals>
+    <plurals name="rd_days_per_week">
+        <item quantity="one">%d\u00A0день в неделю</item>
+        <item quantity="few">%d\u00A0дня в неделю</item>
+        <item quantity="many">%d\u00A0дней в неделю</item>
+        <item quantity="other">%d\u00A0дня в неделю</item>
+    </plurals>
+</resources>

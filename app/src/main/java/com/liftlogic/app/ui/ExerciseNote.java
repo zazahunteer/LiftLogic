@@ -34,6 +34,7 @@ final class ExerciseNote {
         String note = NoteStore.of(exercise.getId());
         line.setTag(exercise.getId());
         show(line, note);
+        Spoken.clickLabel(line, R.string.note_edit);
         line.setOnClickListener(view -> edit(activity, exercise, () -> redraw(activity, line, exercise)));
     }
 
@@ -87,6 +88,9 @@ final class ExerciseNote {
                 null, null, () -> edit(activity, exercise, () -> fill(activity, group, exercise)));
         TextView title = row.findViewById(R.id.rowTitle);
         title.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        if (note != null) {
+            Spoken.clickLabel(row, R.string.note_edit);
+        }
     }
 
     private static void show(TextView line, String note) {

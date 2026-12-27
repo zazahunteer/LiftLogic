@@ -2,6 +2,7 @@
 <!-- The review of a week or a block -->
 <resources>
     <string name="rev_title">Week and block review</string>
+    <string name="rev_row_text">Sets against the goal, what grows, and one suggestion</string>
     <string name="rev_week">Last 7 days</string>
     <string name="rev_block">Last 4 weeks</string>
     <string name="rev_empty">No finished workouts in this time yet. The review appears after the first one.</string>

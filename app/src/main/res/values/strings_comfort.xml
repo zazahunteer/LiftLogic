@@ -3,6 +3,7 @@
 <resources>
     <string name="note_mine">My note</string>
     <string name="note_add">Add a note</string>
+    <string name="note_edit">Change the note</string>
     <string name="note_spoken">My note: %1$s</string>
     <string name="note_deleted">Note deleted</string>
     <string name="note_not_saved">The note was not saved. Try again.</string>

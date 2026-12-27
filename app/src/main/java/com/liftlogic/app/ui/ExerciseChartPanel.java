@@ -105,6 +105,7 @@ public final class ExerciseChartPanel {
         if (chooser != null) {
             head.setBackgroundResource(PageUi.ripple(activity));
             head.setOnClickListener(view -> chooser.run());
+            Spoken.clickLabel(head, R.string.chart_choose_spoken);
         }
     }
 

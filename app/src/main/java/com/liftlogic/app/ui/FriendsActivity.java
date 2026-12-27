@@ -33,5 +33,6 @@ public class FriendsActivity extends BaseActivity implements HeaderHost {
 
     @Override
     public void selectTab(int navigationItemId) {
+        startActivity(Places.tab(this, navigationItemId));
     }
 }

@@ -95,7 +95,12 @@ public final class Feedback {
         if (activity == null || activity.isFinishing()) {
             return;
         }
-        show(activity.findViewById(android.R.id.content), anchor, kind, text, action, onAction);
+        View sheet = Sheets.front(activity);
+        if (sheet != null) {
+            show(sheet, null, kind, text, action, onAction);
+        } else {
+            show(activity.findViewById(android.R.id.content), anchor, kind, text, action, onAction);
+        }
     }
 
     /** Something was changed or removed at once, and one tap takes it back. */

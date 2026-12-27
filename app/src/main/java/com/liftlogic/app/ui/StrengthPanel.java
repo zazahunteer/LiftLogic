@@ -51,6 +51,8 @@ final class StrengthPanel {
         LinearLayout more = Rows.group(root.findViewById(R.id.progressMore));
         Rows.add(more, 0, activity.getString(R.string.all_exercises), activity.getString(R.string.all_exercises_note), null,
                 () -> activity.startActivity(new Intent(activity, LoggedExercisesActivity.class)));
+        Rows.add(more, 0, activity.getString(R.string.rev_title), activity.getString(R.string.rev_row_text), null,
+                () -> activity.startActivity(Places.of(activity, "review")));
     }
 
     private static List<LoggedExercise> logged() {

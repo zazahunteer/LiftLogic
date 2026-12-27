@@ -3,6 +3,7 @@
 <resources>
     <string name="note_mine">Моя заметка</string>
     <string name="note_add">Добавить заметку</string>
+    <string name="note_edit">Изменить заметку</string>
     <string name="note_spoken">Моя заметка: %1$s</string>
     <string name="note_deleted">Заметка удалена</string>
     <string name="note_not_saved">Заметка не сохранилась. Попробуйте ещё раз.</string>

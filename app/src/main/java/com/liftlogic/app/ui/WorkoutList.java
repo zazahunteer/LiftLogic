@@ -162,6 +162,7 @@ final class WorkoutList extends RecyclerView.Adapter<WorkoutList.Holder> {
                 screen.getColor(remark != null && remark.equals(row.painMark) ? R.color.warning : R.color.text_muted));
         view.setAlpha(done ? .7f : 1);
         view.setOnClickListener(tapped -> screen.open(row));
+        Spoken.clickLabel(view, R.string.workout_open_spoken);
     }
 
     private void bindEnd(View view) {

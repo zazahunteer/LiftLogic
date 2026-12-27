@@ -99,6 +99,8 @@ final class ExerciseCards {
                 screen.rebuild();
             });
         }
+        add(group, R.drawable.ic_close, R.string.ux_exercise_exclusions, close,
+                () -> screen.startActivity(Places.of(screen, "exclusions")));
         add(group, R.drawable.ic_remove, R.string.gx_remove_from_workout, close, () -> {
             if (!screen.workout().allSetsOf(id).isEmpty()) {
                 screen.showMessage(R.string.gx_cant_remove_logged);

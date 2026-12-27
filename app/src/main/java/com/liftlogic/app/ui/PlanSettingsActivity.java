@@ -158,6 +158,12 @@ public final class PlanSettingsActivity extends ProfilePage {
     private void addRest(LinearLayout content, UserProfile profile) {
         IntSupplier rest = () -> RestPolicy.seconds(null, null, profile, new Prefs(this).getRestSeconds());
         StepRow[] row = new StepRow[1];
+        row[0] = new StepRow(content, getString(R.string.ux_program_default_rest),
+                () -> PlanWords.rest(this, rest.getAsInt()), step -> {
+                    setRest(profile, limit(rest.getAsInt() + step * PlanLineEditor.REST_STEP, 0,
+                            PlanLineEditor.MAX_REST));
+                    row[0].refresh();
+                }).say(() -> PlanWords.restSpoken(this, rest.getAsInt()));
         row[0].onValue(R.string.set_change_spoken, () -> NumberDialog.ask(this,
                 getString(R.string.ux_program_rest_seconds_0_means_no_rest), String.valueOf(rest.getAsInt()), 0,
                 PlanLineEditor.MAX_REST, seconds -> {

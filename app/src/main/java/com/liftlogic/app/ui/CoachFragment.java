@@ -98,6 +98,8 @@ public class CoachFragment extends Fragment {
         chat = new CoachChat(this, session, view);
         view.findViewById(R.id.coachProblemAction).setOnClickListener(button -> openSettings());
         view.findViewById(R.id.whatIsSent).setOnClickListener(button -> sharing.showDetails(button));
+        view.findViewById(R.id.wholeReview).setOnClickListener(button ->
+                startActivity(Places.of(requireContext(), "review")));
         review.update(LocalDate.now().toEpochDay());
         chat.load();
         return view;

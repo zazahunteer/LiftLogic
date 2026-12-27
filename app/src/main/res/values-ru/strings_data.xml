@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="data_title">Ваши данные</string>
+    <string name="data_row">Сохранение, скачивание, удаление аккаунта</string>
     <string name="data_saved_title">Сохранение</string>
     <string name="data_saved_all">Всё сохранено в вашем аккаунте.</string>
     <string name="data_saved_sending">Сохраняем последние изменения…</string>
