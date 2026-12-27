@@ -14,6 +14,7 @@
     <string name="ux_rest_voice_announcements">Rest voice announcements</string>
     <string name="ux_training_goal">Training goal</string>
     <string name="ux_nutrition_targets">Nutrition targets</string>
+    <string name="ux_program_default_rest">Usual rest</string>
     <string name="ux_program_rest_seconds_0_means_no_rest">Usual rest · seconds · 0 means no rest</string>
     <string name="ux_exercise_exclusions">Never suggest these</string>
     <string name="ux_day_rest_seconds_0_means_no_rest">Day rest · seconds · 0 means no rest</string>
@@ -22,6 +23,7 @@
     <string name="ux_maximum_reps">Maximum reps</string>
     <string name="ux_rir">Reps left</string>
     <string name="ux_not_prescribed">Not set</string>
+    <string name="ux_exercise_rest_seconds_0_means_no_rest">Exercise rest · seconds · 0 means no rest</string>
     <string name="ux_use_inherited_rest">Use the usual rest</string>
     <string name="ux_personal_details">Personal details</string>
     <string name="ux_name">Name</string>
@@ -63,6 +65,7 @@
     <string name="ux_keep_editing">Keep editing</string>
     <plurals name="ux_exercises"><item quantity="one">%d exercise</item><item quantity="other">%d exercises</item></plurals>
     <plurals name="ux_completed_workouts"><item quantity="one">%d completed workout</item><item quantity="other">%d completed workouts</item></plurals>
+    <string name="ux_no_rest">No rest</string>
     <string name="ux_prescription_details">Why this target</string>
     <string name="ux_photo">Photo</string>
     <string name="ux_change_photo">Change photo</string>

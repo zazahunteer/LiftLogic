@@ -95,6 +95,9 @@ final class SetTable {
         MaterialButton tick = view.findViewById(R.id.setDone);
         paint(tick, logged != null, next);
         line.setNext(next);
+        // Made when it is read: the numbers of the row can change after this.
+        Spoken.describe(tick, () -> screen.getString(logged != null ? R.string.set_ticked_spoken
+                : R.string.set_tick_spoken, line.title(), numbers(line)));
         boolean record = logged != null && screen.sets().isRecord(logged);
         line.showNote(note(line, record), record);
         askRepsLeft(view.findViewById(R.id.setRepsLeft), line);

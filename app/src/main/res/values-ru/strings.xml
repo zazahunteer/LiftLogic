@@ -255,6 +255,9 @@
     <string name="in_progress_label">Идёт сейчас</string>
     <string name="get_started">Начало</string>
     <string name="sets_progress">%1$d из %2$d подх.</string>
+    <string name="rest_spoken">Отдых, осталось %1$s. %2$s</string>
+    <string name="rest_actions_spoken">изменить отдых</string>
+    <string name="workout_time_spoken">Время тренировки, %1$s</string>
     <string name="go_to_today">На экран «Сегодня»</string>
     <string name="group_title_empty">Вместе интереснее</string>
     <string name="group_text_empty">Создайте группу или вступите к друзьям по коду. Все видят одну таблицу недели. Она обновляется, когда тренировки участников попадают в сеть.</string>

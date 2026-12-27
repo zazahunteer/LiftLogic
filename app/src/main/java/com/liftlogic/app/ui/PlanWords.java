@@ -75,4 +75,14 @@ final class PlanWords {
         Exercise exercise = ExerciseCatalog.byId(line.getExerciseId());
         return exercise == null ? line.getExerciseId() : ExerciseWords.name(context, exercise);
     }
+
+    /** "1:45", or that there is none. */
+    static String rest(Context context, int seconds) {
+        return seconds <= 0 ? context.getString(R.string.ux_no_rest) : Formats.clock(seconds);
+    }
+
+    /** The same for TalkBack. */
+    static String restSpoken(Context context, int seconds) {
+        return seconds <= 0 ? context.getString(R.string.ux_no_rest) : Spoken.duration(seconds);
+    }
 }

@@ -69,6 +69,10 @@ public final class ChosenExercisesActivity extends ProfilePage {
         Exercise exercise = ExerciseCatalog.byId(id);
         if (exercise == null) {
             Rows.add(group, 0, id, getString(R.string.plan_never_remove), null, () -> remove(profile, id));
+        } else if (isNever()) {
+            View row = ExerciseRows.add(group, exercise, ExerciseRows.meta(this, exercise), R.drawable.ic_close,
+                    () -> remove(profile, id));
+            Spoken.clickLabel(row, R.string.plan_never_remove);
         } else {
             String[] labels = getResources().getStringArray(R.array.priority_choices);
             int current = Math.max(1, Arrays.asList(FOCUS).indexOf(profile.getLiftGoals().get(id)));

@@ -5,6 +5,7 @@ import android.widget.LinearLayout;
 import androidx.annotation.StringRes;
 
 import com.liftlogic.app.R;
+import com.liftlogic.app.core.engine.RestPolicy;
 import com.liftlogic.app.core.engine.Supersets;
 import com.liftlogic.app.core.model.DayPlan;
 import com.liftlogic.app.core.model.Exercise;
@@ -12,6 +13,7 @@ import com.liftlogic.app.core.model.ExerciseCatalog;
 import com.liftlogic.app.core.model.PlannedExercise;
 import com.liftlogic.app.core.model.UserProfile;
 import com.liftlogic.app.data.AppData;
+import com.liftlogic.app.data.Prefs;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +26,7 @@ final class PlanLineEditor {
     private static final int MAX_REPS = 1000;
     private static final int MAX_WEIGHT = 5000;
     private static final int MAX_RIR = 5;
+    static final int REST_STEP = 15;
     static final int MAX_REST = 3600;
 
     private final PlanDayActivity screen;
@@ -62,8 +65,19 @@ final class PlanLineEditor {
         StepRow reps = new StepRow(parent, text(R.string.set_reps_label), () -> PlanWords.range(screen, line),
                 this::moveRange);
         reps.onValue(R.string.plan_exact_reps, screen::openMore);
+        StepRow rest = new StepRow(parent, text(R.string.plan_rest), () -> PlanWords.rest(screen, rest()), step -> {
+            line.setRestOverrideSeconds(limit(rest() + step * REST_STEP, 0, MAX_REST));
+            changed();
+        }).say(() -> PlanWords.restSpoken(screen, rest()));
+        typed(rest, R.string.ux_exercise_rest_seconds_0_means_no_rest, this::rest, 0, MAX_REST,
+                number -> line.setRestOverrideSeconds((int) number));
         rows.add(sets);
         rows.add(reps);
+        rows.add(rest);
+    }
+
+    private int rest() {
+        return RestPolicy.seconds(line, day, profile, new Prefs(screen).getRestSeconds());
     }
 
     /** Both ends of the range go up or down together. */

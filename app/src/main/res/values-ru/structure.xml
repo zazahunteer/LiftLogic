@@ -15,6 +15,7 @@
     <string name="ux_rest_voice_announcements">Голос на отдыхе</string>
     <string name="ux_training_goal">Цель тренировок</string>
     <string name="ux_nutrition_targets">Цели питания</string>
+    <string name="ux_program_default_rest">Обычный отдых</string>
     <string name="ux_program_rest_seconds_0_means_no_rest">Обычный отдых · секунды · 0 значит без отдыха</string>
     <string name="ux_exercise_exclusions">Никогда не предлагать</string>
     <string name="ux_day_rest_seconds_0_means_no_rest">Отдых в этот день · секунды · 0 значит без отдыха</string>
@@ -23,6 +24,7 @@
     <string name="ux_maximum_reps">Повторов не больше</string>
     <string name="ux_rir">Запас повторов</string>
     <string name="ux_not_prescribed">Не задано</string>
+    <string name="ux_exercise_rest_seconds_0_means_no_rest">Отдых упражнения · секунды · 0 значит без отдыха</string>
     <string name="ux_use_inherited_rest">Обычный отдых</string>
     <string name="ux_personal_details">Личные данные</string>
     <string name="ux_name">Имя</string>
@@ -74,6 +76,7 @@
         <item quantity="many">%d\u00A0законченных тренировок</item>
         <item quantity="other">%d\u00A0законченные тренировки</item>
     </plurals>
+    <string name="ux_no_rest">Без отдыха</string>
     <string name="ux_prescription_details">Почему такая цель</string>
     <string name="ux_photo">Фото</string>
     <string name="ux_change_photo">Сменить фото</string>

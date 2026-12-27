@@ -141,6 +141,7 @@ public final class BodyPanel {
         if (all.size() > 1) {
             head.setBackgroundResource(PageUi.ripple(activity));
             head.setOnClickListener(tapped -> choose(all, series));
+            Spoken.clickLabel(head, R.string.body_choose_spoken);
         }
         card.addView(head);
         if (latest != null) {

@@ -53,6 +53,9 @@ final class NumberCell {
                 finishTyping();
             }
         });
+        Spoken.describe(value, () -> name + ", " + (value.length() == 0 ? context.getString(R.string.rd_not_set)
+                : value.getText()));
+        Spoken.clickLabel(value, R.string.set_change_spoken);
         value.setCursorVisible(false);
         close();
     }

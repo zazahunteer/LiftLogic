@@ -75,6 +75,7 @@ final class StepRow {
     StepRow onValue(int label, Runnable run) {
         value.setBackgroundResource(PageUi.ripple(view.getContext()));
         value.setOnClickListener(tapped -> run.run());
+        Spoken.clickLabel(value, label);
         return this;
     }
 

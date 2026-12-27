@@ -175,6 +175,16 @@ final class PlanDayList extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         IntSupplier rest = () -> RestPolicy.seconds(null, day, AppData.get().getProfile(),
                 new Prefs(screen).getRestSeconds());
         StepRow[] row = new StepRow[1];
+        row[0] = new StepRow(foot, screen.getString(set ? R.string.plan_this_day : R.string.plan_day_rest),
+                () -> PlanWords.rest(screen, rest.getAsInt()), step -> {
+                    boolean first = day.getDefaultRestSeconds() == null;
+                    day.setDefaultRestSeconds(Math.max(0, Math.min(PlanLineEditor.MAX_REST,
+                            rest.getAsInt() + step * PlanLineEditor.REST_STEP)));
+                    screen.edited();
+                    if (first) {
+                        foot.post(this::refresh);
+                    }
+                }).say(() -> PlanWords.restSpoken(screen, rest.getAsInt()));
         row[0].onValue(R.string.set_change_spoken, () -> NumberDialog.ask(screen,
                 screen.getString(R.string.ux_day_rest_seconds_0_means_no_rest), String.valueOf(rest.getAsInt()), 0,
                 PlanLineEditor.MAX_REST, seconds -> {
@@ -226,6 +236,7 @@ final class PlanDayList extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             ((TextView) head.findViewById(R.id.choiceMeta)).setText(words);
         }
         head.setOnClickListener(tapped -> show(isOpen ? -1 : index));
+        Spoken.clickLabel(head, isOpen ? R.string.plan_line_close_spoken : R.string.plan_line_open_spoken);
         ViewCompat.setStateDescription(head, screen.getString(isOpen ? R.string.gx_expanded : R.string.gx_collapsed));
         addMoves(head, line);
         ((MaterialCardView) view).setStrokeWidth(isOpen ? PageUi.dp(screen, 1) : 0);

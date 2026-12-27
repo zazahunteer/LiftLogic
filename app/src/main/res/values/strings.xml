@@ -290,6 +290,10 @@
 
     <!-- ===== Redesign: Plan ===== -->
     <string name="sets_progress">%1$d of %2$d sets</string>
+    <!-- "Rest, 1 minute, 9 seconds left. Next: Barbell Squat" -->
+    <string name="rest_spoken">Rest, %1$s left. %2$s</string>
+    <string name="rest_actions_spoken">change the rest</string>
+    <string name="workout_time_spoken">Workout time, %1$s</string>
 
     <!-- ===== Redesign: Progress ===== -->
     <string name="go_to_today">Go to Today</string>

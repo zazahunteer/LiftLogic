@@ -61,6 +61,7 @@ public final class Sheets {
     /** Puts the content into a sheet and tells TalkBack what the sheet is called. */
     static void fill(BottomSheetDialog sheet, View content) {
         sheet.setContentView(content);
+        Spoken.name(sheet, content);
     }
 
     /** @param opener the control that opened the sheet, or null */

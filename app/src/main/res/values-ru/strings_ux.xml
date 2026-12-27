@@ -4,6 +4,7 @@
     <string name="ux_more_technique">Подробнее о технике</string>
     <string name="ux_technique_basis">На чём это основано</string>
     <string name="ux_picture_numbered">%1$d. %2$s</string>
+    <string name="ux_picture_open">увеличить</string>
     <string name="ux_position_bottom">Внизу</string>
     <string name="ux_position_top">Вверху</string>
     <string name="ux_position_squeeze">Сжатие</string>
@@ -64,9 +65,12 @@
     <string name="set_record">Новый рекорд</string>
     <string name="set_say">Назвать подход голосом</string>
     <string name="set_say_note">Числа подставятся сами. Отметить подход нужно вам.</string>
+    <string name="set_tick_spoken">Записать: %1$s, %2$s</string>
+    <string name="set_ticked_spoken">%1$s записан: %2$s. Нажмите, чтобы убрать запись.</string>
     <string name="timer_less">−15</string>
     <string name="timer_less_spoken">На 15 секунд меньше</string>
     <string name="weight_each_column">%1$s каждая</string>
+    <string name="workout_open_spoken">показать подходы</string>
     <string name="set_weight_name">Вес</string>
     <string name="show_more">Ещё</string>
     <string name="plan_next">Следующий</string>
@@ -75,12 +79,17 @@
     <string name="title_plan_day">День плана</string>
     <string name="plan_line">%1$s, повторы: %2$s</string>
     <string name="plan_range">от %1$d до %2$d</string>
+    <string name="plan_rest">Отдых</string>
     <string name="plan_exact_reps">задать наименьшее и наибольшее число повторов</string>
     <string name="plan_reps_left_hint">Сколько ещё повторов получилось бы в конце подхода?</string>
     <string name="plan_weight_name">Первый вес</string>
     <string name="plan_weight_name_fixed">Вес в плане</string>
     <string name="plan_weight_hint">После первой тренировки вес зависит от результатов.</string>
     <string name="plan_weight_fixed_hint">Остаётся как записан, пока его не изменить.</string>
+    <string name="plan_day_rest">Отдых в этот день</string>
+    <string name="plan_this_day">Этот день</string>
+    <string name="plan_line_open_spoken">изменить подходы, повторы и отдых</string>
+    <string name="plan_line_close_spoken">закрыть</string>
     <string name="plan_results">Мои результаты</string>
     <string name="plan_remove">Убрать</string>
     <string name="plan_day_has_it">Уже есть в этом дне</string>
@@ -143,6 +152,7 @@
     <string name="first_plan_note">Всё можно изменить потом на вкладке «План».</string>
     <string name="first_start">Начать первую тренировку</string>
     <string name="first_look_around">Сначала осмотреться</string>
+    <string name="chart_choose_spoken">выбрать другое упражнение</string>
     <string name="chart_metric_title">Что показать</string>
     <string name="chart_metric_choose">Показано: %1$s. Нажмите, чтобы сменить</string>
     <string name="period_title">Период</string>
@@ -189,6 +199,7 @@
     <string name="record_added">Добавлено вами</string>
     <string name="result_change">%1$s: %2$s</string>
     <string name="body_log_weight">Записать вес</string>
+    <string name="body_choose_spoken">выбрать другой замер</string>
     <string name="body_week_more">На %1$s больше, чем неделей раньше</string>
     <string name="body_week_less">На %1$s меньше, чем неделей раньше</string>
     <string name="body_week_same">Столько же, сколько неделей раньше</string>
