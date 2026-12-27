@@ -61,6 +61,8 @@ public class WeekReviewActivity extends ProfilePage {
         PeriodReview review = PeriodReview.of(AppData.get().finishedWorkouts(), p, from, today);
         if (review.workouts.isEmpty()) {
             content.addView(PageUi.text(this, getString(R.string.rev_empty), R.style.Text_Secondary));
+            content.addView(PageUi.action(this, getString(R.string.go_to_today), true,
+                    () -> startActivity(Places.tab(this, R.id.nav_today))));
             return;
         }
         ProgressAnalytics.Tonnage totals = ProgressAnalytics.tonnage(review.workouts);

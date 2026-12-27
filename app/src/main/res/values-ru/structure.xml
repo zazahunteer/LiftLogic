@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="ux_connections">Подключения</string>
     <string name="ux_about">О приложении</string>
     <string name="ux_sign_in_methods">Способы входа</string>
     <string name="ux_email_password">Почта и пароль</string>

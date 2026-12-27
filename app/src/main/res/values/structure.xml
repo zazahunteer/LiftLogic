@@ -1,4 +1,5 @@
 <resources>
+    <string name="ux_connections">Connections</string>
     <string name="ux_about">About</string>
     <string name="ux_sign_in_methods">Sign-in methods</string>
     <string name="ux_email_password">Email/password</string>

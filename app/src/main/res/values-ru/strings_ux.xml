@@ -18,7 +18,9 @@
     <string name="ux_step_less">%1$s: меньше</string>
     <string name="ux_step_more">%1$s: больше</string>
     <string name="account_you">Вы</string>
+    <string name="friends_none">Не в группе</string>
     <string name="friends_place">%1$d-е место из %2$d на этой неделе</string>
+    <string name="connections_row">Аккаунт Google, часы, весы, приложение для еды</string>
     <string name="connections_google">Аккаунт Google</string>
     <string name="coach_settings">Настройки тренера</string>
     <string name="coach_settings_row">AI, ключ, лимиты и что отправляется</string>

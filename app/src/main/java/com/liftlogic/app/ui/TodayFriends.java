@@ -70,6 +70,8 @@ final class TodayFriends {
         }
         holder.removeAllViews();
         holder.setVisibility(View.VISIBLE);
+        Rows.add(Rows.group(holder), R.drawable.ic_group, today.getString(R.string.tab_group), place, null,
+                () -> today.startActivity(Places.of(today.requireContext(), "group")));
     }
 
     /** "2nd of 5 this week" in numbers, or null when there is nothing to compare yet. */

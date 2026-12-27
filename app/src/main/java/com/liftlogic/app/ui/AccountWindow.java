@@ -126,6 +126,7 @@ final class AccountWindow implements ZoomWindow.Page {
         content = activity.getLayoutInflater().inflate(R.layout.view_account, parent, false);
         content.findViewById(R.id.changePhoto).setOnClickListener(view ->
                 activity.startActivity(PersonalDetailsActivity.intent(activity, true)));
+        content.findViewById(R.id.personalDetails).setOnClickListener(view -> open("personal"));
         refresh();
         loadRecords();
         return content;
@@ -173,6 +174,7 @@ final class AccountWindow implements ZoomWindow.Page {
         drawShortcuts();
         LinearLayout sections = content.findViewById(R.id.profileSections);
         sections.removeAllViews();
+        drawTraining(sections, profile);
         drawPersonal(sections, profile);
         drawPreferences(sections);
         LinearLayout leave = Rows.group(sections);
@@ -279,8 +281,19 @@ final class AccountWindow implements ZoomWindow.Page {
         Rows.add(group, 0, activity.getString(title), null, value, action);
     }
 
+    private void drawTraining(LinearLayout sections, UserProfile profile) {
+        LinearLayout group = group(sections, R.string.rd_training);
+        row(group, R.string.ux_training_goal, PageUi.goal(activity, profile.getGoal()), () -> open("program"));
+        int days = profile.getTrainingDays().size();
+        row(group, R.string.rd_frequency, days == 0 ? activity.getString(R.string.rd_not_set)
+                : count(R.plurals.rd_days_per_week, days), () -> open("program"));
+    }
+
     private void drawPersonal(LinearLayout sections, UserProfile profile) {
         LinearLayout group = group(sections, R.string.account_you);
+        row(group, R.string.ux_personal_details, null, () -> open("personal"));
+        row(group, R.string.tab_group, profile.getGroupId() == null ? activity.getString(R.string.friends_none) : null,
+                () -> open("group"));
         Rows.add(group, 0, activity.getString(R.string.data_title), activity.getString(R.string.data_row), null,
                 () -> open(YourDataActivity.class));
     }
@@ -292,9 +305,15 @@ final class AccountWindow implements ZoomWindow.Page {
         row(group, R.string.reminders_title, activity.getString(new Prefs(activity).isRemindersEnabled()
                 ? R.string.rd_on : R.string.rd_off), () -> open(RemindersActivity.class));
         row(group, R.string.tips_title, TipsActivity.state(activity), () -> open(TipsActivity.class));
+        Rows.add(group, 0, activity.getString(R.string.ux_connections), activity.getString(R.string.connections_row),
+                null, () -> open("connections"));
         Rows.add(group, 0, activity.getString(R.string.coach_settings), activity.getString(R.string.coach_settings_row),
                 null, () -> open(MyAiActivity.class));
         row(group, R.string.ux_about, null, () -> AboutDialog.show(activity));
+    }
+
+    private void open(String page) {
+        activity.startActivity(Places.of(activity, page));
     }
 
     private void open(Class<?> screen) {

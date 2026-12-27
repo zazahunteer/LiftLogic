@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="rev_title">Итог недели и блока</string>
+    <string name="rev_row_text">Подходы против цели, что растёт и один совет</string>
     <string name="rev_week">Последние 7 дней</string>
     <string name="rev_block">Последние 4 недели</string>
     <string name="rev_empty">За это время ещё нет завершённых тренировок. Итог появится после первой.</string>

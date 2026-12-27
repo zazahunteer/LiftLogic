@@ -83,6 +83,17 @@
                     android:textAppearance="@style/Text.Secondary" />
             </LinearLayout>
         </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/personalDetails"
+            style="@style/Button.Outlined"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/rd_edit_profile"
+            app:icon="@drawable/ic_edit"
+            app:iconSize="18dp" />
     </LinearLayout>
 
     <!-- Two shortcuts; they stack on a narrow screen or with large text -->

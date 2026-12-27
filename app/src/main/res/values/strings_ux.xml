@@ -18,7 +18,9 @@
     <string name="ux_step_less">%1$s: less</string>
     <string name="ux_step_more">%1$s: more</string>
     <string name="account_you">You</string>
+    <string name="friends_none">Not joined</string>
     <string name="friends_place">No. %1$d of %2$d this week</string>
+    <string name="connections_row">Google account, watch, scale, food app</string>
     <string name="connections_google">Google account</string>
     <string name="coach_settings">Coach settings</string>
     <string name="coach_settings_row">AI, key, limits and what is sent</string>
