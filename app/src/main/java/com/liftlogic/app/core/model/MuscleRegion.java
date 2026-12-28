@@ -40,6 +40,10 @@ public enum MuscleRegion {
         this.group = group;
     }
 
+    public String getLabel() {
+        return label;
+    }
+
     public View getView() {
         return view;
     }
