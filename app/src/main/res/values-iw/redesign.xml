@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="google_continue">המשך עם Google</string>
+    <string name="email_divider">או באימייל</string>
+    <string name="google_config">הכניסה עם Google עדיין לא מוגדרת בגרסה הזו. היכנסו באימייל.</string>
+    <string name="google_unavailable">הכניסה עם Google לא זמינה. הוסיפו חשבון Google ועדכנו את שירותי Google Play, או היכנסו באימייל.</string>
+    <string name="google_failed">הכניסה עם Google לא הושלמה. בדקו את החיבור ונסו שוב, או היכנסו באימייל.</string>
+    <string name="google_invalid">Google החזיר פרטי כניסה לא נתמכים. עדכנו את שירותי Google Play ונסו שוב.</string>
+    <string name="google_linked">Google קושר. החשבון וההיסטוריה שלכם נשמרו.</string>
+    <string name="plan_prescription">%1$s · %2$d–%3$d חזרות</string>
+    <plurals name="logged_sets">
+        <item quantity="one">נרשם סט אחד</item>
+        <item quantity="two">נרשמו %d סטים</item>
+        <item quantity="other">נרשמו %d סטים</item>
+    </plurals>
+    <plurals name="planned_sets">
+        <item quantity="one">סט אחד</item>
+        <item quantity="two">%d סטים</item>
+        <item quantity="other">%d סטים</item>
+    </plurals>
+    <string name="google_collision">חשבון Google הזה שייך לחשבון אחר. היכנסו בדרך הרגילה שלכם. כדי לקשר את Google, היכנסו קודם ואז בחרו ״קישור Google״ בפרופיל; אי אפשר למזג חשבונות כאן.</string>
+</resources>

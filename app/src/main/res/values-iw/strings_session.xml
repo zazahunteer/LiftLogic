@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="warm_up_sets">
+        <item quantity="one">חימום: סט אחד</item>
+        <item quantity="two">חימום: %d סטים</item>
+        <item quantity="other">חימום: %d סטים</item>
+    </plurals>
+    <string name="warm_up_progress">חימום: %1$d מתוך %2$d בוצעו</string>
+    <string name="warm_up_for">חימום לקראת %1$s</string>
+    <string name="warm_up_next">הבא</string>
+    <string name="warm_up_done">בוצע</string>
+    <string name="warm_up_log">רישום %1$s</string>
+    <string name="sum_records">שיאים חדשים</string>
+    <string name="sum_compared">בהשוואה ל-%1$s</string>
+    <string name="sum_last_time">בפעם הקודמת: %1$s · %2$s</string>
+    <string name="sum_same">ללא שינוי</string>
+    <string name="sum_next">בפעם הבאה</string>
+    <plurals name="sum_reps_more">
+        <item quantity="one">חזרה אחת יותר</item>
+        <item quantity="two">%d חזרות יותר</item>
+        <item quantity="other">%d חזרות יותר</item>
+    </plurals>
+    <plurals name="sum_reps_fewer">
+        <item quantity="one">חזרה אחת פחות</item>
+        <item quantity="two">%d חזרות פחות</item>
+        <item quantity="other">%d חזרות פחות</item>
+    </plurals>
+    <string name="superset_place">סופרסט, %1$d מתוך %2$d</string>
+    <string name="circuit_place">אימון מעגלי, %1$d מתוך %2$d</string>
+    <string name="superset_with">סופרסט עם %1$s</string>
+    <string name="superset_link">סופרסט עם התרגיל הבא</string>
+    <string name="superset_unlink">הוצאה מהסופרסט</string>
+    <string name="superset_what">סט אחד מכל תרגיל בלי מנוחה, ואז מנוחה.</string>
+    <string name="why_similar_start">פעם ראשונה: משקל זהיר, שנו אותו אם הוא לא מתאים</string>
+    <string name="reason_similar_start">עוד לא ביצעתם את התרגיל הזה. המשקל הוא הערכה זהירה לפי התרגיל שהוא מחליף, ונמוך בכוונה. אם הסט הראשון קל מדי, הוסיפו משקל בסט הבא.</string>
+    <string name="swap_title">במקום %1$s</string>
+    <string name="swap_text">תרגילים דומים, קודם בציוד אחר. רק לאימון הזה, וסטים שנרשמו יישארו.</string>
+    <string name="swap_known">כבר ביצעתם אותו: המשקל שלכם</string>
+    <string name="swap_careful">פעם ראשונה: משקל זהיר</string>
+    <string name="swap_unknown">פעם ראשונה: התחילו קל</string>
+    <string name="swap_later">לבצע מאוחר יותר</string>
+    <string name="swap_later_text">יעבור לסוף האימון הזה</string>
+    <string name="swap_moved">%1$s הועבר לסוף</string>
+    <string name="swap_all">כל התרגילים</string>
+    <string name="swap_body_weight">משקל גוף, נספר בחזרות</string>
+</resources>

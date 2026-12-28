@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_title">הנתונים שלכם</string>
+    <string name="data_row">שמירה, הורדה, מחיקת חשבון</string>
+    <string name="data_saved_title">שמירה</string>
+    <string name="data_saved_all">הכול שמור בחשבון שלכם.</string>
+    <string name="data_saved_sending">שומרים את השינויים האחרונים…</string>
+    <string name="data_saved_waiting">השינויים האחרונים בטוחים בטלפון הזה. הם יישמרו בחשבון כשיהיה אינטרנט.</string>
+    <string name="data_saved_offline">אין אינטרנט. מוצג מה ששמור בטלפון הזה.</string>
+    <string name="data_copy_title">הורדת עותק</string>
+    <string name="data_sets">אימונים כטבלה</string>
+    <string name="data_sets_detail">קובץ CSV ל־Excel או ל־Google Sheets, שורה לכל סט</string>
+    <string name="data_all">הכול</string>
+    <string name="data_all_detail">קובץ JSON עם הפרופיל, התוכניות, האימונים, איך הרגשתם, התזונה והמדידות</string>
+    <string name="data_copy_note">המשקלים כתובים בק״ג. נתונים שמגיעים מ־Health Connect נשארים שם ולא נמצאים בקובץ. גם הצ׳אט עם המאמן ומפתחות ה־AI לא בקובץ.</string>
+    <string name="data_copy_done">הקובץ נשמר.</string>
+    <string name="data_copy_partial">הקובץ נשמר, אבל בלי אינטרנט יש בו רק מה שבטלפון הזה. הורידו שוב כשתהיו מחוברים כדי לקבל הכול.</string>
+    <string name="data_copy_failed">לא ניתן לשמור את הקובץ. נסו שוב או בחרו תיקייה אחרת.</string>
+    <string name="data_copy_working">מכינים את הקובץ…</string>
+    <string name="crash_title">דוחות תקלה</string>
+    <string name="crash_switch">שליחת דוחות תקלה</string>
+    <string name="crash_note">המקום בקוד, דגם הטלפון והגרסאות. בלי אימונים ובלי שם.</string>
+    <string name="crash_question">LiftLogic נעצרה בפעם הקודמת. לשלוח דוח?</string>
+    <string name="crash_send">שליחה</string>
+    <string name="crash_not_now">לא עכשיו</string>
+
+    <string name="data_delete">מחיקת חשבון</string>
+    <string name="data_delete_detail">הפרופיל, התוכניות, האימונים, התשובות על איך אתם מרגישים, התזונה, המדידות, התמונה, הצ׳אט עם המאמן ומפתחות ה־AI נמחקים מהשרת ומהטלפון הזה. אתם עוזבים את הקבוצה שלכם, וקבוצות שיצרתם נמחקות. אי אפשר לבטל את זה.</string>
+    <string name="data_delete_question">למחוק את החשבון?</string>
+    <string name="data_delete_continue">המשך</string>
+    <string name="data_delete_password">הזינו את הסיסמה כדי למחוק את החשבון</string>
+    <string name="data_delete_google">בחרו שוב את חשבון Google שלכם כדי לאשר שזה אתם.</string>
+    <string name="data_delete_final">מחיקה לצמיתות</string>
+    <string name="data_delete_working">מוחקים את החשבון…</string>
+    <string name="data_delete_done">החשבון והנתונים שלו נמחקו.</string>
+    <string name="data_delete_offline">נדרש אינטרנט כדי למחוק את החשבון.</string>
+    <string name="data_delete_wrong">הסיסמה לא נכונה.</string>
+    <string name="data_delete_failed">לא ניתן היה למחוק הכול. היכנסו שוב וחזרו על המחיקה.</string>
+</resources>

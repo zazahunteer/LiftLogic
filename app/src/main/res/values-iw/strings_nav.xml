@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_coach">מאמן</string>
+    <string name="open_account">פתיחת החשבון</string>
+    <string name="account_title">חשבון</string>
+    <string name="coach_consent_needed">המאמן קורא סיכום קצר של האימונים רק אחרי שתאשרו. שום דבר לא נשלח לפני כן.</string>
+    <string name="coach_consent_review">בדיקה ואישור</string>
+    <string name="coach_signed_out">המאמן זמין אחרי כניסה לחשבון.</string>
+    <string name="coach_starters_title">נסו לשאול</string>
+    <string name="coach_starter_week">איך היו האימונים שלי השבוע?</string>
+    <string name="coach_starter_stuck">איזה תרגיל לא מתקדם, ולמה?</string>
+    <string name="coach_starter_next">במה כדאי להתמקד באימון הבא?</string>
+    <string name="coach_first_weight">איך בוחרים משקל לאימון הראשון?</string>
+    <string name="coach_first_reserve">מה זה ״2 חזרות ברזרבה״?</string>
+    <string name="coach_first_warm_up">איך כדאי להתחמם?</string>
+    <string name="coach_set_up_ai">הגדרה</string>
+    <string name="coach_status_not_connected">המאמן עוד לא מוכן</string>
+    <string name="coach_status_invalid_key">מפתח ה־AI שלכם נדחה. תקנו אותו ב״הגדרות המאמן״.</string>
+    <string name="coach_status_permission">למפתח ה־AI שלכם אין גישה למודל הזה.</string>
+    <string name="coach_status_model">מודל ה־AI שבחרתם לא זמין.</string>
+    <string name="coach_status_paused">ה־AI שלכם מושהה אחרי שהגיע למגבלה.</string>
+    <string name="coach_status_budget">הגעתם למגבלת ההוצאה על AI לחודש הזה.</string>
+    <string name="coach_status_offline">אין חיבור. הטיוטה וההודעות נשמרו.</string>
+    <string name="coach_status_ready">עונה: %1$s</string>
+    <string name="coach_send_unavailable">שליחה, לא זמין עד שה־AI יוכל לענות</string>
+    <string name="coach_review_empty_title">אין עדיין אימונים לסקירה</string>
+    <string name="coach_review_empty_period">אין אימונים שהושלמו ב־7 הימים האחרונים</string>
+    <string name="coach_review_empty_text">סיימו אימון והמאמן יסקור כאן את השבוע שלכם.</string>
+    <string name="coach_review_empty_period_text">הסקירה מכסה את 7 הימים האחרונים. סיימו אימון כדי לקבל חדשה.</string>
+    <string name="coach_review_active_note">האימון הנוכחי ייחשב אחרי שתסיימו אותו.</string>
+    <string name="progress_empty_strength">סיימו אימון כדי לראות את הכוח שלכם לאורך זמן.</string>
+    <string name="progress_no_work">אין עדיין סטי עבודה</string>
+    <string name="progress_no_work_text">סטי חימום נשמרים, אבל כאן נחשבים רק סטי עבודה.</string>
+    <string name="coach_you">אתם</string>
+    <string name="coach_author">מאמן</string>
+</resources>

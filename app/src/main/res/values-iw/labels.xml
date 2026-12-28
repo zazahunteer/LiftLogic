@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_tag">he-IL</string>
+    <string name="language_phone">כמו בטלפון</string>
+    <string-array name="label_muscles">
+        <item>חזה</item>
+        <item>גב</item>
+        <item>כתפיים</item>
+        <item>יד קדמית</item>
+        <item>יד אחורית</item>
+        <item>אמות</item>
+        <item>ארבע ראשי</item>
+        <item>המסטרינג</item>
+        <item>ישבן</item>
+        <item>תאומים</item>
+        <item>בטן</item>
+    </string-array>
+    <string-array name="label_regions">
+        <item>חזה</item>
+        <item>כתף קדמית</item>
+        <item>כתף אמצעית</item>
+        <item>כתף אחורית</item>
+        <item>יד קדמית וכופפי המרפק</item>
+        <item>יד אחורית</item>
+        <item>אמות ואחיזה</item>
+        <item>בטן</item>
+        <item>אלכסונים</item>
+        <item>גב עליון וטרפזים</item>
+        <item>רחב גבי</item>
+        <item>גב תחתון</item>
+        <item>ישבן</item>
+        <item>ארבע ראשי</item>
+        <item>ירך פנימית</item>
+        <item>המסטרינג</item>
+        <item>תאומים</item>
+    </string-array>
+    <string-array name="label_patterns">
+        <item>דחיקה אופקית</item>
+        <item>דחיקה אנכית</item>
+        <item>מקבילים</item>
+        <item>פרפר לחזה</item>
+        <item>משיכה אופקית</item>
+        <item>משיכה אנכית</item>
+        <item>משיכה בידיים ישרות</item>
+        <item>משיכת כתפיים</item>
+        <item>הרחקה לצדדים</item>
+        <item>משיכה לכתף אחורית</item>
+        <item>סקוואט</item>
+        <item>סקוואט על רגל אחת</item>
+        <item>פשיטת ברך</item>
+        <item>כפיפה מהירך</item>
+        <item>פשיטת ירך</item>
+        <item>הרחקת ירך</item>
+        <item>כפיפת ברך</item>
+        <item>הרמת עקבים</item>
+        <item>כפיפת מרפק</item>
+        <item>פשיטת מרפק</item>
+        <item>שורש כף היד ואחיזה</item>
+        <item>כפיפת גו</item>
+        <item>ייצוב הגו</item>
+    </string-array>
+    <string-array name="label_equipment">
+        <item>מוט ומשקולות</item>
+        <item>משקולות יד</item>
+        <item>פולי</item>
+        <item>מכונות</item>
+        <item>מתח</item>
+        <item>מקבילים</item>
+        <item>ללא ציוד</item>
+        <item>קטלבל</item>
+        <item>גומיית התנגדות</item>
+    </string-array>
+    <string-array name="label_loads">
+        <item>המשקל הכולל על המוט, כולל המוט</item>
+        <item>משקל של משקולת יד אחת</item>
+        <item>משקל המשקולת או הקטלבל היחיד שאתם מחזיקים</item>
+        <item>המשקל במכונה; מכונות שונות זו מזו, לכן השוו רק באותה מכונה</item>
+        <item>משקולות על קצה המוט; לא ניתן להשוות למוט מלא</item>
+        <item>משקל גוף; המדד הוא מספר החזרות</item>
+        <item>מתח הגומייה לא נרשם כמשקל; המדד הוא מספר החזרות</item>
+    </string-array>
+    <string-array name="label_days">
+        <item>כל הגוף</item>
+        <item>פלג גוף עליון</item>
+        <item>פלג גוף תחתון</item>
+        <item>דחיקה</item>
+        <item>משיכה</item>
+        <item>רגליים</item>
+        <item>ידיים ובטן</item>
+    </string-array>
+    <string name="fit_same_pattern">אותה תנועה: %1$s</string>
+    <string name="fit_other_pattern">%1$s במקום %2$s</string>
+    <string name="fit_same_target">שריר יעד: %1$s</string>
+    <string name="fit_helper_only">%1$s רק כשריר מסייע</string>
+    <string name="fit_other_target">שריר יעד אחר</string>
+    <string name="fit_multi_joint">תרגיל רב־מפרקי במקום חד־מפרקי</string>
+    <string name="fit_single_joint">תרגיל חד־מפרקי במקום רב־מפרקי</string>
+    <string name="fit_other_load">המשקל נרשם אחרת: %1$s</string>
+    <string name="fit_one_side">צד אחד בכל פעם</string>
+    <string name="fit_both_sides">שני הצדדים יחד</string>
+    <string name="fit_uses">נדרש: %1$s</string>
+    <string name="unit_kg">ק״ג</string>
+    <string name="unit_lb">ליב׳</string>
+    <string name="unit_cm">ס״מ</string>
+    <string name="unit_in">אינץ׳</string>
+    <plurals name="workouts">
+        <item quantity="one">אימון אחד</item>
+        <item quantity="two">%d אימונים</item>
+        <item quantity="other">%d אימונים</item>
+    </plurals>
+    <plurals name="sets_all_done">
+        <item quantity="one">סט אחד הושלם</item>
+        <item quantity="two">%d סטים הושלמו</item>
+        <item quantity="other">%d סטים הושלמו</item>
+    </plurals>
+    <plurals name="check_neglected_text">
+        <item quantity="one">יום אחד בלי אימון. הוסיפו לאימון הבא.</item>
+        <item quantity="two">%d ימים בלי אימון. הוסיפו לאימון הבא.</item>
+        <item quantity="other">%d ימים בלי אימון. הוסיפו לאימון הבא.</item>
+    </plurals>
+    <plurals name="bx_saved_count">
+        <item quantity="one">נשמרה מדידה אחת</item>
+        <item quantity="two">נשמרו %d מדידות</item>
+        <item quantity="other">נשמרו %d מדידות</item>
+    </plurals>
+    <plurals name="bx_nights_from">
+        <item quantity="one">לילה אחד</item>
+        <item quantity="two">%d לילות</item>
+        <item quantity="other">%d לילות</item>
+    </plurals>
+    <plurals name="bx_in_short_title">
+        <item quantity="one">לילה קצר אחד</item>
+        <item quantity="two">%d לילות קצרים ברצף</item>
+        <item quantity="other">%d לילות קצרים ברצף</item>
+    </plurals>
+</resources>

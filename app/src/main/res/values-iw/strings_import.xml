@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_section">העברת ההיסטוריה</string>
+    <string name="import_title">ייבוא אימונים</string>
+    <string name="import_row">מ-Strong, מ-Hevy, מ-FitNotes או מטבלה של LiftLogic</string>
+    <string name="import_intro">ייצאו את ההיסטוריה באפליקציה השנייה כקובץ CSV ובחרו את הקובץ כאן. קודם תראו מה יש בו, ורק אחר כך תחליטו אם לשמור.</string>
+    <string name="import_choose">בחירת קובץ</string>
+    <string name="import_reading">קוראים את הקובץ…</string>
+    <string name="import_not_history">זו לא היסטוריית אימונים. בקובץ צריכות להיות עמודות של תאריך, תרגיל וחזרות.</string>
+    <string name="import_no_sets">אין בקובץ סטים עם חזרות.</string>
+    <string name="import_dates">אפשר לקרוא את התאריכים בקובץ בשתי דרכים: למשל 03/04 הוא 4 במרץ או 3 באפריל. ייצאו אותו שוב בתבנית תאריך אחרת.</string>
+    <string name="import_unreadable">לא הצלחנו לפתוח את הקובץ.</string>
+    <string name="import_too_large">הקובץ גדול מדי. הגבול הוא 20 מגה-בייט.</string>
+    <string name="import_wait">האימונים הישנים עדיין נטענים. התחברו לאינטרנט ונסו שוב, כדי ששום דבר לא יתווסף פעמיים.</string>
+    <string name="import_found">מה יתווסף</string>
+    <string name="import_found_from">מה יתווסף מ-%1$s</string>
+    <string name="import_nothing">עדיין אין מה להוסיף.</string>
+    <string name="import_unit">המשקלים בקובץ הזה</string>
+    <string name="import_unit_text">לא כתוב בקובץ אם המשקלים בקילוגרמים או בפאונדים.</string>
+    <string name="import_unknown">אילו תרגילים אלה?</string>
+    <string name="import_unknown_text">הקישו כדי לבחור תרגיל מהספרייה או לשמור אותו כתרגיל שלכם. השאר לא יתווספו.</string>
+    <string name="import_known">תרגילים שזוהו</string>
+    <string name="import_known_text">הקישו אם זה תרגיל אחר.</string>
+    <string name="import_left_out">לא יתווסף</string>
+    <string name="import_latest">האימונים האחרונים בקובץ</string>
+    <string name="import_other_file">בחירת קובץ אחר</string>
+    <string name="import_saving">שומרים…</string>
+    <string name="import_failed">האימונים לא נשמרו ושום דבר לא השתנה. נסו שוב.</string>
+    <string name="import_last">הייבוא האחרון</string>
+    <string name="import_undo">הסרת האימונים האלה</string>
+    <string name="import_undo_question">להסיר את האימונים שיובאו?</string>
+    <string name="import_undo_text">גם שינויים שעשיתם בהם אחר כך יימחקו. שאר האימונים יישארו.</string>
+    <string name="import_undo_yes">הסרה</string>
+    <string name="import_undone">האימונים שיובאו הוסרו.</string>
+    <string name="import_library">בחירה מהספרייה</string>
+    <string name="import_own">לשמור כתרגיל שלי</string>
+    <string name="import_leave_out">לא להוסיף</string>
+    <string name="import_muscle">איזה שריר הוא מאמן הכי הרבה?</string>
+    <plurals name="import_add">
+        <item quantity="one">הוספת אימון אחד</item>
+        <item quantity="two">הוספת %d אימונים</item>
+        <item quantity="other">הוספת %d אימונים</item>
+    </plurals>
+    <plurals name="import_done">
+        <item quantity="one">אימון אחד נוסף.</item>
+        <item quantity="two">%d אימונים נוספו.</item>
+        <item quantity="other">%d אימונים נוספו.</item>
+    </plurals>
+    <plurals name="import_already">
+        <item quantity="one">אימון אחד כבר נמצא בחשבון ולא יתווסף שוב.</item>
+        <item quantity="two">%d אימונים כבר נמצאים בחשבון ולא יתווספו שוב.</item>
+        <item quantity="other">%d אימונים כבר נמצאים בחשבון ולא יתווספו שוב.</item>
+    </plurals>
+    <plurals name="import_lines">
+        <item quantity="one">שורה אחת היא לא סט עם חזרות, למשל ריצה או פלאנק, ולא תתווסף.</item>
+        <item quantity="two">%d שורות הן לא סטים עם חזרות, למשל ריצה או פלאנק, ולא יתווספו.</item>
+        <item quantity="other">%d שורות הן לא סטים עם חזרות, למשל ריצה או פלאנק, ולא יתווספו.</item>
+    </plurals>
+</resources>
