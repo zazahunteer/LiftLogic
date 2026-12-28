@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A note on an exercise, a shorter workout, a pause, the weekly copy and the week on a body. -->
+<resources>
+    <string name="note_mine">ההערה שלי</string>
+    <string name="note_add">הוספת הערה</string>
+    <string name="note_edit">שינוי ההערה</string>
+    <string name="note_spoken">ההערה שלי: %1$s</string>
+    <string name="note_deleted">ההערה נמחקה</string>
+    <string name="note_not_saved">ההערה לא נשמרה. כדאי לנסות שוב.</string>
+
+    <string name="short_action">פחות זמן היום</string>
+    <string name="short_title">כמה זמן יש היום?</string>
+    <string name="short_note">רק לאימון הזה. התוכנית נשארת כמו שהיא.</string>
+    <string name="short_line">%1$s %2$d</string>
+    <string name="short_version">גרסה קצרה, %1$d דק׳</string>
+    <string name="short_version_left_out">גרסה קצרה, %1$d דק׳. בלי: %2$s</string>
+    <string name="short_mark">קצר</string>
+
+    <string name="pause_title">הפסקה</string>
+    <string name="pause_action">הפסקה בתוכנית</string>
+    <string name="pause_note">נסיעה, מבחנים או מחלה. התוכנית מחכה ושום יום לא נחשב כהחמצה.</string>
+    <string name="pause_dates">היום הראשון והאחרון של ההפסקה</string>
+    <string name="pause_until">עד %1$s, %2$s</string>
+    <string name="pause_until_day">עד %1$s</string>
+    <string name="pause_set">התוכנית מחכה. %1$s</string>
+    <string name="pause_ended">ההפסקה הסתיימה</string>
+    <string name="pause_end">סיום ההפסקה</string>
+    <string name="pause_remove">הסרת ההפסקה</string>
+    <string name="pause_add_days">הוספת ימים</string>
+    <string name="pause_day">הפסקה. לא מצופה אימון ביום הזה.</string>
+    <string name="pause_calendar">אירועים ששמרתם ביומן נשארים שם.</string>
+    <plurals name="pause_first_workout">
+        <item quantity="one">אימון ראשון אחרי %d יום. אם מרגיש כבד, קחו פחות משקל.</item>
+        <item quantity="two">אימון ראשון אחרי %d ימים. אם מרגיש כבד, קחו פחות משקל.</item>
+        <item quantity="other">אימון ראשון אחרי %d ימים. אם מרגיש כבד, קחו פחות משקל.</item>
+    </plurals>
+
+    <string name="backup_title">עותק שבועי</string>
+    <string name="backup_switch">שמירת עותק כל שבוע</string>
+    <string name="backup_switch_note">האימונים כטבלה והכול יחד בקובץ אחד.</string>
+    <string name="backup_folder_hint">צרו לו תיקייה, למשל Documents / LiftLogic. את התיקייה Download עצמה Android לא מאפשר לבחור.</string>
+    <string name="backup_folder">תיקייה</string>
+    <string name="backup_folder_choose">בחירת תיקייה</string>
+    <string name="backup_last">העותק האחרון</string>
+    <string name="backup_none">עדיין אין עותק</string>
+    <string name="backup_now">שמירה עכשיו</string>
+    <string name="backup_working">שומר…</string>
+    <string name="backup_note">הקבצים לא מוצפנים. יש בהם את האימונים, המשקל ואיך הרגשתם. בחרו תיקייה שרק אתם יכולים לפתוח. אימונים אפשר להחזיר דרך ייבוא. השאר נשמר בקובץ.</string>
+    <string name="backup_folder_gone">התיקייה לא זמינה. בחרו אותה שוב.</string>
+    <string name="backup_failed">העותק לא נשמר. האפליקציה תנסה שוב מחר.</string>
+    <string name="backup_fewer">בעותק הזה יש פחות אימונים מבקודם. העותקים הישנים נשמרו.</string>
+    <string name="backup_phone_only">רק מה שיש בטלפון הזה</string>
+    <string name="backup_nothing_new">נבדק: %1$s, אין חדש</string>
+    <string name="backup_delete_note">העותקים בתיקייה שלכם יישארו. מחקו אותם בעצמכם.</string>
+    <string name="backup_warn_title">כבר 3 שבועות אין עותק</string>
+    <string name="backup_warn_text">פתחו את „הנתונים שלכם” כדי לראות למה.</string>
+
+    <string name="body_title">שרירים, מלפנים ומאחור</string>
+    <string name="body_none_word">אין</string>
+    <string name="body_below_word">מתחת ליעד</string>
+    <string name="body_enough_word">ביעד</string>
+    <string name="body_much_word">מעל</string>
+    <string name="body_less">פחות</string>
+    <string name="body_more">יותר</string>
+    <string name="body_no_sets">אין סטים לשריר הזה בתקופה הזאת.</string>
+    <string name="body_sets">%1$s סטים</string>
+    <string name="body_parts_note">סט אחד יכול להפעיל כמה חלקים, ולכן הסכום שלהם יכול להיות שונה מהמספר של השריר.</string>
+    <!-- Short names of the parts of a muscle, in the order of MuscleRegion -->
+    <string-array name="body_parts">
+        <item>חזה</item>
+        <item>קדמית</item>
+        <item>אמצעית</item>
+        <item>אחורית</item>
+        <item>יד קדמית</item>
+        <item>יד אחורית</item>
+        <item>אמות</item>
+        <item>בטן</item>
+        <item>אלכסונים</item>
+        <item>גב עליון</item>
+        <item>רחב גבי</item>
+        <item>גב תחתון</item>
+        <item>ישבן</item>
+        <item>ארבע ראשי</item>
+        <item>מקרבים</item>
+        <item>המסטרינג</item>
+        <item>תאומים</item>
+    </string-array>
+</resources>

@@ -38,6 +38,10 @@ public enum MovementPattern {
         this.family = family;
     }
 
+    public String getLabel() {
+        return label;
+    }
+
     public String getFamily() {
         return family;
     }

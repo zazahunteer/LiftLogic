@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts added with the strength engine and the account window -->
+<resources>
+    <!-- Account window -->
+    <string name="rd_edit_profile">עריכת פרופיל</string>
+    <string name="rd_workout_history">היסטוריית אימונים</string>
+    <string name="rd_no_workouts_yet">אין עדיין אימונים</string>
+    <string name="gx_in_four_weeks">%1$s ב־4 שבועות</string>
+    <string name="rd_training">אימונים</string>
+    <string name="rd_frequency">תדירות</string>
+    <string name="ux_preferences">העדפות</string>
+    <plurals name="gx_records_count">
+        <item quantity="one">שיא אחד</item>
+        <item quantity="two">%d שיאים</item>
+        <item quantity="other">%d שיאים</item>
+    </plurals>
+    <plurals name="rd_days_per_week">
+        <item quantity="one">יום אחד בשבוע</item>
+        <item quantity="two">%d ימים בשבוע</item>
+        <item quantity="other">%d ימים בשבוע</item>
+    </plurals>
+</resources>

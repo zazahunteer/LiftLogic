@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="plan_mode_names">
+        <item>LiftLogic יכול להתאים אותה</item>
+        <item>רק אני</item>
+        <item>המאמן יכול להציע שינויים</item>
+    </string-array>
+    <string-array name="plan_mode_details">
+        <item>LiftLogic בונה את הימים וקובע את המשקל הבא לפי התוצאות שלכם.</item>
+        <item>המשקל, החזרות והסטים נשארים בדיוק כפי שכתבתם. מתאים לתוכנית מהמאמן שלכם.</item>
+        <item>הימים שלכם. LiftLogic קובע את המשקל והחזרות הבאים לפי התוצאות, ומשנה את מספר הסטים רק באישורכם.</item>
+    </string-array>
+    <string name="choice_mode_scope">הימים שלכם והאימון הנוכחי נשארים כמו שהם.</string>
+    <string name="choice_goal_scope">המטרה קובעת את החזרות, המנוחה והתרגילים בתוכניות שהאפליקציה בונה, ומכוונת את עצות המאמן.</string>
+    <string name="change_program_mode">לשנות את זה</string>
+    <string name="chat_preview">תצוגה מקדימה של הטיוטה</string>
+    <string name="chat_no_transfer">עדיין לא נשלח דבר עבור הטיוטה הזו.</string>
+    <string name="chat_eligible">מותר לנמען הזה · %1$s</string>
+    <string name="chat_no_categories">ללא נתונים אישיים</string>
+    <string name="review_preview">תצוגה מקדימה של הסקירה השבועית</string>
+    <string name="chat_answer_data">הבקשה האחרונה שנענתה · %1$s</string>
+    <string-array name="activity_choices">
+        <item>יושבני</item>
+        <item>פעילות קלה</item>
+        <item>פעילות בינונית</item>
+        <item>פעילות גבוהה</item>
+    </string-array>
+    <string-array name="equation_choices">
+        <item>באמצע</item>
+        <item>גבוהה יותר, בדרך כלל לגברים</item>
+        <item>נמוכה יותר, בדרך כלל לנשים</item>
+    </string-array>
+    <string-array name="energy_choices">
+        <item>שמירה על המשקל</item>
+        <item>ירידה במשקל</item>
+        <item>עלייה במשקל</item>
+    </string-array>
+    <string-array name="priority_choices">
+        <item>כמו המטרה שלי</item>
+        <item>כוח</item>
+        <item>בניית שריר</item>
+    </string-array>
+    <string name="schedule_rebuild_detail">LiftLogic יבנה ימים חדשים לפי ההגדרות האלה ויתחיל מהיום הראשון. אימונים שהסתיימו והאימון הנוכחי שומרים על התרגילים שלהם.</string>
+    <string name="schedule_rebuild_own">שיניתם את הימים האלה בעצמכם. LiftLogic יכול לבנות ימים חדשים מהתשובות שלכם, ושלכם יישארו בהיסטוריית התוכניות.</string>
+    <string name="schedule_keep_days">להשאיר את הימים שלי</string>
+    <string name="technique_each_side">המפה מציגה את האזורים שעובדים בכל צד.</string>
+    <string name="chat_history_turns">הודעות קודמות שנכללו: %1$d</string>
+    <string name="chat_history_summary">כולל סיכום של השיחה הקודמת.</string>
+    <string name="chat_no_recipient">בחרו ספק ב״הגדרות המאמן״ כדי לקבוע במה מותר לו להשתמש.</string>
+</resources>

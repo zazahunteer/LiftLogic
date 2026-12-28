@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rev_title">סיכום השבוע והבלוק</string>
+    <string name="rev_row_text">סטים מול היעד, מה מתקדם והצעה אחת</string>
+    <string name="rev_week">7 הימים האחרונים</string>
+    <string name="rev_block">4 השבועות האחרונים</string>
+    <string name="rev_empty">עדיין אין אימונים שהסתיימו בתקופה הזו. הסיכום יופיע אחרי הראשון.</string>
+    <string name="rev_next_week">לשבוע הבא</string>
+    <string name="rev_missed">ביצעתם %1$d מתוך %2$d אימונים מתוכננים. קודם השלימו את כולם: עדיין אין צורך לשנות את התוכנית.</string>
+    <plurals name="rev_add_sets">
+        <item quantity="one">%1$s: הוסיפו סט אחד בשבוע (%2$d). היו %3$s, היעד הוא %4$d–%5$d.</item>
+        <item quantity="two">%1$s: הוסיפו %2$d סטים בשבוע. היו %3$s, היעד הוא %4$d–%5$d.</item>
+        <item quantity="other">%1$s: הוסיפו %2$d סטים בשבוע. היו %3$s, היעד הוא %4$d–%5$d.</item>
+    </plurals>
+    <plurals name="rev_remove_sets">
+        <item quantity="one">%1$s: הורידו סט אחד בשבוע (%2$d). היו %3$s, היעד הוא %4$d–%5$d.</item>
+        <item quantity="two">%1$s: הורידו %2$d סטים בשבוע. היו %3$s, היעד הוא %4$d–%5$d.</item>
+        <item quantity="other">%1$s: הורידו %2$d סטים בשבוע. היו %3$s, היעד הוא %4$d–%5$d.</item>
+    </plurals>
+    <string name="rev_stands_still">%1$s: אין התקדמות כבר 5 אימונים. אם אימון קל לא יעזור, החליפו לתרגיל דומה.</string>
+    <string name="rev_keep_going">הכול מתקדם כמו שצריך. השאירו את התוכנית כפי שהיא.</string>
+    <string name="rev_volume">סטים בשבוע לפי שריר</string>
+    <string name="rev_growing">מתקדם</string>
+    <string name="rev_standing">ללא התקדמות</string>
+    <string name="rev_too_early">נדרשים 5 אימונים עם תרגיל כדי לדעת אם יש בו התקדמות.</string>
+    <string name="rev_add_exercise">%1$s: %2$s סטים בשבוע, היעד הוא %3$d–%4$d, ואין בתוכנית מקום לעוד סטים. הוסיפו תרגיל ב״תוכנית״.</string>
+    <string name="rev_volume_hint">החלק המסומן במסגרת הוא היעד לשבוע.</string>
+    <string name="rev_new_plan">התוכנית שלכם בתוקף מ-%1$s. התאמנו לפיה שבוע, ואז האפליקציה תוכל להציע את השינוי הבא.</string>
+    <string name="rev_do_planned">%1$s: בוצעו %2$s סטים בשבוע, ובתוכנית יש %3$s. קודם בצעו את כל הסטים שבתוכנית.</string>
+    <string name="rev_this_block">הבלוק הזה</string>
+    <string name="rev_easy_week">הימים האחרונים הם מהשבוע הקל של הבלוק, ולכן פחות עבודה זה בסדר. ההצעה הבאה תגיע אחרי שבוע מלא.</string>
+    <string name="pch_title">מה משתנה</string>
+    <string name="pch_show">לראות את השינוי</string>
+    <string name="pch_from_ai">הצעה של מאמן ה-AI. %1$s</string>
+    <plurals name="pch_sets">
+        <item quantity="one">עכשיו %1$d, אחרי %2$d סט</item>
+        <item quantity="two">עכשיו %1$d, אחרי %2$d סטים</item>
+        <item quantity="other">עכשיו %1$d, אחרי %2$d סטים</item>
+    </plurals>
+    <string name="pch_week">%1$s: עכשיו %2$s, אחרי %3$s סטים בשבוע של התוכנית. היעד שלכם: \u200E%4$d–%5$d\u200E.</string>
+    <string name="pch_above">זה יותר מהיעד שלכם.</string>
+    <string name="pch_below">זה פחות מהיעד שלכם.</string>
+    <string name="pch_long">%1$s יימשך בערך %2$d דק׳. הגדרתם %3$d דק׳ לאימון.</string>
+    <string name="pch_note">שום דבר לא משתנה עד שתאשרו. התרגילים, הסדר, החזרות והמשקלים נשארים. התוכנית הקודמת נשארת בהיסטוריה.</string>
+    <string name="pch_decline">דחייה</string>
+    <string name="pch_declined">נדחה</string>
+    <string name="pch_stale">התוכנית כבר שונה. הסתכלו שוב על השינוי.</string>
+    <string name="pch_no_less">אין בתוכנית תרגיל עבור %1$s שאפשר להוריד ממנו סט.</string>
+</resources>

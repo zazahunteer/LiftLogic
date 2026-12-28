@@ -26,6 +26,10 @@ public enum LoadConvention {
         this.weighted = weighted;
     }
 
+    public String getLabel() {
+        return label;
+    }
+
     public boolean isWeighted() {
         return weighted;
     }

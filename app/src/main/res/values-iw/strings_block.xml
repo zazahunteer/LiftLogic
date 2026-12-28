@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="block_title">בלוק אימונים</string>
+    <string name="block_what">בלוק הוא כמה שבועות של התקדמות ובסופם שבוע קל מתוכנן: 10% פחות משקל וסט אחד פחות בכל תרגיל. הגוף מתאושש לפני שההתקדמות נעצרת, והבלוק הבא מתחיל מהמשקלים המלאים שלכם.</string>
+    <string name="block_locked">רק אתם משנים את התוכנית, לכן אין שבוע קל.</string>
+    <string name="block_length">אורך הבלוק</string>
+    <string name="block_off">כבוי</string>
+    <string name="block_off_detail">בלי שבועות קלים מתוכננים. תרגיל שמפסיק להתקדם עדיין יקבל אימון קל יותר.</string>
+    <plurals name="block_weeks">
+        <item quantity="one">שבוע אחד</item>
+        <item quantity="two">%d שבועות</item>
+        <item quantity="other">%d שבועות</item>
+    </plurals>
+    <plurals name="block_weeks_detail">
+        <item quantity="one">שבוע אחד של התקדמות ואז שבוע קל.</item>
+        <item quantity="two">%d שבועות של התקדמות ואז שבוע קל.</item>
+        <item quantity="other">%d שבועות של התקדמות ואז שבוע קל.</item>
+    </plurals>
+    <string name="block_suggested">מומלץ לפי הניסיון שלכם.</string>
+    <string name="block_week">שבוע %1$d</string>
+    <string name="block_week_of">שבוע %1$d מתוך %2$d</string>
+    <string name="block_easy">שבוע קל</string>
+    <string name="block_easy_now">השבוע הקל של הבלוק</string>
+    <string name="block_now">עכשיו</string>
+    <string name="block_start_new">התחלת בלוק חדש השבוע</string>
+    <string name="block_easy_this_week">להפוך את השבוע הזה לקל</string>
+    <string name="reason_easy_week">השבוע הקל המתוכנן בסוף הבלוק: 10% פחות משקל וסט אחד פחות. עכשיו מתאוששים, והבלוק הבא יתחיל מהמשקלים המלאים. השבוע הזה לא נחשב נסיגה.</string>
+    <string name="why_easy_week">שבוע קל מתוכנן בבלוק</string>
+</resources>
