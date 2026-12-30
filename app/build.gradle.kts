@@ -49,12 +49,23 @@ android {
             initWith(getByName("debug"))
             applicationIdSuffix = ".qa"
             matchingFallbacks += "debug"
+            // Shrunk like the release build, so the UI tests can check that too: -Pshrink
+            isMinifyEnabled = providers.gradleProperty("shrink").isPresent
+            isShrinkResources = isMinifyEnabled
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // A debuggable app runs much slower than the real one (-Pmeasure), and R8 leaves its names alone.
+            isDebuggable = !isMinifyEnabled && !providers.gradleProperty("measure").isPresent
             configure<CrashlyticsExtension> {
                 mappingFileUploadEnabled = false
             }
         }
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             // Crash reports need mapping.txt to show the real names. Without the file there is nowhere to send it.
             configure<CrashlyticsExtension> {
                 mappingFileUploadEnabled = file("google-services.json").exists()

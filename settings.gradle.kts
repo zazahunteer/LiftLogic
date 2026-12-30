@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "LiftLogic"
 include(":app")
+include(":uitests")

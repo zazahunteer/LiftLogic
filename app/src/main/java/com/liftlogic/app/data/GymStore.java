@@ -43,6 +43,21 @@ public final class GymStore {
         return Gym.conventional(saved, data.getProfile() != null && Pounds.chosen(data.getProfile().getUnits()));
     }
 
+    public void save(Gym gym) {
+        data.changed();
+        data.users().saveGym(gym);
+        int index = indexOf(gym.getId());
+        if (index < 0) {
+            gyms.add(gym);
+        } else if (gyms.get(index) != gym) {
+            gyms.set(index, gym);
+        }
+        if (data.getProfile().getActiveGymId() == null) {
+            data.getProfile().setActiveGymId(gym.getId());
+            data.saveProfile();
+        }
+    }
+
     public void delete(Gym gym) {
         data.changed();
         gyms.remove(gym);
